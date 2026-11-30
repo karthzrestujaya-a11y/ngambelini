@@ -92,7 +92,7 @@ function prayerTimes(date, lat, lng, tz) {
   return { Subuh: fmt(noon - T(20)), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + 2 / 60), Asar: fmt(noon + T(asrA)), Maghrib: fmt(noon + T(0.833) + 1 / 60), Isyak: fmt(noon + T(18)) };
 }
 
-const TZ = (t) => (["Bali", "Lombok", "Makassar", "Labuan Bajo"].includes(t) ? 8 : 7);
+const TZ = (t) => (["Bali", "Lombok", "Makassar", "Labuan Bajo (Komodo)"].includes(t) ? 8 : 7);
 const inTown = (x) => { const t = x.town || "All"; return t === "All" || t.includes(state.town) || state.town.includes(t.split("/")[0].trim()); };
 const ex = () => state.data.extras || {};
 
@@ -120,7 +120,7 @@ function bindScan(el, kind) {
 
 // ---------- views ----------
 const views = {};
-const GROUPS = [["Kepulauan Riau", ["Batam", "Bintan"]], ["Sumatera", ["Medan", "Banda Aceh", "Padang", "Bukittinggi", "Pekanbaru", "Palembang", "Belitung (Tanjung Pandan)"]], ["Jawa", ["Jakarta", "Bandung", "Yogyakarta", "Solo (Surakarta)", "Semarang", "Surabaya", "Malang, Batu & Bromo"]], ["Bali & Lombok", ["Bali", "Lombok"]], ["Kalimantan, Sulawesi & Flores", ["Pontianak", "Makassar", "Labuan Bajo"]]];
+const GROUPS = [["Kepulauan Riau", ["Batam", "Bintan"]], ["Sumatera", ["Medan", "Banda Aceh", "Padang", "Bukittinggi", "Pekanbaru", "Palembang", "Belitung (Tanjung Pandan)"]], ["Jawa", ["Jakarta", "Bandung", "Yogyakarta", "Solo (Surakarta)", "Semarang", "Surabaya", "Malang, Batu & Bromo"]], ["Bali & Lombok", ["Bali", "Lombok"]], ["Kalimantan, Sulawesi & Flores", ["Pontianak", "Makassar", "Labuan Bajo (Komodo)"]]];
 views.home = async (el) => {
   const c = await load("country"); const towns = state.data.towns || []; const places = state.data.places || [];
   const banners = [{ ms: "Rakyat Malaysia: bebas visa 30 hari.", en: "Malaysians: visa-free for 30 days." }, { ms: "Kad ketibaan 'All Indonesia' wajib — percuma di laman rasmi sahaja.", en: "'All Indonesia' arrival card required — free on the official site only." }, { ms: "Ke Bali? Levi pelancong Rp150,000 — bayar di Love Bali rasmi sahaja.", en: "Going to Bali? Tourist levy Rp150,000 — pay on official Love Bali only." }];
