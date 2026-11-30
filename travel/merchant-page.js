@@ -87,7 +87,7 @@
   function t(k) {
     var s = (T[lang][k] || T.en[k] || k);
     return s.replace("{m}", Math.round(price.trial_days / 30)).replace("{y}", price.verified_thb_year)
-      .replace("{f}", price.featured_thb_month).replace("{s}", price.featured_slots_per_section).replace(/\{rm\}/g, price.rm).replace(/\{idr\}/g, price.idr);
+      .replace("{f}", price.featured_thb_month).replace("{s}", price.featured_slots_per_section).replace(/\{rm\}/g, price.rm || 65).replace(/\{idr\}/g, price.idr || "290,000");
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function applyLang() {
