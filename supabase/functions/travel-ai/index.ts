@@ -20,10 +20,11 @@ const MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash"]
 const admin = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 type DB = ReturnType<typeof admin>;
 
-let PLACES: any[] | null = null;
-async function places() {
-  if (!PLACES) PLACES = await fetch("https://ngambelini.com/travel/data/places.json").then((r) => r.json()).catch(() => []);
-  return PLACES!;
+const PLACES: Record<string, any[]> = {};
+async function places(c = "TH") {
+  const url = c === "ID" ? "https://ngambelini.com/travel/id/data/places.json" : "https://ngambelini.com/travel/data/places.json";
+  if (!PLACES[c]) PLACES[c] = await fetch(url).then((r) => r.json()).catch(() => []);
+  return PLACES[c];
 }
 
 async function gemini(prompt: string, image?: { mime: string; data: string }) {
@@ -88,6 +89,7 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: "login_required" }, 401);
   const uid = user.id;
   const lang = body.lang === "en" ? "en" : "ms";
+  const ID = body.country === "ID"; const CTRY = ID ? "Indonesia" : "Thailand";
   const q = await quota(db, uid);
 
   if (body.action === "quota") return json({ quota: q });
@@ -105,9 +107,9 @@ Deno.serve(async (req) => {
     if (days > q.plan_max_days) return json({ error: "pass_required", reason: "days", max: q.plan_max_days }, 402);
     if (!q.pass && !isEdit && q.free_plan_used) return json({ error: "pass_required", reason: "plans" }, 402);
     if (q.pass && !isEdit && (q as any).plans_left_week <= 0) return json({ error: "fair_use" }, 429);
-    const pool = (await places()).filter((p) => p.town === town).slice(0, 80)
+    const pool = (await places(ID ? "ID" : "TH")).filter((p) => p.town === town).slice(0, 80)
       .map((p) => `${p.id}|${p.name}|${p.category}|${p.halal_status}|${p.area_address || ""}`).join("\n");
-    const prompt = `You plan trips in Thailand for Malaysian travellers, most of them Muslim. Reply ONLY with JSON: {"title":str,"budget_note":str,"days":[{"day":n,"title":str,"items":[{"time":"HH:MM","place_id":str|null,"title":str,"kind":"eat|see|pray|travel|shop|rest","note":str}]}],"tips":[str]}.
+    const prompt = `You plan trips in ${CTRY} for Malaysian travellers, most of them Muslim. Reply ONLY with JSON: {"title":str,"budget_note":str,"days":[{"day":n,"title":str,"items":[{"time":"HH:MM","place_id":str|null,"title":str,"kind":"eat|see|pray|travel|shop|rest","note":str}]}],"tips":[str]}.
 Write in ${lang === "en" ? "English" : "natural Malaysian Malay (KL style, friendly)"}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. Food only from halal_restaurant entries; never claim a place is certified unless halal_status is certified. Keep travel times realistic. Respect the budget in RM.
 Town: ${town}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${clean(body.budget, 20)}\nTravel: ${clean(body.mode, 20)}\nWishes: ${clean(body.prefs)}\n${body.edit_note ? "Change request: " + clean(body.edit_note) : ""}\nPlaces:\n${pool}`;
     const plan = await gemini(prompt);
@@ -152,7 +154,20 @@ Town: ${town}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${cl
     if ((await count(db, uid, "help", ago(864e5))) >= 20) return json({ error: "help_limit" }, 429);
     const qn = clean(body.text, 500); if (!qn) return json({ error: "text_required" }, 400);
     const L = lang === "en" ? "English" : "simple Malaysian Malay";
-    const prompt = `You are the NBN Travel Thailand helpline (ngambelini.com/travel), for Malaysians visiting Thailand. Answer in ${L}, short (max 80 words), friendly, plain words.
+    const prompt = ID ? `You are the NBN Travel Indonesia helpline (ngambelini.com/travel/id), for Malaysians visiting Indonesia. Answer in ${L}, short (max 80 words), friendly, calm, plain words — the goal is a stress-free trip.
+FACTS (only use these; if unsure say so and give the email):
+- NBN is owned by Restu Jaaya Dot Net Sdn Bhd. Help email: hello@ngambelini.com (reply within 2 working days). No phone helpline.
+- Malaysians: visa-free up to 30 days. Fill the free "All Indonesia" arrival card online/app before arrival (up to 3 days before); it is not a visa. Passport valid 6+ months.
+- Bali: tourist levy Rp150,000 per person via the official Love Bali site/app only. Bali time = Malaysia time; Batam/Medan/Jakarta/Bandung/Yogyakarta are 1 hour behind.
+- Ferry JB Stulang Laut to Batam Centre ~1.5-2 h, about RM70-100.
+- Emergency: 112 (general), 110 police, 118/119 ambulance. Malaysian Embassy Jakarta +62 21 522 4947, after-hours emergency +62 813 8081 3036. Consulate General Medan +62 61 453 1342.
+- Money: about RM1 = Rp4,400. Always count money last at money changers; use Grab/Gojek, avoid unmetered or fake Bluebird taxis.
+- Halal: most food is halal, but in Bali and some Chinese seafood places check for the MUI/BPJPH logo; Nasi Padang is a safe choice.
+- Bookings (Traveloka, Tiket.com, Klook, KKday) are made and paid on the partner's site; changes/refunds go to that partner. NBN cannot change or refund partner bookings.
+- Trip Pass: 7 days, unlocks more AI. Full refund if asked within 24 hours and no AI feature used.
+Never promise refunds, prices or legal outcomes. No medical or legal advice.
+Reply ONLY JSON: {"answer":str,"email_needed":bool}
+Question: ${qn}` : `You are the NBN Travel Thailand helpline (ngambelini.com/travel), for Malaysians visiting Thailand. Answer in ${L}, short (max 80 words), friendly, plain words.
 FACTS (only use these; if unsure say so and give the email):
 - NBN is owned by Restu Jaaya Dot Net Sdn Bhd. Help email: hello@ngambelini.com (reply within 2 working days). No phone helpline.
 - Hotels, tickets, eSIM (Deals: Klook, Traveloka, EasyBook) are booked and paid on the partner's site. Booking changes, cancellations and refunds: contact that partner's customer service in their app/site. NBN cannot change or refund partner bookings.
