@@ -1241,12 +1241,15 @@ async function afterLogin(){
   $('joinMsg').textContent = 'You are logged in as ' + USER.email + '. Enter your invite code to join.';
   show('join');
 }
+// Travel Thailand (/travel) sends users here to log in with Google, then back.
+function travelReturn(){ try{ const r = localStorage.getItem('nbn_return'); if(r && r.startsWith('/travel/')){ localStorage.removeItem('nbn_return'); location.replace(r); return true; } }catch(e){} return false; }
 async function boot(){
   if(!sb){ show('home'); return; }
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
   const { data: { session } } = await sb.auth.getSession();
+  if(session && travelReturn()) return;
   if(session){ USER = session.user; track('boot_in'); await afterLogin(); } else { track('boot_out', (location.hash||'').slice(0,40) || (document.referrer||'').slice(0,60)); show('home'); }
-  sb.auth.onAuthStateChange((ev, ses)=>{ if(ses && !USER){ USER = ses.user; afterLogin(); } });
+  sb.auth.onAuthStateChange((ev, ses)=>{ if(ses && travelReturn()) return; if(ses && !USER){ USER = ses.user; afterLogin(); } });
 }
 const GOOGLE_ON = true; if(GOOGLE_ON){ $('googleBtn').hidden = false; $('googleBtn').style.display = 'flex'; $('orEmail').hidden = false; }
 // In-app browsers (TikTok, Facebook, Instagram...) have no Google sign-in: Google asks for a password there. Use the email code, or open in Chrome.

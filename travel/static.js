@@ -1,20 +1,47 @@
-// Static mode for ngambelini.com/travel (no server yet). Answers /api/* calls locally.
+// ngambelini.com/travel runs without its own server. /api/* calls are answered here:
+// login + Trip Pass payment go to NBN's Supabase (same Google login as NBN); the rest is "coming soon" for now.
 (function () {
   var CFG = {"pass": {"name_ms": "Pas Trip 7 Hari", "name_en": "7-Day Trip Pass", "launch_price": 5.92, "normal_price": 8.98, "launch_promo_active": true, "days": 7, "fee_note": "Prices include the RM1 toyyibPay fee (buyer pays). Net: RM4.92 launch / RM7.98 normal."}, "photo_pack": {"price": 3.94, "photos": 10, "fee_note": "Includes RM1 toyyibPay fee. Net RM2.94."}, "limits": {"free": {"plan_max_days": 3, "plans": 1, "scans": 3, "translations": 10, "photo_posts": 2}, "pass": {"plan_max_days": 7, "plans_fair_use_week": 20, "scans": 100, "translations_fair_use_week": 300, "photo_posts_fair_use_day": 50}}, "points": {"new_place": 10, "cert_photo": 20, "update": 5, "upvoted_answer": 2, "daily_cap": 50, "daily_new_places": 5, "daily_cert_photos": 3, "levels": [{"name": "Bronze", "min": 100}, {"name": "Silver", "min": 500}, {"name": "Gold", "min": 1500}]}, "partners": {"_status": "Tracked Involve Asia links: klook, traveloka, easybook (30 Nov 2026). Pending: AirAsia MOVE, Bus Online Ticket, Expedia MY. Agoda/12Go/Trip.com: apply direct.", "agoda": {"label": "Agoda", "approved": false, "url": "https://www.agoda.com/search?city={city}"}, "tripcom": {"label": "Trip.com", "approved": false, "url": "https://my.trip.com/hotels/list?keyword={city}"}, "klook": {"label": "Klook", "approved": true, "url": "https://invl.me/clob4f1", "network": "involve"}, "twelvego": {"label": "12Go (bas/kereta api)", "approved": false, "url": "https://12go.asia/en/travel/{from}/{to}"}, "esim": {"label": "Klook Thai eSIM", "approved": true, "url": "https://invl.me/clob4f1", "network": "involve"}, "carinsurance": {"label": "Drive2Thai (insurans kereta Thai)", "approved": false, "url": "https://drive2thai.my"}, "traveloka": {"label": "Traveloka", "approved": true, "url": "https://invl.me/clob4fc", "network": "involve", "note": "12.12 sale landing; regenerate after 13 Dec"}, "easybook": {"label": "EasyBook (bas/feri)", "approved": true, "url": "https://invl.me/clob4f8", "network": "involve"}}, "promo_codes": [], "merchant": {"_note": "Decided 30 Nov 2026: free 3 months during pilot, then Verified 500 baht/year. Featured 500 baht/month; separate Featured spots in Halal and Non-halal.", "trial_days": 90, "verified_thb_year": 500, "featured_thb_month": 500, "featured_slots_per_section": 3, "featured_active": false, "reminder_days_before": 10}, "payment": {"method": "duitnow_manual"}, "ai_live": false, "demo": false, "static": true};
+  var SB_URL = "https://okotkpoagvnrktpsftap.supabase.co";
+  var SB_KEY = "sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
   var SOON = "Akan datang tidak lama lagi / Coming soon";
   var realFetch = window.fetch.bind(window);
-  function json(status, obj) { return Promise.resolve(new Response(JSON.stringify(obj), { status: status, headers: { "Content-Type": "application/json" } })); }
+  var sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
   window.NBN_STATIC = true;
+  if (sb) window.NBN_SB = sb;
+  function json(status, obj) { return Promise.resolve(new Response(JSON.stringify(obj), { status: status, headers: { "Content-Type": "application/json" } })); }
+  function fn(token, payload) {
+    return realFetch(SB_URL + "/functions/v1/travel-pay", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, apikey: SB_KEY }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
+  }
+  function session() { return sb ? sb.auth.getSession().then(function (r) { return r.data.session; }) : Promise.resolve(null); }
+  function me(s) {
+    return fn(s.access_token, { action: "me" }).then(function (r) {
+      var p = r.ok ? r.j : {}; var u = s.user || {}; var md = u.user_metadata || {};
+      var pass = !!(p.pass_until && new Date(p.pass_until) > new Date());
+      return { id: u.id, name: md.full_name || md.name || (u.email || "NBN").split("@")[0], email: u.email, points: 0, level: null, badges: [], places_added: 0,
+        quota: { pass: pass, pass_until: p.pass_until || null, scans_left: 0, translations_left: 0, photo_posts_left: p.photo_credits || 0, free_plan_used: false, plan_max_days: pass ? 7 : 3 } };
+    });
+  }
   window.fetch = function (url, opts) {
     var u = typeof url === "string" ? url : (url && url.url) || "";
     var m = u.match(/^\/?api\/([^?]*)/); if (!m) return realFetch(url, opts);
     var path = m[1], method = (opts && opts.method) || "GET";
+    var body = {}; try { body = opts && opts.body ? JSON.parse(opts.body) : {}; } catch (e) {}
     if (path === "config") return json(200, CFG);
+    if (path === "me") return session().then(function (s) { return s ? me(s).then(function (x) { return json(200, x); }) : json(401, { error: "login" }); });
+    if (path === "logout") return (sb ? sb.auth.signOut() : Promise.resolve()).then(function () { return json(200, { ok: true }); });
+    if (path === "checkout" || path === "paystatus") return session().then(function (s) {
+      if (!s) return json(401, { error: "login_required" });
+      var payload = path === "checkout" ? { action: "create", product: body.product } : { action: "status", billcode: body.billcode };
+      return fn(s.access_token, payload).then(function (r) {
+        if (r.status === 403) return json(503, { error: SOON });
+        return json(r.ok ? 200 : r.status, r.ok ? r.j : { error: (r.j && r.j.error) || "error" });
+      });
+    });
     if (method === "GET") {
-      if (path === "me") return json(401, { error: "login" });
       if (path === "queue") return json(200, {});
       if (path === "leaderboard") return json(200, { top: [], crowns: [], hall_of_fame: [] });
-      
       return json(200, []);
     }
     return json(503, { error: SOON });

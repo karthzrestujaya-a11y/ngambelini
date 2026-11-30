@@ -62,6 +62,12 @@ function advisoryNote(town) { const t = (state.data.towns || []).find((x) => x.n
 
 async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); }
 function askLogin(after) {
+  if (window.NBN_SB) return modal(`<h2>${L("Log masuk", "Log in")}</h2><p>${L("Guna akaun NBN anda (Google). Selepas log masuk, anda akan kembali ke sini.", "Use your NBN account (Google). After logging in you come back here.")}</p>
+    <button class="btn" id="gLogin">G&nbsp; ${L("Log masuk dengan Google", "Log in with Google")}</button>
+    <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="#legal" onclick="closeModal()">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p>`, (m) => {
+    $("#gLogin", m).onclick = async () => { try { localStorage.setItem("nbn_return", "/travel/" + (location.hash || "#home")); } catch (e) {}
+      const { error } = await window.NBN_SB.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } }); if (error) toast(error.message); };
+  });
   if (window.NBN_STATIC) return modal(`<h2>🛠 ${L("Akan datang", "Coming soon")}</h2><p>${L("Log masuk, AI (plan trip, imbas menu, penterjemah), Trip Pass dan komuniti akan dibuka tidak lama lagi. Semua panduan, makanan halal, sempadan dan keselamatan sudah boleh guna sekarang.", "Login, AI (trip planner, menu scan, translator), Trip Pass and community open soon. All guides, halal food, border and safety info work now.")}</p>`);
   modal(`<h2>${L("Log masuk", "Log in")}</h2><p class="muted">${L("Untuk ciri AI, kami perlu kira penggunaan anda. Dalam app sebenar ini guna Google sekali tekan (sama seperti NBN).", "AI features need a login so we can count usage. In the live app this is NBN's one-tap Google login.")}</p>
     <label>${L("Nama", "Name")}</label><input id="lname" maxlength="40" autocomplete="name"><label>${L("Kod jemputan (jika ada)", "Invite code (optional)")}</label><input id="linv" maxlength="10">
@@ -88,6 +94,7 @@ async function checkout(product) {
   if (!state.me) return askLogin(() => checkout(product));
   try {
     const r = await api("/api/checkout", { product, demo: state.cfg.demo ? 1 : 0 });
+    if (r.url) { toast(L("Membuka halaman bayaran…", "Opening payment page…")); location.href = r.url; return; }
     if (r.me) { state.me = r.me; closeModal(); toast(L("Berjaya! (mod ujian)", "Done! (test mode)")); return route(); }
     modal(`<h2>${L("Bayar dengan DuitNow", "Pay with DuitNow")}</h2><div class="card frame"><p>${L("Jumlah", "Amount")}: <b>RM${r.pay.amount.toFixed(2)}</b></p><p>${L("Nama penerima", "Recipient")}: <b>${esc(r.pay.name)}</b></p><p>${L("Rujukan (wajib tulis)", "Reference (must write)")}: <b style="font-size:20px">${esc(r.pay.reference)}</b></p></div>
       <p class="muted small">${L("Pas aktif selepas bayaran disahkan. Kad kredit (Stripe) akan datang.", "Your pass activates once payment is confirmed. Card payment (Stripe) coming soon.")}</p>`);
@@ -626,6 +633,21 @@ async function guideView(el, key) {
   if (perTown) bindTownPicker(el, () => guideView(el, key));
 }
 GUIDE.forEach(([k]) => (views["g-" + k] = (el) => guideView(el, k)));
+
+views.pass = async (el) => { el.innerHTML = `<h1>🎫 ${L("Pas Trip", "Trip Pass")}</h1>`; showPassOffer(""); };
+views.paid = async (el) => {
+  const q = new URLSearchParams((location.hash.split("?")[1] || "") + "&" + location.search.slice(1));
+  const bill = q.get("billcode") || "";
+  el.innerHTML = `<h1>🎫 ${L("Status bayaran", "Payment status")}</h1><div class="card"><p id="pst">⏳ ${L("Menyemak bayaran…", "Checking payment…")}</p></div>`;
+  if (!bill) { $("#pst", el).textContent = L("Tiada bayaran untuk disemak.", "No payment to check."); return; }
+  for (let i = 0; i < 6; i++) {
+    let r = null; try { r = await api("/api/paystatus", { billcode: bill }); } catch (e) {}
+    if (r && r.status === "paid") { await refreshMe(); $("#pst", el).innerHTML = `✅ <b>${L("Bayaran berjaya!", "Payment successful!")}</b> ${r.product === "pass" ? L("Pas Trip 7 hari anda sudah aktif.", "Your 7-day Trip Pass is active.") : L("10 foto ditambah.", "10 photos added.")} <br><a class="btn" href="#plan" style="margin-top:8px">${L("Mula plan trip", "Start planning")}</a>`; return; }
+    if (q.get("status_id") === "3") break;
+    await new Promise((x) => setTimeout(x, 2500));
+  }
+  $("#pst", el).innerHTML = q.get("status_id") === "3" ? `❌ ${L("Bayaran tidak berjaya. Tiada caj dibuat.", "Payment not successful. You were not charged.")}` : `⏳ ${L("Bayaran sedang diproses. Pas akan aktif sebaik disahkan — semak semula dalam beberapa minit.", "Payment is processing. Your pass activates once confirmed — check again in a few minutes.")}`;
+};
 
 // ---------- router ----------
 async function route() {
