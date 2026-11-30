@@ -17,7 +17,7 @@ const SECRET = () => Deno.env.get("TOYYIBPAY_SECRET_KEY") || "";
 const FN_URL = `${Deno.env.get("SUPABASE_URL")}/functions/v1/travel-pay`;
 const RETURN_URL = "https://ngambelini.com/travel/#paid";
 const PRODUCTS: Record<string, { amount: number; name: string; desc: string }> = {
-  pass: { amount: 5.92, name: "NBN Travel Trip Pass 7 Hari", desc: "Pas Trip 7 hari NBN Travel Thailand" },
+  pass: { amount: 5.92, name: "NBN Travel Trip Pass 7 Hari", desc: "Pas Trip 7 hari NBN Travel (Malaysia, Thailand, Indonesia)" },
   photo_pack: { amount: 3.94, name: "NBN Travel Pek 10 Foto", desc: "Pek 10 post foto NBN Travel Thailand" },
 };
 // Until the owner opens sales (travel_settings.pay_open = 'all'), only these test accounts can pay.
@@ -124,7 +124,7 @@ Deno.serve(async (req) => {
       body: new URLSearchParams({
         userSecretKey: SECRET(), categoryCode: cat, billName: prod.name, billDescription: prod.desc,
         billPriceSetting: "1", billPayorInfo: "0", billAmount: String(Math.round(prod.amount * 100)),
-        billReturnUrl: RETURN_URL, billCallbackUrl: FN_URL, billExternalReferenceNo: o.id,
+        billReturnUrl: body.country === "MY" ? "https://ngambelini.com/travel/my/#paid" : body.country === "ID" ? "https://ngambelini.com/travel/id/#paid" : RETURN_URL, billCallbackUrl: FN_URL, billExternalReferenceNo: o.id,
         billPaymentChannel: "0", billExpiryDays: "1", enableDuitNowQR: "1", chargeDuitNowQR: "0",
       }),
     });

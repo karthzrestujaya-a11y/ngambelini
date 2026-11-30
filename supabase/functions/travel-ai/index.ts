@@ -104,9 +104,14 @@ Deno.serve(async (req) => {
     const town = clean(body.town, 40) || "Hat Yai";
     let isEdit = false;
     if (body.plan_id) { const { data } = await db.from("travel_plans").select("id").eq("id", String(body.plan_id)).eq("user_id", uid).maybeSingle(); isEdit = !!data; }
-    // Malaysia is free: no pass, fair use 15 plans/day per user. Multi-town road trips (up to 6 towns).
+    // Malaysia: multi-town road trips (up to 6 towns).
     const towns: string[] = MY && Array.isArray(body.towns) ? body.towns.map((t: any) => clean(t, 40)).filter(Boolean).slice(0, 6) : [];
-    if (MY) { if (!isEdit && (await count(db, uid, "plan_my", ago(864e5))) >= 15) return json({ error: "fair_use" }, 429); }
+    if (MY) {
+      // Malaysia: 1 free plan (up to 3 days); Trip Pass = up to 14 days, fair use 15 plans/day.
+      if (!q.pass && days > 3) return json({ error: "pass_required", reason: "days", max: 3 }, 402);
+      if (!q.pass && !isEdit && (await count(db, uid, "plan_my")) >= 1) return json({ error: "pass_required", reason: "plans" }, 402);
+      if (q.pass && !isEdit && (await count(db, uid, "plan_my", ago(864e5))) >= 15) return json({ error: "fair_use" }, 429);
+    }
     else {
     if (days > q.plan_max_days) return json({ error: "pass_required", reason: "days", max: q.plan_max_days }, 402);
     if (!q.pass && !isEdit && q.free_plan_used) return json({ error: "pass_required", reason: "plans" }, 402);
@@ -162,12 +167,13 @@ Town: ${tl.join(" → ")}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBud
   if (body.action === "help") {
     // Free helpline answers (no quota), max 20 questions a day per user.
     if ((await count(db, uid, "help", ago(864e5))) >= 20) return json({ error: "help_limit" }, 429);
+    if (MY && !q.pass && (await count(db, uid, "help", ago(864e5))) >= 10) return json({ error: "pass_required", reason: "help" }, 402);
     const qn = clean(body.text, 500); if (!qn) return json({ error: "text_required" }, 400);
     const L = lang === "en" ? "English" : "simple Malaysian Malay";
     const prompt = MY ? `You are the NBN Travel Malaysia helpline (ngambelini.com/travel/my), for Malaysians travelling inside Malaysia, often families in the school holidays. Answer in ${L}, short (max 80 words), friendly, practical.
 FACTS (only use these plus well-known general knowledge; if unsure say so and give the email):
 - NBN is owned by Restu Jaaya Dot Net Sdn Bhd. Help email: hello@ngambelini.com (reply within 2 working days). No phone helpline.
-- Travel Malaysia on NBN is free (AI trip plans, guides). Bookings (Traveloka, Klook, EasyBook) are made and paid on the partner's site; changes/refunds go to that partner.
+- Travel Malaysia on NBN: guides are free, plus 1 free AI plan (up to 3 days) and 10 AI questions a day. The Trip Pass (RM5.92, 7 days, pay by DuitNow QR or FPX via toyyibPay) unlocks more AI plans (up to 14 days) in Malaysia, Thailand and Indonesia; full refund if asked within 24 hours and no AI feature used. Bookings (Traveloka, Klook, EasyBook) are made and paid on the partner's site; changes/refunds go to that partner.
 - Emergency in Malaysia: 999 (police/ambulance), 994 (fire/Bomba). PLUS highway helpline 1800-88-0000.
 - East-coast monsoon (about Nov–Mar): many island resorts and ferries (Redang, Perhentian, Tioman, Kapas) close or run less; check before booking. Leave early on the first day of school holidays to avoid jams.
 - Halal: look for the JAKIM halal logo; Muslim-run is not the same as certified.
