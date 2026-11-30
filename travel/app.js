@@ -515,7 +515,7 @@ function shareBadgeCard() {
 }
 views.post = async (el) => {
   if (!state.me) { el.innerHTML = ""; return askLogin(() => route()); }
-  el.innerHTML = `<h1>🖼 ${L("Buat post foto", "Make a photo post")}</h1>${quotaLine()}<p class="muted">${L("Kami potong saiz untuk Instagram/Threads, cerahkan, letak bingkai & tulis kapsyen. 2 foto percuma, kemudian pek 10 foto RM2.94 atau Pas Trip.", "We crop for Instagram/Threads, brighten, add a frame & write the caption. 2 free photos, then 10 for RM2.94 or the Trip Pass.")}</p>
+  el.innerHTML = `<h1>🖼 ${L("Buat post foto", "Make a photo post")}</h1>${quotaLine()}<p class="muted">${L("Kami potong saiz untuk Instagram/Threads, cerahkan, letak bingkai & tulis kapsyen. 2 foto percuma, kemudian pek 10 foto RM3.94 atau Pas Trip.", "We crop for Instagram/Threads, brighten, add a frame & write the caption. 2 free photos, then 10 for RM3.94 or the Trip Pass.")}</p>
     <div class="card"><input type="file" accept="image/*" id="pimg"><div class="row" style="margin-top:6px"><select id="pfmt" style="flex:1"><option value="45">Instagram / Threads 4:5</option><option value="916">Story / TikTok 9:16</option><option value="11">1:1</option></select></div>
       <label>${L("Tempat", "Place")}</label><input id="pplace" placeholder="${L("cth: Pasar Kim Yong", "e.g. Kim Yong Market")}"><label>${L("Rasa", "Mood")}</label><input id="pmood" placeholder="${L("cth: seronok, sedap", "e.g. fun, delicious")}">
       <button class="btn" id="pmake" style="margin-top:8px">✨ ${L("Hasilkan", "Create")}</button></div><div id="pres"></div>`;
