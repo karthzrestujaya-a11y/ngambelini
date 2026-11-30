@@ -107,10 +107,10 @@ Deno.serve(async (req) => {
     if (days > q.plan_max_days) return json({ error: "pass_required", reason: "days", max: q.plan_max_days }, 402);
     if (!q.pass && !isEdit && q.free_plan_used) return json({ error: "pass_required", reason: "plans" }, 402);
     if (q.pass && !isEdit && (q as any).plans_left_week <= 0) return json({ error: "fair_use" }, 429);
-    const pool = (await places(ID ? "ID" : "TH")).filter((p) => p.town === town).slice(0, 80)
+    const pool = (await places(ID ? "ID" : "TH")).filter((p) => p.town === town && !(ID && p.category === "restaurant")).slice(0, 80)
       .map((p) => `${p.id}|${p.name}|${p.category}|${p.halal_status}|${p.area_address || ""}`).join("\n");
     const prompt = `You plan trips in ${CTRY} for Malaysian travellers, most of them Muslim. Reply ONLY with JSON: {"title":str,"budget_note":str,"days":[{"day":n,"title":str,"items":[{"time":"HH:MM","place_id":str|null,"title":str,"kind":"eat|see|pray|travel|shop|rest","note":str}]}],"tips":[str]}.
-Write in ${lang === "en" ? "English" : "natural Malaysian Malay (KL style, friendly)"}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. Food only from halal_restaurant entries; never claim a place is certified unless halal_status is certified. Keep travel times realistic. Respect the budget in RM.
+Write in ${lang === "en" ? "English" : "natural Malaysian Malay (KL style, friendly)"}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. Food only from halal_restaurant entries${ID ? " (never suggest any other restaurant from your own knowledge, e.g. Chinese seafood places with unknown halal status; if you need more meals, write 'Nasi Padang nearby')" : ""}; never claim a place is certified unless halal_status is certified. Keep travel times realistic. Respect the budget in RM.
 Town: ${town}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${clean(body.budget, 20)}\nTravel: ${clean(body.mode, 20)}\nWishes: ${clean(body.prefs)}\n${body.edit_note ? "Change request: " + clean(body.edit_note) : ""}\nPlaces:\n${pool}`;
     const plan = await gemini(prompt);
     if (!plan || !Array.isArray(plan.days)) return json({ error: "ai_busy" }, 503);
