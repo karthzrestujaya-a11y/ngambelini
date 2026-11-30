@@ -61,7 +61,7 @@ const DEALS = () => {
 };
 function townPicker() { return `<label class="small muted">📍 ${L("Bandar", "Town")}</label><select id="townSel">${(state.data.towns || []).map((t) => `<option ${t.town === state.town ? "selected" : ""}>${esc(t.town)}</option>`).join("")}</select>`; }
 function bindTown(el, re) { const s = $("#townSel", el); if (s) s.onchange = () => { state.town = s.value; store.set("town", state.town); re(el); }; }
-const halalBadge = (h) => h === "muslim-owned" ? `<span class="badge b-cert">✔ ${L("Milik Muslim", "Muslim-run")}</span>` : h === "local" ? `<span class="badge b-cert">🟢 ${L("Makanan tempatan, kawasan Muslim — cari logo halal", "Local food, Muslim area — look for halal logo")}</span>` : h === "unknown" ? `<span class="badge b-check">⚠ ${L("Tanya status halal", "Ask about halal")}</span>` : "";
+const halalBadge = (h) => h === "muslim-owned" ? `<span class="badge b-cert">✔ ${L("Milik Muslim", "Muslim-run")}</span>` : h === "local" ? `<span class="badge b-cert">🟢 ${L("Makanan tempatan, kawasan Muslim — cari logo halal", "Local food, Muslim area — look for halal logo")}</span>` : h === "unknown" ? `<span class="badge b-check">⚠ ${L("Tanya status halal", "Ask about halal")}</span>` : h === "non-halal" ? `<span class="badge b-check">🚫 ${L("Bukan halal", "Non-halal")}</span>` : "";
 function placeCard(p) {
   return `<div class="card place"><h3>${esc(p.name)}</h3>${p.food ? `<div>${halalBadge(p.halal_status)}</div>` : ""}<div class="meta">${esc(p.area_address)}</div><p class="small">${esc(L(p.note_ms, p.note_en))}</p>
     <a class="small" target="_blank" rel="noopener" href="${mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`;
@@ -205,20 +205,24 @@ views.events = async (el) => {
   $$("[data-k]", el).forEach((b) => b.onclick = () => { store.set("evk", b.dataset.k); views.events(el); });
 };
 views.eat = async (el) => {
+  const sec = store.get("eatsec", "halal");
   const ps = state.data.places.filter((p) => p.town === state.town);
-  const food = ps.filter((p) => p.food); const pray = ps.filter((p) => p.category === "mosque");
+  const isHalal = (p) => ["muslim-owned", "local"].includes(p.halal_status);
+  const food = ps.filter((p) => p.food && (sec === "halal" ? isHalal(p) : !isHalal(p))).sort((a, b) => (a.halal_status === "non-halal" ? 0 : 1) - (b.halal_status === "non-halal" ? 0 : 1));
+  const pray = ps.filter((p) => p.category === "mosque");
   const c = await load("country");
   let shops = []; try { shops = await api("/api/merchant/listings?town=" + encodeURIComponent(state.town)) || []; } catch (e) {}
   let ct = {}; try { if (window.NBN_SB && shops.length) { const r = await window.NBN_SB.rpc("travel_shop_contacts", { p_town: state.town }); (r.data || []).forEach((x) => ct[x.id] = x); } } catch (e) {}
-  shops = shops.map((m) => ({ ...m, ...(ct[m.id] || {}) })).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+  shops = shops.map((m) => ({ ...m, ...(ct[m.id] || {}) })).filter((m) => sec === "pray" ? false : sec === "halal" ? m.halal !== false : m.halal === false).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   el.innerHTML = `<h1>🍛 ${L("Makan & Solat", "Eat & Pray")}</h1>${townPicker()}
-    <div class="banner small">${esc(T(c.money[3]))}</div>
-    ${scanCard("menu")}
+    <div class="seg">${[["halal", "☪ Halal"], ["nonhalal", L("Bukan halal", "Non-halal")], ["pray", "🕌 " + L("Masjid", "Mosques")]].map(([k, v]) => `<button class="${k === sec ? "on" : ""}" data-sec="${k}">${v}</button>`).join("")}</div>
+    ${sec === "pray" ? `${pray.map(placeCard).join("") || `<p class="muted">${L("Cari 'masjid' di Google Maps berhampiran anda.", "Search 'masjid' on Google Maps near you.")}</p>`}` : `
+    ${sec === "halal" ? `<div class="banner small">${esc(T(c.money[3]))}</div>${scanCard("menu")}` : `<div class="banner small">${L("Untuk pelancong bukan Muslim. Termasuk kedai yang status halalnya belum pasti (⚠).", "For non-Muslim travellers. Includes places whose halal status isn't confirmed (⚠).")}</div>`}
     ${shops.length ? `<h3>🏪 ${L("Kedai berdaftar", "Listed shops")}</h3>${shops.map(shopCard).join("")}` : ""}
-    <h3>🍽 ${L("Makan", "Food")}</h3>${food.map(placeCard).join("") || `<p class="muted">—</p>`}
-    <div class="row"><a class="btn ghost" href="../merchant.html">🏪 ${L("Pemilik kedai? Daftar percuma", "Shop owner? List free")}</a></div>
-    <h3>🕌 ${L("Masjid", "Mosques")}</h3>${pray.map(placeCard).join("") || `<p class="muted">${L("Cari 'masjid' di Google Maps berhampiran anda.", "Search 'masjid' on Google Maps near you.")}</p>`}`;
-  bindTown(el, views.eat); bindScan(el, "menu");
+    <h3>🍽 ${sec === "halal" ? L("Makan halal", "Halal food") : L("Makan bukan halal", "Non-halal food")} (${food.length})</h3>${food.map(placeCard).join("") || `<p class="muted">—</p>`}`}
+    <div class="row"><a class="btn ghost" href="../merchant.html">🏪 ${L("Pemilik kedai? Daftar percuma", "Shop owner? List free")}</a></div>`;
+  bindTown(el, views.eat); if (sec === "halal") bindScan(el, "menu");
+  $$("[data-sec]", el).forEach((b) => b.onclick = () => { store.set("eatsec", b.dataset.sec); views.eat(el); });
 };
 views.entry = async (el) => {
   const c = await load("country"); const b = await load("border");
