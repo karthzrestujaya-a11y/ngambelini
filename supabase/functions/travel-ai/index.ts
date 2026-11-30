@@ -40,7 +40,8 @@ async function gemini(prompt: string, image?: { mime: string; data: string }) {
       if (!r.ok) { console.warn("gemini", model, r.status, (await r.text()).slice(0, 200)); continue; }
       const j = await r.json();
       const text = (j?.candidates?.[0]?.content?.parts ?? []).map((p: any) => (p.thought ? "" : p.text ?? "")).join("");
-      try { return JSON.parse(text); } catch { const m = text.match(/\{[\s\S]*\}/); if (m) try { return JSON.parse(m[0]); } catch { /* next */ } }
+      const one = (v: any) => (Array.isArray(v) ? v[0] : v);
+      try { return one(JSON.parse(text)); } catch { const m = text.match(/\{[\s\S]*\}/); if (m) try { return one(JSON.parse(m[0])); } catch { /* next */ } }
     } catch (e) { console.warn("gemini timeout", model, String(e).slice(0, 100)); }
   }
   return null;
