@@ -67,6 +67,13 @@ function placeCard(p) {
     <a class="small" target="_blank" rel="noopener" href="${mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`;
 }
 
+function shopCard(p) {
+  const ph = String(p.phone || "").replace(/[^\d+]/g, ""); const wa = ph.replace(/^\+/, "").replace(/^0/, "62");
+  return `<div class="card place ${p.featured ? "frame" : ""}"><h3>${esc(p.name)} ${p.featured ? `<span class="badge b-cert">★ ${L("Pilihan", "Featured")}</span>` : ""}</h3>
+    <div class="meta">🏪 ${L("Didaftar oleh kedai", "Listed by the shop")}${p.cert_status === "pending" ? " · " + L("sijil sedang disemak", "certificate under review") : ""}${p.area_address ? " · " + esc(p.area_address) : ""}</div>
+    ${p.hunter_deal ? `<p class="small">🎁 ${esc(p.hunter_deal)}</p>` : ""}
+    <div class="row small">${/\d{6}/.test(ph) ? `<a href="tel:${esc(ph)}">📞 ${L("Telefon", "Call")}</a><a target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">💬 WhatsApp</a>` : ""}<a target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps?q=${p.lat},${p.lng}` : mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta", "Map")}</a></div></div>`;
+}
 function prayerTimes(date, lat, lng, tz) {
   const d2r = Math.PI / 180, r2d = 180 / Math.PI;
   const jd = (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000) + 2440587.5 - lng / 360;
@@ -83,6 +90,28 @@ function prayerTimes(date, lat, lng, tz) {
 const TZ = (t) => (["Bali", "Lombok"].includes(t) ? 8 : 7);
 const inTown = (x) => { const t = x.town || "All"; return t === "All" || t.includes(state.town) || state.town.includes(t.split("/")[0].trim()); };
 const ex = () => state.data.extras || {};
+
+// ---------- AI scan (menu halal check / price check) ----------
+function readImage(file, max = 1280, q = 0.75) {
+  return new Promise((resolve, reject) => { const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => { const sc = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); resolve(c.toDataURL("image/jpeg", q)); };
+    img.onerror = reject; img.src = url; });
+}
+function scanCard(kind) {
+  const t = kind === "price" ? L("📷 Semak harga (AI)", "📷 Price check (AI)") : L("📷 Imbas menu — semak halal (AI)", "📷 Scan menu — halal check (AI)");
+  const d = kind === "price" ? L("Snap tanda harga / sebut harga — AI beritahu harga patut atau harga pelancong.", "Snap a price tag or quote — AI tells you if it's fair or a tourist price.") : L("Snap menu — AI tanda babi, arak, darah dll.", "Snap a menu — AI flags pork, alcohol, blood etc.");
+  return `<div class="card frame"><h3>${t}</h3><p class="small muted">${d}</p><input type="file" accept="image/*" capture="environment" id="scan-${kind}"><div id="sout-${kind}"></div><p class="small muted">${L("Percuma 3 imbasan. AI boleh silap.", "3 free scans. AI can be wrong.")}</p></div>`;
+}
+function bindScan(el, kind) {
+  const inp = $("#scan-" + kind, el); if (!inp) return;
+  inp.onchange = async () => { const f = inp.files[0]; if (!f) return; if (!state.me) return askLogin(); const box = $("#sout-" + kind, el);
+    box.innerHTML = `<p class="muted">⏳ ${L("AI sedang baca…", "AI is reading…")}</p>`;
+    try { const r = await api("/api/scan", { image: await readImage(f), kind, lang: state.lang, country: "ID" }); const o = r.result || {};
+      const vmap = { avoid: "⛔", caution: "⚠", looks_ok: "✅", fair: "✅", a_bit_high: "⚠", tourist_price: "⛔", unreadable: "❓" };
+      box.innerHTML = `<div class="card"><p><b>${vmap[o.verdict] || ""} ${esc(o.summary || "")}</b></p>${(o.items || []).filter((i) => i.flag !== "ok").map((i) => `<p class="small">• <b>${esc(i.thai)}</b> — ${esc(i.meaning)} <span class="muted">(${esc(i.why || i.flag)})</span></p>`).join("")}${o.typical_idr ? `<p class="small muted">${L("Biasa", "Typical")}: ${esc(o.typical_idr)}</p>` : ""}</div>`;
+    } catch (e) { box.innerHTML = ""; handleErr(e); } };
+}
 
 // ---------- views ----------
 const views = {};
@@ -101,6 +130,7 @@ views.home = async (el) => {
       <a class="tile" href="#deals"><span>🎟️</span>${L("Deal", "Deals")}<small>${L("Hotel & tour", "Hotels & tours")}</small></a>
       <a class="tile" href="/travel/#community"><span>🏆</span>${L("Komuniti", "Community")}<small>${L("Forum NBN", "NBN forum")}</small></a>
     </div><a class="btn gold" style="width:100%;justify-content:center" href="#guide">📚 ${L("Panduan penuh: hotel, tempat menarik, beli-belah, plan sedia…", "Full guide: hotels, sights, shopping, ready plans…")}</a>
+    ${upNext(await load("events"))}
     <div class="quota">${L("Percuma", "Free")}: 🛺 ${L("1 plan AI (≤3 hari)", "1 AI plan (≤3 days)")} · 🤖 ${L("20 soalan AI sehari", "20 AI questions a day")}</div>
     <h2>📍 ${L("Bandar seluruh Indonesia", "Towns across Indonesia")} (${towns.length})</h2>
     ${GROUPS.map(([g, list], gi) => { const ts = list.map((n) => towns.find((t) => t.town === n)).filter(Boolean); return `<details class="card" ${gi === 0 ? "open" : ""}><summary><b>${esc(g)}</b> · ${ts.length} ${L("bandar", "towns")}</summary>
@@ -157,15 +187,33 @@ function renderPlan(box) {
     ${(p.days || []).map((d) => `<h4>${L("Hari", "Day")} ${d.day}: ${esc(d.title || "")}</h4><ul class="small">${(d.items || []).map((i) => { const pl = places.find((x) => x.id === i.place_id); return `<li><b>${esc(i.time || "")}</b> ${esc(i.title || "")}${i.note ? ` — <span class="muted">${esc(i.note)}</span>` : ""}${pl ? ` · <a target="_blank" rel="noopener" href="${mapsUrl(pl.name + " " + pl.town)}">🗺</a>` : ""}</li>`; }).join("")}</ul>`).join("")}
     ${(p.tips || []).length ? `<p class="small"><b>💡</b> ${p.tips.map(esc).join(" · ")}</p>` : ""}<p class="small muted">${L("AI boleh silap — semak waktu buka & harga.", "AI can be wrong — check opening hours & prices.")}</p></div>`;
 }
+const KIND = { holiday: "🎌", peak: "🚦", festival: "🎉", closure: "⛔", ramadan: "🌙" };
+const evList = (e) => ((e && e.events) || []).filter((x) => x.to >= new Date().toISOString().slice(0, 10)).sort((a, b) => a.from.localeCompare(b.from));
+const fmtD = (d) => new Date(d + "T00:00:00").toLocaleDateString(state.lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short" });
+const evRow = (x) => `<div class="item"><span style="font-size:20px">${KIND[x.kind] || "📅"}</span><div style="flex:1"><b>${esc(L(x.name_ms, x.name_en))}</b><div class="small muted">${fmtD(x.from)}${x.to !== x.from ? " – " + fmtD(x.to) : ""}${x.town && x.town !== "All" ? " · " + esc(x.town) : ""}</div><div class="small">${esc(L(x.impact_ms, x.impact_en))}</div></div></div>`;
+function upNext(e) { const l = evList(e).slice(0, 3); return l.length ? `<div class="card"><b>📅 ${L("Akan datang — rancang awal", "Coming up — plan ahead")}</b>${l.map(evRow).join("")}<a class="btn small ghost" href="#events">${L("Kalendar penuh", "Full calendar")} →</a></div>` : ""; }
+views.events = async (el) => {
+  const l = evList(await load("events")); const f = store.get("evk", "all");
+  el.innerHTML = `<h1>📅 ${L("Kalendar Indonesia", "Indonesia calendar")}</h1><p class="small muted">${L("Cuti umum, musim sesak, festival & penutupan. 'approx' = tarikh belum disahkan.", "Public holidays, busy seasons, festivals & closures. 'approx' = date not confirmed yet.")}</p>
+    <div class="pills">${[["all", L("Semua", "All")], ["peak", "🚦 " + L("Sesak", "Busy")], ["holiday", "🎌 " + L("Cuti", "Holidays")], ["festival", "🎉 Festival"], ["closure", "⛔ " + L("Tutup", "Closed")]].map(([k, v]) => `<button class="pill ${k === f ? "on" : ""}" data-k="${k}">${v}</button>`).join("")}</div>
+    <div class="card">${l.filter((x) => f === "all" || x.kind === f || (f === "holiday" && x.kind === "ramadan")).map(evRow).join("") || "—"}</div>`;
+  $$("[data-k]", el).forEach((b) => b.onclick = () => { store.set("evk", b.dataset.k); views.events(el); });
+};
 views.eat = async (el) => {
   const ps = state.data.places.filter((p) => p.town === state.town);
   const food = ps.filter((p) => p.food); const pray = ps.filter((p) => p.category === "mosque");
   const c = await load("country");
+  let shops = []; try { shops = await api("/api/merchant/listings?town=" + encodeURIComponent(state.town)) || []; } catch (e) {}
+  let ct = {}; try { if (window.NBN_SB && shops.length) { const r = await window.NBN_SB.rpc("travel_shop_contacts", { p_town: state.town }); (r.data || []).forEach((x) => ct[x.id] = x); } } catch (e) {}
+  shops = shops.map((m) => ({ ...m, ...(ct[m.id] || {}) })).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   el.innerHTML = `<h1>🍛 ${L("Makan & Solat", "Eat & Pray")}</h1>${townPicker()}
     <div class="banner small">${esc(T(c.money[3]))}</div>
+    ${scanCard("menu")}
+    ${shops.length ? `<h3>🏪 ${L("Kedai berdaftar", "Listed shops")}</h3>${shops.map(shopCard).join("")}` : ""}
     <h3>🍽 ${L("Makan", "Food")}</h3>${food.map(placeCard).join("") || `<p class="muted">—</p>`}
+    <div class="row"><a class="btn ghost" href="../merchant.html">🏪 ${L("Pemilik kedai? Daftar percuma", "Shop owner? List free")}</a></div>
     <h3>🕌 ${L("Masjid", "Mosques")}</h3>${pray.map(placeCard).join("") || `<p class="muted">${L("Cari 'masjid' di Google Maps berhampiran anda.", "Search 'masjid' on Google Maps near you.")}</p>`}`;
-  bindTown(el, views.eat);
+  bindTown(el, views.eat); bindScan(el, "menu");
 };
 views.entry = async (el) => {
   const c = await load("country");
@@ -183,8 +231,9 @@ views.safe = async (el) => {
     <div class="card"><h3>🇲🇾 ${L("Kedutaan & Konsulat Malaysia", "Malaysian Embassy & Consulates")}</h3>${c.embassy.map((e) => `<p class="small"><b>${esc(T(e, "name"))}</b><br>${esc(e.address)}<br><a href="tel:${e.tel.replace(/\s/g, "")}">📞 ${esc(e.tel)}</a>${e.tel_emergency ? ` · <a href="tel:${e.tel_emergency.replace(/\s/g, "")}">🚨 ${L("Kecemasan luar waktu", "After-hours emergency")}: ${esc(e.tel_emergency)}</a>` : ""}</p>`).join("")}</div>
     <div class="card"><h3>💱 RM ↔ Rupiah</h3><div class="row"><input id="rm" inputmode="decimal" placeholder="RM"><input id="idr" inputmode="numeric" placeholder="Rp"></div><ul class="small">${c.money.slice(0, 3).map((e) => `<li>${esc(T(e))}</li>`).join("")}</ul></div>
     ${(() => { const fp = (ex().fair_prices || []).filter(inTown); return fp.length ? `<div class="card"><h3>💵 ${L("Harga patut", "Fair prices")} · ${esc(state.town)}</h3>${townPicker()}<div class="list">${fp.map((x) => `<div class="item small"><div style="flex:1"><b>${esc(L(x.item_ms, x.item_en))}</b>${x.note_en ? `<div class="muted">${esc(L(x.note_ms, x.note_en))}</div>` : ""}</div><b>${esc(x.price)}</b></div>`).join("")}</div><p class="small muted">${L("Harga anggaran — boleh berubah.", "Approximate — prices change.")}</p></div>` : ""; })()}
+    ${scanCard("price")}
     <div class="card"><h3>🚨 ${L("Elak scam", "Avoid scams")}</h3><ul class="small">${c.scams.map((e) => `<li>${esc(T(e))}</li>`).join("")}</ul></div>`;
-  bindTown(el, views.safe);
+  bindTown(el, views.safe); bindScan(el, "price");
   $("#rm", el).oninput = (e) => ($("#idr", el).value = e.target.value ? Math.round(parseFloat(e.target.value) * rate).toLocaleString("id-ID") : "");
   $("#idr", el).oninput = (e) => { const v = parseFloat(String(e.target.value).replace(/\D/g, "")); $("#rm", el).value = v ? (v / rate).toFixed(2) : ""; };
 };

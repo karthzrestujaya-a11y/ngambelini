@@ -235,9 +235,10 @@
   if (qs.get("login") === "failed") $("failed").classList.remove("hidden");
   applyLang(); syncFood();
   fetch("/api/config").then(function (r) { return r.json(); }).then(function (c) { if (c && c.merchant) { price = c.merchant; applyLang(); } }).catch(function () {});
-  fetch("data/towns.json").then(function (r) { return r.json(); }).then(function (list) {
-    $("townList").innerHTML = (list || []).map(function (x) { return '<option value="' + esc(x.name) + '">'; }).join("");
-  }).catch(function () {});
+  Promise.all([fetch("data/towns.json").then(function (r) { return r.json(); }).catch(function () { return []; }), fetch("id/data/towns.json").then(function (r) { return r.json(); }).catch(function () { return []; })]).then(function (res) {
+    var names = (res[0] || []).map(function (x) { return x.name + " (Thailand)"; }).concat((res[1] || []).map(function (x) { return x.town + " (Indonesia)"; }));
+    $("townList").innerHTML = names.map(function (n) { return '<option value="' + esc(n.replace(/ \((Thailand|Indonesia)\)$/, "")) + '" label="' + esc(n) + '">'; }).join("");
+  });
   api("GET", "/api/merchant/pilot-available").then(function (r) { if (r.ok && r.data === true) $("pilotForm").classList.remove("hidden"); });
   loadMe();
 })();
