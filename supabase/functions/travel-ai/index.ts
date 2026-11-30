@@ -22,8 +22,8 @@ type DB = ReturnType<typeof admin>;
 
 const PLACES: Record<string, any[]> = {};
 async function places(c = "TH") {
-  const url = c === "ID" ? "https://ngambelini.com/travel/id/data/places.json" : "https://ngambelini.com/travel/data/places.json";
-  if (!PLACES[c]) PLACES[c] = await fetch(url).then((r) => r.json()).catch(() => []);
+  const url = c === "ID" ? "https://ngambelini.com/travel/id/data/places.json" : c === "MY" ? "https://ngambelini.com/travel/my/data/places.json" : "https://ngambelini.com/travel/data/places.json";
+  if (!PLACES[c] || !PLACES[c].length) { const r = await fetch(url).then((r) => r.json()).catch(() => []); if (Array.isArray(r) && r.length) PLACES[c] = r; else return []; }
   return PLACES[c];
 }
 
@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: "login_required" }, 401);
   const uid = user.id;
   const lang = body.lang === "en" ? "en" : "ms";
-  const ID = body.country === "ID"; const CTRY = ID ? "Indonesia" : "Thailand";
+  const ID = body.country === "ID"; const MY = body.country === "MY"; const CTRY = ID ? "Indonesia" : MY ? "Malaysia" : "Thailand";
   const q = await quota(db, uid);
 
   if (body.action === "quota") return json({ quota: q });
@@ -104,20 +104,28 @@ Deno.serve(async (req) => {
     const town = clean(body.town, 40) || "Hat Yai";
     let isEdit = false;
     if (body.plan_id) { const { data } = await db.from("travel_plans").select("id").eq("id", String(body.plan_id)).eq("user_id", uid).maybeSingle(); isEdit = !!data; }
+    // Malaysia is free: no pass, fair use 15 plans/day per user. Multi-town road trips (up to 6 towns).
+    const towns: string[] = MY && Array.isArray(body.towns) ? body.towns.map((t: any) => clean(t, 40)).filter(Boolean).slice(0, 6) : [];
+    if (MY) { if (!isEdit && (await count(db, uid, "plan_my", ago(864e5))) >= 15) return json({ error: "fair_use" }, 429); }
+    else {
     if (days > q.plan_max_days) return json({ error: "pass_required", reason: "days", max: q.plan_max_days }, 402);
     if (!q.pass && !isEdit && q.free_plan_used) return json({ error: "pass_required", reason: "plans" }, 402);
     if (q.pass && !isEdit && (q as any).plans_left_week <= 0) return json({ error: "fair_use" }, 429);
-    const pool = (await places(ID ? "ID" : "TH")).filter((p) => p.town === town && !(ID && p.category === "restaurant")).slice(0, 80)
-      .map((p) => `${p.id}|${p.name}|${p.category}|${p.halal_status}|${p.area_address || ""}`).join("\n");
+    }
+    const allPlaces = await places(ID ? "ID" : MY ? "MY" : "TH");
+    const tl = towns.length ? towns : [town]; const nonHalalOk = MY && /non.?halal|bukan halal|non.?muslim|bukan muslim|pork|babi/i.test(String(body.prefs || ""));
+    const per = Math.max(15, Math.floor(90 / tl.length));
+    const pool = tl.flatMap((tn) => (allPlaces as any[]).filter((p) => p.town === tn && !((ID || (MY && !nonHalalOk)) && p.category === "restaurant")).slice(0, per))
+      .map((p) => `${p.id}|${p.name}|${p.category}|${p.halal_status}|${p.kids ? "kids" : ""}|${p.town}|${p.area_address || ""}`).join("\n");
     const prompt = `You plan trips in ${CTRY} for Malaysian travellers, most of them Muslim. Reply ONLY with JSON: {"title":str,"budget_note":str,"days":[{"day":n,"title":str,"items":[{"time":"HH:MM","place_id":str|null,"title":str,"kind":"eat|see|pray|travel|shop|rest","note":str}]}],"tips":[str]}.
-Write in ${lang === "en" ? "English" : "natural Malaysian Malay (KL style, friendly)"}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. Food only from halal_restaurant entries${ID ? " (never suggest any other restaurant from your own knowledge, e.g. Chinese seafood places with unknown halal status; if you need more meals, write 'Nasi Padang nearby')" : ""}; never claim a place is certified unless halal_status is certified. Keep travel times realistic. Respect the budget in RM.
-Town: ${town}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${clean(body.budget, 20)}\nTravel: ${clean(body.mode, 20)}\nWishes: ${clean(body.prefs)}\n${body.edit_note ? "Change request: " + clean(body.edit_note) : ""}\nPlaces:\n${pool}`;
+Write in ${lang === "en" ? "English" : "natural Malaysian Malay (KL style, friendly)"}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. ${MY ? `This is a trip INSIDE Malaysia, usually by car during school holidays: give realistic drive times between towns, suggest R&R/rest stops on long drives, and favour places marked "kids" when children are going.${tl.length > 1 ? ` It is a road trip through these towns in this order: ${tl.join(" → ")}; split the days sensibly and add travel legs.` : ""} ` : ""}${nonHalalOk ? "The user is fine with non-halal food; restaurant entries may be used, but still label halal_restaurant ones as halal. " : ""}Food only from halal_restaurant entries${nonHalalOk ? " or restaurant entries" : ""}${ID ? " (never suggest any other restaurant from your own knowledge, e.g. Chinese seafood places with unknown halal status; if you need more meals, write 'Nasi Padang nearby')" : ""}; never claim a place is certified unless halal_status is certified. Keep travel times realistic. Respect the budget in RM.
+Town: ${tl.join(" → ")}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${clean(body.budget, 20)}\nTravel: ${clean(body.mode, 20)}\nWishes: ${clean(body.prefs)}\n${body.edit_note ? "Change request: " + clean(body.edit_note) : ""}\nPlaces:\n${pool}`;
     const plan = await gemini(prompt);
     if (!plan || !Array.isArray(plan.days)) return json({ error: "ai_busy" }, 503);
-    Object.assign(plan, { town, days_count: days, created: Date.now() });
+    Object.assign(plan, { town, towns: tl, country: MY ? "MY" : ID ? "ID" : "TH", days_count: days, created: Date.now() });
     let id = body.plan_id;
     if (isEdit) await db.from("travel_plans").update({ plan, updated_at: new Date().toISOString() }).eq("id", id);
-    else { const { data } = await db.from("travel_plans").insert({ user_id: uid, plan }).select("id").single(); id = data?.id; await use(db, uid, "plan"); }
+    else { const { data } = await db.from("travel_plans").insert({ user_id: uid, plan }).select("id").single(); id = data?.id; await use(db, uid, MY ? "plan_my" : "plan"); }
     plan.id = id;
     return json({ plan, quota: await quota(db, uid) });
   }
@@ -156,7 +164,16 @@ Town: ${town}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${cl
     if ((await count(db, uid, "help", ago(864e5))) >= 20) return json({ error: "help_limit" }, 429);
     const qn = clean(body.text, 500); if (!qn) return json({ error: "text_required" }, 400);
     const L = lang === "en" ? "English" : "simple Malaysian Malay";
-    const prompt = ID ? `You are the NBN Travel Indonesia helpline (ngambelini.com/travel/id), for Malaysians visiting Indonesia. Answer in ${L}, short (max 80 words), friendly, calm, plain words — the goal is a stress-free trip.
+    const prompt = MY ? `You are the NBN Travel Malaysia helpline (ngambelini.com/travel/my), for Malaysians travelling inside Malaysia, often families in the school holidays. Answer in ${L}, short (max 80 words), friendly, practical.
+FACTS (only use these plus well-known general knowledge; if unsure say so and give the email):
+- NBN is owned by Restu Jaaya Dot Net Sdn Bhd. Help email: hello@ngambelini.com (reply within 2 working days). No phone helpline.
+- Travel Malaysia on NBN is free (AI trip plans, guides). Bookings (Traveloka, Klook, EasyBook) are made and paid on the partner's site; changes/refunds go to that partner.
+- Emergency in Malaysia: 999 (police/ambulance), 994 (fire/Bomba). PLUS highway helpline 1800-88-0000.
+- East-coast monsoon (about Nov–Mar): many island resorts and ferries (Redang, Perhentian, Tioman, Kapas) close or run less; check before booking. Leave early on the first day of school holidays to avoid jams.
+- Halal: look for the JAKIM halal logo; Muslim-run is not the same as certified.
+Never promise refunds, prices or legal outcomes. No medical or legal advice.
+Reply ONLY JSON: {"answer":str,"email_needed":bool}
+Question: ${qn}` : ID ? `You are the NBN Travel Indonesia helpline (ngambelini.com/travel/id), for Malaysians visiting Indonesia. Answer in ${L}, short (max 80 words), friendly, calm, plain words — the goal is a stress-free trip.
 FACTS (only use these; if unsure say so and give the email):
 - NBN is owned by Restu Jaaya Dot Net Sdn Bhd. Help email: hello@ngambelini.com (reply within 2 working days). No phone helpline.
 - Malaysians: visa-free up to 30 days. Fill the free "All Indonesia" arrival card online/app before arrival (up to 3 days before); it is not a visa. Passport valid 6+ months.
