@@ -9,8 +9,8 @@
       why_h: "ทำไมต้องเข้าร่วม", why1: "ชาวมาเลเซียมาเที่ยวไทยหลายล้านคนต่อปี และต้องการหาร้านอาหาร ที่พัก และร้านแลกเงิน",
       why2: "ร้านฮาลาลที่มีใบรับรองจะได้เครื่องหมาย ✔ ที่ลูกค้ามุสลิมไว้ใจ", why3: "แสดงชื่อ ที่อยู่ โทรศัพท์ และ LINE ของร้านคุณ",
       why4: "เพิ่มโปรโมชั่นพิเศษสำหรับนักท่องเที่ยว (Hunter Deal)",
-      price_h: "ราคา", p_trial_t: "ช่วงทดลอง", p_trial: "ฟรี {m} เดือน", p_ver_t: "หลังจากนั้น (Verified)", p_ver: "{y} บาท/ปี",
-      p_feat_t: "Featured (ไม่บังคับ)", p_feat: "{f} บาท/เดือน", p_feat_note: "แสดงอันดับแรก · {s} ที่ต่อเมือง แยกฮาลาลและไม่ฮาลาล",
+      price_h: "ราคา", p_trial_t: "ช่วงทดลอง", p_trial: "ฟรี {m} เดือน", p_ver_t: "หลังจากนั้น (Verified)", p_ver: "🇹🇭 {y} บาท (≈RM{rm})/ปี · 🇮🇩 Rp{idr} (≈RM{rm})/ปี",
+      p_feat_t: "Featured (ไม่บังคับ)", p_feat: "🇹🇭 {f} บาท (≈RM{rm})/เดือน · 🇮🇩 Rp{idr} (≈RM{rm})/เดือน", p_feat_note: "แสดงอันดับแรก · {s} ที่ต่อเมือง แยกฮาลาลและไม่ฮาลาล",
       login_h: "เข้าสู่ระบบเพื่อลงร้าน", google: "ดำเนินการต่อด้วย Google", line: "ดำเนินการต่อด้วย LINE",
       pilot_note: "ทดลองใช้ (Pilot): เข้าสู่ระบบด้วยชื่อและอีเมล", your_name: "ชื่อของคุณ", your_email: "อีเมล", pilot_btn: "เข้าสู่ระบบ",
       hello: "สวัสดี", logout: "ออกจากระบบ", my_shops: "ร้านของฉัน", no_shops: "ยังไม่มีร้าน เพิ่มร้านแรกของคุณด้านล่าง",
@@ -34,8 +34,8 @@
       why_h: "Kenapa sertai", why1: "Berjuta rakyat Malaysia melancong ke Thailand setiap tahun dan perlukan kedai makan, hotel dan pengurup wang",
       why2: "Kedai halal yang bersijil dapat tanda ✔ yang dipercayai pelanggan Muslim", why3: "Paparkan nama, alamat, telefon dan LINE kedai anda",
       why4: "Tambah tawaran istimewa untuk pelancong (Hunter Deal)",
-      price_h: "Harga", p_trial_t: "Tempoh percubaan", p_trial: "Percuma {m} bulan", p_ver_t: "Selepas itu (Verified)", p_ver: "{y} baht/tahun",
-      p_feat_t: "Featured (pilihan)", p_feat: "{f} baht/bulan", p_feat_note: "Tersenarai paling atas · {s} tempat setiap bandar, berasingan Halal dan Bukan halal",
+      price_h: "Harga", p_trial_t: "Tempoh percubaan", p_trial: "Percuma {m} bulan", p_ver_t: "Selepas itu (Verified)", p_ver: "🇹🇭 {y} baht (≈RM{rm})/tahun · 🇮🇩 Rp{idr} (≈RM{rm})/tahun",
+      p_feat_t: "Featured (pilihan)", p_feat: "🇹🇭 {f} baht (≈RM{rm})/bulan · 🇮🇩 Rp{idr} (≈RM{rm})/bulan", p_feat_note: "Tersenarai paling atas · {s} tempat setiap bandar, berasingan Halal dan Bukan halal",
       login_h: "Log masuk untuk daftar kedai", google: "Teruskan dengan Google", line: "Teruskan dengan LINE",
       pilot_note: "Perintis (pilot): log masuk dengan nama dan e-mel", your_name: "Nama anda", your_email: "E-mel", pilot_btn: "Log masuk",
       hello: "Hai", logout: "Log keluar", my_shops: "Kedai saya", no_shops: "Belum ada kedai. Tambah kedai pertama anda di bawah.",
@@ -59,8 +59,8 @@
       why_h: "Why join", why1: "Millions of Malaysians visit Thailand every year and need food, hotels and money changers",
       why2: "Certified halal shops get the ✔ mark Muslim customers trust", why3: "Show your shop's name, address, phone and LINE",
       why4: "Add a special offer for travellers (Hunter Deal)",
-      price_h: "Pricing", p_trial_t: "Trial", p_trial: "Free {m} months", p_ver_t: "After that (Verified)", p_ver: "{y} baht/year",
-      p_feat_t: "Featured (optional)", p_feat: "{f} baht/month", p_feat_note: "Shown first · {s} spots per town, separate Halal and Non-halal",
+      price_h: "Pricing", p_trial_t: "Trial", p_trial: "Free {m} months", p_ver_t: "After that (Verified)", p_ver: "🇹🇭 {y} baht (≈RM{rm})/year · 🇮🇩 Rp{idr} (≈RM{rm})/year",
+      p_feat_t: "Featured (optional)", p_feat: "🇹🇭 {f} baht (≈RM{rm})/month · 🇮🇩 Rp{idr} (≈RM{rm})/month", p_feat_note: "Shown first · {s} spots per town, separate Halal and Non-halal",
       login_h: "Log in to list your shop", google: "Continue with Google", line: "Continue with LINE",
       pilot_note: "Pilot: log in with name and email", your_name: "Your name", your_email: "Email", pilot_btn: "Log in",
       hello: "Hi", logout: "Log out", my_shops: "My shops", no_shops: "No shops yet. Add your first shop below.",
@@ -81,13 +81,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var lang = "th";
   try { var saved = localStorage.getItem("nbn_mlang"); if (T[saved]) lang = saved; } catch (e) {}
-  var price = { trial_days: 90, verified_thb_year: 500, featured_thb_month: 500, featured_slots_per_section: 3 };
+  var price = { trial_days: 90, verified_thb_year: 500, featured_thb_month: 500, featured_slots_per_section: 3, rm: 65, idr: "290,000" };
   var me = null;
 
   function t(k) {
     var s = (T[lang][k] || T.en[k] || k);
     return s.replace("{m}", Math.round(price.trial_days / 30)).replace("{y}", price.verified_thb_year)
-      .replace("{f}", price.featured_thb_month).replace("{s}", price.featured_slots_per_section);
+      .replace("{f}", price.featured_thb_month).replace("{s}", price.featured_slots_per_section).replace(/\{rm\}/g, price.rm).replace(/\{idr\}/g, price.idr);
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function applyLang() {
