@@ -1,5 +1,5 @@
 // Offline mode: cache the app shell and guide data; API calls always go to the network.
-const C = "nbn-travel-v8";
+const C = "nbn-travel-v9";
 const FILES = ["./", "index.html", "static.js", "styles.css", "app.js", "manifest.webmanifest", "data/places.json", "data/towns.json", "data/content.json", "data/phrases.json", "data/safe.json", "data/i18n.json",
   "data/shopping.json", "data/hotels.json", "data/transport.json", "data/help.json", "data/events.json", "data/seasons_templates.json", "data/faith_family.json", "data/scams_safety.json", "data/practical.json"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(C).then((c) => Promise.all(FILES.map((f) => c.add(f).catch(() => {})))).then(() => self.skipWaiting())));
