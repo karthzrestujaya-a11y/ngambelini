@@ -50,7 +50,7 @@
         return json(r.ok ? 200 : r.status, r.ok ? r.j : { error: (r.j && r.j.error) || "error" });
       });
     });
-    var AI = { plan: 1, scan: 1, translate: 1, caption: 1, plans: 1 };
+    var AI = { plan: 1, scan: 1, translate: 1, caption: 1, plans: 1, help: 1 };
     if (AI[path]) return session().then(function (s) {
       if (!s) return json(401, { error: "login_required" });
       var payload = Object.assign({}, body, { action: path });

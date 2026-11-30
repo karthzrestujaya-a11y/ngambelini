@@ -150,7 +150,7 @@ views.home = async (el) => {
     ${towns.filter((t) => t.group === g).map((t) => `<div class="card place"><div class="row" style="justify-content:space-between"><h3>${esc(t.name)} ${t.advisory ? "⚠" : ""}</h3><span class="muted small">${t.count} ${L("tempat", "places")}</span></div>
       <div class="muted small">${esc(t.region)}${t.quests.length ? " · 🗺 " + t.quests.length + " " + L("misi pemburu", "hunter quests") : ""}</div>
       <div class="row" style="margin-top:6px"><button class="btn small" data-go="eat" data-town="${esc(t.name)}">🍜 ${L("Makan", "Eat")}</button><button class="btn small ghost" data-go="plan" data-town="${esc(t.name)}">🛺 Plan</button><span id="wx-${esc(t.name).replace(/\W/g, "")}" class="small muted"></span></div></div>`).join("")}</details>`).join("")}
-    <p class="foot">${L("Maklumat disemak", "Info checked")}: ${esc(c.last_checked)} · <a href="#legal">${L("Privasi & Terma", "Privacy & Terms")}</a> · <a href="merchant.html">${L("Pemilik kedai? Daftar percuma 3 bulan", "Shop owner? List free for 3 months")}</a></p>`;
+    <p class="foot">${L("Maklumat disemak", "Info checked")}: ${esc(c.last_checked)} · <a href="#help">❓ ${L("Bantuan", "Help")}</a> · <a href="#legal">${L("Privasi & Terma", "Privacy & Terms")}</a> · <a href="merchant.html">${L("Pemilik kedai? Daftar percuma 3 bulan", "Shop owner? List free for 3 months")}</a></p>`;
   $$("[data-go]", el).forEach((b) => b.onclick = () => { state.town = b.dataset.town; store.set("town", state.town); location.hash = b.dataset.go; });
   // Weather + rain alert (Open-Meteo, free, no key)
   towns.slice(0, 8).forEach(async (t) => {
@@ -229,7 +229,8 @@ views.eat = async (el) => {
   const sec = store.get("eatsec", "halal"); const cu = store.get("eatcu", "all"); const more = store.get("eatmore", "cafe");
   const t = (state.data.towns || []).find((x) => x.name === state.town);
   const [comm, merch] = await Promise.all([api("/api/places/community?town=" + encodeURIComponent(state.town)).catch(() => []), api("/api/merchant/listings?town=" + encodeURIComponent(state.town)).catch(() => [])]);
-  const extra = comm.concat((merch || []).map((m) => ({ ...m, from_merchant: true })));
+  let contacts = {}; try { if (window.NBN_SB && (merch || []).length) { const r = await window.NBN_SB.rpc("travel_shop_contacts", { p_town: state.town }); (r.data || []).forEach((c) => contacts[c.id] = c); } } catch (e) {}
+  const extra = comm.concat((merch || []).map((m) => ({ ...m, ...(contacts[m.id] || {}), from_merchant: true })));
   const isFood = (p) => ["halal_restaurant", "restaurant"].includes(p.category);
   const inSec = (p) => sec === "halal" ? (p.category === "halal_restaurant" || (isFood(p) && p.halal === true))
     : sec === "nonhalal" ? (p.category === "restaurant" || (isFood(p) && p.halal === false))
@@ -263,7 +264,7 @@ function extraCard(p) {
   return `<div class="card place ${p.featured ? "frame" : ""}"><h3>${esc(p.name)} ${p.featured ? `<span class="badge b-cert">★ ${L("Pilihan", "Featured")}</span>` : ""}</h3><div>${p.halal !== false ? halalBadge(p.halal_status) : ""}</div>
     <div class="meta">${p.from_merchant ? "🏪 " + L("Didaftar oleh kedai", "Listed by the shop") : L("Ditemui oleh", "Found by") + " " + esc(p.added_by_name)} ${p.cert_status === "pending" ? "· " + L("sijil sedang disemak", "certificate under review") : ""}${p.area_address ? " · " + esc(p.area_address) : ""}</div>
     ${p.hunter_deal ? `<p class="small">🎁 ${L("Deal Pemburu", "Hunter deal")}: ${esc(p.hunter_deal)}</p>` : ""}
-    <a class="small" target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps?q=${p.lat},${p.lng}` : mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta", "Map")}</a></div>`;
+    <div class="row small">${p.phone && /\d{3}/.test(p.phone) ? `<a href="tel:${esc(String(p.phone).replace(/[^\d+]/g, ""))}">📞 ${L("Telefon", "Call")}</a>` : ""}${p.line_id ? `<a target="_blank" rel="noopener" href="https://line.me/R/ti/p/${p.line_id.trim().startsWith("@") ? "%40" + encodeURIComponent(p.line_id.trim().slice(1)) : "~" + encodeURIComponent(p.line_id.trim())}">💬 LINE</a>` : ""}<a target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps?q=${p.lat},${p.lng}` : mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta", "Map")}</a></div></div>`;
 }
 function placeCard(p) {
   return `<div class="card place"><h3>${esc(p.name)}</h3><div>${halalBadge(p.halal_status)}</div>
@@ -583,7 +584,11 @@ views.legal = async (el) => {
     <p>${L("Anda boleh minta akses, pembetulan atau pemadaman data di hello@ngambelini.com.", "You may request access, correction or deletion at hello@ngambelini.com.")}</p>
     <h3>${L("Penafian", "Disclaimer")}</h3><p>${L("Peraturan sempadan, denda dan status halal boleh berubah. Maklumat dalam app ini panduan sahaja — sentiasa semak dengan pihak berkuasa rasmi dan sijil halal di kedai. Kami tidak bertanggungjawab atas saman, kerugian atau keputusan berdasarkan maklumat ini. AI boleh silap.", "Border rules, fines and halal status can change. This app is a guide only — always check with official authorities and the shop's halal certificate. We're not liable for fines, losses or decisions based on this information. AI can make mistakes.")}</p>
     <h3>${L("Pas Trip & bayaran balik", "Trip Pass & refunds")}</h3><p>${L("Pas sah 7 hari dari pembelian. Bayaran balik penuh jika diminta dalam 24 jam dan belum digunakan untuk ciri AI. Hubungi hello@ngambelini.com.", "The pass is valid 7 days from purchase. Full refund if requested within 24 hours and no AI features were used. Contact hello@ngambelini.com.")}</p>
-    <h3>${L("Pautan rakan kongsi", "Partner links")}</h3><p>${L("Kami mungkin menerima komisen daripada tempahan melalui pautan rakan kongsi. Tiada pulangan tunai untuk tempahan perjalanan.", "We may earn commission from bookings via partner links. No cash back on travel bookings.")}</p>
+    <h3>${L("Tempahan hotel, tiket & eSIM", "Hotel, ticket & eSIM bookings")}</h3><p>${L("NBN tidak menjual hotel, tiket atau eSIM. Bila anda tekan butang Deals, anda dibawa ke laman rakan kongsi (cth. Klook, Traveloka, EasyBook) dan membayar terus kepada mereka. Kontrak, harga, pembatalan dan bayaran balik adalah antara anda dan rakan kongsi itu — hubungi khidmat pelanggan mereka untuk sebarang masalah tempahan.", "NBN does not sell hotels, tickets or eSIMs. Deals buttons take you to the partner's site (e.g. Klook, Traveloka, EasyBook) and you pay them directly. The contract, price, cancellation and refund are between you and that partner — contact their customer service for any booking problem.")}</p>
+    <h3>${L("Insurans", "Insurance")}</h3><p>${L("NBN bukan syarikat insurans dan tidak memberi nasihat insurans. Butang insurans membawa anda ke CheckDi untuk sebut harga. Polisi dikeluarkan oleh syarikat insurans melalui CheckDi; perlindungan, pengecualian dan tuntutan ikut terma polisi. Tuntutan dibuat terus dengan CheckDi / syarikat insurans. Baca polisi sebelum membeli.", "NBN is not an insurer and does not give insurance advice. Insurance buttons take you to CheckDi for a quote. Policies are issued by the insurer through CheckDi; cover, exclusions and claims follow the policy terms. Claims are made directly with CheckDi / the insurer. Read the policy before you buy.")}</p>
+    <h3>${L("Pembantu AI", "AI helper")}</h3><p>${L("Pelan perjalanan, imbasan menu (semakan halal) dan penterjemah dijana oleh AI dan boleh silap. Semak sijil halal sebenar di kedai dan sahkan maklumat penting sendiri. Had percuma: 1 pelan (≤3 hari), 3 imbasan, 10 terjemahan; lebih dengan Pas Trip.", "Trip plans, menu scan (halal check) and translations are AI-generated and can be wrong. Check the shop's real halal certificate and confirm important details yourself. Free limits: 1 plan (≤3 days), 3 scans, 10 translations; more with a Trip Pass.")}</p>
+    <h3>${L("Pautan rakan kongsi", "Partner links")}</h3><p>${L("Kami mungkin menerima komisen daripada tempahan melalui pautan rakan kongsi, tanpa kos tambahan kepada anda. Tiada pulangan tunai untuk tempahan perjalanan.", "We may earn commission from bookings via partner links, at no extra cost to you. No cash back on travel bookings.")}</p>
+    <h3>${L("Bantuan", "Help")}</h3><p>${L("Bantuan melalui emel hello@ngambelini.com (balasan dalam 2 hari bekerja) dan pembantu AI di halaman Bantuan. Tiada talian telefon. Jawapan AI adalah panduan sahaja.", "Help is by email at hello@ngambelini.com (reply within 2 working days) and the AI helper on the Help page. There is no phone line. AI answers are a guide only.")}</p>
     <h3>${L("Komuniti", "Community")}</h3><p>${L("Dilarang: scam, tuntutan halal palsu, bahasa kesat, iklan tanpa izin. Kandungan yang dilaporkan 3 kali disembunyikan.", "Not allowed: scams, false halal claims, abusive language, unapproved ads. Content reported 3 times is hidden.")}</p></div>`;
 };
 
@@ -650,6 +655,26 @@ views.paid = async (el) => {
   $("#pst", el).innerHTML = q.get("status_id") === "3" ? `❌ ${L("Bayaran tidak berjaya. Tiada caj dibuat.", "Payment not successful. You were not charged.")}` : `⏳ ${L("Bayaran sedang diproses. Pas akan aktif sebaik disahkan — semak semula dalam beberapa minit.", "Payment is processing. Your pass activates once confirmed — check again in a few minutes.")}`;
 };
 
+
+views.help = async (el) => {
+  const faq = [
+    [L("Tempahan hotel/tiket/eSIM bermasalah?", "Problem with a hotel/ticket/eSIM booking?"), L("Tempahan dibuat di laman rakan kongsi (Klook, Traveloka, EasyBook). Hubungi khidmat pelanggan mereka dalam app/laman mereka — hanya mereka boleh ubah atau pulangkan wang.", "Bookings are made on the partner's site (Klook, Traveloka, EasyBook). Contact their customer service in their app/site — only they can change or refund it.")],
+    [L("Tuntutan insurans?", "Insurance claim?"), L("Polisi dari syarikat insurans melalui CheckDi. Buat tuntutan terus dengan CheckDi / syarikat insurans. NBN bukan syarikat insurans.", "Policies come from the insurer via CheckDi. Claim directly with CheckDi / the insurer. NBN is not an insurer.")],
+    [L("Bayaran balik Pas Trip?", "Trip Pass refund?"), L("Penuh jika diminta dalam 24 jam dan belum guna ciri AI. Emel hello@ngambelini.com dengan emel pembayaran anda.", "Full refund if asked within 24 hours and no AI feature used. Email hello@ngambelini.com with your payment email.")],
+    [L("Kecemasan di Thailand?", "Emergency in Thailand?"), L("Polis Pelancong 1155 · Ambulans 1669 · lihat tab Selamat.", "Tourist Police 1155 · Ambulance 1669 · see the Safe tab.")],
+    [L("Hubungi kedai di Thailand?", "Contact a shop in Thailand?"), L("Tekan 📞 atau 💬 LINE pada kad kedai. Kebanyakan kedai Thai guna LINE, bukan WhatsApp. Guna Penterjemah kami jika perlu.", "Tap 📞 or 💬 LINE on the shop card. Most Thai shops use LINE, not WhatsApp. Use our Translator if needed.")],
+  ];
+  el.innerHTML = `<h1>❓ ${L("Bantuan", "Help")}</h1>
+    <div class="card"><h3>🤖 ${L("Tanya AI kami", "Ask our AI")}</h3><p class="small muted">${L("Percuma. Jawapan AI boleh silap — untuk hal wang, emel kami.", "Free. AI answers can be wrong — for money matters, email us.")}</p>
+      <textarea id="hq" placeholder="${L("Tulis soalan anda…", "Type your question…")}"></textarea><button class="btn" id="hgo">${L("Tanya", "Ask")}</button><div id="hout"></div></div>
+    <div class="card"><h3>✉️ ${L("Emel kami", "Email us")}</h3><p><a class="btn ghost" href="mailto:hello@ngambelini.com?subject=NBN%20Travel%20help">hello@ngambelini.com</a></p><p class="small muted">${L("Kami balas dalam 2 hari bekerja. Tiada talian telefon.", "We reply within 2 working days. No phone line.")}</p></div>
+    <h3>${L("Soalan lazim", "Common questions")}</h3>${faq.map(([q, a]) => `<div class="card small"><b>${esc(q)}</b><p>${esc(a)}</p></div>`).join("")}`;
+  $("#hgo", el).onclick = async () => { const text = $("#hq", el).value.trim(); if (!text) return; if (!state.me) return askLogin();
+    $("#hout", el).innerHTML = `<p class="muted">⏳</p>`;
+    try { const r = await api("/api/help", { text, lang: state.lang === "en" ? "en" : "ms" }); const o = r.result || {};
+      $("#hout", el).innerHTML = `<div class="card frame"><p>${esc(o.answer || "")}</p>${o.email_needed ? `<a class="btn small" href="mailto:hello@ngambelini.com?subject=NBN%20Travel%20help&body=${encodeURIComponent(text)}">✉️ ${L("Emel kami", "Email us")}</a>` : ""}</div>`;
+    } catch (e) { if (e.status === 429) { $("#hout", el).innerHTML = `<p class="small">${L("Had soalan hari ini habis. Emel hello@ngambelini.com.", "Today's question limit reached. Email hello@ngambelini.com.")}</p>`; return; } $("#hout", el).innerHTML = ""; handleErr(e); } };
+};
 // ---------- router ----------
 async function route() {
   const name = (location.hash || "#home").slice(1).split("?")[0];
