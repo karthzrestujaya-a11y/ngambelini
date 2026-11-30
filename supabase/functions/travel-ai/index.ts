@@ -147,6 +147,31 @@ Town: ${town}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${cl
     return json({ result: out, quota: await quota(db, uid) });
   }
 
+  if (body.action === "help") {
+    // Free helpline answers (no quota), max 20 questions a day per user.
+    if ((await count(db, uid, "help", ago(864e5))) >= 20) return json({ error: "help_limit" }, 429);
+    const qn = clean(body.text, 500); if (!qn) return json({ error: "text_required" }, 400);
+    const L = lang === "en" ? "English" : "simple Malaysian Malay";
+    const prompt = `You are the NBN Travel Thailand helpline (ngambelini.com/travel), for Malaysians visiting Thailand. Answer in ${L}, short (max 80 words), friendly, plain words.
+FACTS (only use these; if unsure say so and give the email):
+- NBN is owned by Restu Jaaya Dot Net Sdn Bhd. Help email: hello@ngambelini.com (reply within 2 working days). No phone helpline.
+- Hotels, tickets, eSIM (Deals: Klook, Traveloka, EasyBook) are booked and paid on the partner's site. Booking changes, cancellations and refunds: contact that partner's customer service in their app/site. NBN cannot change or refund partner bookings.
+- Insurance (car, bike, travel) is via CheckDi; NBN is not an insurer and gives no insurance advice. Claims go to CheckDi / the insurer.
+- Trip Pass: 7 days, unlocks more AI (plans up to 7 days, 100 menu scans, 300 translations/week). Full refund if asked within 24 hours and no AI feature used — email hello@ngambelini.com with the payment email.
+- Free: 1 trip plan (up to 3 days), 3 menu scans, 10 translations. Login with Google.
+- Halal: AI scans can be wrong; always check the shop's real halal certificate.
+- Emergency in Thailand: Tourist Police 1155, ambulance 1669. See the Safe tab.
+- Shop owners list free via the "Shop owner? List" link (Google or LINE login).
+- Data/PDPA requests: hello@ngambelini.com.
+Never promise refunds, prices or legal outcomes. No medical or legal advice.
+Reply ONLY JSON: {"answer":str,"email_needed":bool}
+Question: ${qn}`;
+    const out = await gemini(prompt);
+    if (!out) return json({ error: "ai_busy" }, 503);
+    await use(db, uid, "help");
+    return json({ result: out });
+  }
+
   if (body.action === "caption") {
     if (q.photo_posts_left <= 0) return json({ error: "pass_required", reason: "photo_posts" }, 402);
     const L = lang === "en" ? "English" : "Malaysian Malay (KL casual)";
