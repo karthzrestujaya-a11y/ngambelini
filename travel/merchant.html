@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBN Travel · สำหรับร้านค้า / Untuk Peniaga / For Shops</title>
+<meta name="theme-color" content="#8B1E1E">
+<style>
+  :root { --cream:#FFF8E7; --red:#8B1E1E; --gold:#C9A227; --ink:#2b2118; --muted:#6d5d4b; --line:#06C755; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.5 -apple-system,"Segoe UI",Roboto,"Noto Sans Thai",Tahoma,sans-serif; }
+  .band { background:var(--gold); height:14px; position:relative; }
+  .band:after { content:""; position:absolute; left:0; right:0; bottom:-10px; height:10px;
+    background:radial-gradient(circle at 10px 0, var(--gold) 10px, transparent 10.5px) repeat-x; background-size:20px 10px; }
+  header { padding:22px 16px 6px; display:flex; align-items:center; justify-content:space-between; gap:8px; max-width:640px; margin:0 auto; }
+  .logo { font-weight:800; font-size:22px; color:var(--red); letter-spacing:.3px; text-decoration:none; }
+  .logo span { color:var(--gold); }
+  .langs { display:flex; gap:4px; }
+  .langs button { border:1.5px solid var(--red); background:#fff; color:var(--red); border-radius:16px; padding:4px 10px; font-weight:700; font-size:13px; cursor:pointer; }
+  .langs button.on { background:var(--red); color:#fff; }
+  main { max-width:640px; margin:0 auto; padding:0 16px 40px; }
+  h1 { color:var(--red); font-size:24px; margin:10px 0 4px; }
+  h2 { color:var(--red); font-size:19px; margin:0 0 8px; }
+  .card { background:#fff; border:1px solid #ecdcb2; border-top:4px solid var(--gold); border-radius:12px; padding:16px; margin:14px 0; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  ul { padding-left:20px; margin:6px 0; } li { margin:4px 0; }
+  .price { display:flex; gap:10px; flex-wrap:wrap; }
+  .price > div { flex:1 1 170px; border:1.5px solid var(--gold); border-radius:10px; padding:10px; background:#fffdf6; }
+  .price b { color:var(--red); font-size:18px; display:block; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; border:0; border-radius:10px; padding:13px; font-size:16px; font-weight:700; cursor:pointer; margin:8px 0; text-decoration:none; }
+  .btn.google { background:#fff; color:#333; border:1.5px solid #dadce0; }
+  .btn.line { background:var(--line); color:#fff; }
+  .btn.red { background:var(--red); color:#fff; }
+  .btn.gold { background:var(--gold); color:#2b2118; }
+  .btn.small { width:auto; display:inline-flex; padding:8px 12px; font-size:14px; margin:6px 6px 0 0; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  label { display:block; font-weight:600; margin:10px 0 4px; font-size:14px; }
+  input, select, textarea { width:100%; padding:10px; border:1.5px solid #d8c79a; border-radius:8px; font:inherit; background:#fff; }
+  .seg { display:flex; gap:8px; } .seg label { flex:1; margin:0; border:1.5px solid #d8c79a; border-radius:8px; padding:10px; text-align:center; cursor:pointer; background:#fff; }
+  .seg input { display:none; } .seg input:checked + span { color:var(--red); font-weight:800; }
+  .seg label:has(input:checked) { border-color:var(--red); background:#fbefe9; }
+  .note { background:#fff4d6; border-left:4px solid var(--gold); padding:10px 12px; border-radius:6px; margin:10px 0; }
+  .err { color:#b00020; font-weight:600; min-height:1em; }
+  .ok { color:#1d6b2e; font-weight:600; }
+  .shop { border:1px solid #ecdcb2; border-radius:10px; padding:10px; margin:8px 0; background:#fffdf6; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:700; margin-right:4px; }
+  .b-pending { background:#fff0c2; color:#7a5a00; } .b-approved { background:#d9f2df; color:#1d6b2e; } .b-rejected { background:#f8d7da; color:#842029; }
+  .b-halal { background:#e2f3e7; color:#11603a; } .b-nonhalal { background:#eee; color:#444; } .b-feat { background:var(--gold); color:#2b2118; }
+  .muted { color:var(--muted); font-size:14px; }
+  .hidden { display:none !important; }
+  footer { text-align:center; font-size:13px; color:var(--muted); padding:16px; }
+  footer a { color:var(--red); }
+</style>
+</head>
+<body>
+<div class="band"></div>
+<header>
+  <a class="logo" href="./">NBN <span>Travel</span></a>
+  <div class="langs" id="langs">
+    <button data-l="th" class="on">ไทย</button><button data-l="ms">BM</button><button data-l="en">EN</button>
+  </div>
+</header>
+<main>
+  <h1 data-t="title"></h1>
+  <p class="muted" data-t="subtitle"></p>
+
+  <div id="unavailable" class="note hidden" data-t="unavailable"></div>
+  <div id="failed" class="note hidden" data-t="failed"></div>
+
+  <section class="card" id="why">
+    <h2 data-t="why_h"></h2>
+    <ul><li data-t="why1"></li><li data-t="why2"></li><li data-t="why3"></li><li data-t="why4"></li></ul>
+  </section>
+
+  <section class="card" id="pricing">
+    <h2 data-t="price_h"></h2>
+    <div class="price">
+      <div><span data-t="p_trial_t"></span><b data-t="p_trial"></b></div>
+      <div><span data-t="p_ver_t"></span><b data-t="p_ver"></b></div>
+      <div><span data-t="p_feat_t"></span><b data-t="p_feat"></b><span class="muted" data-t="p_feat_note"></span></div>
+    </div>
+  </section>
+
+  <section class="card" id="login">
+    <h2 data-t="login_h"></h2>
+    <a class="btn google" id="btnGoogle" href="/auth/google/start"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="google"></span></a>
+    <a class="btn line" id="btnLine" href="/auth/line/start"><b style="background:#fff;color:#06C755;border-radius:5px;padding:0 5px;font-size:12px">LINE</b><span data-t="line"></span></a>
+    <form id="pilotForm" class="hidden" autocomplete="on">
+      <div class="note" data-t="pilot_note"></div>
+      <label for="pName" data-t="your_name"></label><input id="pName" name="name" maxlength="80" required>
+      <label for="pEmail" data-t="your_email"></label><input id="pEmail" name="email" type="email" maxlength="200" required>
+      <button class="btn red" type="submit" data-t="pilot_btn"></button>
+      <div class="err" id="pilotErr"></div>
+    </form>
+  </section>
+
+  <section class="card hidden" id="account">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h2 style="margin:0"><span data-t="hello"></span> <span id="ownerName"></span></h2>
+      <button class="btn small" id="logout" style="background:#eee" data-t="logout"></button>
+    </div>
+    <p class="muted" id="ownerEmail"></p>
+    <h2 data-t="my_shops"></h2>
+    <div id="shops"></div>
+    <p class="muted hidden" id="noShops" data-t="no_shops"></p>
+  </section>
+
+  <section class="card hidden" id="formCard">
+    <h2 id="formTitle" data-t="add_shop"></h2>
+    <form id="shopForm">
+      <input type="hidden" id="sId">
+      <label for="sName" data-t="f_name"></label><input id="sName" maxlength="80" required>
+      <label for="sTown" data-t="f_town"></label><input id="sTown" maxlength="40" list="townList" required><datalist id="townList"></datalist>
+      <label for="sCat" data-t="f_cat"></label>
+      <select id="sCat" required>
+        <option value="restaurant" data-t="c_food"></option>
+        <option value="cafe" data-t="c_cafe"></option>
+        <option value="hotel" data-t="c_hotel"></option>
+        <option value="money_changer" data-t="c_money"></option>
+        <option value="attraction" data-t="c_attr"></option>
+        <option value="shop" data-t="c_shop"></option>
+      </select>
+      <div id="foodBox">
+        <label data-t="f_halal"></label>
+        <div class="seg">
+          <label><input type="radio" name="halal" value="1"><span data-t="halal"></span></label>
+          <label><input type="radio" name="halal" value="0"><span data-t="nonhalal"></span></label>
+        </div>
+        <label for="sCuisine" data-t="f_cuisine"></label>
+        <select id="sCuisine">
+          <option value="malay" data-t="cu_malay"></option><option value="siam" data-t="cu_siam"></option>
+          <option value="chinese" data-t="cu_chinese"></option><option value="indian" data-t="cu_indian"></option>
+          <option value="western" data-t="cu_western"></option><option value="other" data-t="cu_other"></option>
+        </select>
+      </div>
+      <label for="sAddr" data-t="f_addr"></label><textarea id="sAddr" rows="2" maxlength="300"></textarea>
+      <label for="sPhone" data-t="f_phone"></label><input id="sPhone" type="tel" maxlength="30">
+      <label for="sLine" data-t="f_line"></label><input id="sLine" maxlength="60">
+      <label for="sPhoto" data-t="f_photo"></label><input id="sPhoto" type="file" accept="image/*">
+      <div id="certBox">
+        <label for="sCert" data-t="f_cert"></label><input id="sCert" type="file" accept="image/*">
+        <p class="muted" data-t="f_cert_note"></p>
+      </div>
+      <label for="sDeal" data-t="f_deal"></label><input id="sDeal" maxlength="160">
+      <p class="muted" data-t="f_deal_note"></p>
+      <button class="btn red" type="submit" id="saveBtn" data-t="save"></button>
+      <button class="btn hidden" type="button" id="cancelEdit" style="background:#eee" data-t="cancel"></button>
+      <div class="err" id="formErr"></div><div class="ok" id="formOk"></div>
+    </form>
+  </section>
+</main>
+<footer>
+  <a href="./#legal" data-t="legal"></a> · <a href="mailto:hello@ngambelini.com">hello@ngambelini.com</a><br>
+  NBN – Ngam Beli Ni · Restu Jaaya Dot Net Sdn Bhd
+</footer>
+<script src="/vendor/supabase.js"></script>
+<script src="static.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+  var g = e.target.closest("#btnGoogle"), l = e.target.closest("#btnLine");
+  if (g) { e.preventDefault(); try { localStorage.setItem("nbn_return", "/travel/merchant.html"); } catch (x) {}
+    window.NBN_SB.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } }); }
+  if (l) { e.preventDefault(); l.querySelector("span").textContent = "LINE: coming soon / segera / เร็วๆ นี้"; }
+});
+</script>
+<script src="merchant-page.js"></script>
+</body>
+</html>

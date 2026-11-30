@@ -15,11 +15,22 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
   }
   function session() { return sb ? sb.auth.getSession().then(function (r) { return r.data.session; }) : Promise.resolve(null); }
+  function rpc(path, body) {
+    return sb.rpc("travel_api", { p_path: path, p_body: body || {} }).then(function (r) {
+      if (r.error) return { status: 500, body: { error: "error" } };
+      return r.data || { status: 500, body: {} };
+    });
+  }
+  function badges(pts, lv, placesAdded) {
+    var b = []; if (lv) b.push({ id: "pemburu_" + lv.toLowerCase(), ms: "Pemburu Halal " + lv, en: "Halal Hunter " + lv });
+    if (placesAdded >= 1) b.push({ id: "explorer", ms: "Penjelajah", en: "Explorer" }); return b;
+  }
   function me(s) {
-    return fn(s.access_token, { action: "quota" }, "travel-ai").then(function (r) {
-      var u = s.user || {}; var md = u.user_metadata || {};
+    return Promise.all([fn(s.access_token, { action: "quota" }, "travel-ai"), rpc("me")]).then(function (a) {
+      var r = a[0], x = (a[1] && a[1].body) || {}; var u = s.user || {}; var md = u.user_metadata || {};
       var q = (r.ok && r.j.quota) || { pass: false, scans_left: 0, translations_left: 0, photo_posts_left: 0, free_plan_used: false, plan_max_days: 3 };
-      return { id: u.id, name: md.full_name || md.name || (u.email || "NBN").split("@")[0], email: u.email, points: 0, level: null, badges: [], places_added: 0, quota: q };
+      return { id: u.id, name: x.name || md.full_name || md.name || (u.email || "NBN").split("@")[0], email: u.email, points: x.points || 0, level: x.level || null,
+        badges: badges(x.points || 0, x.level, x.places_added || 0), places_added: x.places_added || 0, invite_code: (u.id || "").slice(0, 6).toUpperCase(), quota: q };
     });
   }
   window.fetch = function (url, opts) {
@@ -29,7 +40,8 @@
     var body = {}; try { body = opts && opts.body ? JSON.parse(opts.body) : {}; } catch (e) {}
     if (path === "config") return json(200, CFG);
     if (path === "me") return session().then(function (s) { return s ? me(s).then(function (x) { return json(200, x); }) : json(401, { error: "login" }); });
-    if (path === "logout") return (sb ? sb.auth.signOut() : Promise.resolve()).then(function () { return json(200, { ok: true }); });
+    if (path === "merchant/pilot-available") return json(200, false);
+    if (path === "logout" || path === "merchant/logout") return (sb ? sb.auth.signOut() : Promise.resolve()).then(function () { return json(200, { ok: true }); });
     if (path === "checkout" || path === "paystatus") return session().then(function (s) {
       if (!s) return json(401, { error: "login_required" });
       var payload = path === "checkout" ? { action: "create", product: body.product } : { action: "status", billcode: body.billcode };
@@ -44,10 +56,10 @@
       var payload = Object.assign({}, body, { action: path });
       return fn(s.access_token, payload, "travel-ai").then(function (r) { return json(r.status, r.j); });
     });
-    if (method === "GET") {
-      if (path === "queue") return json(200, {});
-      if (path === "leaderboard") return json(200, { top: [], crowns: [], hall_of_fame: [] });
-      return json(200, []);
+    if (sb) {
+      var qs = {}; (u.split("?")[1] || "").split("&").forEach(function (kv) { if (!kv) return; var p = kv.split("="); qs[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || "").replace(/\+/g, " ")); });
+      var rp = path === "queue" && method !== "GET" ? "queue/report" : path;
+      return rpc(rp, method === "GET" ? qs : body).then(function (x) { return json(x.status || 200, x.body); });
     }
     return json(503, { error: SOON });
   };
