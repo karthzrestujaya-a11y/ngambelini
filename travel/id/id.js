@@ -24,6 +24,7 @@ $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.
 function handleErr(e) {
   if (e.status === 401) return askLogin();
   if (e.status === 402) return showPassOffer(e.data && e.data.reason);
+  if (e.status === 503) return toast(L("Bayaran akan dibuka tidak lama lagi.", "Payment opens soon."));
   if (e.status === 429) return toast(L("Had hari ini dicapai. Emel hello@ngambelini.com.", "Today's limit reached. Email hello@ngambelini.com."));
   toast(e.message === "ai_busy" ? L("AI sibuk. Cuba lagi sebentar.", "AI is busy. Try again shortly.") : L("Ralat. Cuba lagi.", "Error. Try again."));
 }
