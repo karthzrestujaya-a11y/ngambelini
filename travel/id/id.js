@@ -24,7 +24,7 @@ $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.
 function handleErr(e) {
   if (e.status === 401) return askLogin();
   if (e.status === 402) return showPassOffer(e.data && e.data.reason);
-  if (e.status === 503) return toast(L("Bayaran akan dibuka tidak lama lagi.", "Payment opens soon."));
+  if (e.status === 503 && /datang|soon/i.test(e.message)) return toast(L("Bayaran akan dibuka tidak lama lagi.", "Payment opens soon."));
   if (e.status === 429) return toast(L("Had hari ini dicapai. Emel hello@ngambelini.com.", "Today's limit reached. Email hello@ngambelini.com."));
   toast(e.message === "ai_busy" ? L("AI sibuk. Cuba lagi sebentar.", "AI is busy. Try again shortly.") : L("Ralat. Cuba lagi.", "Error. Try again."));
 }
@@ -41,14 +41,14 @@ function showPassOffer(reason) {
   const c = state.cfg.pass; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
   const why = { days: L("Plan lebih 3 hari perlukan Pas Trip.", "Plans longer than 3 days need the Trip Pass."), plans: L("Plan percuma anda sudah digunakan.", "Your free plan is used.") }[reason] || "";
   modal(`<h2>🎫 ${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
-    <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b></p><p class="muted">${L("Sah 7 hari · Thailand & Indonesia", "Valid 7 days · Thailand & Indonesia")}</p>
+    <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b></p><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
     <ul><li>${L("Plan AI sehingga 7 hari", "AI plans up to 7 days")}</li><li>${L("Lebih banyak soalan & imbasan AI", "More AI questions & scans")}</li></ul>
     <button class="btn" id="buyPass">${L("Beli Pas", "Buy Pass")}</button></div>
     <p class="small muted">${L("Pautan tempahan hotel, tiket & eSIM sentiasa percuma.", "Hotel, ticket & eSIM booking links are always free.")}</p>`, (m) => { $("#buyPass", m).onclick = checkout; });
 }
 async function checkout() {
   if (!state.me) return askLogin();
-  try { const r = await api("/api/checkout", { product: "pass" }); if (r.url) { location.href = r.url; return; } toast(L("Ralat bayaran.", "Payment error.")); } catch (e) { handleErr(e); }
+  try { const r = await api("/api/checkout", { product: "pass", country: "ID" }); if (r.url) { location.href = r.url; return; } toast(L("Ralat bayaran.", "Payment error.")); } catch (e) { handleErr(e); }
 }
 
 // ---------- shared bits ----------
@@ -276,6 +276,19 @@ views.help = async (el) => {
   $("#hgo", el).onclick = () => askAI($("#hq", el).value.trim(), $("#hout", el));
 };
 
+views.paid = async (el) => {
+  const q = new URLSearchParams((location.hash.split("?")[1] || "") + "&" + location.search.slice(1));
+  const bill = q.get("billcode") || "";
+  el.innerHTML = `<h1>🎫 ${L("Status bayaran", "Payment status")}</h1><div class="card"><p id="pst">⏳ ${L("Menyemak bayaran…", "Checking payment…")}</p></div>`;
+  if (!bill) { $("#pst", el).textContent = L("Tiada bayaran untuk disemak.", "No payment to check."); return; }
+  for (let i = 0; i < 6; i++) {
+    let r = null; try { r = await api("/api/paystatus", { billcode: bill }); } catch (e) {}
+    if (r && r.status === "paid") { await refreshMe(); $("#pst", el).innerHTML = `✅ <b>${L("Bayaran berjaya!", "Payment successful!")}</b> ${L("Pas Trip 7 hari anda sudah aktif (Malaysia, Thailand & Indonesia).", "Your 7-day Trip Pass is active (Malaysia, Thailand & Indonesia).")}<br><a class="btn" href="#plan" style="margin-top:8px">${L("Mula plan trip", "Start planning")}</a>`; return; }
+    if (q.get("status_id") === "3") break;
+    await new Promise((x) => setTimeout(x, 2500));
+  }
+  $("#pst", el).innerHTML = q.get("status_id") === "3" ? `❌ ${L("Bayaran tidak berjaya. Tiada caj dibuat.", "Payment not successful. You were not charged.")}` : `⏳ ${L("Bayaran sedang diproses. Pas akan aktif sebaik disahkan — semak semula dalam beberapa minit.", "Payment is processing. Your pass activates once confirmed — check again in a few minutes.")}`;
+};
 async function route() {
   const name = (location.hash || "#home").slice(1); const v = views[name] || views.home; const el = $("#view");
   $$(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === name));

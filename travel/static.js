@@ -44,7 +44,7 @@
     if (path === "logout" || path === "merchant/logout") return (sb ? sb.auth.signOut() : Promise.resolve()).then(function () { return json(200, { ok: true }); });
     if (path === "checkout" || path === "paystatus") return session().then(function (s) {
       if (!s) return json(401, { error: "login_required" });
-      var payload = path === "checkout" ? { action: "create", product: body.product } : { action: "status", billcode: body.billcode };
+      var payload = path === "checkout" ? { action: "create", product: body.product, country: body.country } : { action: "status", billcode: body.billcode };
       return fn(s.access_token, payload).then(function (r) {
         if (r.status === 403) return json(503, { error: SOON });
         return json(r.ok ? 200 : r.status, r.ok ? r.j : { error: (r.j && r.j.error) || "error" });

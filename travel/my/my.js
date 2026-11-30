@@ -42,6 +42,8 @@ function shopCard(p) {
 // ---------- NBN Travel Malaysia: free, AI-first, school-holiday friendly ----------
 function handleErr(e) {
   if (e.status === 401) return askLogin();
+  if (e.status === 402) return showPassOffer(e.data && e.data.reason);
+  if (e.status === 503 && /datang|soon/i.test(e.message)) return toast(L("Bayaran akan dibuka tidak lama lagi.", "Payment opens soon."));
   if (e.status === 429) return toast(L("Had harian dicapai (adil untuk semua). Cuba esok.", "Daily fair-use limit reached. Try tomorrow."));
   toast(e.message === "ai_busy" ? L("AI sibuk. Cuba lagi sebentar.", "AI is busy. Try again shortly.") : L("Ralat. Cuba lagi.", "Error. Try again."));
 }
@@ -53,6 +55,19 @@ function askLogin() {
     $("#gLogin", m).onclick = async () => { try { localStorage.setItem("nbn_return", "/travel/my/" + (location.hash || "#home")); } catch (e) {}
       const { error } = await window.NBN_SB.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } }); if (error) toast(error.message); };
   });
+}
+function showPassOffer(reason) {
+  const c = (state.cfg && state.cfg.pass) || { launch_promo_active: true, launch_price: 5.92, name_ms: "Pas Trip 7 Hari", name_en: "7-Day Trip Pass" }; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
+  const why = { plans: L("Plan AI percuma anda sudah digunakan.", "Your free AI plan is used."), help: L("Soalan AI percuma hari ini sudah habis.", "Today's free AI questions are used up.") }[reason] || "";
+  modal(`<h2>🎫 ${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
+    <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b></p><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
+    <ul><li>${L("Plan AI road trip tanpa had (guna adil)", "Unlimited AI road-trip plans (fair use)")}</li><li>${L("Plan sehingga 14 hari", "Plans up to 14 days")}</li><li>${L("Lebih banyak soalan AI", "More AI questions")}</li></ul>
+    <button class="btn" id="buyPass">${L("Bayar dengan DuitNow QR / FPX", "Pay with DuitNow QR / FPX")}</button></div>
+    <p class="small muted">${L("Panduan, tempat anak-anak, makanan & hotel sentiasa percuma.", "Guides, kids' spots, food & hotels are always free.")}</p>`, (m) => { $("#buyPass", m).onclick = checkout; });
+}
+async function checkout() {
+  if (!state.me) return askLogin();
+  try { const r = await api("/api/checkout", { product: "pass", country: "MY" }); if (r.url) { location.href = r.url; return; } toast(L("Ralat bayaran.", "Payment error.")); } catch (e) { handleErr(e); }
 }
 const P = () => (state.cfg && state.cfg.partners) || {};
 const DEALS = () => {
@@ -85,7 +100,7 @@ views.home = async (el) => {
   const kidsN = places.filter((p) => p.kids).length;
   el.innerHTML = `<section class="hero"><div style="position:absolute;right:14px;top:10px;font-size:64px" aria-hidden="true">🏝️</div><div class="th">Cuti-cuti Malaysia</div><h1>${L("Jom cuti sekolah!", "School holidays, let's go!")}</h1>
     <p style="max-width:70%">${L("Plan trip dalam Malaysia dengan AI — percuma. Tempat untuk anak-anak, makan halal, hotel & road trip.", "Plan trips inside Malaysia with AI — free. Kids' spots, halal food, hotels & road trips.")}</p></section>
-    <div class="banner">🆓 ${L("Travel Malaysia PERCUMA — plan AI tanpa had (guna adil).", "Travel Malaysia is FREE — AI plans with no paywall (fair use).")}</div>
+    <div class="banner">🆓 ${L("Panduan PERCUMA + 1 plan AI percuma. Nak lebih? Pas Trip RM5.92 / 7 hari (3 negara).", "FREE guides + 1 free AI plan. Want more? Trip Pass RM5.92 / 7 days (3 countries).")}</div>
     <div class="banner">🌧 ${L("Monsun pantai timur (Nov–Mac): banyak resort pulau & feri Redang/Perhentian/Tioman tutup — semak dulu.", "East-coast monsoon (Nov–Mar): many island resorts & ferries (Redang/Perhentian/Tioman) close — check first.")}</div>
     <div class="banner">🚗 ${L("Hari pertama cuti sekolah = jalan sesak. Gerak awal pagi, isi minyak penuh, guna Waze.", "First day of the school holidays = jams. Leave early, fill up, use Waze.")}</div>
     <div class="grid6">
@@ -119,7 +134,7 @@ views.kids = async (el) => {
 views.plan = async (el) => {
   const t = curTown();
   el.innerHTML = `<h1>🛺 ${L("Plan trip AI", "AI trip planner")}</h1>
-    <div class="card frame"><p class="small">${L("Percuma. Pilih satu atau beberapa destinasi (road trip), AI susun ikut hari, anak-anak & bajet.", "Free. Pick one or several destinations (road trip); the AI plans by day, kids & budget.")}</p><div id="planBox"></div></div>
+    <div class="card frame"><p class="small">${L("Pilih satu atau beberapa destinasi (road trip), AI susun ikut hari, anak-anak & bajet.", "Pick one or several destinations (road trip); the AI plans by day, kids & budget.")}</p><div id="planBox"></div></div>
     ${t.lat ? (() => { const p = prayerTimes(new Date(), t.lat, t.lng, 8); return `<div class="card small"><b>🕌 ${L("Waktu solat anggaran", "Approx. prayer times")} · ${esc(t.town)}</b><div class="row" style="flex-wrap:wrap;gap:10px;margin-top:4px">${Object.entries(p).map(([k, v]) => `<span><b>${k}</b> ${v}</span>`).join("")}</div><p class="small muted">${L("Rujuk e-Solat JAKIM untuk waktu rasmi.", "Check JAKIM e-Solat for official times.")}</p></div>`; })() : ""}
     <div id="saved"></div>`;
   planForm($("#planBox", el));
@@ -136,7 +151,7 @@ function planForm(box) {
     <label>${L("Bajet (RM)", "Budget (RM)")}</label><input id="pb" inputmode="numeric" placeholder="2000">
     <label>${L("Kenderaan", "Transport")}</label><select id="pm"><option value="car">🚗 ${L("Kereta sendiri", "Own car")}</option><option value="public">🚆 ${L("ETS / bas", "ETS / bus")}</option><option value="flight">✈ ${L("Kapal terbang", "Flight")}</option></select>
     <label>${L("Nak buat apa?", "What do you want?")}</label><input id="pw" placeholder="${L("Cth: taman tema, pantai, makan best. (Tulis 'bukan halal OK' jika tiada masalah)", "E.g. theme parks, beach, good food. (Write 'non-halal OK' if fine)")}">
-    <button class="btn" id="pgo">✨ ${L("Buat plan (percuma)", "Make plan (free)")}</button>`;
+    <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button><p class="small muted">${L("1 plan percuma (≤3 hari). Lebih: Pas Trip RM5.92 / 7 hari.", "1 free plan (≤3 days). More: Trip Pass RM5.92 / 7 days.")}</p>`;
   const read = () => $$("[data-ri]", box).map((s) => s.value);
   $$("[data-ri]", box).forEach((s) => s.onchange = () => store.set("route", read()));
   $$("[data-del]", box).forEach((b) => b.onclick = () => { const r = read(); r.splice(+b.dataset.del, 1); store.set("route", r); planForm(box); });
@@ -220,6 +235,19 @@ views.help = async (el) => {
     box.innerHTML = `<p class="muted">⏳</p>`;
     try { const r = await api("/api/help", { text, lang: state.lang, country: "MY" }); const o = r.result || {}; box.innerHTML = `<div class="card"><p>${esc(o.answer || "")}</p><p class="small muted">${L("AI boleh silap.", "AI can be wrong.")}</p></div>`; } catch (e) { box.innerHTML = ""; handleErr(e); }
   };
+};
+views.paid = async (el) => {
+  const q = new URLSearchParams((location.hash.split("?")[1] || "") + "&" + location.search.slice(1));
+  const bill = q.get("billcode") || "";
+  el.innerHTML = `<h1>🎫 ${L("Status bayaran", "Payment status")}</h1><div class="card"><p id="pst">⏳ ${L("Menyemak bayaran…", "Checking payment…")}</p></div>`;
+  if (!bill) { $("#pst", el).textContent = L("Tiada bayaran untuk disemak.", "No payment to check."); return; }
+  for (let i = 0; i < 6; i++) {
+    let r = null; try { r = await api("/api/paystatus", { billcode: bill }); } catch (e) {}
+    if (r && r.status === "paid") { await refreshMe(); $("#pst", el).innerHTML = `✅ <b>${L("Bayaran berjaya!", "Payment successful!")}</b> ${L("Pas Trip 7 hari anda sudah aktif (Malaysia, Thailand & Indonesia).", "Your 7-day Trip Pass is active (Malaysia, Thailand & Indonesia).")}<br><a class="btn" href="#plan" style="margin-top:8px">${L("Mula plan trip", "Start planning")}</a>`; return; }
+    if (q.get("status_id") === "3") break;
+    await new Promise((x) => setTimeout(x, 2500));
+  }
+  $("#pst", el).innerHTML = q.get("status_id") === "3" ? `❌ ${L("Bayaran tidak berjaya. Tiada caj dibuat.", "Payment not successful. You were not charged.")}` : `⏳ ${L("Bayaran sedang diproses. Pas akan aktif sebaik disahkan — semak semula dalam beberapa minit.", "Payment is processing. Your pass activates once confirmed — check again in a few minutes.")}`;
 };
 async function route() {
   const name = (location.hash || "#home").slice(1); const v = views[name] || views.home; const el = $("#view");
