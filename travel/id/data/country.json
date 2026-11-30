@@ -1,0 +1,150 @@
+{
+"last_checked": "2026-12-01",
+"fx_rm_idr": 4430,
+"entry": [
+{
+"en": "Malaysians: visa-free for up to 30 days (tourism, family visits, business meetings).",
+"ms": "Rakyat Malaysia: bebas visa sehingga 30 hari (pelancongan, lawatan keluarga, mesyuarat perniagaan)."
+},
+{
+"en": "Fill in the free 'All Indonesia' arrival card online or in the app before you arrive (up to 3 days before). It replaces the old customs (e-CD) and health forms. It is NOT a visa.",
+"ms": "Isi kad ketibaan percuma 'All Indonesia' dalam talian atau app sebelum tiba (sehingga 3 hari awal). Ia menggantikan borang kastam (e-CD) dan kesihatan lama. Ia BUKAN visa."
+},
+{
+"en": "Passport must be valid at least 6 months from arrival. Keep your return ticket ready.",
+"ms": "Pasport mesti sah sekurang-kurangnya 6 bulan dari tarikh tiba. Sediakan tiket pulang."
+},
+{
+"en": "Bali only: pay the tourist levy Rp150,000 per person — use the official Love Bali site/app only.",
+"ms": "Bali sahaja: bayar levi pelancong Rp150,000 seorang — guna laman/app rasmi Love Bali sahaja."
+},
+{
+"en": "Duty-free: 200 cigarettes (or 25 cigars / 100 g tobacco) and 1 litre alcohol.",
+"ms": "Bebas cukai: 200 batang rokok (atau 25 cerut / 100 g tembakau) dan 1 liter alkohol."
+},
+{
+"en": "Time: Batam, Medan, Jakarta, Bandung, Yogyakarta (WIB) are 1 hour behind Malaysia. Bali (WITA) is the same time as Malaysia.",
+"ms": "Waktu: Batam, Medan, Jakarta, Bandung, Yogyakarta (WIB) 1 jam lewat dari Malaysia. Bali (WITA) sama waktu dengan Malaysia."
+}
+],
+"ferry": [
+{
+"en": "JB Stulang Laut (Berjaya Waterfront) → Batam Centre: ~1.5–2 h, about RM70–100 one way. Operators: Citra Indomas, Pintas, Dolphin, Bistari. No cars on the ferry.",
+"ms": "JB Stulang Laut (Berjaya Waterfront) → Batam Centre: ~1.5–2 jam, ~RM70–100 sehala. Operator: Citra Indomas, Pintas, Dolphin, Bistari. Kereta tidak boleh dibawa."
+},
+{
+"en": "Puteri Harbour (Iskandar Puteri) → Harbour Bay, Batam: ~2.5 h.",
+"ms": "Puteri Harbour (Iskandar Puteri) → Harbour Bay, Batam: ~2.5 jam."
+},
+{
+"en": "Ferry times from Malaysia are Malaysian time; from Batam they are Indonesian time (1 hour behind).",
+"ms": "Waktu feri dari Malaysia ikut waktu Malaysia; dari Batam ikut waktu Indonesia (1 jam lewat)."
+}
+],
+"emergency": [
+{
+"name_en": "General emergency",
+"name_ms": "Kecemasan umum",
+"tel": "112"
+},
+{
+"name_en": "Police",
+"name_ms": "Polis",
+"tel": "110"
+},
+{
+"name_en": "Ambulance",
+"name_ms": "Ambulans",
+"tel": "118"
+},
+{
+"name_en": "Ambulance (Health Ministry)",
+"name_ms": "Ambulans (KKM)",
+"tel": "119"
+},
+{
+"name_en": "Fire",
+"name_ms": "Bomba",
+"tel": "113"
+},
+{
+"name_en": "Search & rescue (BASARNAS)",
+"name_ms": "Mencari & menyelamat (BASARNAS)",
+"tel": "115"
+}
+],
+"emergency_note": {
+"en": "Dial these short numbers exactly as they are — no +62. Outside big cities, a Grab/taxi to the hospital is often faster than waiting for an ambulance.",
+"ms": "Dail nombor pendek ini terus — tanpa +62. Di luar bandar besar, Grab/teksi ke hospital selalunya lebih cepat dari menunggu ambulans."
+},
+"embassy": [
+{
+"name_en": "Embassy of Malaysia, Jakarta",
+"name_ms": "Kedutaan Besar Malaysia, Jakarta",
+"address": "Jl. H.R. Rasuna Said Kav. X/6 No. 1–3, Kuningan, Jakarta Selatan",
+"tel": "+62 21 522 4947",
+"tel_emergency": "+62 813 8081 3036",
+"email": "mwjakarta@kln.gov.my"
+},
+{
+"name_en": "Consulate General of Malaysia, Medan",
+"name_ms": "Konsulat Jeneral Malaysia, Medan",
+"address": "Jl. P. Diponegoro No. 43, Medan",
+"tel": "+62 61 453 1342",
+"email": "mwmedan@kln.gov.my"
+},
+{
+"name_en": "Consulate of Malaysia, Pekanbaru",
+"name_ms": "Konsulat Malaysia, Pekanbaru",
+"address": "Jl. Jenderal Sudirman, Simpang Tiga, Pekanbaru",
+"tel": "+62 761 856 166",
+"email": "mwpekanbaru@kln.gov.my"
+},
+{
+"name_en": "Consulate of Malaysia, Pontianak",
+"name_ms": "Konsulat Malaysia, Pontianak",
+"address": "Jl. Perdana No. 001, Pontianak",
+"tel": "+62 561 736 061"
+}
+],
+"scams": [
+{
+"en": "Money changer sleight of hand: they count in front of you, then hide notes on the final count. Always be the LAST one to count, and avoid 'best rate' street stalls.",
+"ms": "Helah pengurup wang: mereka kira depan anda, kemudian sorok duit masa kiraan akhir. Pastikan ANDA yang kira terakhir, dan elak gerai 'kadar terbaik' tepi jalan."
+},
+{
+"en": "Taxis not using the meter, or fake 'Bluebird' look-alikes. Use Grab/Gojek or the real Bluebird app.",
+"ms": "Teksi tak guna meter, atau teksi tiruan 'Bluebird'. Guna Grab/Gojek atau app Bluebird sebenar."
+},
+{
+"en": "Drivers pretending to be your app booking at airports — check the plate number in the app.",
+"ms": "Pemandu menyamar sebagai tempahan app anda di lapangan terbang — semak nombor plat dalam app."
+},
+{
+"en": "Fake entrance fees or 'ceremony today' charges near temples — look for the official ticket window.",
+"ms": "Yuran masuk palsu atau caj 'ada upacara hari ini' berhampiran kuil — cari kaunter tiket rasmi."
+},
+{
+"en": "Pickpockets in crowded markets (Tanah Abang, Malioboro). Keep your phone and wallet in front.",
+"ms": "Penyeluk saku di pasar sesak (Tanah Abang, Malioboro). Simpan telefon dan dompet di depan."
+}
+],
+"money": [
+{
+"en": "About RM1 = Rp4,400 (Nov 2026). Rp100,000 ≈ RM22.",
+"ms": "Lebih kurang RM1 = Rp4,400 (Nov 2026). Rp100,000 ≈ RM22."
+},
+{
+"en": "Many Malaysian bank apps can pay Indonesian QRIS codes through DuitNow cross-border QR — check your app supports Indonesia before you go.",
+"ms": "Banyak app bank Malaysia boleh bayar kod QRIS Indonesia melalui DuitNow QR rentas sempadan — semak app anda sokong Indonesia sebelum pergi."
+},
+{
+"en": "Use Grab or Gojek for rides and food. Carry small notes (Rp10,000–50,000).",
+"ms": "Guna Grab atau Gojek untuk kenderaan dan makanan. Bawa duit kecil (Rp10,000–50,000)."
+},
+{
+"en": "Halal: Indonesia is mostly Muslim, so food is mostly halal — EXCEPT in Bali and some Chinese seafood places. Look for the MUI/BPJPH halal logo; Nasi Padang is always a safe choice.",
+"ms": "Halal: Indonesia majoriti Muslim, jadi makanan kebanyakannya halal — KECUALI di Bali dan sesetengah restoran makanan laut Cina. Cari logo halal MUI/BPJPH; Nasi Padang sentiasa pilihan selamat."
+}
+]
+}

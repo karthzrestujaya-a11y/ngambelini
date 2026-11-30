@@ -150,7 +150,7 @@ views.home = async (el) => {
     ${towns.filter((t) => t.group === g).map((t) => `<div class="card place"><div class="row" style="justify-content:space-between"><h3>${esc(t.name)} ${t.advisory ? "⚠" : ""}</h3><span class="muted small">${t.count} ${L("tempat", "places")}</span></div>
       <div class="muted small">${esc(t.region)}${t.quests.length ? " · 🗺 " + t.quests.length + " " + L("misi pemburu", "hunter quests") : ""}</div>
       <div class="row" style="margin-top:6px"><button class="btn small" data-go="eat" data-town="${esc(t.name)}">🍜 ${L("Makan", "Eat")}</button><button class="btn small ghost" data-go="plan" data-town="${esc(t.name)}">🛺 Plan</button><span id="wx-${esc(t.name).replace(/\W/g, "")}" class="small muted"></span></div></div>`).join("")}</details>`).join("")}
-    <p class="foot">${L("Maklumat disemak", "Info checked")}: ${esc(c.last_checked)} · <a href="#help">❓ ${L("Bantuan", "Help")}</a> · <a href="#legal">${L("Privasi & Terma", "Privacy & Terms")}</a> · <a href="merchant.html">${L("Pemilik kedai? Daftar percuma 3 bulan", "Shop owner? List free for 3 months")}</a></p>`;
+    <p class="foot">${L("Maklumat disemak", "Info checked")}: ${esc(c.last_checked)} · <a href="#help">❓ ${L("Bantuan", "Help")}</a> · <a href="id/">🇮🇩 ${L("Ke Indonesia?", "Going to Indonesia?")}</a> · <a href="#legal">${L("Privasi & Terma", "Privacy & Terms")}</a> · <a href="merchant.html">${L("Pemilik kedai? Daftar percuma 3 bulan", "Shop owner? List free for 3 months")}</a></p>`;
   $$("[data-go]", el).forEach((b) => b.onclick = () => { state.town = b.dataset.town; store.set("town", state.town); location.hash = b.dataset.go; });
   // Weather + rain alert (Open-Meteo, free, no key)
   towns.slice(0, 8).forEach(async (t) => {

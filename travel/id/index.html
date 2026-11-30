@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NBN Travel Indonesia – Ngam Beli Ni</title>
+<meta name="description" content="Trip ke Indonesia tanpa stres untuk rakyat Malaysia: tanya AI, makanan halal, masjid, feri Batam, kecemasan dan scam.">
+<meta name="theme-color" content="#8B1E1E">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="laithai"></div>
+  <div class="bar">
+    <a href="#home" class="brand" aria-label="NBN Travel Indonesia home">
+      <span class="logo">NBN</span>
+      <span class="brand-txt"><b>Travel Indonesia</b><small>Ngam Beli Ni · 🇮🇩</small></span>
+    </a>
+    <div class="top-actions">
+      <button id="langBtn" class="chip" aria-label="Language">EN</button>
+      <button id="meBtn" class="chip gold">Log masuk</button>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#home" data-tab="home"><span>🏠</span><i data-ms="Utama" data-en="Home">Utama</i></a>
+  <a href="#eat" data-tab="eat"><span>🍛</span><i data-ms="Makan" data-en="Eat">Makan</i></a>
+  <a href="#entry" data-tab="entry"><span>🛂</span><i data-ms="Masuk" data-en="Entry">Masuk</i></a>
+  <a href="#safe" data-tab="safe"><span>🛡️</span><i data-ms="Selamat" data-en="Safe">Selamat</i></a>
+  <a href="#guide" data-tab="guide"><span>📖</span><i data-ms="Panduan" data-en="Guide">Panduan</i></a>
+  <a href="#help" data-tab="help"><span>❓</span><i data-ms="Bantuan" data-en="Help">Bantuan</i></a>
+</nav>
+
+<div id="modal" class="modal" hidden><div class="sheet"><button class="x" aria-label="Close">✕</button><div class="mbody"></div></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/vendor/supabase.js"></script>
+<script src="../static.js"></script>
+<script src="id.js"></script>
+</body>
+</html>
