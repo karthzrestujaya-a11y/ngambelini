@@ -92,7 +92,7 @@ function prayerTimes(date, lat, lng, tz) {
   return { Subuh: fmt(noon - T(20)), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + 2 / 60), Asar: fmt(noon + T(asrA)), Maghrib: fmt(noon + T(0.833) + 1 / 60), Isyak: fmt(noon + T(18)) };
 }
 
-const TZ = (t) => (["Bali", "Lombok"].includes(t) ? 8 : 7);
+const TZ = (t) => (["Bali", "Lombok", "Makassar", "Labuan Bajo"].includes(t) ? 8 : 7);
 const inTown = (x) => { const t = x.town || "All"; return t === "All" || t.includes(state.town) || state.town.includes(t.split("/")[0].trim()); };
 const ex = () => state.data.extras || {};
 
@@ -120,7 +120,7 @@ function bindScan(el, kind) {
 
 // ---------- views ----------
 const views = {};
-const GROUPS = [["Kepulauan Riau", ["Batam", "Bintan"]], ["Sumatera", ["Medan", "Banda Aceh", "Padang", "Bukittinggi"]], ["Jawa", ["Jakarta", "Bandung", "Yogyakarta", "Surabaya", "Malang, Batu & Bromo"]], ["Bali & Lombok", ["Bali", "Lombok"]]];
+const GROUPS = [["Kepulauan Riau", ["Batam", "Bintan"]], ["Sumatera", ["Medan", "Banda Aceh", "Padang", "Bukittinggi", "Pekanbaru", "Palembang", "Belitung (Tanjung Pandan)"]], ["Jawa", ["Jakarta", "Bandung", "Yogyakarta", "Solo (Surakarta)", "Semarang", "Surabaya", "Malang, Batu & Bromo"]], ["Bali & Lombok", ["Bali", "Lombok"]], ["Kalimantan, Sulawesi & Flores", ["Pontianak", "Makassar", "Labuan Bajo"]]];
 views.home = async (el) => {
   const c = await load("country"); const towns = state.data.towns || []; const places = state.data.places || [];
   const banners = [{ ms: "Rakyat Malaysia: bebas visa 30 hari.", en: "Malaysians: visa-free for 30 days." }, { ms: "Kad ketibaan 'All Indonesia' wajib — percuma di laman rasmi sahaja.", en: "'All Indonesia' arrival card required — free on the official site only." }, { ms: "Ke Bali? Levi pelancong Rp150,000 — bayar di Love Bali rasmi sahaja.", en: "Going to Bali? Tourist levy Rp150,000 — pay on official Love Bali only." }];
@@ -221,11 +221,15 @@ views.eat = async (el) => {
   bindTown(el, views.eat); bindScan(el, "menu");
 };
 views.entry = async (el) => {
-  const c = await load("country");
+  const c = await load("country"); const b = await load("border");
   el.innerHTML = `<h1>🛂 ${L("Masuk Indonesia", "Entering Indonesia")}</h1>
     <div class="card"><ol>${c.entry.map((e) => `<li>${esc(T(e))}</li>`).join("")}</ol></div>
     ${(ex().arrival_card_steps || []).length ? `<div class="card frame"><h3>📝 ${L("Cara isi kad 'All Indonesia'", "How to fill the 'All Indonesia' card")}</h3><ol class="small">${ex().arrival_card_steps.map((x) => `<li>${esc(T(x))}</li>`).join("")}</ol></div>` : ""}
     <div class="card"><h3>⛴ ${L("Feri ke Batam", "Ferry to Batam")}</h3><ul class="small">${c.ferry.map((e) => `<li>${esc(T(e))}</li>`).join("")}</ul></div>
+    ${b ? `<details class="card"><summary><b>🚗 ${esc(L(b.name_ms, b.name_en))}</b></summary>
+      <p class="small"><b>🕒</b> ${esc(L(b.opening_hours_ms, b.opening_hours_en))}</p>
+      ${[["steps", "🧭", L("Langkah", "Steps"), "ol"], ["documents", "📄", L("Dokumen", "Documents"), "ul"], ["own_car", "🚙", L("Bawa kereta sendiri", "Driving your own car"), "ul"], ["buses", "🚌", L("Bas Kuching ↔ Pontianak", "Kuching ↔ Pontianak buses"), "ul"], ["tips", "💡", L("Tip", "Tips"), "ul"]].map(([k, ic, h, tag]) => (b[k] || []).length ? `<h4>${ic} ${h}</h4><${tag} class="small">${b[k].map((x) => `<li>${esc(L(x.ms, x.en))}${x.price ? ` <span class="muted">· 💵 ${esc(x.price)}</span>` : ""}</li>`).join("")}</${tag}>` : "").join("")}
+      <p class="small muted">${L("Untuk rakyat Sarawak. Semak waktu & peraturan sebelum pergi.", "For Sarawakians. Check hours & rules before you go.")}</p></details>` : ""}
     ${(ex().alerts || []).length ? `<div class="card"><h3>📲 ${L("App & laman rasmi berguna", "Useful official apps & sites")}</h3>${ex().alerts.map((a) => `<p class="small"><b>${esc(a.name)}</b> — ${esc(L(a.what_ms, a.what_en))}${a.url ? ` <a target="_blank" rel="noopener" href="${esc(a.url)}">↗</a>` : ""}</p>`).join("")}</div>` : ""}
     <p class="small muted">${L("Disemak", "Checked")}: ${esc(c.last_checked)} · ${L("Peraturan boleh berubah — semak laman rasmi.", "Rules can change — check official sites.")}</p>`;
 };
