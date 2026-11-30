@@ -89,7 +89,7 @@ const views = {};
 const GROUPS = [["Kepulauan Riau", ["Batam", "Bintan"]], ["Sumatera", ["Medan", "Banda Aceh", "Padang", "Bukittinggi"]], ["Jawa", ["Jakarta", "Bandung", "Yogyakarta", "Surabaya", "Malang, Batu & Bromo"]], ["Bali & Lombok", ["Bali", "Lombok"]]];
 views.home = async (el) => {
   const c = await load("country"); const towns = state.data.towns || []; const places = state.data.places || [];
-  const banners = [c.entry[0], c.entry[1], c.entry[3]];
+  const banners = [{ ms: "Rakyat Malaysia: bebas visa 30 hari.", en: "Malaysians: visa-free for 30 days." }, { ms: "Kad ketibaan 'All Indonesia' wajib — percuma di laman rasmi sahaja.", en: "'All Indonesia' arrival card required — free on the official site only." }, { ms: "Ke Bali? Levi pelancong Rp150,000 — bayar di Love Bali rasmi sahaja.", en: "Going to Bali? Tourist levy Rp150,000 — pay on official Love Bali only." }];
   el.innerHTML = `<section class="hero"><div style="position:absolute;right:14px;top:10px;font-size:64px" aria-hidden="true">🌋</div><div class="th">Selamat datang – Hai!</div><h1>${L("Jom jelajah Indonesia", "Explore Indonesia")}</h1>
     <p style="max-width:70%">${L("Plan trip dengan AI, cari makanan halal & masjid, masuk Indonesia tanpa stres.", "Plan with AI, find halal food & mosques, enter Indonesia stress-free.")}</p></section>
     ${banners.map((b) => `<div class="banner">📢 ${esc(T(b))}</div>`).join("")}
