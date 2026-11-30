@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NBN Travel Thailand – Ngam Beli Ni</title>
+<meta name="theme-color" content="#8B1E1E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="laithai"></div>
+  <div class="bar">
+    <a href="#home" class="brand" aria-label="NBN Travel home">
+      <span class="logo">NBN</span>
+      <span class="brand-txt"><b>Travel Thailand</b><small>Ngam Beli Ni · <span lang="th">เที่ยวไทย</span></small></span>
+    </a>
+    <div class="top-actions">
+      <button id="langBtn" class="chip" aria-label="Language">EN</button>
+      <button id="meBtn" class="chip gold">Log masuk</button>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#home" data-tab="home"><span>🐘</span><i data-ms="Utama" data-en="Home">Utama</i></a>
+  <a href="#plan" data-tab="plan"><span>🛺</span><i data-ms="Plan" data-en="Plan">Plan</i></a>
+  <a href="#eat" data-tab="eat"><span>🍜</span><i data-ms="Makan" data-en="Eat">Makan</i></a>
+  <a href="#cross" data-tab="cross"><span>🛂</span><i data-ms="Sempadan" data-en="Border">Sempadan</i></a>
+  <a href="#safe" data-tab="safe"><span>🛡️</span><i data-ms="Selamat" data-en="Safe">Selamat</i></a>
+  <a href="#community" data-tab="community"><span>🏆</span><i data-ms="Komuniti" data-en="Community">Komuniti</i></a>
+</nav>
+
+<div id="modal" class="modal" hidden><div class="sheet"><button class="x" aria-label="Close">✕</button><div class="mbody"></div></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="static.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

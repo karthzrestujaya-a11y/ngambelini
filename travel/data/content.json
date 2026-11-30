@@ -1,0 +1,293 @@
+{
+ "last_checked": "30 Nov 2026",
+ "banners": [
+  {
+   "ms": "Mulai 15 Sep 2026: bebas visa rakyat Malaysia kini 30 hari (dulu 60).",
+   "en": "From 15 Sep 2026: visa-free stay for Malaysians is now 30 days (was 60)."
+  },
+  {
+   "ms": "Polis Thai TIDAK terima lesen digital MyJPJ. Bawa lesen fizikal.",
+   "en": "Thai police do NOT accept the MyJPJ digital licence. Carry the physical licence."
+  },
+  {
+   "ms": "TDAC (kad ketibaan digital) wajib — percuma di laman rasmi sahaja.",
+   "en": "TDAC (digital arrival card) is required — free on the official site only."
+  }
+ ],
+ "crossings": [
+  {
+   "id": "bkh",
+   "my": "Bukit Kayu Hitam (Kedah)",
+   "th": "Sadao CIQ baharu (Songkhla)",
+   "hours_my": "06:00–24:00",
+   "to": "Sadao → Hat Yai",
+   "drive": "~45–55 min ke Hat Yai",
+   "status": "confirmed",
+   "note_ms": "CIQ Sadao baharu dibuka 11 Jul 2026. Status pintu lama Dan Nok bercanggah — ikut papan tanda.",
+   "note_en": "New Sadao CIQ opened 11 Jul 2026. Old Dan Nok gate status conflicting — follow the signboards.",
+   "source": "https://www.bernama.com/en/general/news.php?id=2579712"
+  },
+  {
+   "id": "pb",
+   "my": "Padang Besar (Perlis)",
+   "th": "Padang Besar (Songkhla)",
+   "hours_my": "06:00–22:00",
+   "to": "Hat Yai",
+   "drive": "~45 min ke Hat Yai",
+   "status": "check",
+   "note_ms": "Waktu belum disahkan untuk 2026 — semak sebelum pergi.",
+   "note_en": "Hours not confirmed for 2026 — check before you go.",
+   "source": "https://thestar.com.my/news/nation/2024/12/23/perlis-wants-operations-at-border-gates-extended-by-two-hours"
+  },
+  {
+   "id": "db",
+   "my": "Durian Burung (Kedah)",
+   "th": "Ban Prakob (Songkhla)",
+   "hours_my": "Semak dahulu",
+   "to": "Na Thawi → Hat Yai",
+   "drive": "~1–1.5 jam (anggaran)",
+   "status": "check",
+   "note_ms": "Tiada waktu rasmi terkini. Sesak pada cuti umum.",
+   "note_en": "No current official hours. Jams on public holidays.",
+   "source": "https://www.sinarharian.com.my/article/685626/edisi/utara/icqs-bukit-kayu-hitam-kota-putra-sesak"
+  },
+  {
+   "id": "wk",
+   "my": "Wang Kelian (Perlis)",
+   "th": "Wang Prachan (Satun)",
+   "hours_my": "07:00–19:00",
+   "to": "Satun → Hat Yai",
+   "drive": "~1 jam 15 min ke Hat Yai",
+   "status": "check",
+   "note_ms": "Waktu daripada sumber lama — semak dahulu.",
+   "note_en": "Hours from older sources — check first.",
+   "source": "https://en.wikivoyage.org/wiki/Wang_Kelian"
+  },
+  {
+   "id": "rp",
+   "my": "Rantau Panjang (Kelantan)",
+   "th": "Sungai Golok (Narathiwat)",
+   "hours_my": "06:00–22:00",
+   "to": "Sungai Golok",
+   "drive": "~3 jam 40 min ke Hat Yai",
+   "status": "confirmed",
+   "note_ms": "Waktu rasmi sejak 15 Mac 2026. Puncak sesak 9 pagi–2 petang. Elak memandu malam di wilayah selatan dalam (nasihat Konsul Jeneral).",
+   "note_en": "Official hours since 15 Mar 2026. Peak 9am–2pm. Avoid night driving in the deep south (Consul General's advice).",
+   "source": "https://en.thairath.co.th/news/local/2920151"
+  },
+  {
+   "id": "ph",
+   "my": "Pengkalan Hulu (Perak)",
+   "th": "Betong (Yala)",
+   "hours_my": "Semak dahulu",
+   "to": "Betong",
+   "drive": "~4 jam ke Hat Yai (anggaran)",
+   "status": "check",
+   "note_ms": "Tiada waktu rasmi 2026. Kawalan minyak ketat (had RM35 untuk kereta Thai).",
+   "note_en": "No 2026 official hours. Strict fuel checks.",
+   "source": "https://bernama.com/en/general/news.php?id=2543983"
+  },
+  {
+   "id": "bb",
+   "my": "Bukit Bunga (Kelantan)",
+   "th": "Ban Buketa (Narathiwat)",
+   "hours_my": "06:00–19:00",
+   "to": "Waeng → Sungai Golok",
+   "drive": "~4–5 jam ke Hat Yai (anggaran)",
+   "status": "confirmed",
+   "note_ms": "Waktu rasmi sejak 15 Mac 2026. Sama untuk Pengkalan Kubor–Tak Bai.",
+   "note_en": "Official since 15 Mar 2026. Same for Pengkalan Kubor–Tak Bai.",
+   "source": "https://en.thairath.co.th/news/local/2920151"
+  },
+  {
+   "id": "lgk",
+   "my": "Langkawi (Kuah / Telaga) ⛴",
+   "th": "Koh Lipe (Pattaya Beach)",
+   "hours_my": "Musim 15 Okt 2026 – Mei 2027",
+   "to": "Koh Lipe",
+   "drive": "Feri ~1j15m–1j45m",
+   "status": "confirmed",
+   "note_ms": "Bundhaya (Kuah) & Satun Pakbara (Telaga). Sekitar RM165 sehala + yuran taman 200 baht tunai. Sampai 90 min awal. Luar musim: ikut Satun (Tammalang) → Pak Bara. Sahkan dengan operator.",
+   "note_en": "Bundhaya (Kuah) & Satun Pakbara (Telaga). About RM165 one way + 200 baht park fee in cash. Arrive 90 min early. Off season: via Satun (Tammalang) → Pak Bara. Confirm with the operator.",
+   "source": "https://www.kohlipe.my/langkawi-koh-lipe-ferry"
+  }
+ ],
+ "tdac_steps": [
+  {
+   "ms": "Buka laman RASMI tdac.immigration.go.th (percuma). Laman lain yang minta bayaran = scam.",
+   "en": "Open the OFFICIAL site tdac.immigration.go.th (free). Sites asking for payment are scams."
+  },
+  {
+   "ms": "Isi dalam 3 hari sebelum tiba. Setiap orang perlu satu, termasuk kanak-kanak.",
+   "en": "Submit within 3 days before arrival. One per person, including children."
+  },
+  {
+   "ms": "Sediakan: pasport, no. plat kereta, alamat hotel pertama, tarikh masuk & keluar.",
+   "en": "Have ready: passport, car plate, first hotel address, entry and exit dates."
+  },
+  {
+   "ms": "Simpan screenshot kod QR — signal di sempadan kadang lemah.",
+   "en": "Save a screenshot of the QR code — border signal can be weak."
+  },
+  {
+   "ms": "Pemegang Pas Sempadan tidak perlu TDAC (sah untuk Satun, Songkhla, Yala, Narathiwat, Pattani sahaja).",
+   "en": "Border Pass holders don't need TDAC (valid only for Satun, Songkhla, Yala, Narathiwat, Pattani)."
+  }
+ ],
+ "car_docs": [
+  {
+   "ms": "Geran asal kereta (VOC) — salinan biasanya tidak diterima",
+   "en": "Original vehicle registration (VOC) — copies usually not accepted"
+  },
+  {
+   "ms": "Surat kebenaran pemilik jika bukan kereta sendiri (+ salinan IC pemilik)",
+   "en": "Owner's authorisation letter if not your car (+ owner's IC copy)"
+  },
+  {
+   "ms": "Insurans wajib Thai (Por Ror Bor) — beli online atau di kaunter sempadan",
+   "en": "Thai compulsory insurance (Por Ror Bor) — buy online or at border counters"
+  },
+  {
+   "ms": "Endorsement 101 dari insurans Malaysia (lindungan di Thailand) + E57 untuk banjir",
+   "en": "Endorsement 101 from your Malaysian insurer (Thailand cover) + E57 for floods"
+  },
+  {
+   "ms": "Lesen memandu FIZIKAL (bukan MyJPJ). IDP digalakkan",
+   "en": "PHYSICAL driving licence (not MyJPJ). IDP recommended"
+  },
+  {
+   "ms": "Borang kastam sementara — simpan dan serah semula semasa keluar. Lewat: denda",
+   "en": "Temporary customs form — keep it and return on exit. Late exit is fined"
+  },
+  {
+   "ms": "Borang TM2/TM3 di pos sempadan (jika masih diminta)",
+   "en": "TM2/TM3 forms at the checkpoint (if still required)"
+  }
+ ],
+ "dishes": [
+  {
+   "ms": "Tom yam (pastikan halal)",
+   "th": "ต้มยำ",
+   "rom": "tom yam"
+  },
+  {
+   "ms": "Nasi goreng Thai",
+   "th": "ข้าวผัด",
+   "rom": "khao phat"
+  },
+  {
+   "ms": "Kuey teow goreng Pad Thai",
+   "th": "ผัดไทย",
+   "rom": "phat thai"
+  },
+  {
+   "ms": "Nasi ayam berempah (Khao mok gai)",
+   "th": "ข้าวหมกไก่",
+   "rom": "khao mok gai"
+  },
+  {
+   "ms": "Ayam goreng Hat Yai",
+   "th": "ไก่ทอดหาดใหญ่",
+   "rom": "gai tod hat yai"
+  },
+  {
+   "ms": "Roti",
+   "th": "โรตี",
+   "rom": "roti"
+  },
+  {
+   "ms": "Som tam (kerabu betik)",
+   "th": "ส้มตำ",
+   "rom": "som tam"
+  },
+  {
+   "ms": "Mango sticky rice",
+   "th": "ข้าวเหนียวมะม่วง",
+   "rom": "khao niao mamuang"
+  },
+  {
+   "ms": "Teh tarik Thai",
+   "th": "ชาเย็น",
+   "rom": "cha yen"
+  },
+  {
+   "ms": "Mi kari (Khao soi)",
+   "th": "ข้าวซอย",
+   "rom": "khao soi"
+  }
+ ],
+ "money": {
+  "rate": 8.27,
+  "rate_date": "30 Nov 2026",
+  "atm_fee": "220–250 baht (AEON ~150)",
+  "tips_ms": [
+   "Bawa tunai RM dan tukar di bandar Hat Yai — kadar lebih baik dari lapangan terbang.",
+   "Imbas QR PromptPay terus guna MAE, CIMB OCTO, Public Bank, RHB, HLB atau TNG (semak app anda).",
+   "Bila mesin tanya MYR atau THB — pilih THB.",
+   "Elak penukar wang tepi jalan. Semak kadar live dulu."
+  ],
+  "tips_en": [
+   "Bring RM cash and change in Hat Yai town — better than the airport.",
+   "Scan Thai PromptPay QR with MAE, CIMB OCTO, Public Bank, RHB, HLB or TNG (check your app).",
+   "When a machine asks MYR or THB — choose THB.",
+   "Avoid street changers. Check the live rate first."
+  ]
+ },
+ "advisory": {
+  "ms": "Nasihat rasmi: elak perjalanan waktu malam di Pattani, Yala dan Narathiwat. Guna Google Maps/Apple Maps, bukan jalan pintas Waze.",
+  "en": "Official advice: avoid night travel in Pattani, Yala and Narathiwat. Use Google/Apple Maps, not Waze shortcuts.",
+  "source": "https://bernama.com/en/general/news.php?id=2615381"
+ },
+ "peaks": [
+  {
+   "from": "2026-12-04",
+   "to": "2026-12-31",
+   "label_ms": "Cuti sekolah hujung tahun",
+   "level": "very_high"
+  },
+  {
+   "from": "2027-02-05",
+   "to": "2027-02-08",
+   "label_ms": "Tahun Baru Cina",
+   "level": "high"
+  },
+  {
+   "from": "2027-03-05",
+   "to": "2027-03-14",
+   "label_ms": "Cuti sekolah + Hari Raya Aidilfitri",
+   "level": "very_high"
+  },
+  {
+   "from": "2027-05-16",
+   "to": "2027-06-07",
+   "label_ms": "Raya Haji, Wesak + cuti pertengahan tahun",
+   "level": "high"
+  },
+  {
+   "from": "2027-08-27",
+   "to": "2027-09-05",
+   "label_ms": "Merdeka + cuti sekolah",
+   "level": "high"
+  },
+  {
+   "from": "2027-12-03",
+   "to": "2027-12-31",
+   "label_ms": "Cuti sekolah hujung tahun",
+   "level": "very_high"
+  }
+ ],
+ "emergency": [
+  {
+   "label": "Polis Pelancong Thai / Thai Tourist Police",
+   "tel": "1155"
+  },
+  {
+   "label": "Ambulans / Ambulance (Thailand)",
+   "tel": "1669"
+  },
+  {
+   "label": "Polis / Police (Thailand)",
+   "tel": "191"
+  }
+ ]
+}
