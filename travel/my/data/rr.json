@@ -1,0 +1,458 @@
+{
+ "highways": [
+  {
+   "name": "PLUS North–South (E1/E2) – KL to Penang/Perlis",
+   "stops": [
+    {
+     "name": "R&R Rawang",
+     "direction": "northbound",
+     "km_from_kl": "n/a (E1 marker KM440.0 from Bukit Kayu Hitam)",
+     "has": [],
+     "note_en": "First R&R heading north out of KL.",
+     "note_ms": "R&R pertama arah utara dari KL.",
+     "source_url": "https://en.wikipedia.org/wiki/North-South_Expressway_northern_route"
+    },
+    {
+     "name": "R&R Ulu Bernam",
+     "direction": "southbound",
+     "km_from_kl": "n/a (PLUS KM398.0)",
+     "has": [
+      "food_court",
+      "toilet",
+      "petrol",
+      "ev"
+     ],
+     "note_en": "Petronas + JomCharge EV. Known for D'Famous Zul Mee Kari and Pau Yik Mun buns.",
+     "note_ms": "Petronas + EV JomCharge. Terkenal dengan Mee Kari D'Famous Zul dan pau Yik Mun.",
+     "source_url": "https://www.plus.com.my/our-facilities/"
+    },
+    {
+     "name": "R&R Tapah",
+     "direction": "both",
+     "km_from_kl": "n/a (E1 marker KM331.2 SB / KM332.3 NB from Bukit Kayu Hitam)",
+     "has": [
+      "surau",
+      "food_court",
+      "toilet",
+      "petrol",
+      "ev",
+      "atm",
+      "nappy_room"
+     ],
+     "note_en": "Best all-round stop: ATM, TNG reload, EV both sides. Food: Nasi Campur & Mee Bakso (Stall 7, SB), mee kicap, nasi bukhara kambing; durian stalls.",
+     "note_ms": "Hentian terbaik: ATM, tambah nilai TNG, EV kedua-dua arah. Makanan: nasi campur & mee bakso (gerai 7, arah selatan), mee kicap, nasi bukhara kambing; gerai durian.",
+     "source_url": "https://www.plus.com.my/our-facilities/"
+    },
+    {
+     "name": "R&R Gopeng (RTC)",
+     "direction": "northbound",
+     "km_from_kl": "n/a (E1 marker KM290.4 from Bukit Kayu Hitam)",
+     "has": [],
+     "note_en": "Rural Transformation Centre rest area.",
+     "note_ms": "Kawasan rehat Pusat Transformasi Luar Bandar.",
+     "source_url": "https://en.wikipedia.org/wiki/North-South_Expressway_northern_route"
+    },
+    {
+     "name": "R&R Simpang Pulai",
+     "direction": "both (not stated)",
+     "km_from_kl": "approx",
+     "has": [],
+     "note_en": "Recommended for chicken rice and Ipoh food.",
+     "note_ms": "Disyorkan untuk nasi ayam dan makanan Ipoh.",
+     "source_url": "https://www.motorist.my/article/4188/best-rest-stops-on-plus-klk-and-lpt-highways"
+    },
+    {
+     "name": "R&R Sungai Perak",
+     "direction": "both",
+     "km_from_kl": "n/a (E1 marker KM249.3 from Bukit Kayu Hitam)",
+     "has": [],
+     "note_en": "Shared R&R for both directions; TNG self-service kiosk.",
+     "note_ms": "R&R dikongsi kedua-dua arah; kiosk layan diri TNG.",
+     "source_url": "https://en.wikipedia.org/wiki/North-South_Expressway_northern_route"
+    },
+    {
+     "name": "R&R Bukit Gantang",
+     "direction": "both",
+     "km_from_kl": "n/a (E1 marker KM224.8 SB / KM226.0 NB from Bukit Kayu Hitam)",
+     "has": [
+      "petrol"
+     ],
+     "note_en": "Known for fresh fruit (mango, watermelon, papaya). Southbound closed for refurbishment ~20 months, reopening Q1 2028 (petrol stays open); use Gunung Semanggol, Taiping or Sungai Perak.",
+     "note_ms": "Terkenal dengan buah segar. Arah selatan ditutup ~20 bulan untuk naik taraf, dibuka semula S1 2028 (stesen minyak kekal dibuka); guna Gunung Semanggol, Taiping atau Sungai Perak.",
+     "source_url": "https://paultan.org/2026/03/02/plus-closing-pedas-linggi-bukit-gantang-rrs-for-refurbishment-new-look-to-debut-end-2027-q1-2028/"
+    },
+    {
+     "name": "R&R Gunung Semanggol",
+     "direction": "both",
+     "km_from_kl": "n/a (E1 marker KM194.6 SB / KM196.0 NB from Bukit Kayu Hitam)",
+     "has": [],
+     "note_en": "Best for Ramly burger, rendang, ketupat palas and lemang.",
+     "note_ms": "Terbaik untuk burger Ramly, rendang, ketupat palas dan lemang.",
+     "source_url": "https://syok.my/en/lifestyle/r-r-areas-along-the-plus-highway-for-great-eats"
+    },
+    {
+     "name": "R&R Juru",
+     "direction": "southbound",
+     "km_from_kl": "n/a (E1 marker KM141.8 from Bukit Kayu Hitam)",
+     "has": [],
+     "note_en": "Last big R&R southbound near Penang (Seberang Perai).",
+     "note_ms": "R&R besar arah selatan berhampiran Pulau Pinang (Seberang Perai).",
+     "source_url": "https://en.wikipedia.org/wiki/North-South_Expressway_northern_route"
+    },
+    {
+     "name": "Tikam Batu (lay-by)",
+     "direction": "southbound",
+     "km_from_kl": "n/a (PLUS KM112.5)",
+     "has": [
+      "toilet",
+      "petrol"
+     ],
+     "note_en": "Lay-by with toilet and petrol only.",
+     "note_ms": "Hentian sebelah dengan tandas dan stesen minyak sahaja.",
+     "source_url": "https://www.plus.com.my/our-facilities/"
+    },
+    {
+     "name": "R&R Gurun",
+     "direction": "both",
+     "km_from_kl": "n/a (E1 marker KM80.6 SB / KM81.1 NB from Bukit Kayu Hitam)",
+     "has": [],
+     "note_en": "Kedah R&R toward Alor Setar/Perlis.",
+     "note_ms": "R&R Kedah ke arah Alor Setar/Perlis.",
+     "source_url": "https://en.wikipedia.org/wiki/North-South_Expressway_northern_route"
+    }
+   ]
+  },
+  {
+   "name": "PLUS North–South (E2) – KL to Johor Bahru",
+   "stops": [
+    {
+     "name": "R&R Seremban",
+     "direction": "both",
+     "km_from_kl": "approx 36 (E2 marker KM274.4; Sungai Besi = KM310) SB; NB KM272.2",
+     "has": [],
+     "note_en": "First full R&R south of KL.",
+     "note_ms": "R&R penuh pertama di selatan KL.",
+     "source_url": "https://en.wikipedia.org/wiki/North-South_Expressway_southern_route"
+    },
+    {
+     "name": "R&R Pedas Linggi",
+     "direction": "northbound",
+     "km_from_kl": "approx 84 (E2 marker KM225.5; Sungai Besi = KM310)",
+     "has": [],
+     "note_en": "Closed ~18 months for refurbishment, reopening end-2027; use Ayer Keroh OBR, Senawang or Seremban.",
+     "note_ms": "Ditutup ~18 bulan untuk naik taraf, dibuka semula hujung 2027; guna Jejantas Ayer Keroh, Senawang atau Seremban.",
+     "source_url": "https://paultan.org/2026/03/02/plus-closing-pedas-linggi-bukit-gantang-rrs-for-refurbishment-new-look-to-debut-end-2027-q1-2028/"
+    },
+    {
+     "name": "R&R Ayer Keroh",
+     "direction": "both",
+     "km_from_kl": "approx 100 (E2 marker KM209.9; Sungai Besi = KM310) SB; NB KM205.1",
+     "has": [],
+     "note_en": "Overhead bridge restaurant (Jejantas) serves both sides; known for hot nasi lemak and local delicacies.",
+     "note_ms": "Restoran jejantas untuk kedua-dua arah; terkenal dengan nasi lemak panas dan makanan tempatan.",
+     "source_url": "https://www.motorist.my/article/6130/5-best-r-r-food-stalls-on-the-north-south-expressway"
+    },
+    {
+     "name": "Tangkak (lay-by)",
+     "direction": "both",
+     "km_from_kl": "approx 145 SB (PLUS KM165.4) / NB KM161.5",
+     "has": [
+      "toilet",
+      "petrol",
+      "ev"
+     ],
+     "note_en": "Shell Recharge EV on southbound side only.",
+     "note_ms": "EV Shell Recharge di arah selatan sahaja.",
+     "source_url": "https://www.plus.com.my/our-facilities/"
+    },
+    {
+     "name": "R&R Pagoh",
+     "direction": "both",
+     "km_from_kl": "approx 174 (E2 marker KM135.5; Sungai Besi = KM310) SB; NB KM146.6",
+     "has": [],
+     "note_en": "Ramly Halal Kiosk (SB) for Ramly burgers.",
+     "note_ms": "Kiosk Ramly Halal (arah selatan) untuk burger Ramly.",
+     "source_url": "https://www.motorist.my/article/6130/5-best-r-r-food-stalls-on-the-north-south-expressway"
+    },
+    {
+     "name": "Yong Peng (lay-by)",
+     "direction": "both",
+     "km_from_kl": "approx 205 SB (PLUS KM105.4) / NB KM108.9",
+     "has": [
+      "surau",
+      "toilet",
+      "petrol",
+      "nappy_room"
+     ],
+     "note_en": "Surau, petrol and nappy room both sides.",
+     "note_ms": "Surau, stesen minyak dan bilik lampin kedua-dua arah.",
+     "source_url": "https://www.plus.com.my/our-facilities/"
+    },
+    {
+     "name": "R&R Machap",
+     "direction": "both",
+     "km_from_kl": "approx 235 (E2 marker KM74.6; Sungai Besi = KM310)",
+     "has": [],
+     "note_en": "Johor R&R both sides before JB.",
+     "note_ms": "R&R Johor kedua-dua arah sebelum JB.",
+     "source_url": "https://en.wikipedia.org/wiki/North-South_Expressway_southern_route"
+    },
+    {
+     "name": "R&R Skudai",
+     "direction": "southbound",
+     "km_from_kl": "approx 293 (E2 marker KM17.3; Sungai Besi = KM310)",
+     "has": [],
+     "note_en": "Last R&R before Johor Bahru.",
+     "note_ms": "R&R terakhir sebelum Johor Bahru.",
+     "source_url": "https://en.wikipedia.org/wiki/North-South_Expressway_southern_route"
+    }
+   ]
+  },
+  {
+   "name": "Kuala Lumpur–Karak Expressway (E8)",
+   "stops": [
+    {
+     "name": "Gombak (lay-by)",
+     "direction": "both",
+     "km_from_kl": "approx 20 (E8 KM20.0 EB / KM21.8 WB)",
+     "has": [],
+     "note_en": "Lay-by near Gombak.",
+     "note_ms": "Hentian sebelah berhampiran Gombak.",
+     "source_url": "https://en.wikipedia.org/wiki/Kuala_Lumpur%E2%80%93Karak_Expressway"
+    },
+    {
+     "name": "R&R Genting Sempah",
+     "direction": "both",
+     "km_from_kl": "approx 38 (E8 KM38.3)",
+     "has": [],
+     "note_en": "Combined R&R for both directions after Genting Sempah tunnel; McDonald's outlet.",
+     "note_ms": "R&R gabungan kedua-dua arah selepas terowong Genting Sempah; ada McDonald's.",
+     "source_url": "https://en.wikipedia.org/wiki/Kuala_Lumpur%E2%80%93Karak_Expressway"
+    },
+    {
+     "name": "Lentang (lay-by)",
+     "direction": "both",
+     "km_from_kl": "approx 52 (E8 KM51.5)",
+     "has": [],
+     "note_en": "Combined lay-by.",
+     "note_ms": "Hentian sebelah gabungan.",
+     "source_url": "https://en.wikipedia.org/wiki/Kuala_Lumpur%E2%80%93Karak_Expressway"
+    },
+    {
+     "name": "R&R Bentong",
+     "direction": "westbound (lay-by per Wikipedia)",
+     "km_from_kl": "approx 62 (E8 KM62.1)",
+     "has": [
+      "petrol"
+     ],
+     "note_en": "Known for Bentong ginger drinks and local produce; Petronas.",
+     "note_ms": "Terkenal dengan minuman halia Bentong dan hasil tempatan; Petronas.",
+     "source_url": "https://www.motorist.my/article/4188/best-rest-stops-on-plus-klk-and-lpt-highways"
+    }
+   ]
+  },
+  {
+   "name": "East Coast Expressway Phase 1 (LPT1, E8) – Karak to Kuantan",
+   "stops": [
+    {
+     "name": "Lanchang (lay-by)",
+     "direction": "both",
+     "km_from_kl": "n/a (LPT KM89.9 EB / KM90.1 WB)",
+     "has": [],
+     "note_en": "Lay-by both sides.",
+     "note_ms": "Hentian sebelah kedua-dua arah.",
+     "source_url": "https://en.wikipedia.org/wiki/East_Coast_Expressway"
+    },
+    {
+     "name": "R&R Temerloh",
+     "direction": "both",
+     "km_from_kl": "approx",
+     "has": [
+      "petrol"
+     ],
+     "note_en": "Shell. Famous for ikan patin masak tempoyak.",
+     "note_ms": "Shell. Terkenal dengan ikan patin masak tempoyak.",
+     "source_url": "https://syok.my/en/lifestyle/r-r-areas-along-the-plus-highway-for-great-eats"
+    },
+    {
+     "name": "Maran (lay-by)",
+     "direction": "both",
+     "km_from_kl": "approx",
+     "has": [],
+     "note_en": "Lay-by both sides.",
+     "note_ms": "Hentian sebelah kedua-dua arah.",
+     "source_url": "https://en.wikipedia.org/wiki/East_Coast_Expressway"
+    },
+    {
+     "name": "R&R Gambang",
+     "direction": "both",
+     "km_from_kl": "approx",
+     "has": [
+      "petrol",
+      "ev",
+      "toilet"
+     ],
+     "note_en": "Petronas; clean facilities, local snacks, EV charging.",
+     "note_ms": "Petronas; kemudahan bersih, snek tempatan, pengecas EV.",
+     "source_url": "https://www.motorist.my/article/4188/best-rest-stops-on-plus-klk-and-lpt-highways"
+    },
+    {
+     "name": "Kuantan (lay-by)",
+     "direction": "both",
+     "km_from_kl": "approx",
+     "has": [],
+     "note_en": "Lay-by near Kuantan.",
+     "note_ms": "Hentian sebelah berhampiran Kuantan.",
+     "source_url": "https://en.wikipedia.org/wiki/East_Coast_Expressway"
+    }
+   ]
+  },
+  {
+   "name": "East Coast Expressway Phase 2 (ECE2/LPT2, E8) – Jabor to Kuala Terengganu",
+   "stops": [
+    {
+     "name": "R&R Jabor",
+     "direction": "both (not stated)",
+     "km_from_kl": "approx",
+     "has": [
+      "toilet"
+     ],
+     "note_en": "Quiet, ample parking, clean facilities.",
+     "note_ms": "Tenang, parkir luas, kemudahan bersih.",
+     "source_url": "https://www.motorist.my/article/4188/best-rest-stops-on-plus-klk-and-lpt-highways"
+    },
+    {
+     "name": "R&R Perasing",
+     "direction": "both",
+     "km_from_kl": "approx",
+     "has": [
+      "petrol"
+     ],
+     "note_en": "Shared R&R, Shell.",
+     "note_ms": "R&R dikongsi, Shell.",
+     "source_url": "https://en.wikipedia.org/wiki/East_Coast_Expressway"
+    },
+    {
+     "name": "R&R Paka",
+     "direction": "both",
+     "km_from_kl": "approx",
+     "has": [
+      "petrol"
+     ],
+     "note_en": "Shell both sides.",
+     "note_ms": "Shell kedua-dua arah.",
+     "source_url": "https://en.wikipedia.org/wiki/East_Coast_Expressway"
+    },
+    {
+     "name": "Kijal (lay-by)",
+     "direction": "both",
+     "km_from_kl": "approx",
+     "has": [
+      "petrol"
+     ],
+     "note_en": "Petron.",
+     "note_ms": "Petron.",
+     "source_url": "https://en.wikipedia.org/wiki/East_Coast_Expressway"
+    },
+    {
+     "name": "Bukit Besi (lay-by)",
+     "direction": "both",
+     "km_from_kl": "approx",
+     "has": [],
+     "note_en": "Lay-by both sides.",
+     "note_ms": "Hentian sebelah kedua-dua arah.",
+     "source_url": "https://en.wikipedia.org/wiki/East_Coast_Expressway"
+    },
+    {
+     "name": "R&R Ajil",
+     "direction": "both",
+     "km_from_kl": "approx",
+     "has": [],
+     "note_en": "Last R&R before Kuala Terengganu.",
+     "note_ms": "R&R terakhir sebelum Kuala Terengganu.",
+     "source_url": "https://en.wikipedia.org/wiki/East_Coast_Expressway"
+    }
+   ]
+  },
+  {
+   "name": "Senai–Desaru Expressway (E22)",
+   "stops": [
+    {
+     "name": "R&R Layang (westbound)",
+     "direction": "westbound",
+     "km_from_kl": "n/a (E22 KM31)",
+     "has": [
+      "petrol"
+     ],
+     "note_en": "Shell. Other facilities not listed – call E22 +607 863 2020.",
+     "note_ms": "Shell. Kemudahan lain tidak disenaraikan – hubungi E22 +607 863 2020.",
+     "source_url": "https://www.sde22.com/services-facilities"
+    },
+    {
+     "name": "R&R Layang (eastbound)",
+     "direction": "eastbound",
+     "km_from_kl": "n/a (E22 KM32)",
+     "has": [
+      "petrol"
+     ],
+     "note_en": "Shell. Only R&R pair on the Senai–Desaru route.",
+     "note_ms": "Shell. Satu-satunya pasangan R&R di laluan Senai–Desaru.",
+     "source_url": "https://www.sde22.com/services-facilities"
+    }
+   ]
+  },
+  {
+   "name": "Pan Borneo Highway (Sarawak & Sabah)",
+   "stops": [
+    {
+     "name": "R&R Jelukong (Sri Aman, Sarawak)",
+     "direction": "both (not stated)",
+     "km_from_kl": "n/a",
+     "has": [
+      "surau",
+      "toilet",
+      "food_court",
+      "shop"
+     ],
+     "note_en": "Full opening set for 15 May 2026: food stalls, convenience store, toilets, surau.",
+     "note_ms": "Dibuka sepenuhnya 15 Mei 2026: gerai makanan, kedai serbaneka, tandas, surau.",
+     "source_url": "https://dayakdaily.com/rr-jelukong-set-for-full-opening-on-may-15-as-final-preparations-intensify/"
+    },
+    {
+     "name": "R&R Sungai Arip (Balingian, Sarawak)",
+     "direction": "both (not stated)",
+     "km_from_kl": "n/a",
+     "has": [],
+     "note_en": "Under construction as of Mar 2023; current status not confirmed. Planned eateries and weekly market.",
+     "note_ms": "Dalam pembinaan (Mac 2023); status terkini belum disahkan. Dirancang gerai makan dan pasar mingguan.",
+     "source_url": "https://dayakdaily.com/pan-borneo-highway-rest-and-service-areas-under-construction-in-jelukong-sg-arip-lambir-balingian"
+    },
+    {
+     "name": "R&R Lambir (Sarawak)",
+     "direction": "both (not stated)",
+     "km_from_kl": "n/a",
+     "has": [],
+     "note_en": "Under construction as of Mar 2023; current status not confirmed. Sarawak still says R&Rs are insufficient (Jul 2026).",
+     "note_ms": "Dalam pembinaan (Mac 2023); status terkini belum disahkan. Sarawak masih kata R&R tidak mencukupi (Jul 2026).",
+     "source_url": "https://dayakdaily.com/pan-borneo-highway-rest-and-service-areas-under-construction-in-jelukong-sg-arip-lambir-balingian"
+    },
+    {
+     "name": "Pekan Nabalu (Sabah)",
+     "direction": "both",
+     "km_from_kl": "n/a",
+     "has": [
+      "food_court",
+      "shop"
+     ],
+     "note_en": "Popular traveller stop ~12 km from Kinabalu Park: Nabalu market (handicrafts, food), restaurants and watchtower with Mount Kinabalu views. Not an official R&R.",
+     "note_ms": "Hentian popular ~12 km dari Taman Kinabalu: pasar Nabalu (kraf, makanan), restoran dan menara tinjau pemandangan Gunung Kinabalu. Bukan R&R rasmi.",
+     "source_url": "https://says.com/my/lifestyle/this-stop-in-sabah-gives-you-an-breathtaking-view-of-mount-kinabalu"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "generated": "2026-12-01",
+  "note": "km_from_kl approx only where derived from expressway km markers; 'has' lists only facilities stated by the source"
+ }
+}

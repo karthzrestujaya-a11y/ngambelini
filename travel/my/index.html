@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NBN Travel Malaysia – Ngam Beli Ni</title>
+<meta name="description" content="Plan cuti sekolah dalam Malaysia dengan AI — percuma. Tempat untuk anak-anak, makanan halal, hotel dan road trip.">
+<meta name="theme-color" content="#8B1E1E">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="laithai"></div>
+  <div class="bar">
+    <a href="#home" class="brand" aria-label="NBN Travel Malaysia home">
+      <span class="logo">NBN</span>
+      <span class="brand-txt"><b>Travel Malaysia</b><small>Ngam Beli Ni · Cuti-cuti Malaysia</small></span>
+    </a>
+    <div class="top-actions">
+      <button id="langBtn" class="chip" aria-label="Language">EN</button>
+      <button id="meBtn" class="chip gold">Log masuk</button>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#home" data-tab="home"><span>🏠</span><i data-ms="Utama" data-en="Home">Utama</i></a>
+  <a href="#plan" data-tab="plan"><span>🛺</span><i data-ms="Plan" data-en="Plan">Plan</i></a>
+  <a href="#kids" data-tab="kids"><span>🎢</span><i data-ms="Anak" data-en="Kids">Anak</i></a>
+  <a href="#eat" data-tab="eat"><span>🍛</span><i data-ms="Makan" data-en="Eat">Makan</i></a>
+  <a href="#guide" data-tab="guide"><span>📚</span><i data-ms="Panduan" data-en="Guide">Panduan</i></a>
+  <a href="#deals" data-tab="deals"><span>🎟️</span><i data-ms="Tempah" data-en="Book">Tempah</i></a>
+</nav>
+
+<div id="modal" class="modal" hidden><div class="sheet"><button class="x" aria-label="Close">✕</button><div class="mbody"></div></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/vendor/supabase.js"></script>
+<script src="../static.js"></script>
+<script src="my.js"></script>
+</body>
+</html>
