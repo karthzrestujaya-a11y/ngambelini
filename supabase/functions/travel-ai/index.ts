@@ -1,0 +1,160 @@
+// NBN Travel Thailand AI: trip planner, menu/price scan, translator, photo caption. Uses the existing GEMINI_API_KEY.
+// Limits (agreed): free = 1 plan (trip up to 3 days, edits free), 3 scans, 10 translations, 2 photo posts.
+// Trip Pass (7 days) = plans up to 7 days (20/week fair use), 100 scans, 300 translations/week, 50 photo posts/day.
+// Deploy with "Verify JWT" OFF; the user's login is checked in code.
+import { createClient } from "jsr:@supabase/supabase-js@2";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (b: unknown, status = 200) =>
+  new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
+const clean = (s: unknown, n = 300) => String(s ?? "").replace(/[<>]/g, "").trim().slice(0, n);
+
+const F = { plan_max_days: 3, plans: 1, scans: 3, translations: 10, photo_posts: 2 };
+const P = { plan_max_days: 7, plans_week: 20, scans: 100, translations_week: 300, photo_posts_day: 50 };
+const MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash"];
+
+const admin = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+type DB = ReturnType<typeof admin>;
+
+let PLACES: any[] | null = null;
+async function places() {
+  if (!PLACES) PLACES = await fetch("https://ngambelini.com/travel/data/places.json").then((r) => r.json()).catch(() => []);
+  return PLACES!;
+}
+
+async function gemini(prompt: string, image?: { mime: string; data: string }) {
+  const parts: any[] = [{ text: prompt }];
+  if (image) parts.push({ inline_data: { mime_type: image.mime, data: image.data } });
+  for (const model of MODELS) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": Deno.env.get("GEMINI_API_KEY")! },
+        signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", temperature: 0.4 } }),
+      });
+      if (!r.ok) { console.warn("gemini", model, r.status, (await r.text()).slice(0, 200)); continue; }
+      const j = await r.json();
+      const text = (j?.candidates?.[0]?.content?.parts ?? []).map((p: any) => (p.thought ? "" : p.text ?? "")).join("");
+      try { return JSON.parse(text); } catch { const m = text.match(/\{[\s\S]*\}/); if (m) try { return JSON.parse(m[0]); } catch { /* next */ } }
+    } catch (e) { console.warn("gemini timeout", model, String(e).slice(0, 100)); }
+  }
+  return null;
+}
+
+async function count(db: DB, uid: string, kind: string, since?: string) {
+  let q = db.from("travel_usage").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("kind", kind);
+  if (since) q = q.gte("created_at", since);
+  const { count: c } = await q;
+  return c || 0;
+}
+const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
+
+async function quota(db: DB, uid: string) {
+  const { data: p } = await db.from("travel_profiles").select("pass_until, photo_credits").eq("user_id", uid).maybeSingle();
+  const pass = !!(p?.pass_until && new Date(p.pass_until) > new Date());
+  const passStart = pass ? new Date(new Date(p!.pass_until).getTime() - 7 * 864e5).toISOString() : undefined;
+  if (pass) {
+    return {
+      pass, pass_until: p!.pass_until, plan_max_days: P.plan_max_days, free_plan_used: false,
+      scans_left: Math.max(0, P.scans - (await count(db, uid, "scan", passStart))),
+      translations_left: Math.max(0, P.translations_week - (await count(db, uid, "translate", ago(7 * 864e5)))),
+      photo_posts_left: Math.max(0, P.photo_posts_day - (await count(db, uid, "photo", ago(864e5)))),
+      plans_left_week: Math.max(0, P.plans_week - (await count(db, uid, "plan", ago(7 * 864e5)))),
+    };
+  }
+  return {
+    pass, pass_until: p?.pass_until || null, plan_max_days: F.plan_max_days,
+    free_plan_used: (await count(db, uid, "plan")) >= F.plans,
+    scans_left: Math.max(0, F.scans - (await count(db, uid, "scan"))),
+    translations_left: Math.max(0, F.translations - (await count(db, uid, "translate"))),
+    photo_posts_left: Math.max(0, F.photo_posts + (p?.photo_credits || 0) - (await count(db, uid, "photo"))),
+  };
+}
+const use = (db: DB, uid: string, kind: string) => db.from("travel_usage").insert({ user_id: uid, kind });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  const db = admin();
+  const body = await req.json().catch(() => ({}));
+  const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: u } = await db.auth.getUser(jwt);
+  const user = u?.user;
+  if (!user) return json({ error: "login_required" }, 401);
+  const uid = user.id;
+  const lang = body.lang === "en" ? "en" : "ms";
+  const q = await quota(db, uid);
+
+  if (body.action === "quota") return json({ quota: q });
+
+  if (body.action === "plans") {
+    const { data } = await db.from("travel_plans").select("id, plan").eq("user_id", uid).order("updated_at", { ascending: false }).limit(20);
+    return json((data || []).map((r: any) => ({ ...r.plan, id: r.id })));
+  }
+
+  if (body.action === "plan") {
+    const days = Math.max(1, Math.min(14, Number(body.days) || 3));
+    const town = clean(body.town, 40) || "Hat Yai";
+    let isEdit = false;
+    if (body.plan_id) { const { data } = await db.from("travel_plans").select("id").eq("id", String(body.plan_id)).eq("user_id", uid).maybeSingle(); isEdit = !!data; }
+    if (days > q.plan_max_days) return json({ error: "pass_required", reason: "days", max: q.plan_max_days }, 402);
+    if (!q.pass && !isEdit && q.free_plan_used) return json({ error: "pass_required", reason: "plans" }, 402);
+    if (q.pass && !isEdit && (q as any).plans_left_week <= 0) return json({ error: "fair_use" }, 429);
+    const pool = (await places()).filter((p) => p.town === town).slice(0, 80)
+      .map((p) => `${p.id}|${p.name}|${p.category}|${p.halal_status}|${p.area_address || ""}`).join("\n");
+    const prompt = `You plan trips in Thailand for Malaysian travellers, most of them Muslim. Reply ONLY with JSON: {"title":str,"budget_note":str,"days":[{"day":n,"title":str,"items":[{"time":"HH:MM","place_id":str|null,"title":str,"kind":"eat|see|pray|travel|shop|rest","note":str}]}],"tips":[str]}.
+Write in ${lang === "en" ? "English" : "natural Malaysian Malay (KL style, friendly)"}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. Food only from halal_restaurant entries; never claim a place is certified unless halal_status is certified. Keep travel times realistic. Respect the budget in RM.
+Town: ${town}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${clean(body.budget, 20)}\nTravel: ${clean(body.mode, 20)}\nWishes: ${clean(body.prefs)}\n${body.edit_note ? "Change request: " + clean(body.edit_note) : ""}\nPlaces:\n${pool}`;
+    const plan = await gemini(prompt);
+    if (!plan || !Array.isArray(plan.days)) return json({ error: "ai_busy" }, 503);
+    Object.assign(plan, { town, days_count: days, created: Date.now() });
+    let id = body.plan_id;
+    if (isEdit) await db.from("travel_plans").update({ plan, updated_at: new Date().toISOString() }).eq("id", id);
+    else { const { data } = await db.from("travel_plans").insert({ user_id: uid, plan }).select("id").single(); id = data?.id; await use(db, uid, "plan"); }
+    plan.id = id;
+    return json({ plan, quota: await quota(db, uid) });
+  }
+
+  if (body.action === "scan") {
+    if (q.scans_left <= 0) return json({ error: "pass_required", reason: "scans" }, 402);
+    const m = String(body.image || "").match(/^data:(image\/\w+);base64,(.+)$/);
+    if (!m) return json({ error: "image_required" }, 400);
+    if (m[2].length > 2_800_000) return json({ error: "image_too_big" }, 413);
+    const L = lang === "en" ? "English" : "natural Malaysian Malay";
+    const prompt = body.kind === "price"
+      ? `You check prices for Malaysian tourists in Thailand. Reply ONLY JSON: {"verdict":"fair|a_bit_high|tourist_price|unreadable","item":str,"price_thb":num|null,"typical_thb":str,"summary":str} in ${L}. Typical: short Grab ride 60-150 THB, local meal 50-120 THB, Hat Yai airport taxi 400-500 THB. Say clearly when unsure. Note from user: ${clean(body.note, 200)}`
+      : `You read Thai food menus and food labels for Muslim Malaysian travellers. Reply ONLY JSON: {"verdict":"avoid|caution|looks_ok|unreadable","items":[{"thai":str,"meaning":str,"flag":"pork|lard|alcohol|blood|non_halal_meat|ok|unknown","why":str}],"summary":str}. Write meaning/why/summary in ${L}. Flag pork (หมู), lard (น้ำมันหมู), alcohol/wine (เหล้า, ไวน์), blood, and meat without halal context. Never say a dish IS halal: only "looks_ok" with a reminder to check the shop's halal certificate. Note from user: ${clean(body.note, 200)}`;
+    const out = await gemini(prompt, { mime: m[1], data: m[2] });
+    if (!out) return json({ error: "ai_busy" }, 503);
+    await use(db, uid, "scan");
+    return json({ result: out, quota: await quota(db, uid) });
+  }
+
+  if (body.action === "translate") {
+    if (q.translations_left <= 0) return json({ error: "pass_required", reason: "translations" }, 402);
+    const text = clean(body.text, 400); if (!text) return json({ error: "text_required" }, 400);
+    const prompt = body.dir === "th_ms"
+      ? `Translate this Thai into natural Malaysian Malay. Reply ONLY JSON: {"malay":str,"english":str}.\nText: ${text}`
+      : `Translate this Malay or English into polite spoken Thai for a tourist. Reply ONLY JSON: {"thai":str,"roman":str,"back":str} where roman is easy romanisation for Malaysians and back is a Malay back-translation.\nText: ${text}`;
+    const out = await gemini(prompt);
+    if (!out) return json({ error: "ai_busy" }, 503);
+    await use(db, uid, "translate");
+    return json({ result: out, quota: await quota(db, uid) });
+  }
+
+  if (body.action === "caption") {
+    if (q.photo_posts_left <= 0) return json({ error: "pass_required", reason: "photo_posts" }, 402);
+    const L = lang === "en" ? "English" : "Malaysian Malay (KL casual)";
+    const prompt = `Write a short social caption (max 220 chars) in ${L} for a Malaysian traveller's photo in Thailand for Instagram/Threads/Facebook. Friendly, no false claims, no "halal" claim. End with 3-5 hashtags incl. #NgamBeliNi and the town. Reply ONLY JSON: {"caption":str}\nPlace: ${clean(body.place, 80)}\nTown: ${clean(body.town, 40)}\nMood: ${clean(body.mood, 80)}`;
+    const out = await gemini(prompt);
+    if (!out) return json({ error: "ai_busy" }, 503);
+    await use(db, uid, "photo");
+    return json({ result: out, quota: await quota(db, uid) });
+  }
+
+  return json({ error: "bad_action" }, 400);
+});

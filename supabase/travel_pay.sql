@@ -47,3 +47,23 @@ begin
   return true;
 end $$;
 revoke all on function public.travel_fulfil(uuid, text, text) from public, anon, authenticated;
+
+-- ---- NBN Travel AI (travel-ai function): usage counts and saved plans ----
+create table if not exists public.travel_usage (
+  id bigserial primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  kind text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists travel_usage_user on public.travel_usage(user_id, kind, created_at desc);
+create table if not exists public.travel_plans (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  plan jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.travel_usage enable row level security;
+alter table public.travel_plans enable row level security;
+drop policy if exists "own travel plans" on public.travel_plans;
+create policy "own travel plans" on public.travel_plans for select using (auth.uid() = user_id);

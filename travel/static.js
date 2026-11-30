@@ -10,17 +10,16 @@
   window.NBN_STATIC = true;
   if (sb) window.NBN_SB = sb;
   function json(status, obj) { return Promise.resolve(new Response(JSON.stringify(obj), { status: status, headers: { "Content-Type": "application/json" } })); }
-  function fn(token, payload) {
-    return realFetch(SB_URL + "/functions/v1/travel-pay", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, apikey: SB_KEY }, body: JSON.stringify(payload) })
+  function fn(token, payload, name) {
+    return realFetch(SB_URL + "/functions/v1/" + (name || "travel-pay"), { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, apikey: SB_KEY }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
   }
   function session() { return sb ? sb.auth.getSession().then(function (r) { return r.data.session; }) : Promise.resolve(null); }
   function me(s) {
-    return fn(s.access_token, { action: "me" }).then(function (r) {
-      var p = r.ok ? r.j : {}; var u = s.user || {}; var md = u.user_metadata || {};
-      var pass = !!(p.pass_until && new Date(p.pass_until) > new Date());
-      return { id: u.id, name: md.full_name || md.name || (u.email || "NBN").split("@")[0], email: u.email, points: 0, level: null, badges: [], places_added: 0,
-        quota: { pass: pass, pass_until: p.pass_until || null, scans_left: 0, translations_left: 0, photo_posts_left: p.photo_credits || 0, free_plan_used: false, plan_max_days: pass ? 7 : 3 } };
+    return fn(s.access_token, { action: "quota" }, "travel-ai").then(function (r) {
+      var u = s.user || {}; var md = u.user_metadata || {};
+      var q = (r.ok && r.j.quota) || { pass: false, scans_left: 0, translations_left: 0, photo_posts_left: 0, free_plan_used: false, plan_max_days: 3 };
+      return { id: u.id, name: md.full_name || md.name || (u.email || "NBN").split("@")[0], email: u.email, points: 0, level: null, badges: [], places_added: 0, quota: q };
     });
   }
   window.fetch = function (url, opts) {
@@ -38,6 +37,12 @@
         if (r.status === 403) return json(503, { error: SOON });
         return json(r.ok ? 200 : r.status, r.ok ? r.j : { error: (r.j && r.j.error) || "error" });
       });
+    });
+    var AI = { plan: 1, scan: 1, translate: 1, caption: 1, plans: 1 };
+    if (AI[path]) return session().then(function (s) {
+      if (!s) return json(401, { error: "login_required" });
+      var payload = Object.assign({}, body, { action: path });
+      return fn(s.access_token, payload, "travel-ai").then(function (r) { return json(r.status, r.j); });
     });
     if (method === "GET") {
       if (path === "queue") return json(200, {});

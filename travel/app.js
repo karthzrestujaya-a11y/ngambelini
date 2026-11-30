@@ -31,7 +31,8 @@ function handleErr(e) {
   if (e.status === 402) return showPassOffer(e.data && e.data.reason);
   const map = { duplicate: L("Tempat ini sudah ada dalam senarai.", "This place is already listed."), daily_places: L("Had harian: 5 tempat baharu sehari.", "Daily limit: 5 new places a day."),
     daily_certs: L("Had harian: 3 foto sijil sehari.", "Daily limit: 3 certificate photos a day."), wait_10_min: L("Tunggu 10 minit sebelum lapor lagi.", "Wait 10 minutes before reporting again."),
-    moderation: L("Mesej ini disekat oleh moderasi.", "This message was blocked by moderation."), fair_use: L("Had penggunaan adil minggu ini dicapai.", "Fair-use limit reached this week.") };
+    moderation: L("Mesej ini disekat oleh moderasi.", "This message was blocked by moderation."), fair_use: L("Had penggunaan adil minggu ini dicapai.", "Fair-use limit reached this week."), ai_busy: L("AI sibuk sekarang. Cuba lagi sebentar.", "AI is busy right now. Try again shortly.") };
+  if (/Coming soon/.test(e.message || "")) return toast(e.message);
   toast(map[e.message] || L("Ralat. Cuba lagi.", "Error. Try again."));
 }
 
