@@ -86,23 +86,50 @@ const ex = () => state.data.extras || {};
 
 // ---------- views ----------
 const views = {};
+const GROUPS = [["Kepulauan Riau", ["Batam", "Bintan"]], ["Sumatera", ["Medan", "Banda Aceh", "Padang", "Bukittinggi"]], ["Jawa", ["Jakarta", "Bandung", "Yogyakarta", "Surabaya", "Malang, Batu & Bromo"]], ["Bali & Lombok", ["Bali", "Lombok"]]];
 views.home = async (el) => {
+  const c = await load("country"); const towns = state.data.towns || []; const places = state.data.places || [];
+  const banners = [c.entry[0], c.entry[1], c.entry[3]];
+  el.innerHTML = `<section class="hero"><div style="position:absolute;right:14px;top:10px;font-size:64px" aria-hidden="true">🌋</div><div class="th">Selamat datang – Hai!</div><h1>${L("Jom jelajah Indonesia", "Explore Indonesia")}</h1>
+    <p style="max-width:70%">${L("Plan trip dengan AI, cari makanan halal & masjid, masuk Indonesia tanpa stres.", "Plan with AI, find halal food & mosques, enter Indonesia stress-free.")}</p></section>
+    ${banners.map((b) => `<div class="banner">📢 ${esc(T(b))}</div>`).join("")}
+    <div class="grid6">
+      <a class="tile" href="#plan"><span>🛺</span>${L("Plan", "Plan")}<small>${L("Trip AI", "AI trip")}</small></a>
+      <a class="tile" href="#eat"><span>🍛</span>${L("Makan", "Eat")}<small>${L("Halal & masjid", "Halal & mosques")}</small></a>
+      <a class="tile" href="#entry"><span>🛂</span>${L("Masuk", "Entry")}<small>${L("Kad ketibaan", "Arrival card")}</small></a>
+      <a class="tile" href="#safe"><span>🛡️</span>${L("Selamat", "Safe")}<small>${L("Harga patut & scam", "Fair prices & scams")}</small></a>
+      <a class="tile" href="#deals"><span>🎟️</span>${L("Deal", "Deals")}<small>${L("Hotel & tour", "Hotels & tours")}</small></a>
+      <a class="tile" href="/travel/#community"><span>🏆</span>${L("Komuniti", "Community")}<small>${L("Forum NBN", "NBN forum")}</small></a>
+    </div><a class="btn gold" style="width:100%;justify-content:center" href="#guide">📚 ${L("Panduan penuh: hotel, tempat menarik, beli-belah, plan sedia…", "Full guide: hotels, sights, shopping, ready plans…")}</a>
+    <div class="quota">${L("Percuma", "Free")}: 🛺 ${L("1 plan AI (≤3 hari)", "1 AI plan (≤3 days)")} · 🤖 ${L("20 soalan AI sehari", "20 AI questions a day")}</div>
+    <h2>📍 ${L("Bandar seluruh Indonesia", "Towns across Indonesia")} (${towns.length})</h2>
+    ${GROUPS.map(([g, list], gi) => { const ts = list.map((n) => towns.find((t) => t.town === n)).filter(Boolean); return `<details class="card" ${gi === 0 ? "open" : ""}><summary><b>${esc(g)}</b> · ${ts.length} ${L("bandar", "towns")}</summary>
+      ${ts.map((t) => `<div class="card place"><div class="row" style="justify-content:space-between"><h3>${esc(t.town)}</h3><span class="muted small">${places.filter((p) => p.town === t.town).length} ${L("tempat", "places")}</span></div>
+        <div class="muted small">${esc(t.region || "")}</div>
+        <div class="row" style="margin-top:6px"><button class="btn small" data-go="eat" data-town="${esc(t.town)}">🍛 ${L("Makan", "Eat")}</button><button class="btn small ghost" data-go="plan" data-town="${esc(t.town)}">🛺 Plan</button><button class="btn small ghost" data-go="guide" data-town="${esc(t.town)}">📚</button><span id="wx-${esc(t.town).replace(/\W/g, "")}" class="small muted"></span></div></div>`).join("")}</details>`; }).join("")}
+    <p class="foot">${L("Maklumat disemak", "Info checked")}: ${esc(c.last_checked)} · <a href="#help">❓ ${L("Bantuan", "Help")}</a> · <a href="/travel/">🇹🇭 ${L("Ke Thailand?", "Going to Thailand?")}</a> · <a href="/travel/#legal">${L("Privasi & Terma", "Privacy & Terms")}</a></p>`;
+  $$("[data-go]", el).forEach((b) => b.onclick = () => { state.town = b.dataset.town; store.set("town", state.town); location.hash = b.dataset.go; });
+  towns.slice(0, 6).forEach(async (t) => { if (!t.lat) return; try {
+    const j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${t.lat}&longitude=${t.lng}&daily=precipitation_sum,temperature_2m_max&timezone=Asia%2FJakarta&forecast_days=3`)).json();
+    const rain = Math.max(...j.daily.precipitation_sum); const span = $("#wx-" + t.town.replace(/\W/g, ""));
+    if (span) span.textContent = `🌡 ${Math.round(j.daily.temperature_2m_max[0])}°C ${rain >= 50 ? "· 🌧 " + L("AMARAN hujan lebat", "HEAVY rain warning") : rain >= 20 ? "· 🌦 " + L("hujan", "rain") : ""}`;
+  } catch (e) {} });
+};
+views.plan = async (el) => {
   const c = await load("country"); const t = state.data.towns.find((x) => x.town === state.town) || state.data.towns[0];
-  el.innerHTML = `<div class="card frame"><h1 style="margin:0 0 4px">🇮🇩 ${L("Trip Indonesia tanpa stres", "Stress-free Indonesia trip")}</h1>
-      <p class="muted" style="margin:0">${L("Tanya AI kami apa saja — visa, feri, makanan halal, scam, bajet.", "Ask our AI anything — visa, ferry, halal food, scams, budget.")}</p>
-      <textarea id="q" placeholder="${L("Cth: Saya nak ke Batam hujung minggu ni dengan keluarga, apa perlu buat?", "E.g. Going to Batam this weekend with family, what do I need?")}"></textarea>
-      <button class="btn" id="ask">🤖 ${L("Tanya AI", "Ask AI")}</button><div id="ans"></div></div>
-    <div class="card">${townPicker()}<button class="btn ghost" id="planBtn" style="margin-top:8px">📅 ${L("Rancang trip saya dengan AI", "Plan my trip with AI")}</button>
-      <p class="small muted">${L("Percuma: 1 plan sehingga 3 hari.", "Free: 1 plan up to 3 days.")}</p><div id="planBox"></div></div>
-    ${t.lat ? (() => { const p = prayerTimes(new Date(), t.lat, t.lng, TZ(t.town)); return `<div class="card small"><b>🕌 ${L("Waktu solat hari ini", "Prayer times today")} · ${esc(t.town)}</b><div class="row" style="flex-wrap:wrap;gap:10px;margin-top:4px">${Object.entries(p).map(([k, v]) => `<span><b>${k}</b> ${v}</span>`).join("")}</div><p class="muted" style="margin:4px 0 0">${L("Anggaran — semak masjid tempatan.", "Estimate — check the local mosque.")}</p></div>`; })() : ""}
-    <div class="card"><h3>✅ ${L("Sebelum pergi", "Before you go")}</h3><ul class="small">${c.entry.slice(0, 2).map((e) => `<li>${esc(T(e))}</li>`).join("")}${state.town === "Bali" ? `<li>${esc(T(c.entry[3]))}</li>` : ""}</ul>
-      <p class="small"><b>${L("Cara ke", "Getting to")} ${esc(t.town)}:</b> ${esc(T(t.how_to_get))}</p></div>
-    <h3>🛒 ${L("Tempah (percuma, harga ikut laman rakan)", "Book (free, partner prices)")}</h3><div class="list">${DEALS()}</div>
-    <p class="small muted" style="margin-top:12px">${L("Ke Thailand?", "Going to Thailand?")} <a href="/travel/">🇹🇭 NBN Travel Thailand</a></p>`;
-  bindTown(el, views.home);
+  el.innerHTML = `<h1>🛺 ${L("Plan trip AI", "AI trip planner")}</h1>${townPicker()}
+    ${t.lat ? (() => { const p = prayerTimes(new Date(), t.lat, t.lng, TZ(t.town)); return `<div class="card small"><b>🕌 ${L("Waktu solat hari ini", "Prayer times today")} · ${esc(t.town)}</b><div class="row" style="flex-wrap:wrap;gap:10px;margin-top:4px">${Object.entries(p).map(([k, v]) => `<span><b>${k}</b> ${v}</span>`).join("")}</div></div>`; })() : ""}
+    <div class="card frame"><button class="btn" id="planBtn">✨ ${L("Rancang trip saya dengan AI", "Plan my trip with AI")}</button><p class="small muted">${L("Percuma: 1 plan sehingga 3 hari.", "Free: 1 plan up to 3 days.")}</p><div id="planBox"></div></div>
+    <div class="card"><h3>🤖 ${L("Tanya AI apa saja", "Ask the AI anything")}</h3><textarea id="q" placeholder="${L("Cth: Saya nak ke Batam hujung minggu ni dengan keluarga, apa perlu buat?", "E.g. Going to Batam this weekend with family, what do I need?")}"></textarea><button class="btn" id="ask">${L("Tanya AI", "Ask AI")}</button><div id="ans"></div></div>
+    <p class="small"><b>${L("Cara ke", "Getting to")} ${esc(t.town)}:</b> ${esc(T(t.how_to_get))}</p>`;
+  bindTown(el, views.plan);
   $("#ask", el).onclick = () => askAI($("#q", el).value.trim(), $("#ans", el));
   $("#planBtn", el).onclick = () => planForm($("#planBox", el));
   if (state.plan && state.plan.town === state.town) renderPlan($("#planBox", el));
+};
+views.deals = async (el) => {
+  el.innerHTML = `<h1>🎟️ ${L("Deal", "Deals")}</h1>${townPicker()}<p class="small muted">${L("Percuma. Harga & bayaran di laman rakan kongsi.", "Free. Prices & payment on the partner's site.")}</p><div class="list">${DEALS()}</div>`;
+  bindTown(el, views.deals);
 };
 async function askAI(text, box) {
   if (!text) return; if (!state.me) return askLogin();
