@@ -28,7 +28,7 @@
       e_name_email_required: "กรุณากรอกชื่อและอีเมลให้ถูกต้อง", e_generic: "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง", legal: "นโยบายความเป็นส่วนตัวและข้อกำหนด"
     },
     ms: {
-      title: "Senaraikan kedai anda di NBN Travel", subtitle: "Biar pelancong Malaysia jumpa kedai anda di Thailand",
+      title: "Senaraikan kedai anda di NBN Travel", subtitle: "Biar pelancong Malaysia jumpa kedai anda di Thailand, Indonesia dan Malaysia",
       unavailable: "Maaf, log masuk belum dibuka buat masa ini. Sila cuba lagi nanti atau hubungi hello@ngambelini.com",
       failed: "Log masuk tidak berjaya. Sila cuba lagi.",
       why_h: "Kenapa sertai", why1: "Berjuta rakyat Malaysia melancong ke Thailand setiap tahun dan perlukan kedai makan, hotel dan pengurup wang",
@@ -53,7 +53,7 @@
       e_name_email_required: "Sila isi nama dan e-mel yang betul", e_generic: "Ada masalah. Sila cuba lagi.", legal: "Privasi & terma"
     },
     en: {
-      title: "List your shop on NBN Travel", subtitle: "Help Malaysian travellers find your shop in Thailand",
+      title: "List your shop on NBN Travel", subtitle: "Help Malaysian travellers find your shop in Thailand, Indonesia and Malaysia",
       unavailable: "Sorry, login is not open yet. Please try again later or contact hello@ngambelini.com",
       failed: "Login did not complete. Please try again.",
       why_h: "Why join", why1: "Millions of Malaysians visit Thailand every year and need food, hotels and money changers",
@@ -208,7 +208,7 @@
       if (food) { data.halal = halal; data.cuisine = $("sCuisine").value; }
       if ($("sId").value) data.id = $("sId").value;
       data.lang = lang;
-      data.country = (window.__idTowns || []).indexOf($("sTown").value) >= 0 ? "ID" : "TH";
+      data.country = (window.__idTowns || []).indexOf($("sTown").value) >= 0 ? "ID" : (window.__myTowns || []).indexOf($("sTown").value) >= 0 ? "MY" : "TH";
       if (ph[0]) data.photo = ph[0];
       if (ph[1]) data.cert_photo = ph[1];
       return api("POST", "/api/merchant/shop", data);
@@ -237,10 +237,11 @@
   if (qs.get("login") === "failed") $("failed").classList.remove("hidden");
   applyLang(); syncFood();
   fetch("/api/config").then(function (r) { return r.json(); }).then(function (c) { if (c && c.merchant) { price = c.merchant; applyLang(); } }).catch(function () {});
-  Promise.all([fetch("data/towns.json").then(function (r) { return r.json(); }).catch(function () { return []; }), fetch("id/data/towns.json").then(function (r) { return r.json(); }).catch(function () { return []; })]).then(function (res) {
+  Promise.all([fetch("data/towns.json").then(function (r) { return r.json(); }).catch(function () { return []; }), fetch("id/data/towns.json").then(function (r) { return r.json(); }).catch(function () { return []; }), fetch("my/data/towns.json").then(function (r) { return r.json(); }).catch(function () { return []; })]).then(function (res) {
+    window.__myTowns = (res[2] || []).map(function (x) { return x.town; });
     window.__idTowns = (res[1] || []).map(function (x) { return x.town; });
-    var names = (res[0] || []).map(function (x) { return x.name + " (Thailand)"; }).concat((res[1] || []).map(function (x) { return x.town + " (Indonesia)"; }));
-    $("townList").innerHTML = names.map(function (n) { return '<option value="' + esc(n.replace(/ \((Thailand|Indonesia)\)$/, "")) + '" label="' + esc(n) + '">'; }).join("");
+    var names = (res[0] || []).map(function (x) { return x.name + " (Thailand)"; }).concat((res[1] || []).map(function (x) { return x.town + " (Indonesia)"; })).concat((res[2] || []).map(function (x) { return x.town + " (Malaysia)"; }));
+    $("townList").innerHTML = names.map(function (n) { return '<option value="' + esc(n.replace(/ \((Thailand|Indonesia|Malaysia)\)$/, "")) + '" label="' + esc(n) + '">'; }).join("");
   });
   api("GET", "/api/merchant/pilot-available").then(function (r) { if (r.ok && r.data === true) $("pilotForm").classList.remove("hidden"); });
   loadMe();
