@@ -31,7 +31,7 @@ const MAX_PER_RUN = 80; // Resend free plan: 100 emails/day
 const PRICE: Record<string, { th: string; ms: string; id: string; en: string }> = {
   TH: { th: "500 บาท", ms: "500 baht", id: "500 baht", en: "500 baht" },
   ID: { th: "Rp290.000", ms: "Rp290,000", id: "Rp290.000", en: "Rp290,000" },
-  MY: { th: "RM65", ms: "RM65", id: "RM65", en: "RM65" },
+  MY: { th: "RM66", ms: "RM66", id: "RM66", en: "RM66" },
 };
 const TZ: Record<string, string> = { TH: "Asia/Bangkok", ID: "Asia/Jakarta", MY: "Asia/Kuala_Lumpur" };
 const LOCALE: Record<string, string> = { th: "th-TH", ms: "ms-MY", id: "id-ID", en: "en-GB" };
