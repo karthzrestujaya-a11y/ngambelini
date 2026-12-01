@@ -119,6 +119,7 @@
     var L = ctx.L;
     if (p.halal_status === "certified") return '<span class="badge b-cert">✔ ' + L("Halal bersijil", "Halal certified") + "</span>";
     if (p.halal_status === "muslim-owned") return '<span class="badge b-check">' + L("Pemilik Muslim (tiada sijil dilihat)", "Muslim-owned (no certificate seen)") + "</span>";
+    if (p.halal_status === "listed") return '<span class="badge b-check">' + L("Tersenarai halal (panduan) — semak logo", "Listed halal (guide) — check logo") + "</span>";
     if (p.halal_status === "non-halal" || p.category === "restaurant") return '<span class="badge">' + L("Bukan halal", "Non-halal") + "</span>";
     if (p.category === "halal_restaurant" || p.category === "cafe") return '<span class="badge b-check">' + L("Status halal: semak dahulu", "Halal status: check first") + "</span>";
     return "";

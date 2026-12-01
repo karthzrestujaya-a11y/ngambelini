@@ -41,12 +41,13 @@ const ELEPHANT = `<svg viewBox="0 0 120 90" aria-hidden="true"><g fill="#E7C65A"
 function halalBadge(s) {
   if (s === "certified") return `<span class="badge b-cert">✔ ${L("Sijil halal", "Halal certified")}</span>`;
   if (s === "muslim-owned") return `<span class="badge b-muslim">☪ ${L("Milik Muslim", "Muslim-owned")}</span>`;
+  if (s === "listed") return `<span class="badge b-check">📋 ${L("Tersenarai halal (panduan) · semak logo", "Listed halal (guide) · check logo")}</span>`;
   if (s === "unknown") return `<span class="badge b-check">${L("Muslim-friendly · semak sijil", "Muslim-friendly · check cert")}</span>`;
   return "";
 }
 const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const catName = (c) => ({ halal_restaurant: L("Makanan halal", "Halal food"), mosque: L("Masjid", "Mosque"), prayer_room: L("Surau", "Prayer room"), cafe: L("Kafe", "Cafe"), night_market: L("Pasar malam", "Night market"),
-  mall: L("Pusat beli-belah", "Mall"), attraction: L("Tarikan", "Attraction"), money_changer: L("Tukar wang", "Money changer"), transport: L("Pengangkutan", "Transport"), petrol: L("Minyak", "Petrol") }[c] || c);
+  mall: L("Pusat beli-belah", "Mall"), attraction: L("Tarikan", "Attraction"), money_changer: L("Tukar wang", "Money changer"), transport: L("Pengangkutan", "Transport"), petrol: L("Minyak", "Petrol"), spa: L("Spa muslimah", "Muslimah spa") }[c] || c);
 function partnerUrl(key, town) { const tt = (state.data.towns || []).find((x) => x.name === (town || state.town)); if (key === "traveloka" && tt && tt.hotel_urls && tt.hotel_urls.traveloka) return tt.hotel_urls.traveloka; if (key === "klook" && tt && tt.tour_url) return tt.tour_url; const p = state.cfg.partners[key]; return p ? p.url.replace("{city}", encodeURIComponent(town || state.town)).replace("{from}", "kuala-lumpur").replace("{to}", encodeURIComponent((town || state.town).toLowerCase().replace(/\s/g, "-"))) : "#"; }
 function quotaLine() {
   const q = state.me && state.me.quota; if (!q) return "";
@@ -276,7 +277,7 @@ function renderSplit(box) {
 const CUISINES = () => [["all", L("Semua", "All")], ["malay", L("Melayu", "Malay")], ["siam", L("Siam / Thai", "Thai")], ["chinese", L("Cina", "Chinese")], ["indian", L("India", "Indian")], ["western", L("Barat / Arab", "Western / Arab")]];
 views.eat = async (el) => {
   const sec = store.get("eatsec", "halal"); const cu = store.get("eatcu", "all");
-  const moreCats = ["money_changer", "mall", "attraction"]; let more = store.get("eatmore", "money_changer"); if (!moreCats.includes(more)) more = "money_changer";
+  const moreCats = ["money_changer", "mall", "attraction", "spa"]; let more = store.get("eatmore", "money_changer"); if (!moreCats.includes(more)) more = "money_changer";
   const t = (state.data.towns || []).find((x) => x.name === state.town);
   const [comm, merch] = await Promise.all([api("/api/places/community?town=" + encodeURIComponent(state.town)).catch(() => []), api("/api/merchant/listings?town=" + encodeURIComponent(state.town)).catch(() => [])]);
   let contacts = {}; try { if (window.NBN_SB && (merch || []).length) { const r = await window.NBN_SB.rpc("travel_shop_contacts", { p_town: state.town }); (r.data || []).forEach((c) => contacts[c.id] = c); } } catch (e) {}
@@ -290,14 +291,15 @@ views.eat = async (el) => {
     : sec === "nonhalal" ? (p.category === "restaurant" || (isFood(p) && p.halal === false) || (isSnack(p) && !snackHalal(p)))
     : sec === "pray" ? ["mosque", "prayer_room"].includes(p.category) : more === "mall" ? ["mall", "shopping"].includes(p.category) : p.category === more;
   const cuOk = (p) => !["halal", "nonhalal"].includes(sec) || cu === "all" || (p.cuisine || "siam") === cu;
-  const base = state.data.places.filter((p) => p.town === state.town && inSec(p) && cuOk(p));
+  const HR = { certified: 0, "muslim-owned": 1, local: 2, listed: 3, unknown: 4 };
+  const base = state.data.places.filter((p) => p.town === state.town && inSec(p) && cuOk(p)).sort((a, b) => (HR[a.halal_status] ?? 5) - (HR[b.halal_status] ?? 5));
   const ex = extra.filter((p) => inSec(p) && cuOk(p)).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   const isFriday = [4, 5].includes(new Date().getDay()); const pt = t && t.lat ? prayerTimes(new Date(), t.lat, t.lng, 7) : null;
   el.innerHTML = `<h1>🍜 ${L("Makan & Surau", "Eat & Pray")}</h1>${townPicker()}${advisoryNote(state.town)}
     <div class="seg">${[["halal", "☪ Halal"], ["nonhalal", L("Bukan halal", "Non-halal")], ["pray", "🕌 " + L("Surau & Masjid", "Surau & Mosque")], ["more", L("Lain-lain", "More")]].map(([k, v]) => `<button class="${k === sec ? "on" : ""}" data-sec="${k}">${v}</button>`).join("")}</div>
     ${["halal", "nonhalal"].includes(sec) ? `<div class="row" style="margin:6px 0"><label for="cuSel" style="margin:0">🍽 ${L("Masakan", "Cuisine")}</label><select id="cuSel" class="compact">${CUISINES().map(([k, v]) => `<option value="${k}" ${k === cu ? "selected" : ""}>${v}</option>`).join("")}</select></div>` : ""}
     ${sec === "more" ? `<div class="pills">${moreCats.map((c) => `<button class="pill ${c === more ? "on" : ""}" data-more="${c}">${catName(c)}</button>`).join("")}</div>` : ""}
-    ${sec === "halal" ? `<div class="card small"><b>${L("Lencana", "Badges")}:</b> ${halalBadge("certified")} ${L("ada bukti sijil", "certificate proof")} · ${halalBadge("muslim-owned")} · ${halalBadge("unknown")}</div>
+    ${sec === "halal" ? `<div class="card small"><b>${L("Lencana", "Badges")}:</b> ${halalBadge("certified")} ${L("ada bukti sijil", "certificate proof")} · ${halalBadge("muslim-owned")} · ${halalBadge("listed")} · ${halalBadge("unknown")}</div>
       <div class="row"><a class="btn" href="#scan">📷 ${L("Imbas menu (semak halal)", "Scan menu (halal check)")}</a></div>` : ""}
     ${sec === "pray" && pt ? `<div class="card"><b>🕌 ${L("Waktu solat anggaran", "Approx. prayer times")} · ${esc(state.town)} (${L("waktu Thai", "Thai time")})</b><div class="row small" style="margin-top:4px">${Object.entries(pt).map(([k, v]) => `<span class="pill">${k} ${v}</span>`).join("")}</div>
       ${isFriday ? `<p class="small">🕌 <b>${L("Solat Jumaat", "Friday prayer")}</b>: ${L("masjid berdekatan di bawah.", "nearby mosques below.")}</p>` : ""}<p class="small muted">${L("Kiraan anggaran — sahkan dengan masjid tempatan.", "Approximate — confirm with the local mosque.")}</p></div>` : ""}
@@ -649,7 +651,7 @@ views.legal = async (el) => {
 const GUIDE = [
   ["shopping", "🛍", "Beli-belah", "Shopping"], ["hotels", "🏨", "Hotel mesra Muslim", "Muslim-friendly hotels"], ["transport", "🚆", "Pengangkutan", "Getting around"],
   ["help", "🏥", "Hospital & bantuan", "Hospitals & help"], ["events", "🎉", "Acara 2026–27", "Events 2026–27"], ["seasons", "🌦", "Masa terbaik", "Best time to go"],
-  ["family", "👨‍👩‍👧", "Keluarga & tempat ibadat", "Family & faith"], ["scams", "🚨", "Scam & keselamatan", "Scams & safety"], ["practical", "📶", "SIM, ATM & adab", "SIM, ATM & etiquette"],
+  ["family", "👨‍👩‍👧", "Keluarga & tempat ibadat", "Family & faith"], ["scams", "🚨", "Scam & keselamatan", "Scams & safety"], ["practical", "📶", "SIM, ATM & adab", "SIM, ATM & etiquette"], ["driving", "🚗", "Pandu kereta ke Thailand", "Drive your car to Thailand"],
 ];
 const pickText = (o, base) => L(o[base + "_ms"] ?? o[base + "_en"] ?? o[base], o[base + "_en"] ?? o[base + "_ms"] ?? o[base]);
 function genericCard(o) {
@@ -672,7 +674,7 @@ function genericCard(o) {
     <div class="row small" style="margin-top:4px">${o.phone && /\d{3}/.test(o.phone) ? `<a href="tel:${esc(String(o.phone).split(/[,/]/)[0].replace(/[^\d+]/g, ""))}">📞 ${L("Telefon", "Call")}</a>` : ""}${q ? `<a target="_blank" rel="noopener" href="${mapsUrl(q)}">🗺 ${L("Peta", "Map")}</a>` : ""}${o.agoda_search_query ? `<a target="_blank" rel="noopener sponsored" href="${partnerUrl("agoda", o.town)}">🏨 Agoda</a>` : ""}${src ? `<a target="_blank" rel="noopener" href="${esc(src)}">${L("sumber", "source")}</a>` : ""}${o.uncertain ? `<span class="badge b-check">${L("semak dahulu", "check first")}</span>` : ""}</div></div>`;
 }
 const HELP_ORDER = ["tourist_police", "hospital", "clinic", "pharmacy", "immigration", "consulate", "embassy"];
-const SEC_LABEL = { tourist_police: ["Polis pelancong", "Tourist police"], hospital: ["Hospital", "Hospitals"], clinic: ["Klinik", "Clinics"], pharmacy: ["Farmasi", "Pharmacies"], immigration: ["Imigresen (lanjut visa)", "Immigration (visa extension)"], consulate: ["Konsulat", "Consulates"], embassy: ["Kedutaan", "Embassies"], airports: ["Lapangan terbang", "Airports"], intercity: ["Antara bandar", "Between cities"], ferries: ["Feri", "Ferries"], city: ["Dalam bandar", "Getting around town"], car_rental: ["Sewa kereta", "Car rental"], bangkok_rail: ["Tren Bangkok (BTS/MRT)", "Bangkok trains (BTS/MRT)"], ride_hailing_by_town: ["Grab / Bolt ikut bandar", "Grab / Bolt by town"], motorbike_rental: ["Sewa motosikal", "Motorbike rental"], ride_hailing: ["Grab / Bolt", "Grab / Bolt"], stations_halal_mosque: ["Stesen dekat halal / masjid", "Stations near halal food / mosques"] };
+const SEC_LABEL = { sections: ["Langkah demi langkah", "Step by step"], crossings: ["Sempadan untuk kereta", "Car border crossings"], points: ["Perkara penting", "Key points"], tourist_police: ["Polis pelancong", "Tourist police"], hospital: ["Hospital", "Hospitals"], clinic: ["Klinik", "Clinics"], pharmacy: ["Farmasi", "Pharmacies"], immigration: ["Imigresen (lanjut visa)", "Immigration (visa extension)"], consulate: ["Konsulat", "Consulates"], embassy: ["Kedutaan", "Embassies"], airports: ["Lapangan terbang", "Airports"], intercity: ["Antara bandar", "Between cities"], ferries: ["Feri", "Ferries"], city: ["Dalam bandar", "Getting around town"], car_rental: ["Sewa kereta", "Car rental"], bangkok_rail: ["Tren Bangkok (BTS/MRT)", "Bangkok trains (BTS/MRT)"], ride_hailing_by_town: ["Grab / Bolt ikut bandar", "Grab / Bolt by town"], motorbike_rental: ["Sewa motosikal", "Motorbike rental"], ride_hailing: ["Grab / Bolt", "Grab / Bolt"], stations_halal_mosque: ["Stesen dekat halal / masjid", "Stations near halal food / mosques"] };
 const secTitle = (k) => (SEC_LABEL[k] ? L(SEC_LABEL[k][0], SEC_LABEL[k][1]) : k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()));
 const townMatch = (o) => /\(Malaysia\)/.test(o.town || "") ? true : !o.town && !o.towns ? true : o.town ? o.town === state.town : (o.towns || []).some((t) => String(t).toLowerCase().includes(state.town.toLowerCase()) || /all|semua|thailand|nationwide/i.test(t));
 views.guide = async (el) => {

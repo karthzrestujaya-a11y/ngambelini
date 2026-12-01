@@ -210,6 +210,7 @@
     const L = ctx.L;
     if (s === "certified") return `<span class="badge b-cert">✔ ${L("Sijil halal", "Halal certified")}</span>`;
     if (s === "muslim-owned") return `<span class="badge b-cert">☪ ${L("Milik Muslim", "Muslim-run")}</span>`;
+    if (s === "listed") return `<span class="badge b-check">📋 ${L("Tersenarai halal (panduan) — semak logo", "Listed halal (guide) — check logo")}</span>`;
     if (s === "local") return `<span class="badge b-cert">🟢 ${L("Kedai Muslim tempatan — semak logo", "Local Muslim eatery — check logo")}</span>`;
     return `<span class="badge b-check">⚠ ${L("Semak status halal", "Check halal status")}</span>`;
   }
