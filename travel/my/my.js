@@ -74,7 +74,13 @@ const DEALS = () => {
   const t = curTown(); const u = t.hotel_urls || {}; const p = P();
   const list = [[u.traveloka || (p.traveloka && p.traveloka.url), "🏨", "Traveloka", L("Hotel & homestay " + t.town, "Hotels & homestays in " + t.town)],
     [p.klook && p.klook.url, "🎟", "Klook", L("Tiket taman tema & tarikan (lebih murah dari kaunter)", "Theme park & attraction tickets (often cheaper than the counter)")],
-    [p.easybook && p.easybook.url, "🚌", "EasyBook", L("Bas, feri & ETS — tempah awal musim cuti", "Bus, ferry & ETS — book early in the holidays")]];
+    [p.easybook && p.easybook.url, "🚌", "EasyBook", L("Bas, feri & ETS — tempah awal musim cuti", "Bus, ferry & ETS — book early in the holidays")],
+    [p.busonline && p.busonline.url, "🚍", "Bus Online Ticket", L("Tiket bas ekspres seluruh Malaysia", "Express bus tickets across Malaysia")],
+    [p.kkday && p.kkday.url, "🎫", "KKday", L("Tiket tarikan & tour", "Attraction tickets & tours")],
+    [p.pelago && p.pelago.url, "🧭", "Pelago", L("Tour & aktiviti", "Tours & activities")],
+    [p.airasia && p.airasia.url, "✈️", "AirAsia", L("Penerbangan ke Sabah, Sarawak, Langkawi, Penang", "Flights to Sabah, Sarawak, Langkawi, Penang")],
+    [p.airpaz && p.airpaz.url, "🛫", "Airpaz", L("Banding tiket penerbangan", "Compare flights")],
+    [p.expedia && p.expedia.url, "🏩", "Expedia", L("Hotel & resort", "Hotels & resorts")]];
   return list.map(([url, ic, name, sub]) => url ? `<a class="item" target="_blank" rel="noopener sponsored" href="${esc(url)}"><span style="font-size:22px">${ic}</span><div style="flex:1"><b>${name}</b><div class="small muted">${esc(sub)}</div></div>›</a>` : "").join("");
 };
 const curTown = () => (state.data.towns || []).find((x) => x.town === state.town) || (state.data.towns || [])[0] || {};
