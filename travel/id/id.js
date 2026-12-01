@@ -177,23 +177,27 @@ async function askAI(text, box) {
 function planForm(box) {
   if (!state.me) return askLogin();
   box.innerHTML = `<label>${L("Berapa hari?", "How many days?")}</label><select id="pd">${[1, 2, 3, 4, 5, 6, 7].map((d) => `<option ${d === 3 ? "selected" : ""}>${d}</option>`).join("")}</select>
-    <label>${L("Siapa ikut?", "Who's going?")}</label><input id="pp" placeholder="${L("Cth: 2 dewasa, 2 anak", "E.g. 2 adults, 2 kids")}">
+    <label>${L("Berapa orang", "People")}</label>${NBN_PLANEDIT.peopleSelect(L, "pp", store.get("people", ""))}
     <label>${L("Bajet (RM)", "Budget (RM)")}</label><input id="pb" inputmode="numeric" placeholder="1500">
     <label>${L("Nak buat apa?", "What do you want?")}</label><input id="pw" placeholder="${L("Cth: makanan laut, beli-belah, santai", "E.g. seafood, shopping, relax")}">
     ${window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.formHtml(FX()) : ""}
     <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button>`;
   if (window.NBN_FX && NBN_FX.myhotel) { NBN_FX.myhotel.bind(box, FX()); box.addEventListener("myhotel:change", (ev) => { const n = ev.detail && ev.detail.nights; const s = $("#pd", box); if (n && s && n + 1 <= 7) s.value = String(n + 1); }); }
   $("#pgo", box).onclick = async () => {
+    store.set("people", $("#pp", box).value);
     const body = { town: state.town, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: $("#pw", box).value, mode: "", lang: state.lang, country: "ID", hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null };
     box.innerHTML = `<p class="muted">⏳ ${L("AI sedang susun trip anda…", "AI is planning your trip…")}</p>`;
     try { const r = await api("/api/plan", body); state.plan = r.plan; store.set("plan", r.plan); renderPlan(box); } catch (e) { box.innerHTML = ""; handleErr(e); }
   };
 }
 function renderPlan(box) {
-  const p = state.plan; const places = state.data.places || [];
+  const p = state.plan; const places = state.data.places || []; const PE = window.NBN_PLANEDIT;
   box.innerHTML = `<div class="card frame"><h3>${esc(p.title || "")}</h3>${p.budget_note ? `<p class="small">💵 ${esc(p.budget_note)}</p>` : ""}
-    ${(p.days || []).map((d) => `<h4>${L("Hari", "Day")} ${d.day}: ${esc(d.title || "")}</h4><ul class="small">${(d.items || []).map((i) => { const pl = places.find((x) => x.id === i.place_id); return `<li><b>${esc(i.time || "")}</b> ${esc(i.title || "")}${i.note ? ` — <span class="muted">${esc(i.note)}</span>` : ""}${pl ? ` · <a target="_blank" rel="noopener" href="${mapsUrl(pl.name + " " + pl.town)}">🗺</a>` : ""}</li>`; }).join("")}</ul>`).join("")}
+    ${(p.days || []).map((d, di) => `<h4>${L("Hari", "Day")} ${d.day}: ${esc(d.title || "")}</h4><ul class="small">${(d.items || []).map((i, ii, arr) => { const pl = i.place_id ? places.find((x) => x.id === i.place_id) : null;
+      return `<li>${PE.transportLine(i)}<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><b>${esc(i.time || "")}</b> ${esc(i.title || "")}${i.note ? ` — <span class="muted">${esc(i.note)}</span>` : ""}<br>${pl ? PE.gmapsLink(L, pl.name, pl.town, pl.lat, pl.lng) : PE.gmapsLink(L, i.title, p.town || state.town)}</div>${PE.itemTools(L, di, ii, arr.length)}</div></li>`; }).join("")}</ul>${PE.dayAdd(L, di)}`).join("")}
+    <div class="row" style="margin-top:8px">${PE.addDay(L)}${p.edited ? `<span class="small muted">✎ ${L("Diubah sendiri — disimpan dalam telefon ini", "Edited by you — saved on this phone")}</span>` : ""}</div>
     ${(p.tips || []).length ? `<p class="small"><b>💡</b> ${p.tips.map(esc).join(" · ")}</p>` : ""}<p class="small muted">${L("AI boleh silap — semak waktu buka & harga.", "AI can be wrong — check opening hours & prices.")}</p></div>`;
+  PE.bind(box, FX(), () => state.plan, (np) => { state.plan = np; store.set("plan", np); renderPlan(box); });
   if (p && p.id) fxAfterPlan(box.firstElementChild || box, p);
 }
 const KIND = { holiday: "🎌", peak: "🚦", festival: "🎉", closure: "⛔", ramadan: "🌙" };

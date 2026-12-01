@@ -191,14 +191,14 @@
     let topic = st.get("cx_ftopic", "food"); if (!topics[topic]) topic = "food";
     const flang = st.get("cx_flang", ctx.lang === "en" ? "en" : "ms");
     const threads = await ctx.api("/api/forum?" + q({ town, topic, lang: flang, country: C })).catch(() => []);
-    box.innerHTML = `<div class="seg">${[["ms", "Bahasa Melayu"], ["en", "English"]].map(([k, v]) => `<button class="${k === flang ? "on" : ""}" data-fl="${k}">${v}</button>`).join("")}</div>
+    box.innerHTML = `<div class="row" style="margin:6px 0"><label for="cxflSel" style="margin:0">🌐 ${L("Bahasa forum", "Forum language")}</label><select id="cxflSel" class="compact">${[["ms", "Bahasa Melayu"], ["en", "English"]].map(([k, v]) => `<option value="${k}" ${k === flang ? "selected" : ""}>${v}</option>`).join("")}</select></div>
       <div class="pills">${Object.entries(topics).map(([k, v]) => `<button class="pill ${k === topic ? "on" : ""}" data-ft="${k}">${esc(v)}</button>`).join("")}</div>
       <div class="card"><input id="cxft" maxlength="120" placeholder="${L("Tanya atau kongsi tip…", "Ask or share a tip…")}"><textarea id="cxfx" maxlength="1500" placeholder="${L("Butiran (pilihan)", "Details (optional)")}"></textarea><button class="btn small" id="cxfp">${L("Hantar", "Post")}</button></div>
       ${(threads || []).map((t) => `<div class="card"><b>${esc(t.title)}</b><div class="small muted">${esc(t.by_name)} · ${new Date(t.t).toLocaleString()}</div>${t.text ? `<p class="small">${esc(t.text)}</p>` : ""}
         ${(t.replies || []).map((r) => `<div class="item small"><div style="flex:1"><b>${esc(r.by_name)}</b>: ${esc(r.text)}</div><button class="btn small ghost" data-up="${esc(r.id)}">👍 ${(r.up || []).length}</button><button class="btn small ghost" data-rep="${esc(t.id)}|${esc(r.id)}" title="${L("Lapor", "Report")}">⚑</button></div>`).join("")}
         <div class="row"><input data-rin="${esc(t.id)}" style="flex:1" maxlength="1500" placeholder="${L("Balas…", "Reply…")}"><button class="btn small" data-rgo="${esc(t.id)}">↩</button><button class="btn small ghost" data-rep="${esc(t.id)}|" title="${L("Lapor", "Report")}">⚑</button></div></div>`).join("") || `<p class="muted">${L("Belum ada perbincangan. Jadi yang pertama!", "No discussions yet. Be the first!")}</p>`}`;
     $$("[data-ft]", box).forEach((b) => b.onclick = () => { st.set("cx_ftopic", b.dataset.ft); renderForum(box, ctx); });
-    $$("[data-fl]", box).forEach((b) => b.onclick = () => { st.set("cx_flang", b.dataset.fl); renderForum(box, ctx); });
+    $("#cxflSel", box).onchange = (e) => { st.set("cx_flang", e.target.value); renderForum(box, ctx); };
     $("#cxfp", box).onclick = async () => { if (!ctx.me) return ctx.askLogin(); try { await ctx.api("/api/forum/thread", { country: C, town, topic, lang: flang, title: $("#cxft", box).value, text: $("#cxfx", box).value }); renderForum(box, ctx); } catch (e) { handleErr(e, ctx); } };
     $$("[data-rgo]", box).forEach((b) => b.onclick = async () => { if (!ctx.me) return ctx.askLogin(); const inp = $(`[data-rin="${CSS.escape(b.dataset.rgo)}"]`, box);
       if (!inp.value.trim()) return; try { await ctx.api("/api/forum/reply", { country: C, thread_id: b.dataset.rgo, text: inp.value }); renderForum(box, ctx); } catch (e) { handleErr(e, ctx); } });
@@ -230,13 +230,12 @@
       <div class="card">${qs.length ? qs.map((x) => `<div class="item"><div style="flex:1">❓ <b>${esc(catName(x.category, L))}</b> — ${x.have}/${x.target} ${L("dijumpai", "found")}<div class="progress"><i style="width:${Math.round((x.have / x.target) * 100)}%"></i></div></div><button class="btn small ghost" data-addcat="${esc(x.category)}">➕</button></div>`).join("") : `<p class="muted">${L("Bandar ini lengkap — terus kemas kini!", "This town is well covered — keep updating!")}</p>`}
         <button class="btn" id="cxadd" style="margin-top:8px">➕ ${L("Tambah tempat (+10)", "Add a place (+10)")}</button>
         <p class="small muted">${L("Mata: tempat baharu 10 · foto sijil halal 20 · kemas kini 5 · jawapan diundi 2. Had: 50 mata, 5 tempat, 3 sijil sehari. Tanda halal ✔ hanya dengan foto sijil.", "Points: new place 10 · halal certificate photo 20 · update 5 · upvoted answer 2. Caps: 50 pts, 5 places, 3 certificates a day. Halal ✔ only with a certificate photo.")}</p></div>
-      ${recent.length ? `<h2>🔎 ${L("Baru ditemui Pemburu", "Recently found by Hunters")}</h2>${recent.map((p) => `<div class="card place"><h3>${esc(p.name)}</h3>
+      ${recent.length ? `<h2>🔎 ${L("Baru ditemui Pemburu", "Recently found by Hunters")}</h2>${recent.map((p) => `<div class="card place has-gear"><button class="gear" data-cxupd="${esc(p.id)}" title="Kemas kini / Update" aria-label="Kemas kini / Update">⚙</button><h3>${esc(p.name)}</h3>
         <div class="meta">${esc(catName(p.category, L))} · ${L("Ditemui oleh", "Found by")} ${esc(p.added_by_name || "")}${p.cert_status === "pending" ? " · " + L("sijil sedang disemak", "certificate under review") : ""}</div>
-        ${p.category === "halal_restaurant" ? `<div><span class="badge b-check">⚠ ${L("Semak sijil di kedai", "Check sign at shop")}</span></div>` : ""}
+        ${p.category === "halal_restaurant" ? `<div><span class="badge b-check">${L("Muslim-friendly · semak sijil", "Muslim-friendly · check cert")}</span></div>` : ""}
         ${p.note ? `<p class="small">${esc(p.note)}</p>` : ""}
         ${["halal_restaurant", "restaurant", "cafe"].includes(p.category) ? ratingWidget(p, ctx).html : ""}
-        <div class="row small"><a target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps?q=${p.lat},${p.lng}` : (ctx.mapsUrl ? ctx.mapsUrl(p.name + " " + p.town) : "#")}">🗺 ${L("Peta", "Map")}</a>
-        <button class="btn small ghost" data-cxupd="${esc(p.id)}">✏️ ${L("Kemas kini", "Update")}</button></div></div>`).join("")}` : ""}
+        <div class="row small"><a target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps?q=${p.lat},${p.lng}` : (ctx.mapsUrl ? ctx.mapsUrl(p.name + " " + p.town) : "#")}">🗺 ${L("Peta", "Map")}</a></div></div>`).join("")}` : ""}
       <h2>👑 ${L("Papan pendahulu bulan ini", "This month's leaderboard")} · ${esc(town)}</h2>
       <div class="card">${(lb.top || []).length ? `<table>${lb.top.map((x, i) => `<tr><td>${i === 0 ? "👑" : i + 1}</td><td>${esc(x.name)}</td><td>${esc(x.level || "")}</td><td><b>${x.pts}</b></td></tr>`).join("")}</table>` : `<p class="muted">${L("Belum ada — jadi Raja/Ratu bandar ini!", "Empty — become this town's King/Queen!")}</p>`}
         <p class="small muted">${L("Papan reset setiap 1hb. Tahap kekal selamanya.", "Board resets on the 1st. Levels stay forever.")}</p></div>

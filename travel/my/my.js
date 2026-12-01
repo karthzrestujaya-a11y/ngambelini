@@ -147,7 +147,7 @@ function planForm(box) {
     ${sel.length < 6 ? `<button class="btn small ghost" id="addTown">➕ ${L("Tambah destinasi (road trip)", "Add a stop (road trip)")}</button>` : ""}
     <label>${L("Berapa hari?", "How many days?")}</label><select id="pd">${Array.from({ length: 14 }, (_, i) => i + 1).map((d) => `<option ${d === Math.max(3, sel.length * 2) ? "selected" : ""}>${d}</option>`).join("")}</select>
     <label>${L("Bertolak dari", "Starting from")}</label><input id="pf" value="${esc(store.get("from", "Kuala Lumpur"))}">
-    <label>${L("Siapa ikut?", "Who's going?")}</label><input id="pp" value="${esc(store.get("people", ""))}" placeholder="${L("Cth: 2 dewasa, 3 anak (5, 8, 12 tahun)", "E.g. 2 adults, 3 kids (5, 8, 12)")}">
+    <label>${L("Berapa orang", "People")}</label>${NBN_PLANEDIT.peopleSelect(L, "pp", store.get("people", ""))}
     <label>${L("Bajet (RM)", "Budget (RM)")}</label><input id="pb" inputmode="numeric" placeholder="2000">
     <label>${L("Kenderaan", "Transport")}</label><select id="pm"><option value="car">🚗 ${L("Kereta sendiri", "Own car")}</option><option value="public">🚆 ${L("ETS / bas", "ETS / bus")}</option><option value="flight">✈ ${L("Kapal terbang", "Flight")}</option></select>
     <label>${L("Nak buat apa?", "What do you want?")}</label><input id="pw" placeholder="${L("Cth: taman tema, pantai, makan best. (Tulis 'bukan halal OK' jika tiada masalah)", "E.g. theme parks, beach, good food. (Write 'non-halal OK' if fine)")}">
@@ -167,13 +167,16 @@ function planForm(box) {
   };
 }
 function renderPlan(box) {
-  const p = state.plan; const places = state.data.places || [];
+  const p = state.plan; const places = state.data.places || []; const PE = window.NBN_PLANEDIT;
   box.innerHTML = `<div class="card frame"><h3>${esc(p.title || "")}</h3>${(p.towns || []).length > 1 ? `<p class="small">🚗 ${p.towns.map(esc).join(" → ")}</p>` : ""}${p.budget_note ? `<p class="small">💵 ${esc(p.budget_note)}</p>` : ""}
-    ${(p.days || []).map((d) => `<h4>${L("Hari", "Day")} ${d.day}: ${esc(d.title || "")}</h4><ul class="small">${(d.items || []).map((i) => { const pl = places.find((x) => x.id === i.place_id); return `<li><b>${esc(i.time || "")}</b> ${esc(i.title || "")}${i.note ? ` — <span class="muted">${esc(i.note)}</span>` : ""}${pl ? ` · <a target="_blank" rel="noopener" href="${mapsUrl(pl.name + " " + pl.town)}">🗺</a>` : ""}</li>`; }).join("")}</ul>`).join("")}
+    ${(p.days || []).map((d, di) => `<h4>${L("Hari", "Day")} ${d.day}: ${esc(d.title || "")}</h4><ul class="small">${(d.items || []).map((i, ii, arr) => { const pl = i.place_id ? places.find((x) => x.id === i.place_id) : null;
+      return `<li>${PE.transportLine(i)}<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><b>${esc(i.time || "")}</b> ${esc(i.title || "")}${i.note ? ` — <span class="muted">${esc(i.note)}</span>` : ""}<br>${pl ? PE.gmapsLink(L, pl.name, pl.town, pl.lat, pl.lng) : PE.gmapsLink(L, i.title, d.town || p.town || (p.towns || [])[0] || state.town)}</div>${PE.itemTools(L, di, ii, arr.length)}</div></li>`; }).join("")}</ul>${PE.dayAdd(L, di)}`).join("")}
+    <div class="row" style="margin-top:8px">${PE.addDay(L)}${p.edited ? `<span class="small muted">✎ ${L("Diubah sendiri — disimpan dalam telefon ini", "Edited by you — saved on this phone")}</span>` : ""}</div>
     ${(p.tips || []).length ? `<p class="small"><b>💡</b> ${p.tips.map(esc).join(" · ")}</p>` : ""}
     <div class="row"><button class="btn small ghost" id="shareP">📤 ${L("Kongsi WhatsApp", "Share on WhatsApp")}</button></div>
     <p class="small muted">${L("AI boleh silap — semak waktu buka, harga & cuaca.", "AI can be wrong — check opening hours, prices & weather.")}</p></div><div class="list">${DEALS()}</div>`;
   $("#shareP", box).onclick = () => { const txt = `${p.title}\n` + (p.days || []).map((d) => `Hari ${d.day}: ${d.title}\n` + (d.items || []).map((i) => `• ${i.time || ""} ${i.title}`).join("\n")).join("\n\n") + `\n\nPlan percuma: ngambelini.com/travel/my`; window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); };
+  PE.bind(box, FX(), () => state.plan, (np) => { state.plan = np; store.set("plan", np); renderPlan(box); });
   if (p && p.id) fxAfterPlan(box.firstElementChild || box, p);
 }
 views.eat = async (el) => {
