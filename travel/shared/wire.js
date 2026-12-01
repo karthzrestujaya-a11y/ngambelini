@@ -53,6 +53,11 @@
   };
   window.fxAfterPlan = function (box, p) {
     var F = window.NBN_FX || {}, ctx = window.FX();
+    try {
+      var st = (0, eval)("state"), tn = (p && (p.town || (p.towns && p.towns[0]))) || st.town;
+      var tt = (st.data.towns || []).find(function (x) { return (x.name || x.town) === tn; }) || (st.data.towns || []).find(function (x) { return (x.name || x.town) === st.town; });
+      if (tt && tt.tour_url && box && !box.querySelector("[data-nbntour]")) box.insertAdjacentHTML("beforeend", '<a data-nbntour class="btn gold" style="margin-top:8px" target="_blank" rel="noopener sponsored" href="' + ctx.esc(tt.tour_url) + '">🎟 ' + ctx.L("Tour, pulau & tiket di ", "Tours, islands & tickets in ") + ctx.esc(tt.name || tt.town) + " (Klook)</a>");
+    } catch (e) {}
     if (F.group && p && box && !box.querySelector("[data-nbnshare]")) try { box.insertAdjacentHTML("beforeend", '<div data-nbnshare>' + F.group.sharePlanButton(p, ctx) + "</div>"); F.group.bindShare(box, ctx); } catch (e) { console.warn(e); }
   };
   window.fxRate = function (p) { var F = window.NBN_FX || {}; try { return F.community && p ? F.community.ratingWidget(p, window.FX()).html : ""; } catch (e) { return ""; } };

@@ -1,1 +1,2344 @@
-[{"name": "Hat Yai", "region": "Songkhla", "count": 236, "cats": {"halal_restaurant": 108, "cafe": 37, "night_market": 9, "mall": 8, "mosque": 8, "attraction": 8, "money_changer": 11, "restaurant": 38, "shopping": 1, "spa": 1, "prayer_room": 6, "transport": 1}, "group": "Selatan / South", "lat": 7.0086, "lng": 100.4747, "advisory": false, "quests": [], "hotel_urls": {"traveloka": "https://invl.me/clob7ah"}}, {"name": "Bangkok", "region": "Bangkok", "count": 174, "cats": {"halal_restaurant": 74, "restaurant": 13, "cafe": 2, "mosque": 13, "prayer_room": 12, "attraction": 22, "night_market": 8, "mall": 10, "money_changer": 9, "transport": 10, "market": 1}, "group": "Bangkok & Tengah / Central", "lat": 13.7563, "lng": 100.5018, "advisory": false, "quests": [{"category": "cafe", "have": 2, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7ab"}}, {"name": "Krabi", "region": "Krabi", "count": 79, "cats": {"halal_restaurant": 34, "mosque": 7, "night_market": 6, "attraction": 10, "cafe": 2, "mall": 3, "money_changer": 3, "transport": 3, "restaurant": 10, "prayer_room": 1}, "group": "Selatan / South", "lat": 8.0863, "lng": 98.9063, "advisory": false, "quests": [{"category": "prayer_room", "have": 1, "target": 2}, {"category": "cafe", "have": 2, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7a4"}}, {"name": "Phuket", "region": "Phuket", "count": 75, "cats": {"halal_restaurant": 28, "mosque": 7, "cafe": 3, "night_market": 6, "mall": 4, "attraction": 8, "money_changer": 2, "transport": 4, "restaurant": 10, "prayer_room": 3}, "group": "Selatan / South", "lat": 7.8804, "lng": 98.3923, "advisory": false, "quests": [{"category": "money_changer", "have": 2, "target": 3}, {"category": "cafe", "have": 3, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7a5"}}, {"name": "Koh Samui", "region": "Surat Thani", "count": 68, "cats": {"restaurant": 6, "attraction": 12, "halal_restaurant": 26, "mosque": 3, "night_market": 7, "mall": 3, "money_changer": 6, "transport": 5}, "group": "Selatan / South", "lat": 9.512, "lng": 100.0136, "advisory": false, "quests": [{"category": "prayer_room", "have": 0, "target": 2}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7an"}}, {"name": "Chiang Mai", "region": "Chiang Mai", "count": 61, "cats": {"halal_restaurant": 24, "mosque": 5, "prayer_room": 2, "night_market": 6, "attraction": 9, "mall": 3, "money_changer": 3, "transport": 4, "restaurant": 5}, "group": "Utara / North", "lat": 18.7883, "lng": 98.9853, "advisory": false, "quests": [{"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob79w"}}, {"name": "Pattaya", "region": "Chonburi", "count": 52, "cats": {"halal_restaurant": 25, "restaurant": 4, "mosque": 3, "prayer_room": 1, "attraction": 10, "night_market": 1, "mall": 3, "money_changer": 4, "transport": 1}, "group": "Timur / East", "lat": 12.9236, "lng": 100.8825, "advisory": false, "quests": [{"category": "prayer_room", "have": 1, "target": 2}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b6"}}, {"name": "Betong", "region": "Yala", "count": 50, "cats": {"cafe": 5, "attraction": 17, "mosque": 4, "money_changer": 5, "halal_restaurant": 8, "night_market": 2, "transport": 3, "restaurant": 6}, "group": "Selatan / South", "lat": 5.7733, "lng": 101.0728, "advisory": true, "quests": [{"category": "halal_restaurant", "have": 8, "target": 10}, {"category": "prayer_room", "have": 0, "target": 2}], "hotel_urls": {"traveloka": "https://invl.me/clob7ac"}}, {"name": "Trang", "region": "Trang", "count": 40, "cats": {"restaurant": 7, "attraction": 12, "halal_restaurant": 6, "mosque": 2, "mall": 1, "night_market": 3, "cafe": 4, "transport": 5}, "group": "Selatan / South", "lat": 7.5563, "lng": 99.6114, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 6, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 4, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b3"}}, {"name": "Songkhla", "region": "Songkhla", "count": 35, "cats": {"halal_restaurant": 11, "cafe": 3, "night_market": 2, "mosque": 3, "attraction": 11, "restaurant": 5}, "group": "Selatan / South", "lat": 7.1988, "lng": 100.5951, "advisory": false, "quests": [{"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 3, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b2"}}, {"name": "Satun", "region": "Satun", "count": 34, "cats": {"restaurant": 2, "attraction": 9, "halal_restaurant": 12, "cafe": 2, "night_market": 2, "mosque": 1, "transport": 4, "mall": 1, "money_changer": 1}, "group": "Selatan / South", "lat": 6.6238, "lng": 100.0674, "advisory": false, "quests": [{"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 1, "target": 3}, {"category": "cafe", "have": 2, "target": 5}]}, {"name": "Hua Hin", "region": "Prachuap Khiri Khan", "count": 28, "cats": {"halal_restaurant": 12, "restaurant": 1, "mosque": 1, "prayer_room": 1, "night_market": 3, "attraction": 4, "mall": 2, "money_changer": 2, "transport": 2}, "group": "Bangkok & Tengah / Central", "lat": 12.5684, "lng": 99.9577, "advisory": false, "quests": [{"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 1, "target": 2}, {"category": "money_changer", "have": 2, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7ai"}}, {"name": "Chiang Rai", "region": "Chiang Rai", "count": 24, "cats": {"halal_restaurant": 9, "mosque": 1, "attraction": 6, "night_market": 3, "money_changer": 1, "transport": 3, "restaurant": 1}, "group": "Utara / North", "lat": 19.9105, "lng": 99.8406, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 9, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 1, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob79x"}}, {"name": "Pattani", "region": "Pattani", "count": 23, "cats": {"halal_restaurant": 12, "cafe": 3, "mosque": 2, "mall": 1, "night_market": 2, "attraction": 2, "transport": 1}, "group": "Selatan / South", "lat": 6.8696, "lng": 101.2501, "advisory": true, "quests": [{"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 3, "target": 5}]}, {"name": "Prachuap Khiri Khan", "region": "Prachuap Khiri Khan", "count": 23, "cats": {"halal_restaurant": 6, "restaurant": 2, "mosque": 2, "prayer_room": 1, "attraction": 3, "night_market": 3, "mall": 2, "money_changer": 1, "transport": 3}, "group": "Bangkok & Tengah / Central", "lat": 11.8124, "lng": 99.7973, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 6, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 1, "target": 2}, {"category": "money_changer", "have": 1, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7a6"}}, {"name": "Ayutthaya", "region": "Ayutthaya", "count": 22, "cats": {"halal_restaurant": 9, "restaurant": 2, "mosque": 4, "attraction": 6, "transport": 1}, "group": "Bangkok & Tengah / Central", "lat": 14.3532, "lng": 100.5689, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 9, "target": 10}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7aa"}}, {"name": "Nakhon Ratchasima", "region": "Nakhon Ratchasima", "count": 22, "cats": {"halal_restaurant": 8, "mosque": 2, "restaurant": 1, "attraction": 6, "night_market": 1, "mall": 2, "transport": 2}, "group": "Timur Laut / Isaan", "lat": 14.9799, "lng": 102.0978, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 8, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7ax"}}, {"name": "Surat Thani", "region": "Surat Thani", "count": 22, "cats": {"halal_restaurant": 7, "cafe": 3, "mosque": 1, "night_market": 2, "mall": 1, "attraction": 3, "transport": 5}, "group": "Selatan / South", "lat": 9.1382, "lng": 99.3217, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 7, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 3, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b8"}}, {"name": "Sadao (Dannok)", "region": "Songkhla", "count": 20, "cats": {"halal_restaurant": 3, "cafe": 2, "night_market": 1, "attraction": 2, "money_changer": 4, "mosque": 4, "restaurant": 4}, "group": "Selatan / South", "lat": 6.6386, "lng": 100.4253, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 3, "target": 10}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "cafe", "have": 2, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b7"}}, {"name": "Narathiwat", "region": "Narathiwat", "count": 19, "cats": {"halal_restaurant": 8, "mosque": 3, "night_market": 2, "attraction": 4, "transport": 2}, "group": "Selatan / South", "lat": 6.4255, "lng": 101.8253, "advisory": true, "quests": [{"category": "halal_restaurant", "have": 8, "target": 10}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7az"}}, {"name": "Khon Kaen", "region": "Khon Kaen", "count": 19, "cats": {"halal_restaurant": 4, "mosque": 3, "restaurant": 2, "attraction": 4, "night_market": 2, "mall": 1, "transport": 3}, "group": "Timur Laut / Isaan", "lat": 16.4419, "lng": 102.836, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 4, "target": 10}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7a3"}}, {"name": "Ranong", "region": "Ranong", "count": 19, "cats": {"halal_restaurant": 5, "restaurant": 2, "mosque": 1, "attraction": 5, "night_market": 1, "mall": 1, "transport": 4}, "group": "Selatan / South", "lat": 9.9529, "lng": 98.6085, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 5, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}]}, {"name": "Kanchanaburi", "region": "Kanchanaburi", "count": 17, "cats": {"halal_restaurant": 4, "mosque": 2, "attraction": 7, "night_market": 1, "mall": 1, "transport": 2}, "group": "Bangkok & Tengah / Central", "lat": 14.0228, "lng": 99.5328, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 4, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7as"}}, {"name": "Khao Yai", "region": "Nakhon Ratchasima", "count": 17, "cats": {"halal_restaurant": 4, "mosque": 2, "attraction": 6, "night_market": 1, "mall": 1, "restaurant": 1, "transport": 2}, "group": "Timur Laut / Isaan", "lat": 14.439, "lng": 101.372, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 4, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7ak"}}, {"name": "Nakhon Si Thammarat", "region": "Nakhon Si Thammarat", "count": 17, "cats": {"halal_restaurant": 5, "restaurant": 1, "mosque": 2, "attraction": 5, "night_market": 2, "transport": 2}, "group": "Selatan / South", "lat": 8.4304, "lng": 99.9631, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 5, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7ay"}}, {"name": "Chanthaburi", "region": "Chanthaburi", "count": 16, "cats": {"halal_restaurant": 4, "restaurant": 1, "mosque": 1, "attraction": 8, "night_market": 2}, "group": "Timur / East", "lat": 12.6114, "lng": 102.1039, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 4, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7ar"}}, {"name": "Rayong", "region": "Rayong", "count": 15, "cats": {"halal_restaurant": 4, "restaurant": 2, "mosque": 2, "attraction": 7}, "group": "Timur / East", "lat": 12.6814, "lng": 101.2816, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 4, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b1"}}, {"name": "Koh Chang", "region": "Trat", "count": 15, "cats": {"halal_restaurant": 3, "restaurant": 2, "attraction": 8, "night_market": 1, "transport": 1}, "group": "Timur / East", "lat": 12.056, "lng": 102.329, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 3, "target": 10}, {"category": "mosque", "have": 0, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7bg"}}, {"name": "Chumphon", "region": "Chumphon", "count": 15, "cats": {"halal_restaurant": 1, "restaurant": 3, "mosque": 1, "attraction": 3, "night_market": 2, "mall": 1, "transport": 4}, "group": "Selatan / South", "lat": 10.493, "lng": 99.18, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 1, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7af"}}, {"name": "Udon Thani", "region": "Udon Thani", "count": 14, "cats": {"halal_restaurant": 1, "mosque": 1, "restaurant": 3, "attraction": 4, "night_market": 1, "mall": 2, "transport": 2}, "group": "Timur Laut / Isaan", "lat": 17.4138, "lng": 102.7872, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 1, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7a9"}}, {"name": "Lampang", "region": "Lampang", "count": 14, "cats": {"halal_restaurant": 1, "mosque": 1, "attraction": 7, "night_market": 2, "transport": 2, "restaurant": 1}, "group": "Utara / North", "lat": 18.2888, "lng": 99.4908, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 1, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7aq"}}, {"name": "Yala", "region": "Yala", "count": 13, "cats": {"halal_restaurant": 8, "mall": 1, "mosque": 2, "transport": 1, "attraction": 1}, "group": "Selatan / South", "lat": 6.5411, "lng": 101.2804, "advisory": true, "quests": [{"category": "halal_restaurant", "have": 8, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7ba"}}, {"name": "Pai", "region": "Mae Hong Son", "count": 13, "cats": {"halal_restaurant": 3, "mosque": 1, "night_market": 1, "attraction": 7, "transport": 1}, "group": "Utara / North", "lat": 19.3583, "lng": 98.44, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 3, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}]}, {"name": "Koh Phangan", "region": "Surat Thani", "count": 13, "cats": {"halal_restaurant": 3, "cafe": 1, "mosque": 1, "night_market": 2, "attraction": 4, "money_changer": 1, "transport": 1}, "group": "Selatan / South", "lat": 9.7319, "lng": 100.0136, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 3, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 1, "target": 3}, {"category": "cafe", "have": 1, "target": 5}]}, {"name": "Phatthalung", "region": "Phatthalung", "count": 13, "cats": {"attraction": 9, "transport": 3, "money_changer": 1}, "group": "Selatan / South", "lat": 7.6167, "lng": 100.074, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 0, "target": 10}, {"category": "mosque", "have": 0, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 1, "target": 3}, {"category": "cafe", "have": 0, "target": 5}]}, {"name": "Nakhon Pathom", "region": "Nakhon Pathom", "count": 12, "cats": {"halal_restaurant": 2, "restaurant": 1, "mosque": 1, "attraction": 5, "night_market": 1, "mall": 1, "transport": 1}, "group": "Bangkok & Tengah / Central", "lat": 13.8199, "lng": 100.0622, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 2, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}]}, {"name": "Sungai Golok", "region": "Narathiwat", "count": 12, "cats": {"halal_restaurant": 7, "mosque": 1, "transport": 3, "attraction": 1}, "group": "Selatan / South", "lat": 6.0297, "lng": 101.9659, "advisory": true, "quests": [{"category": "halal_restaurant", "have": 7, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7a8"}}, {"name": "Nong Khai", "region": "Nong Khai", "count": 12, "cats": {"halal_restaurant": 1, "mosque": 1, "restaurant": 1, "attraction": 4, "night_market": 2, "mall": 1, "transport": 2}, "group": "Timur Laut / Isaan", "lat": 17.8783, "lng": 102.742, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 1, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b5"}}, {"name": "Ubon Ratchathani", "region": "Ubon Ratchathani", "count": 12, "cats": {"halal_restaurant": 1, "mosque": 1, "restaurant": 1, "attraction": 4, "night_market": 1, "mall": 1, "transport": 3}, "group": "Timur Laut / Isaan", "lat": 15.2287, "lng": 104.8564, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 1, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b4"}}, {"name": "Koh Lipe", "region": "Satun", "count": 12, "cats": {"halal_restaurant": 3, "attraction": 5, "transport": 2, "money_changer": 2}, "group": "Selatan / South", "lat": 6.488, "lng": 99.304, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 3, "target": 10}, {"category": "mosque", "have": 0, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 2, "target": 3}, {"category": "cafe", "have": 0, "target": 5}]}, {"name": "Lopburi", "region": "Lopburi", "count": 11, "cats": {"mosque": 1, "restaurant": 2, "attraction": 5, "night_market": 1, "mall": 1, "transport": 1}, "group": "Bangkok & Tengah / Central", "lat": 14.7995, "lng": 100.6534, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 0, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7au"}}, {"name": "Koh Samet", "region": "Rayong", "count": 11, "cats": {"transport": 2, "attraction": 5, "restaurant": 3, "night_market": 1}, "group": "Timur / East", "lat": 12.565, "lng": 101.45, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 0, "target": 10}, {"category": "mosque", "have": 0, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7al"}}, {"name": "Trat", "region": "Trat", "count": 11, "cats": {"mosque": 2, "attraction": 3, "night_market": 1, "restaurant": 2, "transport": 3}, "group": "Timur / East", "lat": 12.2428, "lng": 102.5175, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 0, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}]}, {"name": "Buriram", "region": "Buriram", "count": 11, "cats": {"halal_restaurant": 1, "restaurant": 1, "attraction": 5, "night_market": 1, "mall": 1, "transport": 2}, "group": "Timur Laut / Isaan", "lat": 14.993, "lng": 103.1029, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 1, "target": 10}, {"category": "mosque", "have": 0, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}]}, {"name": "Chiang Saen", "region": "Chiang Rai", "count": 11, "cats": {"attraction": 7, "night_market": 1, "restaurant": 1, "transport": 2}, "group": "Utara / North", "lat": 20.275, "lng": 100.083, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 0, "target": 10}, {"category": "mosque", "have": 0, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7ae"}}, {"name": "Mae Hong Son", "region": "Mae Hong Son", "count": 11, "cats": {"halal_restaurant": 1, "mosque": 1, "attraction": 7, "night_market": 1, "transport": 1}, "group": "Utara / North", "lat": 19.302, "lng": 97.9654, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 1, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7av"}}, {"name": "Khanom", "region": "Nakhon Si Thammarat", "count": 11, "cats": {"halal_restaurant": 1, "restaurant": 2, "mosque": 1, "attraction": 6, "transport": 1}, "group": "Selatan / South", "lat": 9.238, "lng": 99.856, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 1, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7aj"}}, {"name": "Cha-am", "region": "Phetchaburi", "count": 10, "cats": {"halal_restaurant": 3, "mosque": 2, "night_market": 1, "attraction": 3, "transport": 1}, "group": "Bangkok & Tengah / Central", "lat": 12.7997, "lng": 99.9671, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 3, "target": 10}, {"category": "mosque", "have": 2, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}]}, {"name": "Khao Lak", "region": "Phang Nga", "count": 9, "cats": {"halal_restaurant": 2, "attraction": 4, "night_market": 2, "transport": 1}, "group": "Selatan / South", "lat": 8.6367, "lng": 98.2487, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 2, "target": 10}, {"category": "mosque", "have": 0, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7a0"}}, {"name": "Padang Besar", "region": "Songkhla", "count": 8, "cats": {"attraction": 1, "money_changer": 3, "mosque": 1, "transport": 3}, "group": "Selatan / South", "lat": 6.6639, "lng": 100.3236, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 0, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "cafe", "have": 0, "target": 5}]}, {"name": "Tak Bai", "region": "Narathiwat", "count": 7, "cats": {"transport": 1, "night_market": 1, "attraction": 3, "halal_restaurant": 2}, "group": "Selatan / South", "lat": 6.26, "lng": 102.05, "advisory": true, "quests": [{"category": "halal_restaurant", "have": 2, "target": 10}, {"category": "mosque", "have": 0, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b9"}}, {"name": "Phang Nga", "region": "Phang Nga", "count": 5, "cats": {"halal_restaurant": 1, "attraction": 3, "mosque": 1}, "group": "Selatan / South", "lat": 8.4509, "lng": 98.5257, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 1, "target": 10}, {"category": "mosque", "have": 1, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7b0"}}, {"name": "Koh Tao", "region": "Surat Thani", "count": 5, "cats": {"attraction": 4, "transport": 1}, "group": "Selatan / South", "lat": 10.0956, "lng": 99.8404, "advisory": false, "quests": [{"category": "halal_restaurant", "have": 0, "target": 10}, {"category": "mosque", "have": 0, "target": 3}, {"category": "prayer_room", "have": 0, "target": 2}, {"category": "money_changer", "have": 0, "target": 3}, {"category": "cafe", "have": 0, "target": 5}], "hotel_urls": {"traveloka": "https://invl.me/clob7ao"}}]
+[
+ {
+  "name": "Hat Yai",
+  "region": "Songkhla",
+  "count": 236,
+  "cats": {
+   "halal_restaurant": 108,
+   "cafe": 37,
+   "night_market": 9,
+   "mall": 8,
+   "mosque": 8,
+   "attraction": 8,
+   "money_changer": 11,
+   "restaurant": 38,
+   "shopping": 1,
+   "spa": 1,
+   "prayer_room": 6,
+   "transport": 1
+  },
+  "group": "Selatan / South",
+  "lat": 7.0086,
+  "lng": 100.4747,
+  "advisory": false,
+  "quests": [],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ah"
+  },
+  "tour_url": "https://invl.me/clobdtp"
+ },
+ {
+  "name": "Bangkok",
+  "region": "Bangkok",
+  "count": 174,
+  "cats": {
+   "halal_restaurant": 74,
+   "restaurant": 13,
+   "cafe": 2,
+   "mosque": 13,
+   "prayer_room": 12,
+   "attraction": 22,
+   "night_market": 8,
+   "mall": 10,
+   "money_changer": 9,
+   "transport": 10,
+   "market": 1
+  },
+  "group": "Bangkok & Tengah / Central",
+  "lat": 13.7563,
+  "lng": 100.5018,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "cafe",
+    "have": 2,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ab"
+  },
+  "tour_url": "https://invl.me/clobdtr"
+ },
+ {
+  "name": "Krabi",
+  "region": "Krabi",
+  "count": 79,
+  "cats": {
+   "halal_restaurant": 34,
+   "mosque": 7,
+   "night_market": 6,
+   "attraction": 10,
+   "cafe": 2,
+   "mall": 3,
+   "money_changer": 3,
+   "transport": 3,
+   "restaurant": 10,
+   "prayer_room": 1
+  },
+  "group": "Selatan / South",
+  "lat": 8.0863,
+  "lng": 98.9063,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "prayer_room",
+    "have": 1,
+    "target": 2
+   },
+   {
+    "category": "cafe",
+    "have": 2,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7a4"
+  },
+  "tour_url": "https://invl.me/clobdtu"
+ },
+ {
+  "name": "Phuket",
+  "region": "Phuket",
+  "count": 75,
+  "cats": {
+   "halal_restaurant": 28,
+   "mosque": 7,
+   "cafe": 3,
+   "night_market": 6,
+   "mall": 4,
+   "attraction": 8,
+   "money_changer": 2,
+   "transport": 4,
+   "restaurant": 10,
+   "prayer_room": 3
+  },
+  "group": "Selatan / South",
+  "lat": 7.8804,
+  "lng": 98.3923,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "money_changer",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 3,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7a5"
+  },
+  "tour_url": "https://invl.me/clobdtv"
+ },
+ {
+  "name": "Koh Samui",
+  "region": "Surat Thani",
+  "count": 68,
+  "cats": {
+   "restaurant": 6,
+   "attraction": 12,
+   "halal_restaurant": 26,
+   "mosque": 3,
+   "night_market": 7,
+   "mall": 3,
+   "money_changer": 6,
+   "transport": 5
+  },
+  "group": "Selatan / South",
+  "lat": 9.512,
+  "lng": 100.0136,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7an"
+  },
+  "tour_url": "https://invl.me/clobdtw"
+ },
+ {
+  "name": "Chiang Mai",
+  "region": "Chiang Mai",
+  "count": 61,
+  "cats": {
+   "halal_restaurant": 24,
+   "mosque": 5,
+   "prayer_room": 2,
+   "night_market": 6,
+   "attraction": 9,
+   "mall": 3,
+   "money_changer": 3,
+   "transport": 4,
+   "restaurant": 5
+  },
+  "group": "Utara / North",
+  "lat": 18.7883,
+  "lng": 98.9853,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob79w"
+  },
+  "tour_url": "https://invl.me/clobdtx"
+ },
+ {
+  "name": "Pattaya",
+  "region": "Chonburi",
+  "count": 52,
+  "cats": {
+   "halal_restaurant": 25,
+   "restaurant": 4,
+   "mosque": 3,
+   "prayer_room": 1,
+   "attraction": 10,
+   "night_market": 1,
+   "mall": 3,
+   "money_changer": 4,
+   "transport": 1
+  },
+  "group": "Timur / East",
+  "lat": 12.9236,
+  "lng": 100.8825,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "prayer_room",
+    "have": 1,
+    "target": 2
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b6"
+  },
+  "tour_url": "https://invl.me/clobdu0"
+ },
+ {
+  "name": "Betong",
+  "region": "Yala",
+  "count": 50,
+  "cats": {
+   "cafe": 5,
+   "attraction": 17,
+   "mosque": 4,
+   "money_changer": 5,
+   "halal_restaurant": 8,
+   "night_market": 2,
+   "transport": 3,
+   "restaurant": 6
+  },
+  "group": "Selatan / South",
+  "lat": 5.7733,
+  "lng": 101.0728,
+  "advisory": true,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 8,
+    "target": 10
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ac"
+  },
+  "tour_url": "https://invl.me/clobdu2"
+ },
+ {
+  "name": "Trang",
+  "region": "Trang",
+  "count": 40,
+  "cats": {
+   "restaurant": 7,
+   "attraction": 12,
+   "halal_restaurant": 6,
+   "mosque": 2,
+   "mall": 1,
+   "night_market": 3,
+   "cafe": 4,
+   "transport": 5
+  },
+  "group": "Selatan / South",
+  "lat": 7.5563,
+  "lng": 99.6114,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 6,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 4,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b3"
+  },
+  "tour_url": "https://invl.me/clobdu3"
+ },
+ {
+  "name": "Songkhla",
+  "region": "Songkhla",
+  "count": 35,
+  "cats": {
+   "halal_restaurant": 11,
+   "cafe": 3,
+   "night_market": 2,
+   "mosque": 3,
+   "attraction": 11,
+   "restaurant": 5
+  },
+  "group": "Selatan / South",
+  "lat": 7.1988,
+  "lng": 100.5951,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 3,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b2"
+  },
+  "tour_url": "https://invl.me/clobdu4"
+ },
+ {
+  "name": "Satun",
+  "region": "Satun",
+  "count": 34,
+  "cats": {
+   "restaurant": 2,
+   "attraction": 9,
+   "halal_restaurant": 12,
+   "cafe": 2,
+   "night_market": 2,
+   "mosque": 1,
+   "transport": 4,
+   "mall": 1,
+   "money_changer": 1
+  },
+  "group": "Selatan / South",
+  "lat": 6.6238,
+  "lng": 100.0674,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 2,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobdu5"
+ },
+ {
+  "name": "Hua Hin",
+  "region": "Prachuap Khiri Khan",
+  "count": 28,
+  "cats": {
+   "halal_restaurant": 12,
+   "restaurant": 1,
+   "mosque": 1,
+   "prayer_room": 1,
+   "night_market": 3,
+   "attraction": 4,
+   "mall": 2,
+   "money_changer": 2,
+   "transport": 2
+  },
+  "group": "Bangkok & Tengah / Central",
+  "lat": 12.5684,
+  "lng": 99.9577,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 1,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ai"
+  },
+  "tour_url": "https://invl.me/clobdu7"
+ },
+ {
+  "name": "Chiang Rai",
+  "region": "Chiang Rai",
+  "count": 24,
+  "cats": {
+   "halal_restaurant": 9,
+   "mosque": 1,
+   "attraction": 6,
+   "night_market": 3,
+   "money_changer": 1,
+   "transport": 3,
+   "restaurant": 1
+  },
+  "group": "Utara / North",
+  "lat": 19.9105,
+  "lng": 99.8406,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 9,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob79x"
+  },
+  "tour_url": "https://invl.me/clobdu8"
+ },
+ {
+  "name": "Pattani",
+  "region": "Pattani",
+  "count": 23,
+  "cats": {
+   "halal_restaurant": 12,
+   "cafe": 3,
+   "mosque": 2,
+   "mall": 1,
+   "night_market": 2,
+   "attraction": 2,
+   "transport": 1
+  },
+  "group": "Selatan / South",
+  "lat": 6.8696,
+  "lng": 101.2501,
+  "advisory": true,
+  "quests": [
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 3,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobdua"
+ },
+ {
+  "name": "Prachuap Khiri Khan",
+  "region": "Prachuap Khiri Khan",
+  "count": 23,
+  "cats": {
+   "halal_restaurant": 6,
+   "restaurant": 2,
+   "mosque": 2,
+   "prayer_room": 1,
+   "attraction": 3,
+   "night_market": 3,
+   "mall": 2,
+   "money_changer": 1,
+   "transport": 3
+  },
+  "group": "Bangkok & Tengah / Central",
+  "lat": 11.8124,
+  "lng": 99.7973,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 6,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 1,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7a6"
+  },
+  "tour_url": "https://invl.me/clobdub"
+ },
+ {
+  "name": "Ayutthaya",
+  "region": "Ayutthaya",
+  "count": 22,
+  "cats": {
+   "halal_restaurant": 9,
+   "restaurant": 2,
+   "mosque": 4,
+   "attraction": 6,
+   "transport": 1
+  },
+  "group": "Bangkok & Tengah / Central",
+  "lat": 14.3532,
+  "lng": 100.5689,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 9,
+    "target": 10
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7aa"
+  },
+  "tour_url": "https://invl.me/clobduc"
+ },
+ {
+  "name": "Nakhon Ratchasima",
+  "region": "Nakhon Ratchasima",
+  "count": 22,
+  "cats": {
+   "halal_restaurant": 8,
+   "mosque": 2,
+   "restaurant": 1,
+   "attraction": 6,
+   "night_market": 1,
+   "mall": 2,
+   "transport": 2
+  },
+  "group": "Timur Laut / Isaan",
+  "lat": 14.9799,
+  "lng": 102.0978,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 8,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ax"
+  },
+  "tour_url": "https://invl.me/clobdud"
+ },
+ {
+  "name": "Surat Thani",
+  "region": "Surat Thani",
+  "count": 22,
+  "cats": {
+   "halal_restaurant": 7,
+   "cafe": 3,
+   "mosque": 1,
+   "night_market": 2,
+   "mall": 1,
+   "attraction": 3,
+   "transport": 5
+  },
+  "group": "Selatan / South",
+  "lat": 9.1382,
+  "lng": 99.3217,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 7,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 3,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b8"
+  },
+  "tour_url": "https://invl.me/clobdue"
+ },
+ {
+  "name": "Sadao (Dannok)",
+  "region": "Songkhla",
+  "count": 20,
+  "cats": {
+   "halal_restaurant": 3,
+   "cafe": 2,
+   "night_market": 1,
+   "attraction": 2,
+   "money_changer": 4,
+   "mosque": 4,
+   "restaurant": 4
+  },
+  "group": "Selatan / South",
+  "lat": 6.6386,
+  "lng": 100.4253,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 3,
+    "target": 10
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "cafe",
+    "have": 2,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b7"
+  },
+  "tour_url": "https://invl.me/clobduf"
+ },
+ {
+  "name": "Narathiwat",
+  "region": "Narathiwat",
+  "count": 19,
+  "cats": {
+   "halal_restaurant": 8,
+   "mosque": 3,
+   "night_market": 2,
+   "attraction": 4,
+   "transport": 2
+  },
+  "group": "Selatan / South",
+  "lat": 6.4255,
+  "lng": 101.8253,
+  "advisory": true,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 8,
+    "target": 10
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7az"
+  },
+  "tour_url": "https://invl.me/clobdui"
+ },
+ {
+  "name": "Khon Kaen",
+  "region": "Khon Kaen",
+  "count": 19,
+  "cats": {
+   "halal_restaurant": 4,
+   "mosque": 3,
+   "restaurant": 2,
+   "attraction": 4,
+   "night_market": 2,
+   "mall": 1,
+   "transport": 3
+  },
+  "group": "Timur Laut / Isaan",
+  "lat": 16.4419,
+  "lng": 102.836,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 4,
+    "target": 10
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7a3"
+  },
+  "tour_url": "https://invl.me/clobduj"
+ },
+ {
+  "name": "Ranong",
+  "region": "Ranong",
+  "count": 19,
+  "cats": {
+   "halal_restaurant": 5,
+   "restaurant": 2,
+   "mosque": 1,
+   "attraction": 5,
+   "night_market": 1,
+   "mall": 1,
+   "transport": 4
+  },
+  "group": "Selatan / South",
+  "lat": 9.9529,
+  "lng": 98.6085,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 5,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobduk"
+ },
+ {
+  "name": "Kanchanaburi",
+  "region": "Kanchanaburi",
+  "count": 17,
+  "cats": {
+   "halal_restaurant": 4,
+   "mosque": 2,
+   "attraction": 7,
+   "night_market": 1,
+   "mall": 1,
+   "transport": 2
+  },
+  "group": "Bangkok & Tengah / Central",
+  "lat": 14.0228,
+  "lng": 99.5328,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 4,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7as"
+  },
+  "tour_url": "https://invl.me/clobdum"
+ },
+ {
+  "name": "Khao Yai",
+  "region": "Nakhon Ratchasima",
+  "count": 17,
+  "cats": {
+   "halal_restaurant": 4,
+   "mosque": 2,
+   "attraction": 6,
+   "night_market": 1,
+   "mall": 1,
+   "restaurant": 1,
+   "transport": 2
+  },
+  "group": "Timur Laut / Isaan",
+  "lat": 14.439,
+  "lng": 101.372,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 4,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ak"
+  },
+  "tour_url": "https://invl.me/clobdun"
+ },
+ {
+  "name": "Nakhon Si Thammarat",
+  "region": "Nakhon Si Thammarat",
+  "count": 17,
+  "cats": {
+   "halal_restaurant": 5,
+   "restaurant": 1,
+   "mosque": 2,
+   "attraction": 5,
+   "night_market": 2,
+   "transport": 2
+  },
+  "group": "Selatan / South",
+  "lat": 8.4304,
+  "lng": 99.9631,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 5,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ay"
+  },
+  "tour_url": "https://invl.me/clobdup"
+ },
+ {
+  "name": "Chanthaburi",
+  "region": "Chanthaburi",
+  "count": 16,
+  "cats": {
+   "halal_restaurant": 4,
+   "restaurant": 1,
+   "mosque": 1,
+   "attraction": 8,
+   "night_market": 2
+  },
+  "group": "Timur / East",
+  "lat": 12.6114,
+  "lng": 102.1039,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 4,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ar"
+  },
+  "tour_url": "https://invl.me/clobduq"
+ },
+ {
+  "name": "Rayong",
+  "region": "Rayong",
+  "count": 15,
+  "cats": {
+   "halal_restaurant": 4,
+   "restaurant": 2,
+   "mosque": 2,
+   "attraction": 7
+  },
+  "group": "Timur / East",
+  "lat": 12.6814,
+  "lng": 101.2816,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 4,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b1"
+  },
+  "tour_url": "https://invl.me/clobdur"
+ },
+ {
+  "name": "Koh Chang",
+  "region": "Trat",
+  "count": 15,
+  "cats": {
+   "halal_restaurant": 3,
+   "restaurant": 2,
+   "attraction": 8,
+   "night_market": 1,
+   "transport": 1
+  },
+  "group": "Timur / East",
+  "lat": 12.056,
+  "lng": 102.329,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 3,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7bg"
+  },
+  "tour_url": "https://invl.me/clobdus"
+ },
+ {
+  "name": "Chumphon",
+  "region": "Chumphon",
+  "count": 15,
+  "cats": {
+   "halal_restaurant": 1,
+   "restaurant": 3,
+   "mosque": 1,
+   "attraction": 3,
+   "night_market": 2,
+   "mall": 1,
+   "transport": 4
+  },
+  "group": "Selatan / South",
+  "lat": 10.493,
+  "lng": 99.18,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 1,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7af"
+  },
+  "tour_url": "https://invl.me/clobduu"
+ },
+ {
+  "name": "Udon Thani",
+  "region": "Udon Thani",
+  "count": 14,
+  "cats": {
+   "halal_restaurant": 1,
+   "mosque": 1,
+   "restaurant": 3,
+   "attraction": 4,
+   "night_market": 1,
+   "mall": 2,
+   "transport": 2
+  },
+  "group": "Timur Laut / Isaan",
+  "lat": 17.4138,
+  "lng": 102.7872,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 1,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7a9"
+  },
+  "tour_url": "https://invl.me/clobduv"
+ },
+ {
+  "name": "Lampang",
+  "region": "Lampang",
+  "count": 14,
+  "cats": {
+   "halal_restaurant": 1,
+   "mosque": 1,
+   "attraction": 7,
+   "night_market": 2,
+   "transport": 2,
+   "restaurant": 1
+  },
+  "group": "Utara / North",
+  "lat": 18.2888,
+  "lng": 99.4908,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 1,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7aq"
+  },
+  "tour_url": "https://invl.me/clobduw"
+ },
+ {
+  "name": "Yala",
+  "region": "Yala",
+  "count": 13,
+  "cats": {
+   "halal_restaurant": 8,
+   "mall": 1,
+   "mosque": 2,
+   "transport": 1,
+   "attraction": 1
+  },
+  "group": "Selatan / South",
+  "lat": 6.5411,
+  "lng": 101.2804,
+  "advisory": true,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 8,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ba"
+  },
+  "tour_url": "https://invl.me/clobe0l"
+ },
+ {
+  "name": "Pai",
+  "region": "Mae Hong Son",
+  "count": 13,
+  "cats": {
+   "halal_restaurant": 3,
+   "mosque": 1,
+   "night_market": 1,
+   "attraction": 7,
+   "transport": 1
+  },
+  "group": "Utara / North",
+  "lat": 19.3583,
+  "lng": 98.44,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 3,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobe0e"
+ },
+ {
+  "name": "Koh Phangan",
+  "region": "Surat Thani",
+  "count": 13,
+  "cats": {
+   "halal_restaurant": 3,
+   "cafe": 1,
+   "mosque": 1,
+   "night_market": 2,
+   "attraction": 4,
+   "money_changer": 1,
+   "transport": 1
+  },
+  "group": "Selatan / South",
+  "lat": 9.7319,
+  "lng": 100.0136,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 3,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 1,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobdv0"
+ },
+ {
+  "name": "Phatthalung",
+  "region": "Phatthalung",
+  "count": 13,
+  "cats": {
+   "attraction": 9,
+   "transport": 3,
+   "money_changer": 1
+  },
+  "group": "Selatan / South",
+  "lat": 7.6167,
+  "lng": 100.074,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 0,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobe0n"
+ },
+ {
+  "name": "Nakhon Pathom",
+  "region": "Nakhon Pathom",
+  "count": 12,
+  "cats": {
+   "halal_restaurant": 2,
+   "restaurant": 1,
+   "mosque": 1,
+   "attraction": 5,
+   "night_market": 1,
+   "mall": 1,
+   "transport": 1
+  },
+  "group": "Bangkok & Tengah / Central",
+  "lat": 13.8199,
+  "lng": 100.0622,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 2,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobdv2"
+ },
+ {
+  "name": "Sungai Golok",
+  "region": "Narathiwat",
+  "count": 12,
+  "cats": {
+   "halal_restaurant": 7,
+   "mosque": 1,
+   "transport": 3,
+   "attraction": 1
+  },
+  "group": "Selatan / South",
+  "lat": 6.0297,
+  "lng": 101.9659,
+  "advisory": true,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 7,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7a8"
+  },
+  "tour_url": "https://invl.me/clobdv3"
+ },
+ {
+  "name": "Nong Khai",
+  "region": "Nong Khai",
+  "count": 12,
+  "cats": {
+   "halal_restaurant": 1,
+   "mosque": 1,
+   "restaurant": 1,
+   "attraction": 4,
+   "night_market": 2,
+   "mall": 1,
+   "transport": 2
+  },
+  "group": "Timur Laut / Isaan",
+  "lat": 17.8783,
+  "lng": 102.742,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 1,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b5"
+  },
+  "tour_url": "https://invl.me/clobe0o"
+ },
+ {
+  "name": "Ubon Ratchathani",
+  "region": "Ubon Ratchathani",
+  "count": 12,
+  "cats": {
+   "halal_restaurant": 1,
+   "mosque": 1,
+   "restaurant": 1,
+   "attraction": 4,
+   "night_market": 1,
+   "mall": 1,
+   "transport": 3
+  },
+  "group": "Timur Laut / Isaan",
+  "lat": 15.2287,
+  "lng": 104.8564,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 1,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b4"
+  },
+  "tour_url": "https://invl.me/clobdv5"
+ },
+ {
+  "name": "Koh Lipe",
+  "region": "Satun",
+  "count": 12,
+  "cats": {
+   "halal_restaurant": 3,
+   "attraction": 5,
+   "transport": 2,
+   "money_changer": 2
+  },
+  "group": "Selatan / South",
+  "lat": 6.488,
+  "lng": 99.304,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 3,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobdv6"
+ },
+ {
+  "name": "Lopburi",
+  "region": "Lopburi",
+  "count": 11,
+  "cats": {
+   "mosque": 1,
+   "restaurant": 2,
+   "attraction": 5,
+   "night_market": 1,
+   "mall": 1,
+   "transport": 1
+  },
+  "group": "Bangkok & Tengah / Central",
+  "lat": 14.7995,
+  "lng": 100.6534,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 0,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7au"
+  },
+  "tour_url": "https://invl.me/clobdv7"
+ },
+ {
+  "name": "Koh Samet",
+  "region": "Rayong",
+  "count": 11,
+  "cats": {
+   "transport": 2,
+   "attraction": 5,
+   "restaurant": 3,
+   "night_market": 1
+  },
+  "group": "Timur / East",
+  "lat": 12.565,
+  "lng": 101.45,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 0,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7al"
+  },
+  "tour_url": "https://invl.me/clobdv8"
+ },
+ {
+  "name": "Trat",
+  "region": "Trat",
+  "count": 11,
+  "cats": {
+   "mosque": 2,
+   "attraction": 3,
+   "night_market": 1,
+   "restaurant": 2,
+   "transport": 3
+  },
+  "group": "Timur / East",
+  "lat": 12.2428,
+  "lng": 102.5175,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 0,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobdva"
+ },
+ {
+  "name": "Buriram",
+  "region": "Buriram",
+  "count": 11,
+  "cats": {
+   "halal_restaurant": 1,
+   "restaurant": 1,
+   "attraction": 5,
+   "night_market": 1,
+   "mall": 1,
+   "transport": 2
+  },
+  "group": "Timur Laut / Isaan",
+  "lat": 14.993,
+  "lng": 103.1029,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 1,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobdvd"
+ },
+ {
+  "name": "Chiang Saen",
+  "region": "Chiang Rai",
+  "count": 11,
+  "cats": {
+   "attraction": 7,
+   "night_market": 1,
+   "restaurant": 1,
+   "transport": 2
+  },
+  "group": "Utara / North",
+  "lat": 20.275,
+  "lng": 100.083,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 0,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ae"
+  },
+  "tour_url": "https://invl.me/clobdvf"
+ },
+ {
+  "name": "Mae Hong Son",
+  "region": "Mae Hong Son",
+  "count": 11,
+  "cats": {
+   "halal_restaurant": 1,
+   "mosque": 1,
+   "attraction": 7,
+   "night_market": 1,
+   "transport": 1
+  },
+  "group": "Utara / North",
+  "lat": 19.302,
+  "lng": 97.9654,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 1,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7av"
+  },
+  "tour_url": "https://invl.me/clobdvg"
+ },
+ {
+  "name": "Khanom",
+  "region": "Nakhon Si Thammarat",
+  "count": 11,
+  "cats": {
+   "halal_restaurant": 1,
+   "restaurant": 2,
+   "mosque": 1,
+   "attraction": 6,
+   "transport": 1
+  },
+  "group": "Selatan / South",
+  "lat": 9.238,
+  "lng": 99.856,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 1,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7aj"
+  },
+  "tour_url": "https://invl.me/clobdvj"
+ },
+ {
+  "name": "Cha-am",
+  "region": "Phetchaburi",
+  "count": 10,
+  "cats": {
+   "halal_restaurant": 3,
+   "mosque": 2,
+   "night_market": 1,
+   "attraction": 3,
+   "transport": 1
+  },
+  "group": "Bangkok & Tengah / Central",
+  "lat": 12.7997,
+  "lng": 99.9671,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 3,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 2,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobe0p"
+ },
+ {
+  "name": "Khao Lak",
+  "region": "Phang Nga",
+  "count": 9,
+  "cats": {
+   "halal_restaurant": 2,
+   "attraction": 4,
+   "night_market": 2,
+   "transport": 1
+  },
+  "group": "Selatan / South",
+  "lat": 8.6367,
+  "lng": 98.2487,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 2,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7a0"
+  },
+  "tour_url": "https://invl.me/clobdvm"
+ },
+ {
+  "name": "Padang Besar",
+  "region": "Songkhla",
+  "count": 8,
+  "cats": {
+   "attraction": 1,
+   "money_changer": 3,
+   "mosque": 1,
+   "transport": 3
+  },
+  "group": "Selatan / South",
+  "lat": 6.6639,
+  "lng": 100.3236,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 0,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {},
+  "tour_url": "https://invl.me/clobdvp"
+ },
+ {
+  "name": "Tak Bai",
+  "region": "Narathiwat",
+  "count": 7,
+  "cats": {
+   "transport": 1,
+   "night_market": 1,
+   "attraction": 3,
+   "halal_restaurant": 2
+  },
+  "group": "Selatan / South",
+  "lat": 6.26,
+  "lng": 102.05,
+  "advisory": true,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 2,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b9"
+  },
+  "tour_url": "https://invl.me/clobdvr"
+ },
+ {
+  "name": "Phang Nga",
+  "region": "Phang Nga",
+  "count": 5,
+  "cats": {
+   "halal_restaurant": 1,
+   "attraction": 3,
+   "mosque": 1
+  },
+  "group": "Selatan / South",
+  "lat": 8.4509,
+  "lng": 98.5257,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 1,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 1,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7b0"
+  },
+  "tour_url": "https://invl.me/clobdvt"
+ },
+ {
+  "name": "Koh Tao",
+  "region": "Surat Thani",
+  "count": 5,
+  "cats": {
+   "attraction": 4,
+   "transport": 1
+  },
+  "group": "Selatan / South",
+  "lat": 10.0956,
+  "lng": 99.8404,
+  "advisory": false,
+  "quests": [
+   {
+    "category": "halal_restaurant",
+    "have": 0,
+    "target": 10
+   },
+   {
+    "category": "mosque",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "prayer_room",
+    "have": 0,
+    "target": 2
+   },
+   {
+    "category": "money_changer",
+    "have": 0,
+    "target": 3
+   },
+   {
+    "category": "cafe",
+    "have": 0,
+    "target": 5
+   }
+  ],
+  "hotel_urls": {
+   "traveloka": "https://invl.me/clob7ao"
+  },
+  "tour_url": "https://invl.me/clobdvw"
+ }
+]

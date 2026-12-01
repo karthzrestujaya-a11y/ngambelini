@@ -74,7 +74,7 @@ const DEALS = () => {
   const t = curTown(); const u = t.hotel_urls || {}; const p = P();
   const list = [[u.traveloka || (p.traveloka && p.traveloka.url), "🏨", "Traveloka", L("Hotel & homestay " + t.town, "Hotels & homestays in " + t.town)],
     [p.tripcom && p.tripcom.url && p.tripcom.url.replace("{city}", encodeURIComponent(t.town || "")), "🌐", "Trip.com", L("Hotel di " + t.town, "Hotels in " + t.town)],
-    [p.klook && p.klook.url, "🎟", "Klook", L("Tiket taman tema & tarikan (lebih murah dari kaunter)", "Theme park & attraction tickets (often cheaper than the counter)")],
+    [t.tour_url || (p.klook && p.klook.url), "🎟", "Klook", L("Tiket & tour di " + t.town, "Tickets & tours in " + t.town)],
     [p.easybook && p.easybook.url, "🚌", "EasyBook", L("Bas, feri & ETS — tempah awal musim cuti", "Bus, ferry & ETS — book early in the holidays")],
     [p.busonline && p.busonline.url, "🚍", "Bus Online Ticket", L("Tiket bas ekspres seluruh Malaysia", "Express bus tickets across Malaysia")],
     [p.kkday && p.kkday.url, "🎫", "KKday", L("Tiket tarikan & tour", "Attraction tickets & tours")],
