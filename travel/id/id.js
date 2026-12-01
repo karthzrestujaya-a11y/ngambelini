@@ -56,10 +56,10 @@ const DEALS = () => {
   const p = (state.cfg && state.cfg.partners) || {};
   const list = [["traveloka", "🏨", "Traveloka", L("Hotel, tiket kapal terbang, aktiviti", "Hotels, flights, activities")], ["tiketcom", "🚆", "Tiket.com", L("Hotel, kereta api (Whoosh), tarikan", "Hotels, trains (Whoosh), attractions")],
     ["klook", "🎟", "Klook", L("Tiket tarikan & tour", "Attraction tickets & tours")], ["kkday", "🎫", "KKday", L("Tour & tiket tarikan", "Tours & attraction tickets")], ["pelago", "🧭", "Pelago", L("Tour & aktiviti", "Tours & activities")],
-    ["airasia", "✈️", "AirAsia", L("Tiket penerbangan & hotel", "Flights & hotels")], ["airpaz", "🛫", "Airpaz", L("Banding tiket penerbangan", "Compare flights")], ["expedia", "🏩", "Expedia", L("Hotel & penerbangan", "Hotels & flights")]];
+    ["tripcom", "🌐", "Trip.com", L("Hotel & penerbangan", "Hotels & flights")], ["airasia", "✈️", "AirAsia", L("Tiket penerbangan & hotel", "Flights & hotels")], ["airpaz", "🛫", "Airpaz", L("Banding tiket penerbangan", "Compare flights")], ["expedia", "🏩", "Expedia", L("Hotel & penerbangan", "Hotels & flights")]];
   if (state.town === "Batam") list.push(["easybook", "⛴", "EasyBook", L("Feri JB ↔ Batam", "Ferry JB ↔ Batam")]);
   const extra = {};
-  return list.map(([k, ic, name, sub]) => { const url = extra[k] || (p[k] && p[k].url); return url ? `<a class="item" target="_blank" rel="noopener sponsored" href="${esc(url)}"><span style="font-size:22px">${ic}</span><div style="flex:1"><b>${name}</b><div class="small muted">${esc(sub)}</div></div>›</a>` : ""; }).join("");
+  return list.map(([k, ic, name, sub]) => { const url = (extra[k] || (p[k] && p[k].url) || "").replace("{city}", encodeURIComponent(state.town || "")); return url ? `<a class="item" target="_blank" rel="noopener sponsored" href="${esc(url)}"><span style="font-size:22px">${ic}</span><div style="flex:1"><b>${name}</b><div class="small muted">${esc(sub)}</div></div>›</a>` : ""; }).join("");
 };
 function townPicker() { return `<label class="small muted">📍 ${L("Bandar", "Town")}</label><select id="townSel">${(state.data.towns || []).map((t) => `<option ${t.town === state.town ? "selected" : ""}>${esc(t.town)}</option>`).join("")}</select>`; }
 function bindTown(el, re) { const s = $("#townSel", el); if (s) s.onchange = () => { state.town = s.value; store.set("town", state.town); re(el); }; }
