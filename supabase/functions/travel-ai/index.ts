@@ -120,14 +120,26 @@ Deno.serve(async (req) => {
     const allPlaces = await places(ID ? "ID" : MY ? "MY" : "TH");
     const tl = towns.length ? towns : [town]; const nonHalalOk = MY && /non.?halal|bukan halal|non.?muslim|bukan muslim|pork|babi/i.test(String(body.prefs || ""));
     const per = Math.max(15, Math.floor(90 / tl.length));
+    const H = body.hotel && typeof body.hotel === "object" ? body.hotel : null;
+    const hName = H ? clean(H.name, 80) : "";
+    const hDate = (s: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || "")) ? String(s) : "");
+    const hTime = (s: unknown, dflt: string) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || "")) ? String(s) : dflt);
+    const hotelRule = hName ? `
+HOTEL (user's own booking): "${hName}"${clean(H.area, 120) ? `, ${clean(H.area, 120)}` : ""}. Check-in ${hDate(H.checkin) || "day 1"} from ${hTime(H.checkin_time, "15:00")}; check-out ${hDate(H.checkout) || "last day"} by ${hTime(H.checkout_time, "12:00")}.
+- Day 1: start with the travel leg to the hotel area and a "Check-in" item (kind "rest") at the check-in time (~15:00 if not given); you may drop bags earlier and do nearby things before check-in.
+- Every day starts and ends at the hotel (first item leaves from the hotel, last item returns to it).
+- Last day: a "Check-out" item (kind "rest") by the check-out time (~12:00 if not given); plan the morning near the hotel and the rest with luggage in mind.
+- Prefer places, halal food and mosques/surau NEAR the hotel area; put the rough drive/ride time from the previous stop in each item's note (e.g. "±10 min Grab").
+- If the hotel dates cover a different number of nights than Days, follow Days but mention it in tips.
+- Never invent the hotel's facilities, prices or phone number.` : "";
     const pool = tl.flatMap((tn) => (allPlaces as any[]).filter((p) => p.town === tn && !((ID || (MY && !nonHalalOk)) && p.category === "restaurant")).slice(0, per))
       .map((p) => `${p.id}|${p.name}|${p.category}|${p.halal_status}|${p.kids ? "kids" : ""}|${p.town}|${p.area_address || ""}`).join("\n");
     const prompt = `You plan trips in ${CTRY} for Malaysian travellers, most of them Muslim. Reply ONLY with JSON: {"title":str,"budget_note":str,"days":[{"day":n,"title":str,"items":[{"time":"HH:MM","place_id":str|null,"title":str,"kind":"eat|see|pray|travel|shop|rest","note":str}]}],"tips":[str]}.
-Write in ${lang === "en" ? "English" : "natural Malaysian Malay (KL style, friendly)"}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. ${MY ? `This is a trip INSIDE Malaysia, usually by car during school holidays: give realistic drive times between towns, suggest R&R/rest stops on long drives, and favour places marked "kids" when children are going.${tl.length > 1 ? ` It is a road trip through these towns in this order: ${tl.join(" → ")}; split the days sensibly and add travel legs.` : ""} ` : ""}${nonHalalOk ? "The user is fine with non-halal food; restaurant entries may be used, but still label halal_restaurant ones as halal. " : ""}Food only from halal_restaurant entries${nonHalalOk ? " or restaurant entries" : ""}${ID ? " (never suggest any other restaurant from your own knowledge, e.g. Chinese seafood places with unknown halal status; if you need more meals, write 'Nasi Padang nearby')" : ""}; never claim a place is certified unless halal_status is certified. Keep travel times realistic. Respect the budget in RM.
+Write in ${lang === "en" ? "English" : "natural Malaysian Malay (KL style, friendly)"}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. ${MY ? `This is a trip INSIDE Malaysia, usually by car during school holidays: give realistic drive times between towns, suggest R&R/rest stops on long drives, and favour places marked "kids" when children are going.${tl.length > 1 ? ` It is a road trip through these towns in this order: ${tl.join(" → ")}; split the days sensibly and add travel legs.` : ""} ` : ""}${nonHalalOk ? "The user is fine with non-halal food; restaurant entries may be used, but still label halal_restaurant ones as halal. " : ""}Food only from halal_restaurant entries${nonHalalOk ? " or restaurant entries" : ""}${ID ? " (never suggest any other restaurant from your own knowledge, e.g. Chinese seafood places with unknown halal status; if you need more meals, write 'Nasi Padang nearby')" : ""}; never claim a place is certified unless halal_status is certified. Keep travel times realistic. Respect the budget in RM.${hotelRule}
 Town: ${tl.join(" → ")}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${clean(body.budget, 20)}\nTravel: ${clean(body.mode, 20)}\nWishes: ${clean(body.prefs)}\n${body.edit_note ? "Change request: " + clean(body.edit_note) : ""}\nPlaces:\n${pool}`;
     const plan = await gemini(prompt);
     if (!plan || !Array.isArray(plan.days)) return json({ error: "ai_busy" }, 503);
-    Object.assign(plan, { town, towns: tl, country: MY ? "MY" : ID ? "ID" : "TH", days_count: days, created: Date.now() });
+    Object.assign(plan, { town, towns: tl, country: MY ? "MY" : ID ? "ID" : "TH", days_count: days, created: Date.now(), hotel: hName ? { name: hName, area: clean(H.area, 120) } : undefined });
     let id = body.plan_id;
     if (isEdit) await db.from("travel_plans").update({ plan, updated_at: new Date().toISOString() }).eq("id", id);
     else { const { data } = await db.from("travel_plans").insert({ user_id: uid, plan }).select("id").single(); id = data?.id; await use(db, uid, MY ? "plan_my" : "plan"); }
@@ -135,6 +147,27 @@ Town: ${tl.join(" → ")}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBud
     return json({ plan, quota: await quota(db, uid) });
   }
 
+  if (body.action === "booking") {
+    // Reads a hotel booking confirmation (screenshot or PDF). Counts as 1 scan. Personal data is discarded.
+    if (q.scans_left <= 0) return json({ error: "pass_required", reason: "scans" }, 402);
+    const m = String(body.image || "").match(/^data:(image\/[\w.+-]+|application\/pdf);base64,(.+)$/);
+    if (!m) return json({ error: "image_required" }, 400);
+    if (m[2].length > 2_800_000) return json({ error: "image_too_big" }, 413);
+    const prompt = `You read a hotel booking confirmation (Agoda, Traveloka, Booking.com, Trip.com, tiket.com, hotel email, etc.) for a trip in ${CTRY}.
+Reply ONLY with JSON: {"hotel_name":str|null,"address":str|null,"city":str|null,"checkin_date":"YYYY-MM-DD"|null,"checkout_date":"YYYY-MM-DD"|null,"checkin_time":"HH:MM"|null,"checkout_time":"HH:MM"|null}.
+Rules: use 24-hour times; for a time range like "from 14:00" use the start time; if the year is missing assume the next future date. Use null when a field is not clearly shown — never guess.
+PRIVACY: do NOT output guest names, email addresses, phone numbers, booking/confirmation/PIN numbers, prices, payment or card details, or any other personal data — only the 7 fields above. The address must be the HOTEL's address only (short, max 120 characters).`;
+    const raw = await gemini(prompt, { mime: m[1], data: m[2] });
+    if (!raw) return json({ error: "ai_busy" }, 503);
+    const d = (s: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || "")) ? String(s) : null);
+    const t = (s: unknown) => { const v = String(s || "").replace(".", ":"); return /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v.padStart(5, "0") : null; };
+    const result = { // whitelist only: anything else Gemini returns is dropped, nothing is stored server-side
+      hotel_name: clean(raw.hotel_name, 80) || null, address: clean(raw.address, 120) || null, city: clean(raw.city, 60) || null,
+      checkin_date: d(raw.checkin_date), checkout_date: d(raw.checkout_date), checkin_time: t(raw.checkin_time), checkout_time: t(raw.checkout_time),
+    };
+    await use(db, uid, "scan");
+    return json({ result, quota: await quota(db, uid) });
+  }
   if (body.action === "scan") {
     if (q.scans_left <= 0) return json({ error: "pass_required", reason: "scans" }, 402);
     const m = String(body.image || "").match(/^data:(image\/\w+);base64,(.+)$/);
@@ -154,6 +187,33 @@ Town: ${tl.join(" → ")}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBud
 
   if (body.action === "translate") {
     if (q.translations_left <= 0) return json({ error: "pass_required", reason: "translations" }, 402);
+    // Talk module (shared/talk.js): body.target = "th"|"id"|"zh"|"ta"|"en" (Malay/English → that language)
+    // or "ms" (foreign text or a photo of a sign/menu → Malay + English). Old TH calls send body.dir and no target.
+    const TGT: Record<string, string> = { th: "Thai", id: "Bahasa Indonesia", zh: "Simplified Chinese (Mandarin)", ta: "Tamil", en: "English", ms: "Malaysian Malay" };
+    const tgt = String(body.target || "");
+    if (TGT[tgt] || body.image) {
+      const Lx = lang === "en" ? "English" : "natural Malaysian Malay";
+      const traps = ID ? ` Malay and Indonesian share words with DIFFERENT meanings (e.g. butuh = need in Indonesian but vulgar in Malay; budak = slave in Indonesian, child in Malay; pusing = dizzy in Indonesian, turn in Malay; percuma = useless/in vain in Indonesian, free in Malay; kereta = train in Indonesian (a car is mobil); bisa = can in Indonesian, venom in Malay; seronok = indecent in Indonesian; banci, gampang, butuh, pantat are rude in one of them). If the text contains such a word, list it in "traps" as {"word":str,"malay":str,"indonesia":str} (meanings written in ${Lx}); otherwise "traps":[].` : "";
+      const local = ID ? "Bahasa Indonesia" : MY ? "Chinese, Tamil or English" : "Thai";
+      const im = body.image ? String(body.image).match(/^data:(image\/\w+);base64,(.+)$/) : null;
+      if (body.image && !im) return json({ error: "image_required" }, 400);
+      if (im && im[2].length > 2_800_000) return json({ error: "image_too_big" }, 413);
+      const text = clean(body.text, 400);
+      if (!im && !text) return json({ error: "text_required" }, 400);
+      let prompt: string;
+      if (im) {
+        prompt = `You help Malaysian travellers in ${CTRY} read signs, menus and notices. Read ALL text in the photo (most likely ${local}). Reply ONLY JSON: {"lang_detected":str,"items":[{"original":str,"roman":str,"malay":str,"english":str}],"summary":str,"warning":str,"traps":[]}. roman = easy pronunciation for Malaysians (pinyin for Chinese, simple romanisation for Thai/Tamil, empty if already Latin script). summary (max 40 words, in ${Lx}) says what the sign/menu is about. warning: in ${Lx}, mention pork (babi/猪/หมู), lard, alcohol, blood or "non-halal" if seen, otherwise "". Never claim a place or dish is halal; only a visible halal logo can be mentioned as "halal logo seen — check the certificate".${traps} Max 25 items.${text ? "\nUser note: " + text : ""}`;
+      } else if (tgt === "ms") {
+        prompt = `Translate this text (probably ${local}, could be any language) for a Malaysian traveller in ${CTRY}. Reply ONLY JSON: {"lang_detected":str,"original":str,"roman":str,"malay":str,"english":str,"note":str,"traps":[]}. malay = natural Malaysian Malay (not Indonesian), roman = easy pronunciation of the original for Malaysians (pinyin for Chinese; empty if already Latin script), note = short cultural/usage tip in ${Lx} or "".${traps}\nText: ${text}`;
+      } else {
+        const how = tgt === "th" ? "polite spoken Thai (add ครับ/ค่ะ where natural)" : tgt === "id" ? "natural, polite spoken Bahasa Indonesia as used in Indonesia (NOT Malaysian Malay; e.g. use 'butuh/perlu', 'mobil', 'kereta api', 'gratis', 'anak', 'belok')" : tgt === "zh" ? "simple Mandarin in Simplified Chinese as spoken in Malaysian Chinese shops and restaurants" : tgt === "ta" ? "simple spoken Tamil as used in Malaysian Indian shops and restaurants" : "simple, clear English";
+        prompt = `Translate this Malay or English into ${how} for a Malaysian traveller in ${CTRY} to show or say to a local. Reply ONLY JSON: {"out":str,"roman":str,"back":str,"note":str,"traps":[]}. out = the translation in ${TGT[tgt]}${tgt === "zh" || tgt === "ta" || tgt === "th" ? " (native script)" : ""}; roman = easy pronunciation for Malaysians (pinyin with tones for Chinese; empty for Latin-script languages); back = back-translation in ${Lx}; note = short tip in ${Lx} (politeness, a word that could be misunderstood) or "".${traps}\nText: ${text}`;
+      }
+      const out = await gemini(prompt, im ? { mime: im[1], data: im[2] } : undefined);
+      if (!out) return json({ error: "ai_busy" }, 503);
+      await use(db, uid, "translate");
+      return json({ result: out, quota: await quota(db, uid) });
+    }
     const text = clean(body.text, 400); if (!text) return json({ error: "text_required" }, 400);
     const prompt = body.dir === "th_ms"
       ? `Translate this Thai into natural Malaysian Malay. Reply ONLY JSON: {"malay":str,"english":str}.\nText: ${text}`
@@ -215,12 +275,34 @@ Question: ${qn}`;
   if (body.action === "caption") {
     if (q.photo_posts_left <= 0) return json({ error: "pass_required", reason: "photo_posts" }, 402);
     const L = lang === "en" ? "English" : "Malaysian Malay (KL casual)";
-    const prompt = `Write a short social caption (max 220 chars) in ${L} for a Malaysian traveller's photo in Thailand for Instagram/Threads/Facebook. Friendly, no false claims, no "halal" claim. End with 3-5 hashtags incl. #NgamBeliNi and the town. Reply ONLY JSON: {"caption":str}\nPlace: ${clean(body.place, 80)}\nTown: ${clean(body.town, 40)}\nMood: ${clean(body.mood, 80)}`;
+    const prompt = `Write a short social caption (max 220 chars) in ${L} for a Malaysian traveller's photo in ${CTRY} for Instagram/Threads/Facebook. Friendly, no false claims, no "halal" claim. End with 3-5 hashtags incl. #NgamBeliNi and the town. Reply ONLY JSON: {"caption":str}\nPlace: ${clean(body.place, 80)}\nTown: ${clean(body.town, 40)}\nMood: ${clean(body.mood, 80)}`;
     const out = await gemini(prompt);
     if (!out) return json({ error: "ai_busy" }, 503);
     await use(db, uid, "photo");
     return json({ result: out, quota: await quota(db, uid) });
   }
 
+  if (body.action === "moderate") {
+    const sid = clean(body.story_id, 40); if (!sid) return json({ error: "bad_input" }, 400);
+    const { data: st } = await db.from("travel_stories").select("id, user_id, title, body, mod_status").eq("id", sid).maybeSingle();
+    if (!st || st.user_id !== uid) return json({ error: "not_found" }, 404);
+    if (st.mod_status !== "pending") return json({ ok: st.mod_status === "ok", reason: "" });
+    if ((await count(db, uid, "moderate", ago(864e5))) >= 20) return json({ error: "fair_use" }, 429);
+    await use(db, uid, "moderate");
+    const prompt = `You are a content moderator for a Malaysian travel community app (stories about trips to ${CTRY}).
+Text may be in Malay, English, Indonesian, Thai, Chinese or Tamil. Decide if this user story can stay public.
+NOT ok if it contains: hate speech or racial/religious insults (3R: race, religion, royalty), sexual content, threats or harassment,
+scams, gambling or drug promotion, spam/advertising with contact numbers or links, other people's personal data (phone numbers,
+home addresses, IC/passport numbers, car plates linked to a named person), or false halal-certification claims presented as fact.
+OK: honest opinions (including negative reviews of a place), mild slang, prices, tips, travel complaints.
+Return ONLY JSON: {"ok": true|false, "reason": "<max 12 words in English, empty if ok>"}
+TITLE: ${clean(st.title, 120)}
+STORY: ${clean(st.body, 4500)}`;
+    const out = await gemini(prompt);
+    if (!out || typeof out.ok !== "boolean") return json({ error: "ai_busy" }, 503);   // stays 'pending' = still live; users can still report
+    const reason = clean(out.reason, 120);
+    await db.from("travel_stories").update(out.ok ? { mod_status: "ok", mod_reason: null } : { mod_status: "flagged", mod_reason: reason, hidden: true }).eq("id", sid);
+    return json({ ok: out.ok, reason });
+  }
   return json({ error: "bad_action" }, 400);
 });
