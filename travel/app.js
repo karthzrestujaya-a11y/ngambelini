@@ -303,6 +303,7 @@ views.eat = async (el) => {
       <div class="row"><a class="btn" href="#scan">📷 ${L("Imbas menu (semak halal)", "Scan menu (halal check)")}</a></div>` : ""}
     ${sec === "pray" && pt ? `<div class="card"><b>🕌 ${L("Waktu solat anggaran", "Approx. prayer times")} · ${esc(state.town)} (${L("waktu Thai", "Thai time")})</b><div class="row small" style="margin-top:4px">${Object.entries(pt).map(([k, v]) => `<span class="pill">${k} ${v}</span>`).join("")}</div>
       ${isFriday ? `<p class="small">🕌 <b>${L("Solat Jumaat", "Friday prayer")}</b>: ${L("masjid berdekatan di bawah.", "nearby mosques below.")}</p>` : ""}<p class="small muted">${L("Kiraan anggaran — sahkan dengan masjid tempatan.", "Approximate — confirm with the local mosque.")}</p></div>` : ""}
+    ${base.filter((p) => !p.lat).length ? `<div class="card small">📍 <b>${L("Misi Pemburu", "Hunter mission")}:</b> ${base.filter((p) => !p.lat).length} ${L("tempat di sini belum ada pin peta. Bila anda sampai, tekan “📍 Saya di sini” — +5 mata setiap satu.", "places here have no map pin yet. When you get there, tap “📍 I'm here” — +5 points each.")}</div>` : ""}
     <div id="plist">${ex.map(extraCard).join("")}${base.map(placeCard).join("")}
     ${!base.length && !ex.length ? `<div class="card"><p class="muted">${L("Belum ada tempat di sini.", "No places here yet.")}</p></div>` : ""}</div>
     <div class="row"><button class="btn ghost" id="addHere">➕ ${L("Tambah tempat", "Add a place")}</button><a class="btn ghost" href="merchant.html">🏪 ${L("Pemilik kedai? Daftar", "Shop owner? List")}</a></div>
@@ -325,8 +326,29 @@ function placeCard(p) {
   return `<div class="card place has-gear"><button class="gear" data-upd="${esc(p.id)}" data-town="${esc(p.town)}" title="Kemas kini / Update" aria-label="Kemas kini / Update">⚙</button><h3>${esc(p.name)}</h3><div>${halalBadge(p.halal_status)}</div>
     <div class="meta">${esc(p.area_address)}${p.opening_hours ? " · 🕒 " + esc(p.opening_hours) : ""}${p.price_level_rm ? " · 💵 " + esc(p.price_level_rm) : ""}</div>
     <p class="small">${esc(L(p.description_ms, p.description_en))}</p>
-    ${/restaurant|cafe|food|stall|market/.test(p.category || "") ? fxRate(p) : ""}<div class="row"><a class="btn small" target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : mapsUrl(p.google_maps_search_query || p.name + " " + p.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div></div>`;
+    ${/restaurant|cafe|food|stall|market/.test(p.category || "") ? fxRate(p) : ""}<div class="row"><a class="btn small" target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : mapsUrl(p.google_maps_search_query || p.name + " " + p.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a>${!p.lat && p.id ? `<button class="btn small ghost" data-pin="${esc(p.id)}" data-town="${esc(p.town)}" data-name="${esc(p.name)}">📍 ${L("Saya di sini — pin (+5)", "I'm here — pin it (+5)")}</button>` : ""}</div></div>`;
 }
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-pin]"); if (!b) return;
+  if (!state.me) return askLogin();
+  if (!navigator.geolocation) return toast(L("Telefon tak sokong lokasi.", "Location not supported on this phone."));
+  const t = (state.data.towns || []).find((x) => x.name === b.dataset.town);
+  modal(`<h2>📍 ${L("Pin tempat ini", "Pin this place")}</h2><p><b>${esc(b.dataset.name)}</b></p>
+    <p class="muted">${L("Tekan hanya bila anda <b>berdiri di depan kedai/masjid ini</b>. Kami guna GPS telefon anda untuk letak pin di peta untuk Pemburu lain. +5 mata.", "Only tap when you are <b>standing at this shop/mosque</b>. We use your phone's GPS to place the pin for other Hunters. +5 points.")}</p>
+    <button class="btn" id="pgo">📍 ${L("Ya, saya di sini", "Yes, I'm here")}</button>`, (m) => {
+    $("#pgo", m).onclick = () => { $("#pgo", m).disabled = true; $("#pgo", m).textContent = L("Mencari GPS…", "Getting GPS…");
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const { latitude: la, longitude: lo, accuracy: ac } = pos.coords;
+        const r0 = Math.PI / 180, d = t && t.lat ? 6371 * Math.hypot((lo - t.lng) * r0 * Math.cos((la + t.lat) / 2 * r0), (la - t.lat) * r0) : 0;
+        if (ac > 150) { $("#pgo", m).disabled = false; $("#pgo", m).textContent = L("Cuba lagi", "Try again"); return toast(L("GPS kurang tepat (", "GPS not accurate enough (") + Math.round(ac) + L(" m). Pergi ke luar & cuba lagi.", " m). Step outside and try again.")); }
+        if (d > 60) { closeModal(); return toast(L("Anda jauh dari ", "You're far from ") + b.dataset.town + L(". Pin hanya bila berada di tempat itu.", ". Only pin when you're at the place.")); }
+        try { const r = await api("/api/places/update", { place_id: b.dataset.pin, town: b.dataset.town, note: `PIN ${la.toFixed(6)},${lo.toFixed(6)} ±${Math.round(ac)}m` }); if (r.me) state.me = r.me; closeModal();
+          toast(`🎉 +${r.points || 0} ${L("mata! Pin akan muncul selepas disemak.", "points! The pin appears after a quick check.")}`); b.remove();
+        } catch (err) { closeModal(); handleErr(err); }
+      }, () => { $("#pgo", m).disabled = false; $("#pgo", m).textContent = L("Cuba lagi", "Try again"); toast(L("Benarkan akses lokasi untuk pin.", "Allow location access to pin.")); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+    };
+  });
+});
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-upd]"); if (!b) return;
   if (!state.me) return askLogin();
