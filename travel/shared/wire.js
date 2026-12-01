@@ -32,10 +32,13 @@
     var ctx = window.FX(), F = window.NBN_FX || {}, L = ctx.L, esc = ctx.esc, cards = [];
     for (var k in F) if (typeof F[k].homeCards === "function") { try { var h = await F[k].homeCards(ctx); if (h) cards.push(h); } catch (e) { console.warn(k, e); } }
     if (cards.length) el.insertAdjacentHTML("afterbegin", '<div class="fxcards">' + cards.join("") + "</div>");
-    var tiles = window.fxTiles();
-    if (tiles.length) el.insertAdjacentHTML("beforeend", '<h3 style="margin-top:18px">' + L("Lagi ciri", "More features") + '</h3><div class="fxgrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">' +
-      tiles.map(function (t) { return '<a class="card" style="text-align:center;padding:10px 6px;margin:0;text-decoration:none" href="#' + esc(t.hash) + '"><div style="font-size:26px">' + t.icon + '</div><b class="small">' + esc(L(t.ms, t.en)) + '</b>' + (t.sub_ms ? '<div class="small muted" style="font-size:11px">' + esc(L(t.sub_ms, t.sub_en || t.sub_ms)) + "</div>" : "") + "</a>"; }).join("") + "</div>");
-    if (F.community && F.community.bindRatings) try { F.community.bindRatings(el, ctx); } catch (e) {}
+    var tiles = window.fxTiles(), grid = el.querySelector(".grid6");
+    var have = {}; if (grid) Array.prototype.forEach.call(grid.querySelectorAll("a[href^='#']"), function (a) { have[a.getAttribute("href").slice(1)] = 1; });
+    tiles = tiles.filter(function (t) { return !have[t.hash]; });
+    var html = tiles.map(function (t) { return '<a class="tile" href="#' + esc(t.hash) + '"><span>' + t.icon + "</span>" + esc(L(t.ms, t.en)) + (t.sub_ms ? "<small>" + esc(L(t.sub_ms, t.sub_en || t.sub_ms)) + "</small>" : "") + "</a>"; }).join("");
+    if (!tiles.length) return;
+    if (grid) grid.insertAdjacentHTML("beforeend", html);
+    else el.insertAdjacentHTML("beforeend", '<div class="grid6" style="margin-top:14px">' + html + "</div>");
   };
   window.fxInit = function () {
     var F = window.NBN_FX || {}, ctx = window.FX();
