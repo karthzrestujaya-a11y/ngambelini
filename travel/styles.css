@@ -89,3 +89,15 @@ details.card summary{cursor:pointer;font-size:16px;color:var(--red)}
 details.card .card{margin:8px 0;box-shadow:none}
 .sub{border-left:3px solid #ccc;padding-left:8px;margin:6px 0}.sub .card{margin:4px 0;box-shadow:none}
 .nl{margin:2px 0 4px 16px;padding:0}.nl li{margin:2px 0}
+
+/* --- review fixes 1 Dec 2026 --- */
+.card.has-gear { position: relative; padding-right: 46px; }
+.gear { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #d9c9a3; background: #fff; font-size: 16px; line-height: 1; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; }
+.gear:hover { background: #fdf3dd; }
+select.compact { width: auto; min-width: 140px; max-width: 100%; padding: 6px 10px; margin: 0; }
+details.mini { font-size: 13px; color: #6b5b4b; margin: 2px 0 8px; }
+details.mini summary { cursor: pointer; list-style: none; }
+details.mini summary::-webkit-details-marker { display: none; }
+.pe-tools { float: right; display: inline-flex; gap: 4px; }
+.pe-tools button { border: 1px solid #d9c9a3; background: #fff; border-radius: 6px; padding: 1px 7px; font-size: 12px; cursor: pointer; line-height: 1.6; }
+.pe-tr { font-size: 12px; color: #6b5b4b; margin: 6px 0 2px; padding-left: 4px; border-left: 2px dashed #c9a24a; }
