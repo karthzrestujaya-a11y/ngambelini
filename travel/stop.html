@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- NBN Travel: stop emails to shops. Linked from travel-mail emails: stop.html?e=<b64url email>&s=<signature>&l=<th|ms|id|en>.
+     POSTs {action:"stop", e, s} to the Supabase edge function travel-mail (no login needed). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>NBN Travel</title>
+<style>
+  body { margin:0; background:#FFF8E7; font-family:Arial,Helvetica,sans-serif; color:#222; }
+  .box { max-width:460px; margin:40px auto; background:#fff; border-radius:12px; border-top:4px solid #8B1E1E; padding:22px; }
+  .logo { font-weight:800; font-size:22px; color:#8B1E1E; text-decoration:none; } .logo span { color:#C9A227; }
+  button { background:#8B1E1E; color:#fff; border:0; border-radius:8px; padding:12px 22px; font-size:16px; font-weight:bold; cursor:pointer; }
+  button:disabled { opacity:.5; } .muted { color:#666; font-size:14px; }
+</style></head>
+<body><div class="box">
+  <a class="logo" href="./">NBN <span>Travel</span></a>
+  <p id="q"></p>
+  <p><button id="go"></button></p>
+  <p id="msg" class="muted"></p>
+</div>
+<script>
+(function () {
+  var FN = "https://okotkpoagvnrktpsftap.supabase.co/functions/v1/travel-mail";
+  var T = {
+    th: { q: "หยุดรับอีเมลจาก NBN Travel สำหรับร้านของคุณ?", go: "หยุดรับอีเมล", ok: "เรียบร้อย คุณจะไม่ได้รับอีเมลจากเราอีก", bad: "ลิงก์ไม่ถูกต้อง กรุณาอีเมลถึง hello@ngambelini.com", err: "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง" },
+    ms: { q: "Berhenti terima e-mel NBN Travel untuk kedai anda?", go: "Berhenti langganan", ok: "Selesai. Anda tidak akan terima e-mel kami lagi.", bad: "Pautan tidak sah. Sila e-mel hello@ngambelini.com", err: "Ralat. Sila cuba lagi." },
+    id: { q: "Berhenti menerima email NBN Travel untuk toko Anda?", go: "Berhenti berlangganan", ok: "Selesai. Anda tidak akan menerima email kami lagi.", bad: "Tautan tidak valid. Silakan email hello@ngambelini.com", err: "Terjadi kesalahan. Silakan coba lagi." },
+    en: { q: "Stop NBN Travel emails about your shop?", go: "Unsubscribe", ok: "Done. You won't get our emails any more.", bad: "This link is not valid. Please email hello@ngambelini.com", err: "Something went wrong. Please try again." }
+  };
+  var p = new URLSearchParams(location.search), l = T[p.get("l")] ? p.get("l") : "en", t = T[l];
+  document.documentElement.lang = l;
+  var $ = function (id) { return document.getElementById(id); };
+  $("q").textContent = t.q; $("go").textContent = t.go;
+  if (!p.get("e") || !p.get("s")) { $("go").disabled = true; $("msg").textContent = t.bad; return; }
+  $("go").addEventListener("click", function () {
+    $("go").disabled = true;
+    fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "stop", e: p.get("e"), s: p.get("s") }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) {
+        if (r.ok && r.j.ok) { $("msg").textContent = t.ok; $("go").style.display = "none"; }
+        else { $("msg").textContent = r.j && r.j.error === "bad_link" ? t.bad : t.err; $("go").disabled = false; }
+      })
+      .catch(function () { $("msg").textContent = t.err; $("go").disabled = false; });
+  });
+})();
+</script>
+</body></html>

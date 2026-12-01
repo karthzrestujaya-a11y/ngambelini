@@ -1,0 +1,437 @@
+{
+ "_note": "Malaysia quick phrases (Chinese + Tamil) for NBN Travel. Written with AI help; please report mistakes in the app.",
+ "phrases": [
+  {
+   "category": "greetings",
+   "malay": "Hai / Helo",
+   "english": "Hello",
+   "zh": "你好",
+   "pinyin": "nǐ hǎo",
+   "ta": "வணக்கம்",
+   "ta_roman": "vanakkam"
+  },
+  {
+   "category": "greetings",
+   "malay": "Terima kasih",
+   "english": "Thank you",
+   "zh": "谢谢",
+   "pinyin": "xièxie",
+   "ta": "நன்றி",
+   "ta_roman": "nandri"
+  },
+  {
+   "category": "greetings",
+   "malay": "Terima kasih banyak",
+   "english": "Thank you very much",
+   "zh": "多谢",
+   "pinyin": "duō xiè",
+   "ta": "ரொம்ப நன்றி",
+   "ta_roman": "romba nandri"
+  },
+  {
+   "category": "greetings",
+   "malay": "Maaf / tumpang tanya",
+   "english": "Excuse me",
+   "zh": "不好意思",
+   "pinyin": "bù hǎo yìsi",
+   "ta": "மன்னிக்கவும்",
+   "ta_roman": "mannikkavum"
+  },
+  {
+   "category": "greetings",
+   "malay": "Saya tak faham",
+   "english": "I don't understand",
+   "zh": "我听不懂",
+   "pinyin": "wǒ tīng bù dǒng",
+   "ta": "எனக்குப் புரியவில்லை",
+   "ta_roman": "enakku puriyavillai"
+  },
+  {
+   "category": "greetings",
+   "malay": "Boleh cakap Melayu / Inggeris?",
+   "english": "Can you speak Malay / English?",
+   "zh": "你会讲马来文 / 英文吗？",
+   "pinyin": "nǐ huì jiǎng mǎláiwén / yīngwén ma?",
+   "ta": "மலாய் / ஆங்கிலம் பேசுவீர்களா?",
+   "ta_roman": "malaai / aangilam pesuveergalaa?"
+  },
+  {
+   "category": "greetings",
+   "malay": "Ya / Tidak",
+   "english": "Yes / No",
+   "zh": "是 / 不是",
+   "pinyin": "shì / bú shì",
+   "ta": "ஆமாம் / இல்லை",
+   "ta_roman": "aamaam / illai"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Halal tak?",
+   "english": "Is it halal?",
+   "zh": "这是清真的吗？",
+   "pinyin": "zhè shì qīngzhēn de ma?",
+   "ta": "இது ஹலாலா?",
+   "ta_roman": "idhu halaalaa?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Ada sijil halal?",
+   "english": "Do you have a halal certificate?",
+   "zh": "有清真证书吗？",
+   "pinyin": "yǒu qīngzhēn zhèngshū ma?",
+   "ta": "ஹலால் சான்றிதழ் இருக்கிறதா?",
+   "ta_roman": "halaal saandridhal irukkiradhaa?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Ada babi?",
+   "english": "Is there pork?",
+   "zh": "有猪肉吗？",
+   "pinyin": "yǒu zhūròu ma?",
+   "ta": "இதில் பன்றி இறைச்சி இருக்கிறதா?",
+   "ta_roman": "idhil panri iraichi irukkiradhaa?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Guna minyak babi?",
+   "english": "Do you use lard?",
+   "zh": "有用猪油吗？",
+   "pinyin": "yǒu yòng zhūyóu ma?",
+   "ta": "பன்றிக் கொழுப்பு சேர்த்தீர்களா?",
+   "ta_roman": "panrik kozhuppu serttheergalaa?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Ada arak / wain masak?",
+   "english": "Any alcohol / cooking wine?",
+   "zh": "有放酒吗？",
+   "pinyin": "yǒu fàng jiǔ ma?",
+   "ta": "இதில் மது சேர்த்திருக்கிறதா?",
+   "ta_roman": "idhil madhu serthirukkiradhaa?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Saya tak makan babi",
+   "english": "I don't eat pork",
+   "zh": "我不吃猪肉",
+   "pinyin": "wǒ bù chī zhūròu",
+   "ta": "நான் பன்றி இறைச்சி சாப்பிட மாட்டேன்",
+   "ta_roman": "naan panri iraichi saappida maatten"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Ada makanan sayur (vegetarian)?",
+   "english": "Any vegetarian food?",
+   "zh": "有素食吗？",
+   "pinyin": "yǒu sùshí ma?",
+   "ta": "சைவ உணவு இருக்கிறதா?",
+   "ta_roman": "saiva unavu irukkiradhaa?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Tak nak pedas",
+   "english": "Not spicy",
+   "zh": "不要辣",
+   "pinyin": "bú yào là",
+   "ta": "காரம் வேண்டாம்",
+   "ta_roman": "kaaram vendaam"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Kurang pedas",
+   "english": "Less spicy",
+   "zh": "少辣",
+   "pinyin": "shǎo là",
+   "ta": "காரம் கொஞ்சம் குறைவாக",
+   "ta_roman": "kaaram konjam kuraivaaga"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Minta menu",
+   "english": "Menu, please",
+   "zh": "请给我菜单",
+   "pinyin": "qǐng gěi wǒ càidān",
+   "ta": "மெனு கொடுங்கள்",
+   "ta_roman": "menu kodungal"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Minta bil",
+   "english": "The bill, please",
+   "zh": "埋单",
+   "pinyin": "mái dān",
+   "ta": "பில் கொடுங்கள்",
+   "ta_roman": "bil kodungal"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Bungkus",
+   "english": "Takeaway",
+   "zh": "打包",
+   "pinyin": "dǎbāo",
+   "ta": "பார்சல் கட்டுங்கள்",
+   "ta_roman": "paarsal kattungal"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Air kosong",
+   "english": "Plain water",
+   "zh": "白开水",
+   "pinyin": "bái kāishuǐ",
+   "ta": "தண்ணீர்",
+   "ta_roman": "thanneer"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Tak nak gula",
+   "english": "No sugar",
+   "zh": "不要糖",
+   "pinyin": "bú yào táng",
+   "ta": "சீனி வேண்டாம்",
+   "ta_roman": "seeni vendaam"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Sedap!",
+   "english": "Delicious!",
+   "zh": "很好吃！",
+   "pinyin": "hěn hǎochī!",
+   "ta": "ரொம்ப ருசியாக இருக்கிறது!",
+   "ta_roman": "romba rusiyaaga irukkiradhu!"
+  },
+  {
+   "category": "shopping",
+   "malay": "Berapa harga ini?",
+   "english": "How much is this?",
+   "zh": "这个多少钱？",
+   "pinyin": "zhège duōshao qián?",
+   "ta": "இது எவ்வளவு?",
+   "ta_roman": "idhu evvalavu?"
+  },
+  {
+   "category": "shopping",
+   "malay": "Mahalnya!",
+   "english": "Too expensive!",
+   "zh": "太贵了！",
+   "pinyin": "tài guì le!",
+   "ta": "ரொம்ப விலை அதிகம்!",
+   "ta_roman": "romba vilai adhigam!"
+  },
+  {
+   "category": "shopping",
+   "malay": "Boleh kurang sikit?",
+   "english": "Can you give a discount?",
+   "zh": "可以便宜一点吗？",
+   "pinyin": "kěyǐ piányi yìdiǎn ma?",
+   "ta": "கொஞ்சம் குறைக்க முடியுமா?",
+   "ta_roman": "konjam kuraikka mudiyumaa?"
+  },
+  {
+   "category": "shopping",
+   "malay": "Saya nak yang ini",
+   "english": "I want this one",
+   "zh": "我要这个",
+   "pinyin": "wǒ yào zhège",
+   "ta": "எனக்கு இது வேண்டும்",
+   "ta_roman": "enakku idhu vendum"
+  },
+  {
+   "category": "shopping",
+   "malay": "Satu kilo",
+   "english": "One kilo",
+   "zh": "一公斤",
+   "pinyin": "yì gōngjīn",
+   "ta": "ஒரு கிலோ",
+   "ta_roman": "oru kilo"
+  },
+  {
+   "category": "shopping",
+   "malay": "Boleh bayar guna QR / kad?",
+   "english": "Can I pay by QR / card?",
+   "zh": "可以用QR / 卡付吗？",
+   "pinyin": "kěyǐ yòng QR / kǎ fù ma?",
+   "ta": "QR / கார்டில் கட்டலாமா?",
+   "ta_roman": "QR / kaardil kattalaamaa?"
+  },
+  {
+   "category": "shopping",
+   "malay": "Tengok-tengok saja",
+   "english": "Just looking",
+   "zh": "我随便看看",
+   "pinyin": "wǒ suíbiàn kànkan",
+   "ta": "சும்மா பார்க்கிறேன்",
+   "ta_roman": "summaa paarkkiren"
+  },
+  {
+   "category": "directions",
+   "malay": "Tandas di mana?",
+   "english": "Where is the toilet?",
+   "zh": "厕所在哪里？",
+   "pinyin": "cèsuǒ zài nǎlǐ?",
+   "ta": "கழிப்பறை எங்கே?",
+   "ta_roman": "kazhipparai enge?"
+  },
+  {
+   "category": "directions",
+   "malay": "Masjid / surau di mana?",
+   "english": "Where is the mosque / prayer room?",
+   "zh": "回教堂在哪里？",
+   "pinyin": "huíjiàotáng zài nǎlǐ?",
+   "ta": "பள்ளிவாசல் எங்கே?",
+   "ta_roman": "pallivaasal enge?"
+  },
+  {
+   "category": "directions",
+   "malay": "Jauh tak?",
+   "english": "Is it far?",
+   "zh": "远吗？",
+   "pinyin": "yuǎn ma?",
+   "ta": "தூரமா?",
+   "ta_roman": "thooramaa?"
+  },
+  {
+   "category": "directions",
+   "malay": "Belok kiri / kanan",
+   "english": "Turn left / right",
+   "zh": "左转 / 右转",
+   "pinyin": "zuǒ zhuǎn / yòu zhuǎn",
+   "ta": "இடது / வலது பக்கம் திரும்புங்கள்",
+   "ta_roman": "idadhu / valadhu pakkam thirumbungal"
+  },
+  {
+   "category": "directions",
+   "malay": "Jalan terus",
+   "english": "Go straight",
+   "zh": "直走",
+   "pinyin": "zhí zǒu",
+   "ta": "நேராகப் போங்கள்",
+   "ta_roman": "neraagap pongal"
+  },
+  {
+   "category": "directions",
+   "malay": "Boleh parkir di mana?",
+   "english": "Where can I park?",
+   "zh": "哪里可以停车？",
+   "pinyin": "nǎlǐ kěyǐ tíngchē?",
+   "ta": "கார் எங்கே நிறுத்தலாம்?",
+   "ta_roman": "kaar enge niruthalaam?"
+  },
+  {
+   "category": "directions",
+   "malay": "Stesen bas di mana?",
+   "english": "Where is the bus station?",
+   "zh": "巴士站在哪里？",
+   "pinyin": "bāshì zhàn zài nǎlǐ?",
+   "ta": "பஸ் நிலையம் எங்கே?",
+   "ta_roman": "bas nilaiyam enge?"
+  },
+  {
+   "category": "visit",
+   "malay": "Kedai tutup pukul berapa?",
+   "english": "What time do you close?",
+   "zh": "几点关门？",
+   "pinyin": "jǐ diǎn guānmén?",
+   "ta": "எத்தனை மணிக்கு மூடுவீர்கள்?",
+   "ta_roman": "ethanai manikku mooduveergal?"
+  },
+  {
+   "category": "visit",
+   "malay": "Hari ini buka?",
+   "english": "Are you open today?",
+   "zh": "今天有开吗？",
+   "pinyin": "jīntiān yǒu kāi ma?",
+   "ta": "இன்று திறந்திருக்கிறதா?",
+   "ta_roman": "indru thirandhirukkiradhaa?"
+  },
+  {
+   "category": "visit",
+   "malay": "Boleh masuk? (tokong / kuil)",
+   "english": "May I go in? (temple)",
+   "zh": "可以进去吗？",
+   "pinyin": "kěyǐ jìnqù ma?",
+   "ta": "உள்ளே வரலாமா?",
+   "ta_roman": "ulle varalaamaa?"
+  },
+  {
+   "category": "visit",
+   "malay": "Perlu buka kasut?",
+   "english": "Do I need to remove my shoes?",
+   "zh": "要脱鞋吗？",
+   "pinyin": "yào tuō xié ma?",
+   "ta": "செருப்பைக் கழற்ற வேண்டுமா?",
+   "ta_roman": "seruppaik kazhatra vendumaa?"
+  },
+  {
+   "category": "visit",
+   "malay": "Boleh ambil gambar?",
+   "english": "May I take photos?",
+   "zh": "可以拍照吗？",
+   "pinyin": "kěyǐ pāizhào ma?",
+   "ta": "படம் எடுக்கலாமா?",
+   "ta_roman": "padam edukkalaamaa?"
+  },
+  {
+   "category": "emergency",
+   "malay": "Tolong!",
+   "english": "Help!",
+   "zh": "救命！",
+   "pinyin": "jiùmìng!",
+   "ta": "உதவி!",
+   "ta_roman": "udhavi!"
+  },
+  {
+   "category": "emergency",
+   "malay": "Tolong panggil ambulans",
+   "english": "Please call an ambulance",
+   "zh": "请叫救护车",
+   "pinyin": "qǐng jiào jiùhùchē",
+   "ta": "ஆம்புலன்ஸை அழையுங்கள்",
+   "ta_roman": "aambulansai azhaiyungal"
+  },
+  {
+   "category": "emergency",
+   "malay": "Tolong panggil polis",
+   "english": "Please call the police",
+   "zh": "请报警",
+   "pinyin": "qǐng bàojǐng",
+   "ta": "போலீஸை அழையுங்கள்",
+   "ta_roman": "poleesai azhaiyungal"
+  },
+  {
+   "category": "emergency",
+   "malay": "Klinik / hospital di mana?",
+   "english": "Where is the clinic / hospital?",
+   "zh": "诊所 / 医院在哪里？",
+   "pinyin": "zhěnsuǒ / yīyuàn zài nǎlǐ?",
+   "ta": "கிளினிக் / மருத்துவமனை எங்கே?",
+   "ta_roman": "klinik / maruthuvamanai enge?"
+  },
+  {
+   "category": "emergency",
+   "malay": "Saya sesat",
+   "english": "I'm lost",
+   "zh": "我迷路了",
+   "pinyin": "wǒ mílù le",
+   "ta": "நான் வழி தவறிவிட்டேன்",
+   "ta_roman": "naan vazhi thavarivitten"
+  },
+  {
+   "category": "emergency",
+   "malay": "Anak saya hilang",
+   "english": "My child is missing",
+   "zh": "我的孩子不见了",
+   "pinyin": "wǒ de háizi bú jiàn le",
+   "ta": "என் குழந்தையைக் காணவில்லை",
+   "ta_roman": "en kuzhandhaiyaik kaanavillai"
+  },
+  {
+   "category": "emergency",
+   "malay": "Saya alah kacang",
+   "english": "I'm allergic to peanuts",
+   "zh": "我对花生过敏",
+   "pinyin": "wǒ duì huāshēng guòmǐn",
+   "ta": "எனக்கு நிலக்கடலை ஒவ்வாமை",
+   "ta_roman": "enakku nilakkadalai ovvaamai"
+  }
+ ]
+}

@@ -207,6 +207,8 @@
         line_id: $("sLine").value, hunter_deal: $("sDeal").value };
       if (food) { data.halal = halal; data.cuisine = $("sCuisine").value; }
       if ($("sId").value) data.id = $("sId").value;
+      data.lang = lang;
+      data.country = (window.__idTowns || []).indexOf($("sTown").value) >= 0 ? "ID" : "TH";
       if (ph[0]) data.photo = ph[0];
       if (ph[1]) data.cert_photo = ph[1];
       return api("POST", "/api/merchant/shop", data);
@@ -236,6 +238,7 @@
   applyLang(); syncFood();
   fetch("/api/config").then(function (r) { return r.json(); }).then(function (c) { if (c && c.merchant) { price = c.merchant; applyLang(); } }).catch(function () {});
   Promise.all([fetch("data/towns.json").then(function (r) { return r.json(); }).catch(function () { return []; }), fetch("id/data/towns.json").then(function (r) { return r.json(); }).catch(function () { return []; })]).then(function (res) {
+    window.__idTowns = (res[1] || []).map(function (x) { return x.town; });
     var names = (res[0] || []).map(function (x) { return x.name + " (Thailand)"; }).concat((res[1] || []).map(function (x) { return x.town + " (Indonesia)"; }));
     $("townList").innerHTML = names.map(function (n) { return '<option value="' + esc(n.replace(/ \((Thailand|Indonesia)\)$/, "")) + '" label="' + esc(n) + '">'; }).join("");
   });

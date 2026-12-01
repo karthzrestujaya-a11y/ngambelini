@@ -47,7 +47,7 @@ function handleErr(e) {
   if (e.status === 429) return toast(L("Had harian dicapai (adil untuk semua). Cuba esok.", "Daily fair-use limit reached. Try tomorrow."));
   toast(e.message === "ai_busy" ? L("AI sibuk. Cuba lagi sebentar.", "AI is busy. Try again shortly.") : L("Ralat. Cuba lagi.", "Error. Try again."));
 }
-async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); }
+async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
 function askLogin() {
   modal(`<h2>${L("Log masuk", "Log in")}</h2><p>${L("Percuma. Log masuk supaya plan AI anda disimpan.", "Free. Log in so your AI plans are saved.")}</p>
     <button class="btn" id="gLogin">G&nbsp; ${L("Log masuk dengan Google", "Log in with Google")}</button>
@@ -91,7 +91,7 @@ const halalBadge = (h) => h === "local" ? `<span class="badge b-cert">🟢 ${L("
 const CAT = { family: "👨‍👩‍👧", theme_park: "🎢", nature: "🌳", beach: "🏖", island: "🏝", museum: "🏛", attraction: "📸", mall: "🛍", shopping: "🛍", market: "🧺", mosque: "🕌", halal_restaurant: "🍛", restaurant: "🍜" };
 function placeCard(p) {
   return `<div class="card place"><h3>${CAT[p.category] || ""} ${esc(p.name)} ${p.kids ? `<span class="badge b-cert">🧒 ${L("Sesuai anak", "Kid-friendly")}</span>` : ""}</h3>${p.food ? `<div>${halalBadge(p.halal_status)}</div>` : ""}<div class="meta">${esc(p.area_address || "")}${p.hours ? " · 🕒 " + esc(p.hours) : ""}${p.price ? " · 💵 " + esc(p.price) : ""}</div><p class="small">${esc(L(p.note_ms, p.note_en))}</p>
-    <a class="small" target="_blank" rel="noopener" href="${mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`;
+    ${p.food ? fxRate(p) : ""}<a class="small" target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`;
 }
 
 const views = {};
@@ -151,15 +151,17 @@ function planForm(box) {
     <label>${L("Bajet (RM)", "Budget (RM)")}</label><input id="pb" inputmode="numeric" placeholder="2000">
     <label>${L("Kenderaan", "Transport")}</label><select id="pm"><option value="car">🚗 ${L("Kereta sendiri", "Own car")}</option><option value="public">🚆 ${L("ETS / bas", "ETS / bus")}</option><option value="flight">✈ ${L("Kapal terbang", "Flight")}</option></select>
     <label>${L("Nak buat apa?", "What do you want?")}</label><input id="pw" placeholder="${L("Cth: taman tema, pantai, makan best. (Tulis 'bukan halal OK' jika tiada masalah)", "E.g. theme parks, beach, good food. (Write 'non-halal OK' if fine)")}">
+    ${window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.formHtml(FX()) : ""}
     <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button><p class="small muted">${L("1 plan percuma (≤3 hari). Lebih: Pas Trip RM5.92 / 7 hari.", "1 free plan (≤3 days). More: Trip Pass RM5.92 / 7 days.")}</p>`;
   const read = () => $$("[data-ri]", box).map((s) => s.value);
   $$("[data-ri]", box).forEach((s) => s.onchange = () => store.set("route", read()));
   $$("[data-del]", box).forEach((b) => b.onclick = () => { const r = read(); r.splice(+b.dataset.del, 1); store.set("route", r); planForm(box); });
   const add = $("#addTown", box); if (add) add.onclick = () => { const r = read(); r.push(r[r.length - 1]); store.set("route", r); planForm(box); };
+  if (window.NBN_FX && NBN_FX.myhotel) NBN_FX.myhotel.bind(box, FX());
   $("#pgo", box).onclick = async () => {
     if (!state.me) return askLogin();
     const towns = read(); store.set("route", towns); store.set("from", $("#pf", box).value); store.set("people", $("#pp", box).value);
-    const body = { town: towns[0], towns, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: `Starting from ${$("#pf", box).value}. ${$("#pw", box).value}`, mode: $("#pm", box).value, lang: state.lang, country: "MY" };
+    const body = { town: towns[0], towns, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: `Starting from ${$("#pf", box).value}. ${$("#pw", box).value}`, mode: $("#pm", box).value, lang: state.lang, country: "MY", hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null };
     const out = document.createElement("div"); box.after(out); out.innerHTML = `<p class="muted">⏳ ${L("AI sedang susun trip anda… (±20 saat)", "AI is planning your trip… (~20 s)")}</p>`; out.scrollIntoView({ behavior: "smooth" });
     try { const r = await api("/api/plan", body); state.plan = r.plan; store.set("plan", r.plan); renderPlan(out); } catch (e) { out.innerHTML = ""; handleErr(e); }
   };
@@ -172,6 +174,7 @@ function renderPlan(box) {
     <div class="row"><button class="btn small ghost" id="shareP">📤 ${L("Kongsi WhatsApp", "Share on WhatsApp")}</button></div>
     <p class="small muted">${L("AI boleh silap — semak waktu buka, harga & cuaca.", "AI can be wrong — check opening hours, prices & weather.")}</p></div><div class="list">${DEALS()}</div>`;
   $("#shareP", box).onclick = () => { const txt = `${p.title}\n` + (p.days || []).map((d) => `Hari ${d.day}: ${d.title}\n` + (d.items || []).map((i) => `• ${i.time || ""} ${i.title}`).join("\n")).join("\n\n") + `\n\nPlan percuma: ngambelini.com/travel/my`; window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); };
+  if (p && p.id) fxAfterPlan(box.firstElementChild || box, p);
 }
 views.eat = async (el) => {
   const sec = store.get("eatsec", "halal");
@@ -233,7 +236,7 @@ views.help = async (el) => {
   $("#hgo", el).onclick = async () => {
     const text = $("#hq", el).value.trim(), box = $("#hout", el); if (!text) return; if (!state.me) return askLogin();
     box.innerHTML = `<p class="muted">⏳</p>`;
-    try { const r = await api("/api/help", { text, lang: state.lang, country: "MY" }); const o = r.result || {}; box.innerHTML = `<div class="card"><p>${esc(o.answer || "")}</p><p class="small muted">${L("AI boleh silap.", "AI can be wrong.")}</p></div>`; } catch (e) { box.innerHTML = ""; handleErr(e); }
+    try { const r = await api("/api/help", { text, lang: state.lang, country: "MY" }); const o = r.result || {}; box.innerHTML = `<div class="card"><p>${esc(o.answer || "")}</p>${fxSpeak(o.answer || "")}<p class="small muted">${L("AI boleh silap.", "AI can be wrong.")}</p></div>`; } catch (e) { box.innerHTML = ""; handleErr(e); }
   };
 };
 views.paid = async (el) => {
@@ -243,19 +246,19 @@ views.paid = async (el) => {
   if (!bill) { $("#pst", el).textContent = L("Tiada bayaran untuk disemak.", "No payment to check."); return; }
   for (let i = 0; i < 6; i++) {
     let r = null; try { r = await api("/api/paystatus", { billcode: bill }); } catch (e) {}
-    if (r && r.status === "paid") { await refreshMe(); $("#pst", el).innerHTML = `✅ <b>${L("Bayaran berjaya!", "Payment successful!")}</b> ${L("Pas Trip 7 hari anda sudah aktif (Malaysia, Thailand & Indonesia).", "Your 7-day Trip Pass is active (Malaysia, Thailand & Indonesia).")}<br><a class="btn" href="#plan" style="margin-top:8px">${L("Mula plan trip", "Start planning")}</a>`; return; }
+    if (r && r.status === "paid") { await refreshMe(); $("#pst", el).innerHTML = `✅ <b>${L("Bayaran berjaya!", "Payment successful!")}</b> ${r.product === "photo_pack" ? L("10 foto ditambah.", "10 photos added.") : L("Pas Trip 7 hari anda sudah aktif (Malaysia, Thailand & Indonesia).", "Your 7-day Trip Pass is active (Malaysia, Thailand & Indonesia).")}<br><a class="btn" href="#plan" style="margin-top:8px">${L("Mula plan trip", "Start planning")}</a>`; return; }
     if (q.get("status_id") === "3") break;
     await new Promise((x) => setTimeout(x, 2500));
   }
   $("#pst", el).innerHTML = q.get("status_id") === "3" ? `❌ ${L("Bayaran tidak berjaya. Tiada caj dibuat.", "Payment not successful. You were not charged.")}` : `⏳ ${L("Bayaran sedang diproses. Pas akan aktif sebaik disahkan — semak semula dalam beberapa minit.", "Payment is processing. Your pass activates once confirmed — check again in a few minutes.")}`;
 };
 async function route() {
-  const name = (location.hash || "#home").slice(1); const v = views[name] || views.home; const el = $("#view");
+  const name = (location.hash || "#home").slice(1).split("?")[0]; const v = views[name] || fxView(name) || views.home; const el = $("#view");
   $$(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === name));
   $$("[data-ms]").forEach((n) => (n.textContent = L(n.dataset.ms, n.dataset.en)));
   $("#langBtn").textContent = state.lang === "ms" ? "EN" : "BM"; document.documentElement.lang = state.lang;
   el.innerHTML = `<p class="muted">⏳</p>`;
-  try { await v(el); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
+  try { await v(el); if (v === views.home) await fxHome(el); if (window.NBN_FX && NBN_FX.community && NBN_FX.community.bindRatings) NBN_FX.community.bindRatings(el, FX()); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
   window.scrollTo(0, 0);
 }
 $("#langBtn").onclick = () => { state.lang = state.lang === "ms" ? "en" : "ms"; store.set("lang", state.lang); refreshMe(); route(); };
@@ -264,5 +267,5 @@ window.addEventListener("hashchange", route);
 (async function init() {
   const [cfg, towns] = await Promise.all([api("/api/config").catch(() => ({})), load("towns"), load("places")]);
   state.cfg = cfg; if (!(towns || []).find((t) => t.town === state.town) && (towns || []).length) state.town = towns[0].town;
-  await refreshMe(); route();
+  fxInit(); await refreshMe(); route();
 })();

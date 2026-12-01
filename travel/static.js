@@ -16,7 +16,12 @@
   }
   function session() { return sb ? sb.auth.getSession().then(function (r) { return r.data.session; }) : Promise.resolve(null); }
   function rpc(path, body) {
-    return sb.rpc("travel_api", { p_path: path, p_body: body || {} }).then(function (r) {
+    var fnName = /^(stories|follow|profile)\//.test(path) ? "travel_api_social"
+      : /^(challenges|checkin)\//.test(path) ? "travel_api_seasonal"
+      : /^(group\/|queue($|\/))/.test(path) ? "travel_api_group"
+      : /^extras\//.test(path) ? "travel_api_extras"
+      : "travel_api";
+    return sb.rpc(fnName, { p_path: path, p_body: body || {} }).then(function (r) {
       if (r.error) return { status: 500, body: { error: "error" } };
       return r.data || { status: 500, body: {} };
     });
@@ -50,7 +55,7 @@
         return json(r.ok ? 200 : r.status, r.ok ? r.j : { error: (r.j && r.j.error) || "error" });
       });
     });
-    var AI = { plan: 1, scan: 1, translate: 1, caption: 1, plans: 1, help: 1 };
+    var AI = { plan: 1, scan: 1, translate: 1, caption: 1, plans: 1, help: 1, booking: 1, moderate: 1, suggest: 0 };
     if (AI[path]) return session().then(function (s) {
       if (!s) return json(401, { error: "login_required" });
       var payload = Object.assign({}, body, { action: path });

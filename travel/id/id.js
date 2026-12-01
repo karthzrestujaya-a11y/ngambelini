@@ -28,7 +28,7 @@ function handleErr(e) {
   if (e.status === 429) return toast(L("Had hari ini dicapai. Emel hello@ngambelini.com.", "Today's limit reached. Email hello@ngambelini.com."));
   toast(e.message === "ai_busy" ? L("AI sibuk. Cuba lagi sebentar.", "AI is busy. Try again shortly.") : L("Ralat. Cuba lagi.", "Error. Try again."));
 }
-async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); }
+async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
 function askLogin() {
   modal(`<h2>${L("Log masuk", "Log in")}</h2><p>${L("Guna akaun NBN anda (Google). Percuma. Selepas log masuk, anda kembali ke sini.", "Use your NBN account (Google). Free. You come back here after logging in.")}</p>
     <button class="btn" id="gLogin">G&nbsp; ${L("Log masuk dengan Google", "Log in with Google")}</button>
@@ -65,7 +65,7 @@ function bindTown(el, re) { const s = $("#townSel", el); if (s) s.onchange = () 
 const halalBadge = (h) => h === "muslim-owned" ? `<span class="badge b-cert">✔ ${L("Milik Muslim", "Muslim-run")}</span>` : h === "local" ? `<span class="badge b-cert">🟢 ${L("Makanan tempatan, kawasan Muslim — cari logo halal", "Local food, Muslim area — look for halal logo")}</span>` : h === "unknown" ? `<span class="badge b-check">⚠ ${L("Tanya status halal", "Ask about halal")}</span>` : h === "non-halal" ? `<span class="badge b-check">🚫 ${L("Bukan halal", "Non-halal")}</span>` : "";
 function placeCard(p) {
   return `<div class="card place"><h3>${esc(p.name)}</h3>${p.food ? `<div>${halalBadge(p.halal_status)}</div>` : ""}<div class="meta">${esc(p.area_address)}</div><p class="small">${esc(L(p.note_ms, p.note_en))}</p>
-    <a class="small" target="_blank" rel="noopener" href="${mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`;
+    ${p.food ? fxRate(p) : ""}<a class="small" target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`;
 }
 
 function shopCard(p) {
@@ -171,7 +171,7 @@ async function askAI(text, box) {
   if (!text) return; if (!state.me) return askLogin();
   box.innerHTML = `<p class="muted">⏳ ${L("AI sedang fikir…", "AI is thinking…")}</p>`;
   try { const r = await api("/api/help", { text, lang: state.lang, country: "ID" }); const o = r.result || {};
-    box.innerHTML = `<div class="card"><p>${esc(o.answer || "")}</p>${o.email_needed ? `<a class="btn small" href="mailto:hello@ngambelini.com?subject=NBN%20Travel%20Indonesia&body=${encodeURIComponent(text)}">✉️ ${L("Emel kami", "Email us")}</a>` : ""}<p class="small muted">${L("AI boleh silap — semak perkara penting.", "AI can be wrong — check important details.")}</p></div>`;
+    box.innerHTML = `<div class="card"><p>${esc(o.answer || "")}</p>${fxSpeak(o.answer || "")}${o.email_needed ? `<a class="btn small" href="mailto:hello@ngambelini.com?subject=NBN%20Travel%20Indonesia&body=${encodeURIComponent(text)}">✉️ ${L("Emel kami", "Email us")}</a>` : ""}<p class="small muted">${L("AI boleh silap — semak perkara penting.", "AI can be wrong — check important details.")}</p></div>`;
   } catch (e) { box.innerHTML = ""; handleErr(e); }
 }
 function planForm(box) {
@@ -180,9 +180,11 @@ function planForm(box) {
     <label>${L("Siapa ikut?", "Who's going?")}</label><input id="pp" placeholder="${L("Cth: 2 dewasa, 2 anak", "E.g. 2 adults, 2 kids")}">
     <label>${L("Bajet (RM)", "Budget (RM)")}</label><input id="pb" inputmode="numeric" placeholder="1500">
     <label>${L("Nak buat apa?", "What do you want?")}</label><input id="pw" placeholder="${L("Cth: makanan laut, beli-belah, santai", "E.g. seafood, shopping, relax")}">
+    ${window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.formHtml(FX()) : ""}
     <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button>`;
+  if (window.NBN_FX && NBN_FX.myhotel) { NBN_FX.myhotel.bind(box, FX()); box.addEventListener("myhotel:change", (ev) => { const n = ev.detail && ev.detail.nights; const s = $("#pd", box); if (n && s && n + 1 <= 7) s.value = String(n + 1); }); }
   $("#pgo", box).onclick = async () => {
-    const body = { town: state.town, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: $("#pw", box).value, mode: "", lang: state.lang, country: "ID" };
+    const body = { town: state.town, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: $("#pw", box).value, mode: "", lang: state.lang, country: "ID", hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null };
     box.innerHTML = `<p class="muted">⏳ ${L("AI sedang susun trip anda…", "AI is planning your trip…")}</p>`;
     try { const r = await api("/api/plan", body); state.plan = r.plan; store.set("plan", r.plan); renderPlan(box); } catch (e) { box.innerHTML = ""; handleErr(e); }
   };
@@ -192,6 +194,7 @@ function renderPlan(box) {
   box.innerHTML = `<div class="card frame"><h3>${esc(p.title || "")}</h3>${p.budget_note ? `<p class="small">💵 ${esc(p.budget_note)}</p>` : ""}
     ${(p.days || []).map((d) => `<h4>${L("Hari", "Day")} ${d.day}: ${esc(d.title || "")}</h4><ul class="small">${(d.items || []).map((i) => { const pl = places.find((x) => x.id === i.place_id); return `<li><b>${esc(i.time || "")}</b> ${esc(i.title || "")}${i.note ? ` — <span class="muted">${esc(i.note)}</span>` : ""}${pl ? ` · <a target="_blank" rel="noopener" href="${mapsUrl(pl.name + " " + pl.town)}">🗺</a>` : ""}</li>`; }).join("")}</ul>`).join("")}
     ${(p.tips || []).length ? `<p class="small"><b>💡</b> ${p.tips.map(esc).join(" · ")}</p>` : ""}<p class="small muted">${L("AI boleh silap — semak waktu buka & harga.", "AI can be wrong — check opening hours & prices.")}</p></div>`;
+  if (p && p.id) fxAfterPlan(box.firstElementChild || box, p);
 }
 const KIND = { holiday: "🎌", peak: "🚦", festival: "🎉", closure: "⛔", ramadan: "🌙" };
 const evList = (e) => ((e && e.events) || []).filter((x) => x.to >= new Date().toISOString().slice(0, 10)).sort((a, b) => a.from.localeCompare(b.from));
@@ -283,19 +286,19 @@ views.paid = async (el) => {
   if (!bill) { $("#pst", el).textContent = L("Tiada bayaran untuk disemak.", "No payment to check."); return; }
   for (let i = 0; i < 6; i++) {
     let r = null; try { r = await api("/api/paystatus", { billcode: bill }); } catch (e) {}
-    if (r && r.status === "paid") { await refreshMe(); $("#pst", el).innerHTML = `✅ <b>${L("Bayaran berjaya!", "Payment successful!")}</b> ${L("Pas Trip 7 hari anda sudah aktif (Malaysia, Thailand & Indonesia).", "Your 7-day Trip Pass is active (Malaysia, Thailand & Indonesia).")}<br><a class="btn" href="#plan" style="margin-top:8px">${L("Mula plan trip", "Start planning")}</a>`; return; }
+    if (r && r.status === "paid") { await refreshMe(); $("#pst", el).innerHTML = `✅ <b>${L("Bayaran berjaya!", "Payment successful!")}</b> ${r.product === "photo_pack" ? L("10 foto ditambah.", "10 photos added.") : L("Pas Trip 7 hari anda sudah aktif (Malaysia, Thailand & Indonesia).", "Your 7-day Trip Pass is active (Malaysia, Thailand & Indonesia).")}<br><a class="btn" href="#plan" style="margin-top:8px">${L("Mula plan trip", "Start planning")}</a>`; return; }
     if (q.get("status_id") === "3") break;
     await new Promise((x) => setTimeout(x, 2500));
   }
   $("#pst", el).innerHTML = q.get("status_id") === "3" ? `❌ ${L("Bayaran tidak berjaya. Tiada caj dibuat.", "Payment not successful. You were not charged.")}` : `⏳ ${L("Bayaran sedang diproses. Pas akan aktif sebaik disahkan — semak semula dalam beberapa minit.", "Payment is processing. Your pass activates once confirmed — check again in a few minutes.")}`;
 };
 async function route() {
-  const name = (location.hash || "#home").slice(1); const v = views[name] || views.home; const el = $("#view");
+  const name = (location.hash || "#home").slice(1).split("?")[0]; const v = views[name] || fxView(name) || views.home; const el = $("#view");
   $$(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === name));
   $$("[data-ms]").forEach((n) => (n.textContent = L(n.dataset.ms, n.dataset.en)));
   $("#langBtn").textContent = state.lang === "ms" ? "EN" : "BM"; document.documentElement.lang = state.lang;
   el.innerHTML = `<p class="muted">⏳</p>`;
-  try { await v(el); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
+  try { await v(el); if (v === views.home) await fxHome(el); if (window.NBN_FX && NBN_FX.community && NBN_FX.community.bindRatings) NBN_FX.community.bindRatings(el, FX()); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
   window.scrollTo(0, 0);
 }
 $("#langBtn").onclick = () => { state.lang = state.lang === "ms" ? "en" : "ms"; store.set("lang", state.lang); refreshMe(); route(); };
@@ -304,5 +307,5 @@ window.addEventListener("hashchange", route);
 (async function init() {
   const [cfg, towns, places] = await Promise.all([api("/api/config").catch(() => ({})), load("towns"), load("places"), load("extras")]);
   state.cfg = cfg; if (!towns.find((t) => t.town === state.town)) state.town = towns[0].town;
-  await refreshMe(); route();
+  fxInit(); await refreshMe(); route();
 })();

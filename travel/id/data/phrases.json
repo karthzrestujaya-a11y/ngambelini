@@ -1,0 +1,481 @@
+{
+ "_note": "Indonesian phrase book for NBN Travel. Written with AI help; please report mistakes in the app.",
+ "phrases": [
+  {
+   "category": "greetings",
+   "malay": "Hai / Helo",
+   "english": "Hello",
+   "local": "Halo"
+  },
+  {
+   "category": "greetings",
+   "malay": "Selamat pagi",
+   "english": "Good morning",
+   "local": "Selamat pagi"
+  },
+  {
+   "category": "greetings",
+   "malay": "Terima kasih",
+   "english": "Thank you",
+   "local": "Terima kasih"
+  },
+  {
+   "category": "greetings",
+   "malay": "Terima kasih banyak",
+   "english": "Thank you very much",
+   "local": "Terima kasih banyak"
+  },
+  {
+   "category": "greetings",
+   "malay": "Sama-sama",
+   "english": "You're welcome",
+   "local": "Sama-sama"
+  },
+  {
+   "category": "greetings",
+   "malay": "Maaf, tumpang tanya",
+   "english": "Excuse me, may I ask",
+   "local": "Permisi, numpang tanya"
+  },
+  {
+   "category": "greetings",
+   "malay": "Saya dari Malaysia",
+   "english": "I'm from Malaysia",
+   "local": "Saya dari Malaysia"
+  },
+  {
+   "category": "greetings",
+   "malay": "Saya tak faham",
+   "english": "I don't understand",
+   "local": "Saya tidak mengerti"
+  },
+  {
+   "category": "greetings",
+   "malay": "Boleh cakap perlahan sikit?",
+   "english": "Can you speak more slowly?",
+   "local": "Bisa bicara lebih pelan?"
+  },
+  {
+   "category": "greetings",
+   "malay": "Boleh cakap Inggeris?",
+   "english": "Do you speak English?",
+   "local": "Bisa bahasa Inggris?"
+  },
+  {
+   "category": "greetings",
+   "malay": "Ya / Tidak",
+   "english": "Yes / No",
+   "local": "Ya / Tidak (Nggak)"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Halal tak?",
+   "english": "Is it halal?",
+   "local": "Ini halal?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Ada babi?",
+   "english": "Is there pork?",
+   "local": "Ada daging babi?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Ada sijil halal?",
+   "english": "Do you have a halal certificate?",
+   "local": "Ada sertifikat halal?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Masak guna minyak babi?",
+   "english": "Is it cooked with lard?",
+   "local": "Dimasak pakai minyak babi?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Ada arak atau wain dalam masakan?",
+   "english": "Is there alcohol or wine in it?",
+   "local": "Ada alkohol atau arak di masakannya?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Saya tak makan babi",
+   "english": "I don't eat pork",
+   "local": "Saya tidak makan babi"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Ada kedai makan halal dekat sini?",
+   "english": "Is there a halal restaurant nearby?",
+   "local": "Ada rumah makan halal di dekat sini?"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Kurang pedas",
+   "english": "Less spicy",
+   "local": "Kurang pedas, ya"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Tak nak pedas",
+   "english": "Not spicy at all",
+   "local": "Tidak pedas sama sekali"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Minta menu",
+   "english": "Menu, please",
+   "local": "Minta menunya"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Air kosong",
+   "english": "Plain water",
+   "local": "Air putih"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Teh ais tanpa gula",
+   "english": "Iced tea, no sugar",
+   "local": "Es teh tawar"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Bungkus",
+   "english": "Takeaway",
+   "local": "Dibungkus"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Minta bil",
+   "english": "The bill, please",
+   "local": "Minta bon, ya"
+  },
+  {
+   "category": "food_halal",
+   "malay": "Sedap!",
+   "english": "Delicious!",
+   "local": "Enak sekali!"
+  },
+  {
+   "category": "directions",
+   "malay": "Tandas di mana?",
+   "english": "Where is the toilet?",
+   "local": "Toiletnya di mana?"
+  },
+  {
+   "category": "directions",
+   "malay": "Masjid / surau terdekat di mana?",
+   "english": "Where is the nearest mosque / prayer room?",
+   "local": "Masjid atau musala terdekat di mana?"
+  },
+  {
+   "category": "directions",
+   "malay": "Jauh tak?",
+   "english": "Is it far?",
+   "local": "Jauh tidak?"
+  },
+  {
+   "category": "directions",
+   "malay": "Belok kiri / kanan",
+   "english": "Turn left / right",
+   "local": "Belok kiri / belok kanan"
+  },
+  {
+   "category": "directions",
+   "malay": "Jalan terus",
+   "english": "Go straight",
+   "local": "Lurus terus"
+  },
+  {
+   "category": "directions",
+   "malay": "Berhenti di sini",
+   "english": "Stop here",
+   "local": "Berhenti di sini, Pak"
+  },
+  {
+   "category": "directions",
+   "malay": "Tolong hantar ke alamat ini",
+   "english": "Please take me to this address",
+   "local": "Tolong antar ke alamat ini"
+  },
+  {
+   "category": "directions",
+   "malay": "Stesen kereta api di mana?",
+   "english": "Where is the train station?",
+   "local": "Stasiun kereta api di mana?"
+  },
+  {
+   "category": "directions",
+   "malay": "Tolong guna meter",
+   "english": "Please use the meter",
+   "local": "Tolong pakai argo, ya"
+  },
+  {
+   "category": "directions",
+   "malay": "Ke lapangan terbang",
+   "english": "To the airport",
+   "local": "Ke bandara"
+  },
+  {
+   "category": "shopping",
+   "malay": "Berapa harga ini?",
+   "english": "How much is this?",
+   "local": "Berapa harganya?"
+  },
+  {
+   "category": "shopping",
+   "malay": "Mahalnya!",
+   "english": "That's expensive!",
+   "local": "Mahal sekali!"
+  },
+  {
+   "category": "shopping",
+   "malay": "Boleh kurang?",
+   "english": "Can you lower the price?",
+   "local": "Bisa kurang?"
+  },
+  {
+   "category": "shopping",
+   "malay": "Harga terakhir berapa?",
+   "english": "What's your last price?",
+   "local": "Harga pasnya berapa?"
+  },
+  {
+   "category": "shopping",
+   "malay": "Saya ambil dua",
+   "english": "I'll take two",
+   "local": "Saya ambil dua"
+  },
+  {
+   "category": "shopping",
+   "malay": "Boleh bayar guna kad / QR?",
+   "english": "Can I pay by card / QR?",
+   "local": "Bisa bayar pakai kartu atau QRIS?"
+  },
+  {
+   "category": "shopping",
+   "malay": "Tengok-tengok saja",
+   "english": "Just looking",
+   "local": "Lihat-lihat dulu"
+  },
+  {
+   "category": "shopping",
+   "malay": "Tempat tukar duit di mana?",
+   "english": "Where can I change money?",
+   "local": "Tempat tukar uang di mana?"
+  },
+  {
+   "category": "hotel",
+   "malay": "Saya ada tempahan",
+   "english": "I have a booking",
+   "local": "Saya sudah ada reservasi"
+  },
+  {
+   "category": "hotel",
+   "malay": "Daftar keluar pukul berapa?",
+   "english": "What time is check-out?",
+   "local": "Check-out jam berapa?"
+  },
+  {
+   "category": "hotel",
+   "malay": "Boleh simpan beg?",
+   "english": "Can I leave my bag here?",
+   "local": "Bisa titip tas?"
+  },
+  {
+   "category": "hotel",
+   "malay": "Kata laluan WiFi apa?",
+   "english": "What's the WiFi password?",
+   "local": "Password WiFi-nya apa?"
+  },
+  {
+   "category": "hotel",
+   "malay": "Arah kiblat ke mana?",
+   "english": "Which way is the qibla?",
+   "local": "Arah kiblat ke mana?"
+  },
+  {
+   "category": "hotel",
+   "malay": "Air panas tak keluar",
+   "english": "There's no hot water",
+   "local": "Air panasnya tidak keluar"
+  },
+  {
+   "category": "hotel",
+   "malay": "Bilik untuk dua orang",
+   "english": "A room for two people",
+   "local": "Kamar untuk dua orang"
+  },
+  {
+   "category": "emergency",
+   "malay": "Tolong!",
+   "english": "Help!",
+   "local": "Tolong!"
+  },
+  {
+   "category": "emergency",
+   "malay": "Panggil polis!",
+   "english": "Call the police!",
+   "local": "Panggil polisi!"
+  },
+  {
+   "category": "emergency",
+   "malay": "Tolong panggil ambulans",
+   "english": "Please call an ambulance",
+   "local": "Tolong panggil ambulans"
+  },
+  {
+   "category": "emergency",
+   "malay": "Saya sakit",
+   "english": "I'm sick",
+   "local": "Saya sakit"
+  },
+  {
+   "category": "emergency",
+   "malay": "Hospital terdekat di mana?",
+   "english": "Where is the nearest hospital?",
+   "local": "Rumah sakit terdekat di mana?"
+  },
+  {
+   "category": "emergency",
+   "malay": "Farmasi di mana?",
+   "english": "Where is a pharmacy?",
+   "local": "Apotek di mana?"
+  },
+  {
+   "category": "emergency",
+   "malay": "Pasport saya hilang",
+   "english": "I lost my passport",
+   "local": "Paspor saya hilang"
+  },
+  {
+   "category": "emergency",
+   "malay": "Saya sesat",
+   "english": "I'm lost",
+   "local": "Saya tersesat"
+  },
+  {
+   "category": "emergency",
+   "malay": "Dompet saya dicuri",
+   "english": "My wallet was stolen",
+   "local": "Dompet saya dicuri"
+  },
+  {
+   "category": "emergency",
+   "malay": "Saya alah kacang",
+   "english": "I'm allergic to peanuts",
+   "local": "Saya alergi kacang"
+  }
+ ],
+ "traps": [
+  {
+   "word": "butuh",
+   "malay_ms": "kata kesat (kasar)",
+   "malay_en": "a vulgar word",
+   "indo_ms": "perlu",
+   "indo_en": "need",
+   "say": "Pakai \"perlu\" sahaja."
+  },
+  {
+   "word": "budak",
+   "malay_ms": "kanak-kanak",
+   "malay_en": "child",
+   "indo_ms": "hamba",
+   "indo_en": "slave",
+   "say": "Untuk kanak-kanak sebut \"anak\"."
+  },
+  {
+   "word": "pusing",
+   "malay_ms": "pusing / belok",
+   "malay_en": "turn around",
+   "indo_ms": "pening kepala",
+   "indo_en": "dizzy",
+   "say": "Untuk belok sebut \"belok\" / \"putar balik\"."
+  },
+  {
+   "word": "percuma",
+   "malay_ms": "free (tak perlu bayar)",
+   "malay_en": "free of charge",
+   "indo_ms": "sia-sia",
+   "indo_en": "in vain / useless",
+   "say": "Untuk free sebut \"gratis\"."
+  },
+  {
+   "word": "kereta",
+   "malay_ms": "kereta (car)",
+   "malay_en": "car",
+   "indo_ms": "kereta api (keretapi)",
+   "indo_en": "train",
+   "say": "Kereta = \"mobil\"."
+  },
+  {
+   "word": "bisa",
+   "malay_ms": "racun (bisa ular)",
+   "malay_en": "venom",
+   "indo_ms": "boleh",
+   "indo_en": "can / able to"
+  },
+  {
+   "word": "seronok",
+   "malay_ms": "gembira, best",
+   "malay_en": "fun",
+   "indo_ms": "lucah / tidak sopan",
+   "indo_en": "indecent / obscene",
+   "say": "Untuk best sebut \"asyik\" / \"seru\"."
+  },
+  {
+   "word": "gampang",
+   "malay_ms": "kata kesat (anak luar nikah)",
+   "malay_en": "a rude insult",
+   "indo_ms": "mudah",
+   "indo_en": "easy"
+  },
+  {
+   "word": "banci",
+   "malay_ms": "bancian penduduk",
+   "malay_en": "census",
+   "indo_ms": "pondan (kasar)",
+   "indo_en": "a rude word for transgender person",
+   "say": "Elak guna."
+  },
+  {
+   "word": "senang",
+   "malay_ms": "mudah",
+   "malay_en": "easy",
+   "indo_ms": "gembira",
+   "indo_en": "happy"
+  },
+  {
+   "word": "comel",
+   "malay_ms": "cantik, lawa",
+   "malay_en": "cute",
+   "indo_ms": "banyak cakap, cerewet",
+   "indo_en": "fussy / chatty"
+  },
+  {
+   "word": "polis",
+   "malay_ms": "polis",
+   "malay_en": "police",
+   "indo_ms": "polisi = polis; \"polis\" = polisi insurans",
+   "indo_en": "police is \"polisi\"",
+   "say": "Sebut \"polisi\"."
+  },
+  {
+   "word": "tandas",
+   "malay_ms": "tandas",
+   "malay_en": "toilet",
+   "indo_ms": "tidak difahami",
+   "indo_en": "not understood",
+   "say": "Sebut \"toilet\" / \"WC\" / \"kamar kecil\"."
+  },
+  {
+   "word": "jemput",
+   "malay_ms": "jemput (ajak)",
+   "malay_en": "invite",
+   "indo_ms": "ambil (pick up)",
+   "indo_en": "pick someone up",
+   "say": "Untuk ajak sebut \"silakan\" / \"undang\"."
+  }
+ ]
+}
