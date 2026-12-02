@@ -146,6 +146,16 @@
     var home = (0, eval)("views").home; await home(el); if (orig) await orig(el);
     el.insertAdjacentHTML("afterbegin", exploreHTML(x));
     var ex = el.querySelector(".ex"); bindSearch(ex, x); bindTowns(ex, x);
+    // All features right after Countries; Popular locations, Book, towns and guide go below the features
+    try {
+      var rows = ex.querySelectorAll(":scope > .ex-hrow"), cut = rows[1], fh = ex.querySelector(":scope > h2.ex-h:last-of-type");
+      if (cut && fh) {
+        ex.insertBefore(fh, cut);
+        var more = document.createElement("section"); more.className = "ex ex-more";
+        while (cut) { var nx = cut.nextSibling; more.appendChild(cut); cut = nx; }
+        el.appendChild(more);
+      }
+    } catch (e) { console.warn("explore order", e); }
     document.body.classList.add("is-home");
     if (window.NBN_FX.community && window.NBN_FX.community.bindRatings) try { window.NBN_FX.community.bindRatings(el, x); } catch (e) {}
   }
