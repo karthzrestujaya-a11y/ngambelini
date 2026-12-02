@@ -484,6 +484,29 @@ body.on-home #home{margin-top:-44px!important}
 body.on-home #home .bandbtn{display:none!important}
 #catNav{border-radius:18px!important;border:1px solid var(--v2line)!important;box-shadow:0 4px 12px rgba(52,72,127,.05)!important}
 </style>
+<style id="figma2026">
+/* Figma 2026 look (Main app · AFTER): visual only — no text, links or logic changed */
+#home .v2paste{background:#14254B!important;color:#fff!important;border-radius:999px!important;padding-left:16px!important;padding-right:16px!important}
+#home .search.float{background:#fff!important;border:1px solid #E3E6EE!important;border-radius:999px!important;box-shadow:0 8px 24px #14254b14!important}
+.v2chips button{background:#fff!important;color:#14254B!important;border:1px solid #E3E6EE!important;font-weight:600!important;border-radius:14px!important;min-height:44px}
+.v2chips button.on{background:#14254B!important;color:#fff!important;border-color:#14254B!important}
+.minisave{background:#14254B!important;border:0!important;border-radius:22px!important;box-shadow:0 10px 28px #14254b33!important}
+html body #miniSave .ms-cta{display:inline-flex!important;align-items:center;background:#FFE378!important;color:#14254B!important;border-radius:999px!important;padding:8px 16px!important;font-weight:700!important}
+html body #miniSave .ms-row{background:#FFE378!important;color:#14254B!important;border-radius:12px!important}
+html body #miniSave .ms-row .k,html body #miniSave .ms-row .v{color:#14254B!important}
+.steps4 li{background:#fff!important;border:1px solid #E3E6EE!important;border-radius:14px!important}
+.tb-card{background:#14254B!important}
+.tabbar{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:6px 4px!important;border:1px solid #E3E6EE!important;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 24px #14254b1f!important}
+.tabbar button{color:#14254B!important;font-weight:500!important;border-radius:16px!important}
+.tabbar button.on{background:#FFE378!important;color:#14254B!important;font-weight:700!important}
+/* phone-width layout on every screen, like Figma */
+@media (min-width:900px){body{padding-inline:0!important}.app{max-width:480px!important}#home .hc1{display:contents!important}.hero{border-radius:0 0 28px 28px!important;padding:18px 18px 56px!important}.tabbar{max-width:456px;margin:0 auto}}
+.v2eyebrow,.v2title{text-align:left!important}
+/* jar: yellow Open jar pill top-right */
+html body #miniSave{position:relative!important}
+html body #miniSave .ms-cta{position:absolute!important;top:16px;right:16px;width:auto!important}
+html body .tabbar{left:0!important;right:0!important;width:calc(100% - 24px)!important;max-width:456px!important;margin:0 auto!important}
+</style>
 </head><body>
 <div id="fbBar" hidden style="position:sticky;top:0;z-index:9999;background:#FFF3B0;color:#14284A;padding:8px 12px;font-size:14px;display:none;align-items:center;gap:10px;justify-content:space-between"><span id="fbTxt">For easy login, open in Chrome or Safari.</span><button type="button" id="fbOpen" style="border:0;border-radius:8px;background:#1E4A8A;color:#fff;padding:7px 12px;font-weight:700;white-space:nowrap">Open</button></div>
 <script>(function(){try{var ua=navigator.userAgent||'';if(!/FBAN|FBAV|FB_IAB|Instagram/i.test(ua))return;var T={en:['For easy login, open in Chrome or Safari.','Open'],ms:['Untuk log masuk mudah, buka dalam Chrome atau Safari.','Buka'],ta:['எளிதாக உள்நுழைய Chrome அல்லது Safari-யில் திறக்கவும்.','திற'],zh:['为方便登录，请在 Chrome 或 Safari 打开。','打开']};var l=(localStorage.getItem('nbn-lang')||(navigator.language||'en').slice(0,2));var t=T[l]||T.en;var b=document.getElementById('fbBar');document.getElementById('fbTxt').textContent=t[0];var o=document.getElementById('fbOpen');o.textContent=t[1];o.onclick=function(){var u=location.href.split('#')[0];if(/Android/i.test(ua)){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';}else{try{navigator.clipboard.writeText(u);o.textContent='Link copied';}catch(e){prompt('Copy this link',u);}}};b.hidden=false;b.style.display='flex';}catch(e){}})();</script>
