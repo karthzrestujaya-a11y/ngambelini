@@ -249,3 +249,4 @@ body.is-place main#view{padding-top:0}
 .nbn-title{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
 .nbn-title h1{margin:0}
 .nbn-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--red);cursor:pointer}
+.logo-img{display:block;width:40px;height:40px;border-radius:11px;flex:none}
