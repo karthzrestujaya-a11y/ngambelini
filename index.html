@@ -506,8 +506,57 @@ html body #miniSave .ms-row .k,html body #miniSave .ms-row .v{color:#14254B!impo
 html body #miniSave{position:relative!important}
 html body #miniSave .ms-cta{position:absolute!important;top:16px;right:16px;width:auto!important}
 html body .tabbar{left:0!important;right:0!important;width:calc(100% - 24px)!important;max-width:456px!important;margin:0 auto!important}
+/* header like Figma: logo + name on the left; Panduan button moves next to language (still works) */
+html body .hero .brand{align-items:flex-start!important;text-align:left!important}
+html body .hero .brand .word,html body .hero .brand .word .big,html body .hero .brand .word .sm{text-align:left!important;align-items:flex-start!important;margin-left:0!important}
+html body #guideTopBtn{left:auto!important;right:96px!important}
+html body .hero .brand .mark{align-self:flex-start!important;margin-left:0!important;margin-right:0!important}
+
+/* Shop <-> Explore toggle (Figma 194:244) */
+.nbn-switch{display:inline-flex;align-items:center;gap:8px;height:40px;min-width:96px;padding:0 14px 0 6px;border-radius:999px;background:#14254B;color:#fff!important;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none!important;border:1px solid #ffffff40;box-shadow:0 6px 16px #14254b33;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.nbn-switch i{width:28px;height:28px;border-radius:50%;background:#FFE378;flex:none;transition:transform .22s ease}
+.nbn-switch.rev{flex-direction:row-reverse;padding:0 6px 0 14px}
+.nbn-switch.go i{transform:translateX(52px)}
+.nbn-switch.rev.go i{transform:translateX(-60px)}
+.nbn-switch:focus-visible{outline:3px solid #FFE378;outline-offset:2px}
+html body .hero .top .nbn-switch{position:absolute;right:0;top:2px;z-index:5}
+html body #langTop{display:none!important}
+html body #guideTopBtn{right:120px!important}
+/* Explore tab (Figma 436:317 Coming your way) */
+html body #soon .soon-hero{background:none!important;box-shadow:none!important;padding:4px 2px 2px!important;color:#14254B!important}
+html body #soon .soon-hero small{font-size:26px!important;letter-spacing:-.4px!important;text-transform:none!important;color:#14254B!important;font-weight:800!important;margin-bottom:8px!important}
+html body #soon .soon-hero b{font-family:inherit!important;font-size:14px!important;font-weight:600!important;letter-spacing:0!important;color:#4B5563!important;display:inline!important}
+html body #soon .soon-hero span{font-size:14px!important;color:#4B5563!important;font-weight:400!important}
+html body #soon .soon-card{background:#fff!important;border:1px solid #E3E6EE!important;border-radius:22px!important;box-shadow:0 4px 14px #14254b0d!important;padding:14px 16px!important}
+html body #soon .soon-ic{width:40px!important;height:40px!important;border-radius:12px!important;background:#FFEDB3!important;border:0!important;font-size:19px!important}
+html body #soon .soon-t{color:#14254B!important;font-weight:700!important;font-size:15px!important}
+html body #soon .soon-d{color:#5B6475!important;opacity:1!important;font-size:12.5px!important}
+html body #soon .soon-pill{background:#F1F2F5!important;color:#4B5563!important;font-size:11px!important;font-weight:700!important;padding:5px 10px!important;border-radius:999px!important}
+html body #soon a.soon-card .soon-pill{background:#FFE378!important;color:#14254B!important}
+html body #soon div.soon-card .soon-pill[style]{background:#D8F3E4!important;color:#0F6B45!important}
+html body #soon .soon-shops i{background:#fff!important;border:1px solid #E3E6EE!important;color:#14254B!important;font-weight:600!important;border-radius:999px!important}
+/* More shops page (look only) */
+html body #moreShopsPage{background:#F7F8FB!important}
+html body #moreShopsPage h2{color:#14254B!important;font-size:24px!important;letter-spacing:-.3px}
+html body #moreShopsPage #msBack{background:#fff!important;border:1px solid #E3E6EE!important;color:#14254B!important;width:44px!important;height:44px!important}
+html body #moreShopsPage details{background:#fff!important;border:1px solid #E3E6EE!important;border-radius:18px!important;padding:4px 14px!important}
+html body #moreShopsPage details:last-of-type{background:#F1F2F5!important}
+html body #moreShopsPage summary,html body #moreShopsPage summary span{color:#14254B!important}
+html body #moreShopsPage summary span span{color:#6B7280!important}
+html body #moreShopsPage details>div>div{border:1px solid #E3E6EE!important;background:#fff!important}
+html body #moreShopsPage button[data-shop]{background:#14254B!important;color:#fff!important;border-radius:999px!important;font-weight:700!important}
+html body #moreShopsPage p{color:#4B5563!important}
+/* Splash: NBN logo (Figma 76:28) */
+#nbnSplash{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);transition:opacity .35s ease}
+#nbnSplash.out{opacity:0;pointer-events:none}
+#nbnSplash svg{width:96px;height:96px;animation:spPop .35s ease-out both}
+#nbnSplash .sp-arrow{stroke-dasharray:1 1;stroke-dashoffset:1;animation:spDraw .62s linear .1s forwards}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 </style>
 </head><body>
+<div id="nbnSplash" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M70 0H26C11.64 0 0 11.64 0 26V70C0 84.36 11.64 96 26 96H70C84.36 96 96 84.36 96 70V26C96 11.64 84.36 0 70 0Z" fill="#FFCD34"/><path transform="translate(36 16)" d="M2 16V12C2 9.35 3.05 6.8 4.93 4.93C6.8 3.05 9.35 2 12 2C14.65 2 17.2 3.05 19.07 4.93C20.95 6.8 22 9.35 22 12V16" stroke-width="4" stroke="#142549"/><path transform="translate(24 34)" d="M0 0H48L44 40H4L0 0Z" fill="#142549"/><path transform="translate(31.6 40.6)" d="M1.4 13.4V1.4L9.4 13.4V1.4M13.4 7.4H18.8C19.6 7.4 20.36 7.72 20.92 8.28C21.48 8.84 21.8 9.6 21.8 10.4C21.8 11.2 21.48 11.96 20.92 12.52C20.36 13.08 19.6 13.4 18.8 13.4H13.4V1.4H18.4C19.2 1.4 19.96 1.72 20.52 2.28C21.08 2.84 21.4 3.6 21.4 4.4C21.4 5.2 21.08 5.96 20.52 6.52C19.96 7.08 19.2 7.4 18.4 7.4M26.4 13.4V1.4L34.4 13.4V1.4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#fff"/><path class="sp-arrow" pathLength="1" transform="translate(34.45 54.45)" d="M1.55 13.55L9.55 7.55L15.55 9.55L27.55 1.55M27.55 7.55V1.55H21.55" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" stroke="#FFC934"/></svg></div>
+<script>(function(){var s=document.getElementById('nbnSplash');if(!s)return;try{if(sessionStorage.getItem('nbnSplash')||matchMedia('(prefers-reduced-motion: reduce)').matches){s.remove();return}sessionStorage.setItem('nbnSplash','1')}catch(e){}setTimeout(function(){s.classList.add('out')},1250);setTimeout(function(){if(s.parentNode)s.remove()},1700)})();document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nbn-switch');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();a.classList.add('go');setTimeout(function(){location.href=a.getAttribute('href')},230)});</script>
 <div id="fbBar" hidden style="position:sticky;top:0;z-index:9999;background:#FFF3B0;color:#14284A;padding:8px 12px;font-size:14px;display:none;align-items:center;gap:10px;justify-content:space-between"><span id="fbTxt">For easy login, open in Chrome or Safari.</span><button type="button" id="fbOpen" style="border:0;border-radius:8px;background:#1E4A8A;color:#fff;padding:7px 12px;font-weight:700;white-space:nowrap">Open</button></div>
 <script>(function(){try{var ua=navigator.userAgent||'';if(!/FBAN|FBAV|FB_IAB|Instagram/i.test(ua))return;var T={en:['For easy login, open in Chrome or Safari.','Open'],ms:['Untuk log masuk mudah, buka dalam Chrome atau Safari.','Buka'],ta:['எளிதாக உள்நுழைய Chrome அல்லது Safari-யில் திறக்கவும்.','திற'],zh:['为方便登录，请在 Chrome 或 Safari 打开。','打开']};var l=(localStorage.getItem('nbn-lang')||(navigator.language||'en').slice(0,2));var t=T[l]||T.en;var b=document.getElementById('fbBar');document.getElementById('fbTxt').textContent=t[0];var o=document.getElementById('fbOpen');o.textContent=t[1];o.onclick=function(){var u=location.href.split('#')[0];if(/Android/i.test(ua)){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';}else{try{navigator.clipboard.writeText(u);o.textContent='Link copied';}catch(e){prompt('Copy this link',u);}}};b.hidden=false;b.style.display='flex';}catch(e){}})();</script>
 
@@ -519,6 +568,7 @@ html body .tabbar{left:0!important;right:0!important;width:calc(100% - 24px)!imp
       <img class="mark" alt="" width="40" height="40" src="/icons/icon-192.png">
       <span class="word"><span class="big">NBN</span><span class="sm">Ngam Beli Ni</span></span>
     </div>
+    <a class="nbn-switch" id="shopSwitch" href="/travel/" aria-label="Explore Travel"><i></i><span>Shop</span></a>
     <button type="button" class="bell" id="bellBtn" aria-label="Price alerts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A2A66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
   </div>
   <h1 class="pagetitle" id="pageTitle"></h1>

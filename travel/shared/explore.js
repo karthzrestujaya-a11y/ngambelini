@@ -102,6 +102,7 @@
     var towns = (x.towns || []).map(function (t) { return '<option value="' + esc(t.name) + '">'; }).join("");
     return '<section class="ex exf">' +
       '<div class="exf-hero" style="background-image:linear-gradient(180deg,#09122466 0%,#14254bd9 100%),url(' + BASE + HERO[C] + '.jpg)">' +
+        '<a class="nbn-switch rev" href="/" aria-label="' + esc(L("Tukar ke Shop", "Switch to Shop")) + '"><i></i><span>Explore</span></a>' +
         '<p class="exf-hi">' + esc(nm ? L("Hai, ", "Hello, ") + nm + "!" : L("Hai!", "Hello!")) + "</p>" +
         '<p class="exf-sub">' + esc(L("Cari trip seterusnya", "Find your next trip")) + "</p>" +
         '<h1 class="exf-title">' + esc(L("Jelajah Travel", "Explore Travel")) + "</h1>" +
@@ -190,6 +191,34 @@
       "</section>";
     el.querySelectorAll("[data-town]").forEach(function (a) { a.addEventListener("click", function () { if (a.dataset.town) x.setTown(a.dataset.town); }); });
   }
+
+  // "Guna lokasi semasa" (Figma 473:5602): GPS only on tap, picks the nearest town, never sent anywhere
+  function km(a, b, c, d) { var R = 6371, x = (c - a) * Math.PI / 180, y = (d - b) * Math.PI / 180; var h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin(y / 2) * Math.sin(y / 2); return 2 * R * Math.asin(Math.sqrt(h)); }
+  function addGps() {
+    var n = (location.hash || "#home").slice(1).split("?")[0];
+    if (n !== "eat" && n !== "map") return;
+    var v = document.getElementById("view"); if (!v || v.querySelector(".gps-row")) return;
+    var sel = v.querySelector("select"); if (!sel) return;
+    var x = ctx(), L = x.L;
+    var host = sel.closest(".row") || sel;
+    host.insertAdjacentHTML("afterend", '<div class="gps-row"><button type="button" class="btn ghost small gps-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>' + esc(L("Guna lokasi semasa", "Use my location")) + '</button><small class="muted gps-msg">' + esc(L("Lokasi hanya untuk pilih bandar terdekat. Tidak disimpan atau dikongsi.", "Location is only used to pick the nearest town. Not saved or shared.")) + "</small></div>");
+    var b = v.querySelector(".gps-btn"), m = v.querySelector(".gps-msg");
+    b.addEventListener("click", function () {
+      if (!navigator.geolocation) { m.textContent = L("Telefon ini tidak menyokong lokasi. Pilih bandar sendiri.", "This phone has no location. Pick a town."); return; }
+      b.disabled = true; m.textContent = L("Mencari lokasi\u2026", "Finding your location\u2026");
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        b.disabled = false;
+        var la = pos.coords.latitude, lo = pos.coords.longitude, best = null, bd = 1e9;
+        (x.towns || []).forEach(function (t) { var a = parseFloat(t.lat), o = parseFloat(t.lng); if (isNaN(a) || isNaN(o)) return; var d = km(la, lo, a, o); if (d < bd) { bd = d; best = t; } });
+        if (!best || bd > 150) { m.textContent = L("Tiada bandar kami berhampiran anda. Pilih bandar sendiri.", "None of our towns is near you. Pick a town."); return; }
+        x.setTown(best.name); m.textContent = L("Bandar terdekat: ", "Nearest town: ") + best.name + " (" + Math.round(bd) + " km)";
+        var r = x.route; if (typeof r === "function") r();
+      }, function () { b.disabled = false; m.textContent = L("Lokasi tidak dibenarkan. Pilih bandar sendiri di atas.", "Location not allowed. Pick a town above."); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+    });
+  }
+  function watchGps() { var v = document.getElementById("view"); if (v) new MutationObserver(addGps).observe(v, { childList: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchGps); else watchGps();
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nbn-switch');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();a.classList.add('go');setTimeout(function(){location.href=a.getAttribute('href')},230)});
   window.NBN_FX = window.NBN_FX || {};
   window.NBN_FX.explore = { views: { popular: viewPopular, country: viewCountry, place: viewPlace } };
 })();

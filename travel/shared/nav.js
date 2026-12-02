@@ -86,6 +86,8 @@
     var name = (location.hash || "#home").slice(1).split("?")[0];
     var v = document.getElementById("view"); if (!v || MAIN.indexOf(name) >= 0) return;
     var h = v.querySelector("h1"); if (!h || v.querySelector(".nbn-back")) return;
+    var tn = h.firstChild; if (tn && tn.nodeType === 3) { try { tn.nodeValue = tn.nodeValue.replace(/^[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍\s]+/u, ""); } catch (e) {} }
+    var tl = h.lastChild; if (tl && tl.nodeType === 3) { try { tl.nodeValue = tl.nodeValue.replace(/[\s\u{1F1E6}-\u{1F1FF}]+$/u, ""); } catch (e) {} }
     var b = document.createElement("button"); b.className = "nbn-back"; b.type = "button"; b.setAttribute("aria-label", T("Kembali", "Back"));
     b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
     b.addEventListener("click", function () { if (history.length > 1) history.back(); else location.hash = "home"; });
