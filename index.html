@@ -643,6 +643,21 @@ html body input:not([type=checkbox]):not([type=radio]):not([type=file]),html bod
 html body .link{color:#142549!important}
 html body .howrow{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:12px!important;color:#142549!important}
 html body .ajak,html body .snapcard,html body .ed{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:22px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;color:#142549!important}
+/* figma-login: Log in (Figma 88:48 / 188:90 / 188:123 / 188:154) - order and look only, same fields and buttons */
+html body #join>h1{display:none!important}
+html body #joinForm>*{order:20}
+html body #joinForm #emailField{order:1}html body #joinForm #joinBtn{order:2}html body #joinForm #otpField{order:3}html body #joinForm #otpBtn{order:4}html body #joinForm #otpAgain{order:5}
+html body #joinForm #pwField{order:6}html body #joinForm #pwBtn{order:7}html body #joinForm #joinMsg{order:8}html body #joinForm #orEmail{order:9}html body #joinForm #googleBtn{order:10}html body #joinForm #skipLogin{order:11}html body #joinForm #troubleMsg{order:12}
+html body #joinForm .field label{color:#142549!important;font-weight:600!important;font-size:13px!important}
+html body #joinForm .field input{height:52px;border-radius:16px!important;border:1px solid #E3E6EE!important;font-size:16px!important;padding:0 16px!important}
+html body #joinForm #otpField input{border-color:#142549!important}
+html body #joinForm .btn-wide{min-height:48px;border-radius:999px!important}
+html body #joinForm #googleBtn{height:48px!important;border-radius:999px!important;background:#F4F5F8!important;border:1px solid #E3E6EE!important;color:#142549!important;font-weight:600!important;font-size:15px!important}
+html body #joinForm #skipLogin{align-self:stretch!important;height:48px;border-radius:999px!important;background:#F4F5F8!important;border:1px solid #E3E6EE!important;color:#142549!important;font-weight:600!important;text-decoration:none!important;justify-content:center;display:flex;align-items:center}
+html body #joinForm #otpAgain{align-self:stretch!important;height:48px;border-radius:999px!important;background:#F4F5F8!important;border:1px solid #E3E6EE!important;color:#142549!important;font-weight:600!important;text-decoration:none!important;justify-content:center;align-items:center}
+html body #joinForm #otpAgain:not([hidden]){display:flex}
+html body #joinForm #orEmail{color:#455374!important}
+html body .bandbtn{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:12px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;color:#142549!important;font-weight:600!important}
 /* Categories page (Figma 86:258) */
 #catsPage{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);padding:64px 16px 110px}
 #catsPage[hidden]{display:none}
