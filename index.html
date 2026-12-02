@@ -592,6 +592,20 @@ html body .tabbar button{background:transparent!important;font-size:12px!importa
 html body .tabbar button svg{box-sizing:content-box;width:20px;height:20px;padding:7px;border-radius:17px}
 html body .tabbar button.on{background:transparent!important}
 html body .tabbar button.on svg{background:#FFE378}
+/* Categories page (Figma 86:258) */
+#catsPage{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);padding:64px 16px 110px}
+#catsPage[hidden]{display:none}
+body.on-cats .tabbar{z-index:70!important}
+#catsPage .cp-in{max-width:448px;margin:0 auto}
+#catsPage .cp-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #E3E6EE;margin-bottom:10px}
+#catsPage .cp-head img{width:48px;height:48px;border-radius:12px}
+#catsPage .cp-head h2{margin:0;font:700 24px/1.2 Inter,system-ui,sans-serif;color:#142549}
+#catsPage .cp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#catsPage .cp-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:82px;border-radius:12px;background:rgba(255,255,255,.44);border:1px solid rgba(255,255,255,.9);box-shadow:0 5px 14px rgba(20,37,73,.07);color:#142549;font:600 13px/1.3 Inter,system-ui,sans-serif;cursor:pointer}
+#catsPage .cp-grid i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#FFF1B0}
+#catsPage .cp-grid svg{width:20px;height:20px}
+#catsPage .cp-more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;padding:14px;border-radius:12px;background:rgba(255,255,255,.44);border:1px solid rgba(255,255,255,.9);box-shadow:0 5px 14px rgba(20,37,73,.07);color:#142549;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+#catsPage .cp-more small{display:block;font-weight:400;color:#455374;font-size:13px;margin-top:2px}
 /* Splash: NBN logo (Figma 76:28) */
 #nbnSplash{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);transition:opacity .35s ease}
 #nbnSplash.out{opacity:0;pointer-events:none}
@@ -916,7 +930,7 @@ html body .tabbar button.on svg{background:#FFE378}
   <button type="button" id="tabHome" class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tabHome">Home</span></button>
   
   <button type="button" id="tabSave"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4"/></svg><span data-t="tabSave">Wallet</span></button>
-  <button type="button" id="tabSoon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>Explore</span></button>
+  <button type="button" id="tabSoon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Categories</span></button>
   <button type="button" id="tabMe"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tabMe">Profile</span></button>
 </nav>
 <div class="toast" id="toast" hidden></div>
@@ -2004,4 +2018,48 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
 })();
 </script>
 <script src="/extras.js"></script>
+<script>
+/* Categories tab (Figma 86:258): a grid of the same categories as the Home row. Tap = same as tapping that category on Home. */
+(function(){
+  var SV='<svg viewBox="0 0 24 24" fill="none" stroke="#142549" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var IC={
+    'Top cash back':SV+'<circle cx="8" cy="15" r="5"/><circle cx="16" cy="9" r="5"/><path d="M16 7v2.5l1.5 1"/></svg>',
+    'Best sellers':SV+'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>',
+    'Food & kitchen':SV+'<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 7c0-1 1-1.5 1-2.5M14 7c0-1 1-1.5 1-2.5"/></svg>',
+    'Baby & kids':SV+'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0M12 3c-1 1.5-1 3 0 4"/></svg>',
+    'Home':SV+'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+    'Health & beauty':SV+'<rect x="9" y="9" width="6" height="12" rx="2"/><path d="M10 9V6h4v3M7 4h.01M5 6h.01M7 8h.01"/></svg>',
+    'Electronics':SV+'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    'Appliances':SV+'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    'Laundry':SV+'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M11 6h2"/></svg>',
+    'Stores':SV+'<path d="M3 9 5 4h14l2 5"/><path d="M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>'
+  };
+  function nm(b){ return (b.textContent||'').replace(/[^\w&\s]/g,'').replace(/\s+/g,' ').trim(); }
+  var tab=document.getElementById('tabSoon'); if(!tab) return;
+  var pg=document.createElement('div'); pg.id='catsPage'; pg.hidden=true; document.body.appendChild(pg);
+  var allowSoon=false;
+  function build(){
+    var bar=document.querySelector('#catNav .cn-bar'); var btns=bar?[].slice.call(bar.querySelectorAll('button:not(.all)')):[];
+    pg.innerHTML='<div class="cp-in"><div class="cp-head"><img src="/icons/icon-192.png" alt="" width="48" height="48"><h2>Categories</h2></div><div class="cp-grid"></div>'
+      +'<button type="button" class="cp-more" id="cpMore"><span>Coming your way<small>Travel, more shops &amp; what\'s next</small></span><span aria-hidden="true">›</span></button></div>';
+    var g=pg.querySelector('.cp-grid');
+    btns.forEach(function(b){ var n=nm(b), k=Object.keys(IC).find(function(x){return n.indexOf(x)===0;})||'Stores';
+      var t=document.createElement('button'); t.type='button'; t.innerHTML='<i>'+IC[k]+'</i>'; t.appendChild(document.createTextNode(n));
+      t.onclick=function(){ hide(); var h=document.getElementById('tabHome'); if(h) h.click(); setTimeout(function(){ b.click(); var nav=document.getElementById('catNav'); if(nav) nav.scrollIntoView({behavior:'smooth',block:'start'}); },60); };
+      g.appendChild(t); });
+    pg.querySelector('#cpMore').onclick=function(){ hide(); allowSoon=true; tab.click(); allowSoon=false; };
+  }
+  function hide(){ pg.hidden=true; document.body.classList.remove('on-cats'); }
+  tab.addEventListener('click',function(e){
+    if(allowSoon) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    build(); pg.hidden=false; pg.scrollTop=0; document.body.classList.add('on-cats');
+    document.querySelectorAll('.tabbar button').forEach(function(x){ x.classList.toggle('on', x===tab); });
+  },true);
+  document.querySelectorAll('.tabbar button').forEach(function(x){ if(x!==tab) x.addEventListener('click',hide,true); });
+  /* shop cards: Sephora / Watsons / JD / Xiaomi / More shops open the More shops page straight away */
+  var ch=document.getElementById('v2Chips');
+  if(ch) ch.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b&&b.dataset.go==='more'&&typeof window.openMoreShops==='function'){ e.stopImmediatePropagation(); window.openMoreShops(); } },true);
+})();
+</script>
 </body></html>
