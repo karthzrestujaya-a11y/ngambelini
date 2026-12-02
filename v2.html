@@ -1059,9 +1059,12 @@ async function invGet(u){
   }catch(e){}
   return null;
 }
-function shopeeAff(url){ const k = invNorm(url); if(k && INVC[k]) return invTag(INVC[k]); if(invIsProduct(k)) invGet(k); return shopeeDirect(url); }
+// 2 Dec 2026: all Shopee taps go through Shopee Affiliate direct (no cash back now, so no need for Involve on Shopee). Set true to go back.
+const SHOPEE_VIA_INVOLVE = false;
+function shopeeAff(url){ if(!SHOPEE_VIA_INVOLVE) return shopeeDirect(url); const k = invNorm(url); if(k && INVC[k]) return invTag(INVC[k]); if(invIsProduct(k)) invGet(k); return shopeeDirect(url); }
 // Open a Shopee address in a new tab through Involve when possible (blank tab first so phones do not block it), else direct.
 function openShopee(url){
+  if(!SHOPEE_VIA_INVOLVE){ window.open(shopeeDirect(url), '_blank'); return; }
   const k = invNorm(url);
   if(k && INVC[k]){ window.open(invTag(INVC[k]), '_blank'); return; }
   const direct = shopeeDirect(url);
@@ -1072,6 +1075,7 @@ function openShopee(url){
 window.openShopee = openShopee;
 // Any tap on a direct Shopee product link: swap to Involve (instant if cached, else wait up to 6s, else fall back to direct).
 document.addEventListener('click', e => {
+  if(!SHOPEE_VIA_INVOLVE) return;
   const a = e.target.closest && e.target.closest('a[href^="https://shope.ee/an_redir"]'); if(!a) return;
   let o = ''; try{ o = new URL(a.href).searchParams.get('origin_link') || ''; }catch(_){}
   const k = invNorm(o); if(!invIsProduct(k)) return;
