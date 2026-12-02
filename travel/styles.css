@@ -302,3 +302,7 @@ a.shoprow .shop-go{background:#F4F5F8!important;color:#142549!important}
 .hub-notes b,.hub-notes strong{font-size:13px}
 .hub-notes>.fxcards{background:transparent!important;border:0!important;padding:0!important;display:flex;flex-direction:column;gap:8px}
 .hub-notes>.fxcards>*{margin:0!important;padding:10px 12px!important;border-radius:12px!important;background:#FFF8DC!important;border:1px solid #F0E2A8!important;color:#142549!important;font-size:12.5px!important;box-shadow:none!important}
+/* Country hub: photo on each of the 6 function cards */
+.hub-card{padding:6px 6px 12px!important;min-height:0!important;overflow:hidden}
+.hub-card .hub-ph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:8px;background:#F4F5F8}
+.hub-card b,.hub-card small{padding:0 6px}

@@ -180,7 +180,7 @@
       '<p class="hub-sub">' + esc(L("Pilih apa yang anda mahu buat di " + nm + ".", "Choose what you want to do in " + nm + ".")) + "</p>" +
       '<h2 class="hub-h">' + esc(L("Terus ke fungsi", "Go straight to")) + "</h2>" +
       '<div class="hub-main">' + mains.map(function (m) {
-        return '<a class="hub-card" href="#' + m[0] + '"><i class="hub-ic">' + HIC[m[1]] + "</i><b>" + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></a>";
+        return '<a class="hub-card" href="#' + m[0] + '"><img class="hub-ph" loading="lazy" alt="" width="480" height="360" src="' + BASE.replace("explore/", "hub/") + m[1] + '.jpg"><b>' + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></a>";
       }).join("") + "</div>" +
       '<h2 class="hub-h">' + esc(L("Semua fungsi", "All features")) + "</h2>" +
       '<div class="hub-chips">' + chips.map(function (t) { return '<a href="#' + esc(t.h) + '">' + esc(t.label) + "</a>"; }).join("") + "</div>" +
