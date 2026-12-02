@@ -513,11 +513,11 @@ html body #guideTopBtn{left:auto!important;right:96px!important}
 html body .hero .brand .mark{align-self:flex-start!important;margin-left:0!important;margin-right:0!important}
 
 /* Shop <-> Explore toggle (Figma 194:244) */
-.nbn-switch{display:inline-flex;align-items:center;gap:8px;height:40px;min-width:96px;padding:0 14px 0 6px;border-radius:999px;background:#14254B;color:#fff!important;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none!important;border:1px solid #ffffff40;box-shadow:0 6px 16px #14254b33;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-.nbn-switch i{width:28px;height:28px;border-radius:50%;background:#FFE378;flex:none;transition:transform .22s ease}
-.nbn-switch.rev{flex-direction:row-reverse;padding:0 6px 0 14px}
-.nbn-switch.go i{transform:translateX(52px)}
-.nbn-switch.rev.go i{transform:translateX(-60px)}
+.nbn-switch{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;height:32px;min-width:104px;padding:0 16px 0 4px;border-radius:999px;background:#14254B;color:#fff!important;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:none!important;border:1px solid #ffffff40;box-shadow:0 6px 16px #14254b33;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.nbn-switch i{width:24px;height:24px;border-radius:50%;background:#FFE378;flex:none;box-shadow:0 2px 6px #0003;transition:transform .34s cubic-bezier(.4,0,.2,1);will-change:transform}.nbn-switch span{transition:opacity .2s ease}
+.nbn-switch.rev{flex-direction:row-reverse;padding:0 4px 0 14px}
+.nbn-switch.go i{transform:translateX(var(--d,52px))}.nbn-switch.go span{opacity:0}
+.nbn-fade{position:fixed;inset:0;z-index:100001;background:#fff;opacity:0;pointer-events:none;transition:opacity .28s ease}.nbn-fade.on{opacity:1}
 .nbn-switch:focus-visible{outline:3px solid #FFE378;outline-offset:2px}
 html body .hero .top .nbn-switch{position:absolute;right:0;top:2px;z-index:5}
 html body #langTop{display:none!important}
@@ -546,6 +546,52 @@ html body #moreShopsPage summary span span{color:#6B7280!important}
 html body #moreShopsPage details>div>div{border:1px solid #E3E6EE!important;background:#fff!important}
 html body #moreShopsPage button[data-shop]{background:#14254B!important;color:#fff!important;border-radius:999px!important;font-weight:700!important}
 html body #moreShopsPage p{color:#4B5563!important}
+/* ===== figma-glass: Home & Wallet · Original colours · Subtle glass (Figma 194:58 / 194:388) — look only ===== */
+html body{background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%) fixed!important}
+html body .app{background:transparent!important}
+html body .hero{background:rgba(255,244,206,.86)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:0 0 16px 16px!important;box-shadow:none!important}
+html body .hero::before,html body .hero::after{display:none!important}
+html body .hero .brand .mark{width:48px!important;height:48px!important;border-radius:12px!important}
+html body .hero .word .sm{font-size:13px!important;font-weight:700!important;color:#142549!important;letter-spacing:0!important;text-transform:none!important}
+html body .hero .word .sm::after,html body .hero .word::after{content:none!important;display:none!important}
+html body .v2eyebrow{display:none!important}
+html body .v2title{font-size:28px!important;line-height:1.2!important;color:#142549!important;letter-spacing:-.4px!important;font-weight:800!important}
+html body #home .search.float{background:#fff!important;border:1px solid #EEE3BA!important;border-radius:28px!important;min-height:56px;box-shadow:0 5px 14px rgba(20,37,73,.07)!important}
+html body #home .v2paste{border-radius:22px!important;min-height:44px;min-width:88px;justify-content:center}
+html body .v2chipslab{color:#455374!important;font-size:13px!important;font-weight:600!important}
+html body .v2chips{gap:6px!important}
+html body .v2chips button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px;flex:none!important;width:110px!important;height:94px!important;padding:6px!important;border-radius:12px!important;background:rgba(255,255,255,.44)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;color:#142549!important;font-size:13px!important;font-weight:600!important}
+html body .v2chips button.on{background:rgba(255,255,255,.44)!important;color:#142549!important;border-color:rgba(255,255,255,.9)!important}
+html body .v2chips button .lg{display:flex;align-items:center;justify-content:center;width:96px;height:56px;background:#fff;border-radius:9px;overflow:hidden}
+html body .v2chips button .lg img{max-width:88px;max-height:44px;object-fit:contain;display:block}
+html body .v2chips button:last-child{width:auto!important;height:44px!important;border-radius:22px!important;padding:0 13px!important;align-self:center}
+html body #miniSave.minisave{background:rgba(20,37,73,.94)!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:15px!important;box-shadow:0 5px 14px rgba(20,37,73,.14)!important;padding:15px!important}
+html body #miniSave .ml{color:#FFE378!important;font-size:14px!important;font-weight:700!important}
+html body #miniSave .mv{color:#fff!important;font-size:30px!important;font-weight:700!important}
+html body #miniSave .ms-coin{display:none!important}
+html body #miniSave .ms-row{background:#FFE378!important;border-radius:9px!important;min-height:44px;padding:0 10px!important}
+html body #miniSave .v2prog{display:none!important}
+html body #miniSave .v2progtxt{color:#fff!important;font-size:13px!important;font-weight:500!important}
+html body #miniSave .ms-cta{position:static!important;align-self:flex-start;border-radius:10px!important;min-height:44px;padding:0 12px!important;background:#FFE378!important;color:#142549!important}
+html body .v2sechead small{color:#455374!important;font-size:13px!important;font-weight:700!important}
+html body .v2sechead b{color:#142549!important;font-size:21px!important;font-weight:700!important}
+html body .steps4{gap:7px!important}
+html body .steps4 li{background:#fff!important;border:1px solid #E7D7A2!important;border-radius:12px!important;min-height:62px;box-shadow:none!important;padding:6px 4px!important}
+html body .steps4 li:last-child{background:#FFF4C3!important}
+html body .steps4 li>i{display:none!important}
+html body .steps4 li .si{display:flex;align-items:center;justify-content:center;height:18px;color:#142549;font-size:0}
+html body .steps4 li .si svg{width:18px;height:18px}
+html body .steps4 li b{color:#142549!important;font-size:13px!important;font-weight:600!important}
+html body .cn-bar{display:flex!important;gap:6px!important;overflow-x:auto!important;scrollbar-width:none;flex-wrap:nowrap!important}
+html body .cn-bar::-webkit-scrollbar{display:none}
+html body .cn-bar button{flex:none!important;white-space:nowrap!important;height:44px;padding:0 13px!important;border-radius:22px!important;background:#fff!important;border:1px solid #E7D7A2!important;color:#142549!important;font-size:13px!important;font-weight:600!important}
+html body .cn-bar button.all{background:#142549!important;border-color:#142549!important;color:#fff!important}
+html body .card,html body .note{background:rgba(255,255,255,.44)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important}
+html body .tabbar{transform:none!important;height:60px;background:rgba(255,255,255,.44)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9)!important;border-radius:20px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;max-width:372px!important}
+html body .tabbar button{background:transparent!important;font-size:12px!important}
+html body .tabbar button svg{box-sizing:content-box;width:20px;height:20px;padding:7px;border-radius:17px}
+html body .tabbar button.on{background:transparent!important}
+html body .tabbar button.on svg{background:#FFE378}
 /* Splash: NBN logo (Figma 76:28) */
 #nbnSplash{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);transition:opacity .35s ease}
 #nbnSplash.out{opacity:0;pointer-events:none}
@@ -556,7 +602,7 @@ html body #moreShopsPage p{color:#4B5563!important}
 </style>
 </head><body>
 <div id="nbnSplash" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M70 0H26C11.64 0 0 11.64 0 26V70C0 84.36 11.64 96 26 96H70C84.36 96 96 84.36 96 70V26C96 11.64 84.36 0 70 0Z" fill="#FFCD34"/><path transform="translate(36 16)" d="M2 16V12C2 9.35 3.05 6.8 4.93 4.93C6.8 3.05 9.35 2 12 2C14.65 2 17.2 3.05 19.07 4.93C20.95 6.8 22 9.35 22 12V16" stroke-width="4" stroke="#142549"/><path transform="translate(24 34)" d="M0 0H48L44 40H4L0 0Z" fill="#142549"/><path transform="translate(31.6 40.6)" d="M1.4 13.4V1.4L9.4 13.4V1.4M13.4 7.4H18.8C19.6 7.4 20.36 7.72 20.92 8.28C21.48 8.84 21.8 9.6 21.8 10.4C21.8 11.2 21.48 11.96 20.92 12.52C20.36 13.08 19.6 13.4 18.8 13.4H13.4V1.4H18.4C19.2 1.4 19.96 1.72 20.52 2.28C21.08 2.84 21.4 3.6 21.4 4.4C21.4 5.2 21.08 5.96 20.52 6.52C19.96 7.08 19.2 7.4 18.4 7.4M26.4 13.4V1.4L34.4 13.4V1.4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke="#fff"/><path class="sp-arrow" pathLength="1" transform="translate(34.45 54.45)" d="M1.55 13.55L9.55 7.55L15.55 9.55L27.55 1.55M27.55 7.55V1.55H21.55" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" stroke="#FFC934"/></svg></div>
-<script>(function(){var s=document.getElementById('nbnSplash');if(!s)return;try{if(sessionStorage.getItem('nbnSplash')||matchMedia('(prefers-reduced-motion: reduce)').matches){s.remove();return}sessionStorage.setItem('nbnSplash','1')}catch(e){}setTimeout(function(){s.classList.add('out')},1250);setTimeout(function(){if(s.parentNode)s.remove()},1700)})();document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nbn-switch');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();a.classList.add('go');setTimeout(function(){location.href=a.getAttribute('href')},230)});</script>
+<script>(function(){var s=document.getElementById('nbnSplash');if(!s)return;try{if(sessionStorage.getItem('nbnSplash')||matchMedia('(prefers-reduced-motion: reduce)').matches){s.remove();return}sessionStorage.setItem('nbnSplash','1')}catch(e){}setTimeout(function(){s.classList.add('out')},1250);setTimeout(function(){if(s.parentNode)s.remove()},1700)})();document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nbn-switch');if(!a||e.ctrlKey||e.metaKey||a.classList.contains('go'))return;e.preventDefault();var d=Math.max(0,a.offsetWidth-32);a.style.setProperty('--d',(a.classList.contains('rev')?-d:d)+'px');requestAnimationFrame(function(){a.classList.add('go')});var f=document.createElement('div');f.className='nbn-fade';document.body.appendChild(f);setTimeout(function(){f.classList.add('on')},180);setTimeout(function(){location.href=a.getAttribute('href')},480)});window.addEventListener('pageshow',function(){document.querySelectorAll('.nbn-fade').forEach(function(f){f.remove()});document.querySelectorAll('.nbn-switch.go').forEach(function(a){a.classList.remove('go')})});</script>
 <div id="fbBar" hidden style="position:sticky;top:0;z-index:9999;background:#FFF3B0;color:#14284A;padding:8px 12px;font-size:14px;display:none;align-items:center;gap:10px;justify-content:space-between"><span id="fbTxt">For easy login, open in Chrome or Safari.</span><button type="button" id="fbOpen" style="border:0;border-radius:8px;background:#1E4A8A;color:#fff;padding:7px 12px;font-weight:700;white-space:nowrap">Open</button></div>
 <script>(function(){try{var ua=navigator.userAgent||'';if(!/FBAN|FBAV|FB_IAB|Instagram/i.test(ua))return;var T={en:['For easy login, open in Chrome or Safari.','Open'],ms:['Untuk log masuk mudah, buka dalam Chrome atau Safari.','Buka'],ta:['எளிதாக உள்நுழைய Chrome அல்லது Safari-யில் திறக்கவும்.','திற'],zh:['为方便登录，请在 Chrome 或 Safari 打开。','打开']};var l=(localStorage.getItem('nbn-lang')||(navigator.language||'en').slice(0,2));var t=T[l]||T.en;var b=document.getElementById('fbBar');document.getElementById('fbTxt').textContent=t[0];var o=document.getElementById('fbOpen');o.textContent=t[1];o.onclick=function(){var u=location.href.split('#')[0];if(/Android/i.test(ua)){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';}else{try{navigator.clipboard.writeText(u);o.textContent='Link copied';}catch(e){prompt('Copy this link',u);}}};b.hidden=false;b.style.display='flex';}catch(e){}})();</script>
 
@@ -621,13 +667,13 @@ html body #moreShopsPage p{color:#4B5563!important}
     </form>
     <p class="fine" id="linkHint" style="margin-top:4px"><span data-t="hint1">Best way: in Shopee tap</span> <b data-t="hint2">Share → Copy link</b><span data-t="hint3">, then paste it here. Photo is optional.</span></p>
     <div class="v2chipslab" data-t="v2chipslab">Shops that give cash back</div>
-    <div class="v2chips" id="v2Chips"><button type="button" class="on" data-go="search">Shopee</button><button type="button" data-go="more">Sephora</button><button type="button" data-go="more">Watsons</button><button type="button" data-go="more">JD Sports</button><button type="button" data-go="more">Xiaomi</button><button type="button" data-go="more">More shops ›</button></div>
+    <div class="v2chips" id="v2Chips"><button type="button" class="on" data-go="search"><span class="lg"><img src="/img/shops/shopee.svg" alt="" width="88" height="44" loading="lazy"></span>Shopee</button><button type="button" data-go="more"><span class="lg"><img src="/img/shops/sephora.png" alt="" width="88" height="44" loading="lazy"></span>Sephora</button><button type="button" data-go="more"><span class="lg"><img src="/img/shops/watsons.png" alt="" width="88" height="44" loading="lazy"></span>Watsons</button><button type="button" data-go="more"><span class="lg"><img src="/img/shops/jd.svg" alt="" width="88" height="44" loading="lazy"></span>JD Sports</button><button type="button" data-go="more"><span class="lg"><img src="/img/shops/xiaomi.png" alt="" width="88" height="44" loading="lazy"></span>Xiaomi</button><button type="button" data-go="more">More shops ›</button></div>
     <div class="v2sechead"><small data-t="v2easy">Easy steps</small><b data-t="v2shop">Shop the way you do</b></div>
     <ol class="steps4" aria-label="How it works">
-      <li><i>1</i><span class="si">📋</span><b data-t="st1">Copy Shopee link</b></li>
-      <li><i>2</i><span class="si">📥</span><b data-t="st2">Paste here</b></li>
-      <li><i>3</i><span class="si">🛒</span><b data-t="st3">Buy on Shopee</b></li>
-      <li><span class="si">💰</span><b data-t="st4">Get cash back</b></li>
+      <li><i>1</i><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span><b data-t="st1">Copy Shopee link</b></li>
+      <li><i>2</i><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span><b data-t="st2">Paste here</b></li>
+      <li><i>3</i><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></svg></span><b data-t="st3">Buy on Shopee</b></li>
+      <li><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9a2.5 2.5 0 0 0-2.3-1.5h-1a2.25 2.25 0 0 0 0 4.5h1a2.25 2.25 0 0 1 0 4.5h-1A2.5 2.5 0 0 1 9.2 15M12 6v1.5M12 16.5V18"/></svg></span><b data-t="st4">Get cash back</b></li>
     </ol>
     <div id="guestBar" class="note" hidden style="display:flex;align-items:center;gap:10px;justify-content:space-between"><span id="guestTxt">💰 Try it free. Log in only when you want cash back.</span><button class="sbtn" type="button" id="guestLogin">Log in</button></div>
     <button type="button" class="minisave" id="miniSave" aria-label="Your savings and cash back">

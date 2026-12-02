@@ -218,7 +218,18 @@
   }
   function watchGps() { var v = document.getElementById("view"); if (v) new MutationObserver(addGps).observe(v, { childList: true }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchGps); else watchGps();
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nbn-switch');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();a.classList.add('go');setTimeout(function(){location.href=a.getAttribute('href')},230)});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nbn-switch');if(!a||e.ctrlKey||e.metaKey||a.classList.contains('go'))return;e.preventDefault();var d=Math.max(0,a.offsetWidth-32);a.style.setProperty('--d',(a.classList.contains('rev')?-d:d)+'px');requestAnimationFrame(function(){a.classList.add('go')});var f=document.createElement('div');f.className='nbn-fade';document.body.appendChild(f);setTimeout(function(){f.classList.add('on')},180);setTimeout(function(){location.href=a.getAttribute('href')},480)});window.addEventListener('pageshow',function(){document.querySelectorAll('.nbn-fade').forEach(function(f){f.remove()});document.querySelectorAll('.nbn-switch.go').forEach(function(a){a.classList.remove('go')})});
+  // Explore front (#home) is for all countries: neutral header there, country name on every other page
+  var BRAND = null;
+  function brandSwap() {
+    var b = document.querySelector(".brand-txt b"), sm = document.querySelector(".brand-txt small"); if (!b || !sm) return;
+    if (!BRAND) BRAND = [b.innerHTML, sm.innerHTML];
+    var n = (location.hash || "#home").slice(1).split("?")[0];
+    if (n === "home" || n === "") { b.textContent = "NBN Travel"; sm.textContent = "Ngam Beli Ni"; }
+    else { b.innerHTML = BRAND[0]; sm.innerHTML = BRAND[1]; }
+  }
+  window.addEventListener("hashchange", brandSwap);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", brandSwap); else brandSwap();
   window.NBN_FX = window.NBN_FX || {};
   window.NBN_FX.explore = { views: { popular: viewPopular, country: viewCountry, place: viewPlace } };
 })();
