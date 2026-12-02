@@ -696,6 +696,26 @@ html body #installX{background:transparent!important;color:#455374!important;bor
 html body #compare .verdict,html body #compare .note,html body #compare .offer,html body #compare .soon{padding:14px 16px!important;background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:22px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;color:#142549!important}
 html body #compare .btn{border-radius:999px!important;display:flex;align-items:center;justify-content:center;font-weight:700!important}
 html body #compare .btn.primary{background:#FFE378!important;color:#142549!important}
+/* Wallet - Snap & Earn 436:66, DuitNow payout 86:50 - look only, same buttons and saving */
+html body #wSeg{background:#fff!important;border:1px solid #E3E6EE!important;border-radius:999px!important;padding:4px!important;gap:4px!important;box-shadow:0 5px 14px rgba(20,37,73,.06)!important}
+html body #wSeg button{border-radius:999px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#142549!important;flex:1}
+html body #wSeg button.on{background:#FFE378!important;color:#142549!important}
+html body .snapcard{padding:16px!important;gap:12px!important;border-radius:22px!important}
+html body .snapcard .sc-head{display:flex;align-items:center;gap:12px;font-size:15px}
+html body .snapcard .sc-head b{flex:1;display:flex;flex-direction:column;font-weight:700;color:#142549}
+html body .snapcard .betatag{font-size:11px!important;padding:4px 10px!important;border-radius:999px!important;background:#FFF1B0!important;margin:0!important;vertical-align:middle}
+.nbn-ic{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#FFE9A8;color:#142549}
+.nbn-ic svg{width:20px;height:20px}
+html body .snapcard .sc-cat{display:flex;align-items:center;gap:12px;background:transparent!important;padding:0!important;color:#455374;font-size:13px}
+html body .snapcard .sc-cat b{color:#142549}
+html body .snapcard .sc-stats{gap:8px}
+html body .snapcard .sc-stats div{background:#fff!important;border:1px solid #E3E6EE;border-radius:12px!important;color:#142549}
+html body .snapcard .sc-stats small{color:#455374}
+html body #snapBtn{background:#FFE378!important;color:#142549!important;display:flex!important;align-items:center;justify-content:center;gap:8px}
+html body #snapBtn svg{width:18px;height:18px}
+html body .snapcard a[href="/snap-terms.html"]{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;height:44px;border-radius:999px;background:#fff;border:1px solid #E3E6EE;text-decoration:none}
+html body #snapDn input{border:1px solid #E7D7A2!important;border-radius:12px!important;height:44px;padding:0 12px!important}
+html body #snapDnSave{background:#142549!important;color:#fff!important;border-radius:12px!important;height:44px;padding:0 16px!important;display:inline-flex;align-items:center;justify-content:center}
 /* Categories page (Figma 86:258) */
 #catsPage{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);padding:64px 16px 110px}
 #catsPage[hidden]{display:none}
@@ -2191,6 +2211,17 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
   var q=0, app=document.querySelector('.app')||document.body;
   function soon(){ if(q) return; q=requestAnimationFrame(function(){ q=0; clean(app); var c=document.getElementById('catsPage'); if(c) clean(c); }); }
   new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,characterData:true}); soon();
+})();
+</script>
+<script>
+/* Snap & Earn (Figma 436:66): line icons in place of emoji, same elements */
+(function(){var c=document.getElementById('snapCard');if(!c)return;
+var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+var CAM=SV+'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>', TAG=SV+'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>';
+function ic(h){var i=document.createElement('span');i.className='nbn-ic';i.innerHTML=h;return i;}
+var hd=c.querySelector('.sc-head'); if(hd&&!hd.querySelector('.nbn-ic')) hd.insertBefore(ic(CAM),hd.firstChild);
+var ct=c.querySelector('.sc-cat'); if(ct&&!ct.querySelector('.nbn-ic')) ct.insertBefore(ic(TAG),ct.firstChild);
+var b=document.getElementById('snapBtn'); if(b&&!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin',CAM);
 })();
 </script>
 </body></html>
