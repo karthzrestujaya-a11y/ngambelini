@@ -93,8 +93,25 @@
     b.addEventListener("click", function () { if (history.length > 1) history.back(); else location.hash = "home"; });
     var wrap = document.createElement("div"); wrap.className = "nbn-title"; h.parentNode.insertBefore(wrap, h); wrap.appendChild(b); wrap.appendChild(h);
   }
+  // Figma look has no emoji: strip them from titles, labels, buttons and section headers (not from people's posts or dropdown options)
+  var EMO = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F1E6}-\u{1F1FF}ℹ↔-↪⌚-⏿▪-◾⤴⤵〰〽㊗㊙️‍⃣]/gu;
+  var CLEAN_IN = "h1,h2,h3,h4,label,button,summary,legend,th,b,strong,.btn,.chip,.pill,.tag,small";
+  function cleanEmoji(root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (t) {
+      var p = t.parentElement; if (!p || !p.closest(CLEAN_IN) || p.closest("option,textarea,input,select,[contenteditable],.nbn-keep-emoji")) return;
+      var v = t.nodeValue; if (!EMO.test(v)) return; EMO.lastIndex = 0;
+      var nv = v.replace(EMO, "").replace(/^\s+(?=\S)/, function (m) { return t.previousSibling ? " " : ""; }).replace(/ {2,}/g, " ");
+      if (!nv.trim() && !(p.textContent.replace(v, "").trim())) return; // icon-only button: keep it usable
+      t.nodeValue = nv;
+    });
+  }
+  var cleanQ = 0;
+  function cleanSoon() { if (cleanQ) return; cleanQ = requestAnimationFrame(function () { cleanQ = 0; cleanEmoji(document.getElementById("view")); }); }
   var viewEl = null;
-  function watchView() { viewEl = document.getElementById("view"); if (viewEl) new MutationObserver(function () { addBack(); }).observe(viewEl, { childList: true }); }
+  function watchView() { viewEl = document.getElementById("view"); if (viewEl) { new MutationObserver(function () { addBack(); cleanSoon(); }).observe(viewEl, { childList: true, subtree: true }); cleanSoon(); } }
   window.nbnNavMark = mark;
   function start() { buildTabs(); addMenuBtn(); mark(); watchView(); new MutationObserver(mark).observe(document.querySelector("nav.tabs") || document.body, { attributes: true, subtree: true, attributeFilter: ["class"] }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
