@@ -62,13 +62,27 @@
   function drawer() {
     var d = document.getElementById("nbnMenu");
     if (!d) { d = document.createElement("div"); d.id = "nbnMenu"; d.className = "nbn-menu"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); document.body.appendChild(d); }
-    d.innerHTML = '<div class="nbn-menu-bg" data-close></div><aside class="nbn-menu-panel"><div class="nbn-menu-head"><b>' + T("Menu", "Menu") + '</b><button class="nbn-menu-x" data-close aria-label="' + T("Tutup", "Close") + '">' + svg("x") + "</button></div>" +
+    d.innerHTML = '<div class="nbn-menu-bg" data-close></div><aside class="nbn-menu-panel"><div class="nbn-menu-head"><b>' + T("Menu", "Menu") + '</b><button class="nbn-menu-x" data-close aria-label="' + T("Tutup", "Close") + '">' + svg("x") + "</button></div>" + langHTML() +
       G.map(function (g) {
         var items = g[2].filter(Boolean);
         return '<section><h3>' + esc(T(g[0], g[1])) + '</h3><div class="nbn-chips">' + items.map(function (it) { return '<a href="' + href(it[0]) + '" data-close>' + esc(T(it[1], it[2])) + "</a>"; }).join("") + "</div></section>";
       }).join("") + "</aside>";
     d.querySelectorAll("[data-close]").forEach(function (n) { n.addEventListener("click", close); });
+    d.querySelectorAll("[data-lang]").forEach(function (n) { n.addEventListener("click", function () { setLang(n.getAttribute("data-lang")); }); });
     return d;
+  }
+  // Language lives in the Menu (Account), not in every header. Uses the app's own language button, so the same languages and saving apply.
+  function st() { try { return (0, eval)("state"); } catch (e) { return null; } }
+  function langHTML() {
+    var S = st(), lb = document.getElementById("langBtn"); if (!S || !lb) return "";
+    var ls = S.i18n ? ["ms", "en", "zh", "ta"] : ["ms", "en"], N = { ms: "Bahasa Melayu", en: "English", zh: "中文", ta: "தமிழ்" };
+    return '<section class="nbn-acct"><h3>' + esc(T("Akaun", "Account")) + '</h3><p class="nbn-acct-l">' + esc(T("Bahasa", "Language")) + '</p><div class="nbn-chips">' +
+      ls.map(function (l) { return '<button type="button" data-lang="' + l + '"' + (S.lang === l ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ">" + N[l] + "</button>"; }).join("") + "</div></section>";
+  }
+  function setLang(l) {
+    var S = st(), lb = document.getElementById("langBtn"); if (!S || !lb) return;
+    for (var i = 0; i < 4 && S.lang !== l; i++) lb.click();
+    var d = document.getElementById("nbnMenu"); if (d && d.classList.contains("open")) { drawer(); d.classList.add("open"); }
   }
   function open() { var d = drawer(); d.classList.add("open"); document.body.style.overflow = "hidden"; var x = d.querySelector(".nbn-menu-x"); if (x) x.focus(); }
   function close() { var d = document.getElementById("nbnMenu"); if (d) d.classList.remove("open"); document.body.style.overflow = ""; }

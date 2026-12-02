@@ -306,7 +306,7 @@ async function catData(){ if(CATDATA) return CATDATA; const r = await fetch('/ca
 function catCard(x, key){
   const cb = x.p * x.cr / 100 * CUSTOMER_SHARE; const cbShow = Math.floor(cb * 10 + 1e-9) / 10;
   const img = 'https://down-my.img.susercontent.com/file/' + x.img + '_tn';
-  const disc = x.d > 0 && x.pb > x.p ? `<s style="color:#9aa39d;font-size:12px;margin-left:6px">${rm(x.pb)}</s><span style="color:#D0021B;font-size:12px;font-weight:800;margin-left:4px">-${x.d}%</span>` : '';
+  const disc = x.d > 0 && x.pb > x.p ? `<s style="color:#9aa39d;font-size:12px;margin-left:6px">${rm(x.pb)}</s>` : '';
   return `<div style="display:flex;gap:10px;background:#fff;border:1.5px solid #EDE3C3;border-radius:14px;padding:10px">
     <img src="${img}" alt="" referrerpolicy="no-referrer" style="width:84px;height:84px;border-radius:10px;object-fit:cover;flex:none;background:#F3EED9">
     <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">

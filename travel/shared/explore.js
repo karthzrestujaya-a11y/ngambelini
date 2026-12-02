@@ -117,7 +117,7 @@
       '<div class="ex-row">' + popular.slice(0, 6).map(function (p) {
         return '<a class="ex-pop exf-pop" href="' + placeHref(p) + '"' + placeAttrs(p) + ' style="background-image:linear-gradient(180deg,transparent 35%,#091224d0),url(' + BASE + p[2] + '.jpg)"><b>' + esc(p[0]) + "</b><small>" + esc(L(cName(p[1]).ms, cName(p[1]).en) + " \u00b7 " + L(p[3], p[4])) + "</small></a>";
       }).join("") + "</div>" +
-      '<h2 class="ex-h">' + esc(L("Makluman terkini", "Quick links")) + "</h2>" +
+      '<h2 class="ex-h">' + esc(L("Pautan pantas", "Quick links")) + "</h2>" +
       '<div class="exn">' +
         '<a class="exn-row" href="' + "#jumaat" + '"><span>' + esc(L("Waktu solat & masjid sekitar anda", "Prayer & mosques near you")) + "</span><b>" + esc(L("Masjid \u203a", "Mosques \u203a")) + "</b></a>" +
         '<a class="exn-row" href="' + (C === "MY" ? "#road" : "#alerts") + '"><span>' + esc(L(C === "MY" ? "Jalan raya, R&R & cuaca" : "Cuaca & jalan perjalanan", C === "MY" ? "Highways, R&R & weather" : "Weather & road conditions")) + "</span><b>" + esc(L("Semak \u203a", "Check \u203a")) + "</b></a>" +

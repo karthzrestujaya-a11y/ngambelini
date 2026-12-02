@@ -257,7 +257,7 @@
     el.innerHTML = '<h1>' + T(ctx, "Barang trip", "Trip shopping list") + "</h1>" +
       '<p class="muted">' + T(ctx, "Beli siap-siap sebelum bertolak. Tekan Cari untuk buka Shopee.", "Buy before you go. Tap Search to open Shopee.") + "</p>" +
       '<div class="shoplist">' + items.map(function (s) {
-        return '<div class="shoprow"><span>' + ctx.esc(T(ctx, s[1], s[2])) + '</span><a class="btn small gold" target="_blank" rel="noopener sponsored" href="' + shopeeSearch(ctx, s[3]) + '" aria-label="' + ctx.esc(T(ctx, "Cari di Shopee: ", "Search on Shopee: ") + T(ctx, s[1], s[2])) + '">' + T(ctx, "Cari ›", "Search ›") + "</a></div>";
+        return '<a class="shoprow" target="_blank" rel="noopener sponsored" href="' + shopeeSearch(ctx, s[3]) + '" aria-label="' + ctx.esc(T(ctx, "Cari di Shopee: ", "Search on Shopee: ") + T(ctx, s[1], s[2])) + '"><span>' + ctx.esc(T(ctx, s[1], s[2])) + '</span><i class="shop-go">' + T(ctx, "Cari ›", "Search ›") + "</i></a>";
       }).join("") + "</div>" +
       '<p class="small muted">' + T(ctx, "Pautan Shopee ialah pautan afiliasi NBN — harga sama untuk anda, NBN mungkin dapat komisen. Semak harga & penjual sebelum beli.", "Shopee links are NBN affiliate links — same price for you, NBN may earn a commission. Check price & seller before buying.") + "</p>" +
       "<h2>" + T(ctx, "Kod promo rasmi", "Official promo codes") + '</h2><div class="card">' + (promos.length ? promos.map(function (p) {

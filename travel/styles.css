@@ -263,3 +263,20 @@ body.is-place main#view{padding-top:0}
 .exf-hero .nbn-switch{position:absolute;top:16px;right:16px}
 /* every button: text centred */
 .btn,a.btn,button.btn,.btn.gold,.btn.ghost{justify-content:center;text-align:center}
+
+/* language only in Menu > Account (Figma) */
+#langBtn{display:none!important}
+.nbn-acct-l{margin:0 0 6px;font-size:13px;color:#455374}
+.nbn-acct .nbn-chips button{font:600 13px Inter,system-ui,sans-serif;height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E6EE;background:#fff;color:#142549;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.nbn-acct .nbn-chips button.on{background:#142549;border-color:#142549;color:#fff}
+
+/* Barang trip (Figma 409:6494): whole row opens the Shopee search */
+.shoplist{display:flex;flex-direction:column;gap:12px}
+a.shoprow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 12px 8px 12px;background:#fff;border:1px solid #E3E6EE;border-radius:12px;color:#142549;text-decoration:none;font:500 14px/1.35 Inter,system-ui,sans-serif}
+a.shoprow .shop-go{flex:none;font-style:normal;font-weight:700;font-size:13px;height:40px;min-width:70px;padding:0 14px;border-radius:999px;background:#F4F5F8;display:inline-flex;align-items:center;justify-content:center}
+.shoplist a.shoprow:last-child{border-bottom:1px solid #E3E6EE}
+.shoplist{border:0!important;border-radius:0!important;overflow:visible!important}
+a.shoprow .shop-go{background:#F4F5F8!important;color:#142549!important}
+/* Explore front 108:386: quick links small and clear (links only, not live updates) */
+.exn .exn-row{min-height:44px!important;padding:8px 12px!important;font-size:13px!important;border-radius:12px!important}
+.exn .exn-row b{font-size:12px!important;white-space:nowrap}

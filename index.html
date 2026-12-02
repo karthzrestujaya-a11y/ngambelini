@@ -716,6 +716,21 @@ html body #snapBtn svg{width:18px;height:18px}
 html body .snapcard a[href="/snap-terms.html"]{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;height:44px;border-radius:999px;background:#fff;border:1px solid #E3E6EE;text-decoration:none}
 html body #snapDn input{border:1px solid #E7D7A2!important;border-radius:12px!important;height:44px;padding:0 12px!important}
 html body #snapDnSave{background:#142549!important;color:#fff!important;border-radius:12px!important;height:44px;padding:0 16px!important;display:inline-flex;align-items:center;justify-content:center}
+/* Profile 41:160: Log in card first (guests), then Account / Cash back / Help groups - same elements */
+html body #me .p-login{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:12px;box-shadow:0 5px 14px rgba(20,37,73,.07);padding:16px;display:flex;flex-direction:column;gap:10px}
+html body #me .p-login h2{margin:0;font-size:22px!important}
+html body #me .p-login p{margin:0;color:#455374;font-size:13px}
+html body #me .p-login:has(#loginBtn[hidden]){display:none}
+html body #me .p-gh{margin:6px 0 -6px;font-size:13px;font-weight:700;color:#455374}
+html body #me .list.p-grp{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:12px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;gap:0!important;padding:4px 0!important}
+html body #me .list.p-grp>.item,html body #me .list.p-grp>.p-row{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12px 16px!important;align-items:center!important}
+html body #me .list.p-grp>.p-row{display:flex!important;align-items:center;gap:12px;width:100%;min-height:48px;font:600 15px Inter,system-ui,sans-serif!important;color:#142549!important;text-decoration:none!important;text-align:left!important;cursor:pointer;align-self:stretch!important}
+html body #me .list.p-grp>.p-row:after{content:"›";margin-left:auto;font-size:18px}
+html body #me .list.p-grp .p-ic{width:28px!important;height:28px!important;background:transparent!important}
+/* Wallet 41:12: "Your orders" title sits inside the orders card */
+html body .tb-ordcard{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:12px;box-shadow:0 5px 14px rgba(20,37,73,.07);padding:16px}
+html body .tb-ordcard>.tb-h{margin:0 0 10px!important;padding-bottom:10px;border-bottom:1px solid #E3E6EE;font-size:20px!important}
+html body .tb-ordcard>.tb-orders{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 /* Categories page (Figma 86:258) */
 #catsPage{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);padding:64px 16px 110px}
 #catsPage[hidden]{display:none}
@@ -947,7 +962,7 @@ body.on-cats .tabbar{z-index:70!important}
     <div id="elsewhere" style="display:flex;flex-direction:column;gap:8px">
       <p class="fine" id="elsewhereHead"></p>
       <a class="btn Shopee primary" id="goShopee" target="_blank" rel="noopener" href="#">Search on Shopee</a>
-      <a class="btn Shopee" id="goShopeeCheap" target="_blank" rel="noopener" href="#" style="background:#FFF3B0;color:#0A2A66;border:1.5px solid #C9A227">💰 Cheapest first on Shopee</a>
+      <a class="btn Shopee" id="goShopeeCheap" target="_blank" rel="noopener" href="#" style="background:#FFF3B0;color:#0A2A66;border:1.5px solid #C9A227">Sort by price on Shopee</a>
       <a class="btn Lazada primary" id="goLazada" target="_blank" rel="noopener" href="#">Search on Lazada</a>
       <div class="soon" id="soonResults"><span data-t="comingSoonShops">🔜 Price comparison across platforms: coming soon (beta)</span></div>
     </div>
@@ -1279,7 +1294,7 @@ function search(term, fromLinkDone){
   $('goLazada').href = 'https://www.lazada.com.my/catalog/?q=' + enc;
   $('goShopee').textContent = t('searchOn',{q:term,p:'Shopee'});
   $('goShopeeCheap').href = shopeeAff('https://shopee.com.my/search?keyword=' + term + '&sortBy=price&order=asc&ratingFilter=4');
-  $('goShopeeCheap').textContent = (LANG==='ms' ? '💰 Paling murah dahulu di Shopee' : '💰 Cheapest first on Shopee');
+  $('goShopeeCheap').textContent = (LANG==='ms' ? 'Susun ikut harga di Shopee' : 'Sort by price on Shopee');
   LAST_TERM = term;
   $('goLazada').textContent = t('searchOn',{q:term,p:'Lazada'});
   $('goLazada').hidden = !LAZADA_LINKS; if($('soonResults')) $('soonResults').hidden = LAZADA_LINKS;
@@ -2223,5 +2238,34 @@ var hd=c.querySelector('.sc-head'); if(hd&&!hd.querySelector('.nbn-ic')) hd.inse
 var ct=c.querySelector('.sc-cat'); if(ct&&!ct.querySelector('.nbn-ic')) ct.insertBefore(ic(TAG),ct.firstChild);
 var b=document.getElementById('snapBtn'); if(b&&!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin',CAM);
 })();
+</script>
+<script>
+/* Profile (Figma 41:160): regroup the same Profile elements. Log in card shows only while the Log in button is visible (guests). */
+(function(){ var me=document.getElementById('me'), list=me&&me.querySelector('.list'); if(!list||me.querySelector('.p-login')) return;
+  var T={en:['Log in','Log in to manage your NBN account.','Account','Cash back','Help','Privacy notice','Terms & Conditions'],
+         ms:['Log masuk','Log masuk untuk urus akaun NBN anda.','Akaun','Cash back','Bantuan','Notis privasi','Terma & Syarat'],
+         zh:['登录','登录以管理您的 NBN 账户。','账户','返现','帮助','隐私声明','条款与条件'],
+         ta:['உள்நுழை','உங்கள் NBN கணக்கை நிர்வகிக்க உள்நுழையவும்.','கணக்கு','Cash back','உதவி','தனியுரிமை அறிவிப்பு','விதிமுறைகள்']};
+  function L(){ var l='en'; try{ l=localStorage.getItem('nbn_lang')||'en'; }catch(e){} return T[l]||T.en; }
+  var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var lb=document.getElementById('loginBtn');
+  var card=document.createElement('div'); card.className='p-login'; card.innerHTML='<h2></h2><p></p>'; if(lb) card.appendChild(lb);
+  var h1=me.querySelector('h1'); me.insertBefore(card, (h1&&h1.nextSibling)||me.firstChild);
+  var item=function(k){ var x=list.querySelector('.sub[data-t="'+k+'"]'); return x&&x.closest('.item'); };
+  function grp(){ var h=document.createElement('p'); h.className='p-gh'; var g=document.createElement('div'); g.className='list p-grp'; return [h,g]; }
+  var A=grp(), C=grp(), H=grp(); var anchor=list;
+  [A,C,H].forEach(function(x){ list.parentNode.insertBefore(x[0],anchor); list.parentNode.insertBefore(x[1],anchor); });
+  [item('loggedInAs'),item('language')].forEach(function(i){ if(i) A[1].appendChild(i); });
+  var dn=item('cbPaidTo'); if(dn) C[1].appendChild(dn);
+  var gd=list.querySelector('.p-guide'); if(gd) H[1].appendChild(gd);
+  var pv=me.querySelector('button[data-go="privacy"]'), tm=me.querySelector('a[href="/terms.html"]');
+  [[pv,'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>'],[tm,'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>']].forEach(function(x){ if(!x[0]) return; x[0].classList.add('p-row'); x[0].removeAttribute('style'); x[0].removeAttribute('data-t'); x[0].insertAdjacentHTML('afterbegin','<span class="p-ic">'+SV+x[1]+'</svg></span>'); var sp=document.createElement('span'); sp.className='p-lbl'; while(x[0].childNodes.length>1) sp.appendChild(x[0].childNodes[1]); x[0].appendChild(sp); H[1].appendChild(x[0]); });
+  function txt(){ var t=L(); card.querySelector('h2').textContent=t[0]; card.querySelector('p').textContent=t[1]; A[0].textContent=t[2]; C[0].textContent=t[3]; H[0].textContent=t[4]; if(pv&&pv.querySelector('.p-lbl')) pv.querySelector('.p-lbl').textContent=t[5]; if(tm&&tm.querySelector('.p-lbl')) tm.querySelector('.p-lbl').textContent=t[6]; }
+  txt(); document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#langs')){ setTimeout(txt,60); setTimeout(txt,400); } },true);
+})();
+</script>
+<script>
+(function(){ var o=document.getElementById('tbOrders'), h=document.querySelector('#tabung .tb-h'); if(!o||!h||o.parentNode.classList.contains('tb-ordcard')) return;
+  var c=document.createElement('div'); c.className='tb-ordcard'; o.parentNode.insertBefore(c,h); c.appendChild(h); c.appendChild(o); })();
 </script>
 </body></html>
