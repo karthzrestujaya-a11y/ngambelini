@@ -254,13 +254,13 @@
     var cfg = await getCfg(ctx);
     var items = SHOP.filter(function (s) { return s[4].indexOf(ctx.country) > -1; });
     var promos = (cfg.promo_codes || []).filter(function (p) { return !p.country || p.country === ctx.country; });
-    el.innerHTML = '<h1>🛍 ' + T(ctx, "Barang trip", "Trip shopping list") + " " + FLAG[ctx.country] + "</h1>" +
-      '<p class="muted">' + T(ctx, "Beli siap-siap sebelum bertolak. Tekan untuk cari di Shopee.", "Buy before you go. Tap to search on Shopee.") + "</p>" +
-      '<div class="card">' + items.map(function (s) {
-        return '<div class="item"><div style="flex:1">' + s[0] + " " + ctx.esc(T(ctx, s[1], s[2])) + '</div><a class="btn small" target="_blank" rel="noopener sponsored" href="' + shopeeSearch(ctx, s[3]) + '">Shopee</a></div>';
+    el.innerHTML = '<h1>' + T(ctx, "Barang trip", "Trip shopping list") + "</h1>" +
+      '<p class="muted">' + T(ctx, "Beli siap-siap sebelum bertolak. Tekan Cari untuk buka Shopee.", "Buy before you go. Tap Search to open Shopee.") + "</p>" +
+      '<div class="shoplist">' + items.map(function (s) {
+        return '<div class="shoprow"><span>' + ctx.esc(T(ctx, s[1], s[2])) + '</span><a class="btn small gold" target="_blank" rel="noopener sponsored" href="' + shopeeSearch(ctx, s[3]) + '" aria-label="' + ctx.esc(T(ctx, "Cari di Shopee: ", "Search on Shopee: ") + T(ctx, s[1], s[2])) + '">' + T(ctx, "Cari ›", "Search ›") + "</a></div>";
       }).join("") + "</div>" +
       '<p class="small muted">' + T(ctx, "Pautan Shopee ialah pautan afiliasi NBN — harga sama untuk anda, NBN mungkin dapat komisen. Semak harga & penjual sebelum beli.", "Shopee links are NBN affiliate links — same price for you, NBN may earn a commission. Check price & seller before buying.") + "</p>" +
-      "<h2>🏷 " + T(ctx, "Kod promo rasmi", "Official promo codes") + '</h2><div class="card">' + (promos.length ? promos.map(function (p) {
+      "<h2>" + T(ctx, "Kod promo rasmi", "Official promo codes") + '</h2><div class="card">' + (promos.length ? promos.map(function (p) {
         return '<div class="item"><b>' + ctx.esc(p.partner || "") + "</b> <code>" + ctx.esc(p.code || "") + '</code> <span class="small muted">' + ctx.esc(p.desc || "") + "</span></div>";
       }).join("") : '<p class="muted">' + T(ctx, "Kod promo rasmi akan datang.", "Official promo codes coming soon.") + "</p>") + "</div>";
   }

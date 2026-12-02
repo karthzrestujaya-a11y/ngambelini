@@ -1,0 +1,99 @@
+/* NBN Travel — new navigation (Figma "Main navigation" + Menu drawer).
+   UI only: every link points to a route that already exists in the app. No payment, login or data logic here.
+   Loaded before wire.js and the app script, so the bar is ready before the first route(). */
+(function () {
+  var C = /\/id(\/|$)/.test(location.pathname) ? "ID" : /\/my(\/|$)/.test(location.pathname) ? "MY" : "TH";
+  var I = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+    eat: '<path d="M4 3v7a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 21V3c-2 1.5-3 4-3 7v4h3"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
+    trip: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/>',
+    menu: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+    x: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>'
+  };
+  function svg(k) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + "</svg>"; }
+
+  var community = "#community";
+  // tab -> routes that light it up
+  var TABS = [
+    { k: "home", icon: "home", ms: "Utama", en: "Home", also: ["country", "popular", "place"] },
+    { k: "eat", icon: "eat", ms: "Makan", en: "Eat", also: ["scan", "jumaat", "ramadan"] },
+    { k: "community", icon: "users", ms: "Komuniti", en: "Community", also: ["stories", "challenges", "post", "convoy", "share", "invite", "profile"], centre: 1, href: community },
+    { k: "plan", icon: "trip", ms: "Trip", en: "Trip", also: ["group", "docs", "shop", "talk"] },
+    { k: "map", icon: "map", ms: "Peta", en: "Map", also: [] }
+  ];
+
+  // Menu drawer: "Semua fungsi" grouped like Figma. Only routes that exist for this country.
+  var G = [
+    ["Negara", "Country", [["country", "Semua tentang negara ini", "All about this country"], ["popular", "Destinasi popular", "Popular destinations"]]],
+    ["Plan & AI", "Plan & AI", [["plan", "Plan trip", "Plan a trip"], ["talk", "Cakap (terjemah)", "Talk (translate)"], ["help", "Bantuan", "Help"]]],
+    ["Makan & Ibadah", "Food & prayer", [["eat", "Makan halal", "Halal food"], C === "TH" && ["scan", "Imbas menu/harga", "Scan menu/price"], ["jumaat", "Solat Jumaat", "Friday prayer"], ["ramadan", "Ramadan & Raya", "Ramadan & Raya"]]],
+    ["Peta", "Map", [["map", "Peta", "Map"]]],
+    ["Jalan & Sempadan", "Roads & border", [
+      C === "TH" && ["cross", "Sempadan", "Border"], C === "ID" && ["entry", "Masuk Indonesia", "Enter Indonesia"], C === "MY" && ["road", "Info jalan", "Road info"],
+      C !== "MY" && ["safe", "Selamat", "Safety"], C !== "MY" && ["queue", "Barisan sempadan", "Border queue"],
+      C !== "MY" && ["customs", "Kastam / balik Malaysia", "Customs / back to Malaysia"], ["docs", "Pek dokumen", "Document pack"], ["alerts", "Amaran cuaca", "Weather alerts"]]],
+    ["Panduan", "Guide", [["guide", "Panduan", "Guide"], C === "MY" && ["kids", "Untuk anak-anak", "For kids"], C === "MY" && ["cal", "Kalendar cuti", "Holiday calendar"], C === "ID" && ["events", "Acara", "Events"]]],
+    ["Trip Saya", "My trip", [["group", "Kumpulan", "Group"], ["shop", "Barang trip", "Trip gear"], ["deals", "Tempah", "Book"]]],
+    ["Komuniti", "Community", [[community.replace(/^#/, ""), "Komuniti", "Community"], ["stories", "Cerita", "Stories"], ["challenges", "Cabaran", "Challenges"], ["share", "Kongsi", "Share"], ["invite", "Jemput kawan", "Invite friends"], ["profile", "Profil", "Profile"], C === "TH" && ["post", "Tulis post", "Write a post"]]],
+    C === "TH" && ["Untuk peniaga & info", "Merchants & info", [["merchant", "Daftar kedai", "List your shop"], ["legal", "Terma & privasi", "Terms & privacy"]]]
+  ].filter(Boolean);
+
+  function lang() { try { return (0, eval)("state").lang === "ms" ? "ms" : "en"; } catch (e) { return "ms"; } }
+  function T(ms, en) { return lang() === "ms" ? ms : en; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function href(h) { return /^\//.test(h) ? h : "#" + h; }
+
+  function buildTabs() {
+    var nav = document.querySelector("nav.tabs"); if (!nav) return;
+    nav.classList.add("tabs5");
+    nav.innerHTML = TABS.map(function (t) {
+      return '<a href="' + (t.href || "#" + t.k) + '" data-tab="' + t.k + '"' + (t.centre ? ' class="centre"' : "") + "><span>" + svg(t.icon) + '</span><i data-ms="' + t.ms + '" data-en="' + t.en + '">' + t.ms + "</i></a>";
+    }).join("");
+  }
+  function mark() {
+    var name = (location.hash || "#home").slice(1).split("?")[0] || "home";
+    document.querySelectorAll("nav.tabs a").forEach(function (a) {
+      var t = TABS.find(function (x) { return x.k === a.dataset.tab; });
+      a.classList.toggle("on", !!t && (t.k === name || t.also.indexOf(name) >= 0));
+    });
+  }
+  function drawer() {
+    var d = document.getElementById("nbnMenu");
+    if (!d) { d = document.createElement("div"); d.id = "nbnMenu"; d.className = "nbn-menu"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); document.body.appendChild(d); }
+    d.innerHTML = '<div class="nbn-menu-bg" data-close></div><aside class="nbn-menu-panel"><div class="nbn-menu-head"><b>' + T("Menu", "Menu") + '</b><button class="nbn-menu-x" data-close aria-label="' + T("Tutup", "Close") + '">' + svg("x") + "</button></div>" +
+      G.map(function (g) {
+        var items = g[2].filter(Boolean);
+        return '<section><h3>' + esc(T(g[0], g[1])) + '</h3><div class="nbn-chips">' + items.map(function (it) { return '<a href="' + href(it[0]) + '" data-close>' + esc(T(it[1], it[2])) + "</a>"; }).join("") + "</div></section>";
+      }).join("") + "</aside>";
+    d.querySelectorAll("[data-close]").forEach(function (n) { n.addEventListener("click", close); });
+    return d;
+  }
+  function open() { var d = drawer(); d.classList.add("open"); document.body.style.overflow = "hidden"; var x = d.querySelector(".nbn-menu-x"); if (x) x.focus(); }
+  function close() { var d = document.getElementById("nbnMenu"); if (d) d.classList.remove("open"); document.body.style.overflow = ""; }
+  function addMenuBtn() {
+    var box = document.querySelector(".top-actions"); if (!box || document.getElementById("menuBtn")) return;
+    var b = document.createElement("button"); b.id = "menuBtn"; b.className = "chip icon"; b.setAttribute("aria-label", "Menu"); b.innerHTML = svg("menu");
+    b.addEventListener("click", open); box.appendChild(b);
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  // run after the app's own route() has toggled .on (it only knows exact names)
+  window.addEventListener("hashchange", function () { close(); setTimeout(mark, 0); });
+  // Figma inner-page header: back button before the page title (not on the 5 main tabs)
+  var MAIN = ["home", "eat", "community", "plan", "map", ""];
+  function addBack() {
+    var name = (location.hash || "#home").slice(1).split("?")[0];
+    var v = document.getElementById("view"); if (!v || MAIN.indexOf(name) >= 0) return;
+    var h = v.querySelector("h1"); if (!h || v.querySelector(".nbn-back")) return;
+    var b = document.createElement("button"); b.className = "nbn-back"; b.type = "button"; b.setAttribute("aria-label", T("Kembali", "Back"));
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+    b.addEventListener("click", function () { if (history.length > 1) history.back(); else location.hash = "home"; });
+    var wrap = document.createElement("div"); wrap.className = "nbn-title"; h.parentNode.insertBefore(wrap, h); wrap.appendChild(b); wrap.appendChild(h);
+  }
+  var viewEl = null;
+  function watchView() { viewEl = document.getElementById("view"); if (viewEl) new MutationObserver(function () { addBack(); }).observe(viewEl, { childList: true }); }
+  window.nbnNavMark = mark;
+  function start() { buildTabs(); addMenuBtn(); mark(); watchView(); new MutationObserver(mark).observe(document.querySelector("nav.tabs") || document.body, { attributes: true, subtree: true, attributeFilter: ["class"] }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

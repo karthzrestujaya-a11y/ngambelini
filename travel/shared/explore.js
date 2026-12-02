@@ -1,0 +1,195 @@
+/* NBN Travel — Figma "Explore front": photo header, search, Countries, Popular locations, Recommended.
+   UI only. Links go to routes that already exist (#plan, #map, country sites). Loaded after wire.js. */
+(function () {
+  var C = window.NBN_COUNTRY || "TH";
+  var BASE = C === "TH" ? "img/explore/" : "../img/explore/";
+  var SITE = { MY: "/travel/my/", TH: "/travel/", ID: "/travel/id/" };
+  var COUNTRIES = [
+    { c: "MY", ms: "Malaysia", en: "Malaysia", img: "kl", sub_ms: "62 destinasi", sub_en: "62 destinations" },
+    { c: "TH", ms: "Thailand", en: "Thailand", img: "bangkok", sub_ms: "94 bandar", sub_en: "94 towns" },
+    { c: "ID", ms: "Indonesia", en: "Indonesia", img: "jakarta", sub_ms: "21 destinasi", sub_en: "21 destinations" }
+  ];
+  // name, country, photo, tagline
+  var PLACES = [
+    ["Hat Yai", "TH", "hatyai", "Makan & beli-belah", "Food & shopping"],
+    ["Bangkok", "TH", "bangkok", "Bandar & budaya", "City & culture"],
+    ["Phuket", "TH", "phuket", "Pantai & pulau", "Beaches & islands"],
+    ["Kuala Lumpur", "MY", "kl", "Bandar & makan", "City & food"],
+    ["Penang", "MY", "penang", "Warisan & kulinari", "Heritage & food"],
+    ["Ipoh", "MY", "ipoh", "Kopi & bandar lama", "Coffee & old town"],
+    ["Sabah", "MY", "sabah", "Gunung & laut", "Mountains & sea"],
+    ["Sarawak", "MY", "sarawak", "Alam & budaya", "Nature & culture"],
+    ["Jakarta", "ID", "jakarta", "Bandar & beli-belah", "City & shopping"],
+    ["Bandung", "ID", "bandung", "Alam & kafe", "Nature & cafes"],
+    ["Padang", "ID", "padang", "Nasi Padang & alam", "Food & nature"]
+  ];
+  var HERO = { TH: "phuket", MY: "kl", ID: "jakarta" };
+  var REC = ["Penang", "Sabah", "Bandung", "Ipoh", "Padang", "Sarawak"];
+
+  function ctx() { return window.FX(); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var ALIAS = { "Sabah": "Kota Kinabalu", "Sarawak": "Kuching" };
+  function townOf(name, x) {
+    name = ALIAS[name] || name;
+    var t = (x.towns || []).find(function (t) { return t.name === name; }) ||
+      (x.towns || []).find(function (t) { return (t.name || "").toLowerCase().indexOf(name.toLowerCase()) >= 0 || name.toLowerCase().indexOf((t.name || "").toLowerCase()) >= 0; });
+    return t ? t.name : null;
+  }
+  function placeHref(p) { return (p[1] === C ? "" : SITE[p[1]]) + "#place?n=" + encodeURIComponent(p[0]); }
+  function placeAttrs() { return ""; }
+  function cName(c) { var x = COUNTRIES.find(function (k) { return k.c === c; }); return x; }
+
+  function bindTowns(root, x) {
+    root.querySelectorAll("[data-town]").forEach(function (a) {
+      a.addEventListener("click", function () { var t = townOf(a.dataset.town, x); if (t) x.setTown(t); });
+    });
+  }
+
+  function exploreHTML(x) {
+    var L = x.L;
+    var popular = PLACES.filter(function (p) { return p[1] === C; });
+    var towns = (x.towns || []).map(function (t) { return '<option value="' + esc(t.name) + '">'; }).join("");
+    var groups = {}, order = [];
+    (x.towns || []).forEach(function (t) { var g = t.group || t.state || t.region || ""; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(t); });
+    var label = { TH: ["Bandar Thailand", "Thailand towns"], MY: ["Destinasi", "Destinations"], ID: ["Destinasi Indonesia", "Indonesia destinations"] }[C];
+    return '<section class="ex">' +
+      '<p class="ex-sub">' + esc(L("Cari trip seterusnya", "Find your next trip")) + "</p>" +
+      '<h1 class="ex-title">' + esc(L("Jelajah " + cName(C).ms, "Explore " + cName(C).en)) + "</h1>" +
+      '<form class="ex-search" role="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input list="exTowns" name="q" autocomplete="off" placeholder="' + esc(L("Taip destinasi", "Type a destination")) + '" aria-label="' + esc(L("Cari destinasi", "Search destination")) + '"><datalist id="exTowns">' + towns + "</datalist></form>" +
+      '<div class="ex-hrow"><h2 class="ex-h">' + esc(L("Negara", "Countries")) + "</h2></div>" +
+      '<div class="ex-row">' + COUNTRIES.map(function (k) {
+        return '<a class="ex-card ex-ctry' + (k.c === C ? " on" : "") + '" href="' + (k.c === C ? "#country" : SITE[k.c] + "#country") + '"><img loading="lazy" alt="" src="' + BASE + k.img + '.jpg"><b>' + esc(L(k.ms, k.en)) + "</b><small>" + esc(L(k.sub_ms, k.sub_en)) + "</small></a>";
+      }).join("") + "</div>" +
+      '<div class="ex-hrow"><h2 class="ex-h">' + esc(L("Lokasi popular", "Popular locations")) + '</h2><a href="#popular">' + esc(L("Lihat semua \u203a", "See all \u203a")) + "</a></div>" +
+      '<div class="ex-row">' + popular.map(function (p) {
+        return '<a class="ex-card" href="' + placeHref(p) + '"' + placeAttrs(p) + '><img loading="lazy" alt="" src="' + BASE + p[2] + '.jpg"><b>' + esc(p[0]) + "</b><small>" + esc(L(cName(p[1]).ms, cName(p[1]).en)) + "</small></a>";
+      }).join("") + "</div>" +
+      '<div class="ex-hrow"><h2 class="ex-h">' + esc(L("Tempah", "Book")) + '</h2><a href="#deals">' + esc(L("Pilih destinasi \u203a", "Choose destination \u203a")) + "</a></div>" +
+      '<a class="ex-list" href="#deals"><span><b>' + esc(L("Hotel, tiket & tour", "Hotels, tickets & tours")) + "</b><small>" + esc(L("Rakan kongsi tempahan kami", "Our booking partners")) + "</small></span><i>\u203a</i></a>" +
+      '<p class="muted small">' + esc(L("Harga dan bayaran di laman rakan kongsi.", "Prices and payment on the partner site.")) + "</p>" +
+      '<h2 class="ex-h">' + esc(L(label[0], label[1])) + " (" + (x.towns || []).length + ")</h2>" +
+      '<details class="ex-towns"><summary>' + esc(L("Tunjuk semua", "Show all")) + "</summary>" + order.map(function (g) {
+        return (g ? '<h3 class="ex-g">' + esc(g) + "</h3>" : "") + groups[g].map(function (t) {
+          var sub = [t.region || t.state || "", t.count ? t.count + " " + L("tempat", "places") : ""].filter(Boolean).join(" \u00b7 ");
+          return '<div class="ex-town"><span><b>' + esc(t.name) + "</b><small>" + esc(sub) + '</small></span><a class="btn small ghost" href="#plan" data-town="' + esc(t.name) + '">Plan</a><a class="btn small ghost" href="#eat" data-town="' + esc(t.name) + '">' + esc(L("Makan", "Eat")) + "</a></div>";
+        }).join("");
+      }).join("") + "</details>" +
+      '<a class="ex-list" href="#guide"><span><b>' + esc(L("Panduan " + cName(C).ms, cName(C).en + " guide")) + "</b><small>" + esc(L("Kereta, hotel, ibadat & bantuan", "Driving, hotels, prayer & help")) + "</small></span><i>\u203a</i></a>" +
+      '<h2 class="ex-h">' + esc(L("Semua fungsi", "All features")) + "</h2>" +
+      "</section>";
+  }
+
+  function bindSearch(root, x) {
+    var f = root.querySelector(".ex-search"); if (!f) return;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); var q = (f.q.value || "").trim(); if (!q) return;
+      var t = townOf(q, x); if (t) { x.setTown(t); location.hash = "plan"; return; }
+      var p = PLACES.find(function (p) { return p[0].toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+      if (p) { location.href = placeHref(p); return; }
+      var m = root.querySelector(".ex-nores");
+      if (!m) { f.insertAdjacentHTML("afterend", '<p class="ex-nores muted" role="status"></p>'); m = root.querySelector(".ex-nores"); }
+      m.textContent = x.L("Tiada hasil untuk \"" + q + "\". Cuba nama bandar lain.", "No result for \"" + q + "\". Try another town name.");
+    });
+    f.q.addEventListener("input", function () { var m = root.querySelector(".ex-nores"); if (m) m.textContent = ""; });
+    f.q.addEventListener("change", function () { if (townOf(f.q.value, x)) f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event("submit")); });
+  }
+
+  // Figma "NBN Travel · Explore front": photo header, Countries, Popular, Recommended (Utama)
+  function frontHTML(x) {
+    var L = x.L, me = x.me || {}, nm = (me.name || me.display_name || "").split(" ")[0];
+    var popular = PLACES.filter(function (p) { return p[1] === C; }).concat(PLACES.filter(function (p) { return p[1] !== C; }));
+    var towns = (x.towns || []).map(function (t) { return '<option value="' + esc(t.name) + '">'; }).join("");
+    return '<section class="ex exf">' +
+      '<div class="exf-hero" style="background-image:linear-gradient(180deg,#09122466 0%,#14254bd9 100%),url(' + BASE + HERO[C] + '.jpg)">' +
+        '<p class="exf-hi">' + esc(nm ? L("Hai, ", "Hello, ") + nm + "!" : L("Hai!", "Hello!")) + "</p>" +
+        '<p class="exf-sub">' + esc(L("Cari trip seterusnya", "Find your next trip")) + "</p>" +
+        '<h1 class="exf-title">' + esc(L("Jelajah Travel", "Explore Travel")) + "</h1>" +
+      "</div>" +
+      '<form class="ex-search exf-search" role="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input list="exTowns" name="q" autocomplete="off" placeholder="' + esc(L("Taip destinasi", "Type a destination")) + '" aria-label="' + esc(L("Cari destinasi", "Search destination")) + '"><datalist id="exTowns">' + towns + "</datalist></form>" +
+      '<h2 class="ex-h">' + esc(L("Negara", "Countries")) + "</h2>" +
+      '<div class="ex-row">' + COUNTRIES.map(function (k) {
+        return '<a class="ex-card ex-ctry" href="' + (k.c === C ? "#country" : SITE[k.c] + "#country") + '"><img loading="lazy" alt="" src="' + BASE + k.img + '.jpg"><b>' + esc(L(k.ms, k.en)) + "</b><small>" + esc(L(k.sub_ms, k.sub_en)) + "</small></a>";
+      }).join("") + "</div>" +
+      '<div class="ex-hrow"><h2 class="ex-h">' + esc(L("Lokasi popular", "Popular locations")) + '</h2><a href="#popular">' + esc(L("Lihat semua \u203a", "See all \u203a")) + "</a></div>" +
+      '<div class="ex-row">' + popular.slice(0, 6).map(function (p) {
+        return '<a class="ex-pop exf-pop" href="' + placeHref(p) + '"' + placeAttrs(p) + ' style="background-image:linear-gradient(180deg,transparent 35%,#091224d0),url(' + BASE + p[2] + '.jpg)"><b>' + esc(p[0]) + "</b><small>" + esc(L(cName(p[1]).ms, cName(p[1]).en) + " \u00b7 " + L(p[3], p[4])) + "</small></a>";
+      }).join("") + "</div>" +
+      '<h2 class="ex-h">' + esc(L("Makluman terkini", "Quick links")) + "</h2>" +
+      '<div class="exn">' +
+        '<a class="exn-row" href="' + "#jumaat" + '"><span>' + esc(L("Waktu solat & masjid sekitar anda", "Prayer & mosques near you")) + "</span><b>" + esc(L("Masjid \u203a", "Mosques \u203a")) + "</b></a>" +
+        '<a class="exn-row" href="' + (C === "MY" ? "#road" : "#alerts") + '"><span>' + esc(L(C === "MY" ? "Jalan raya, R&R & cuaca" : "Cuaca & jalan perjalanan", C === "MY" ? "Highways, R&R & weather" : "Weather & road conditions")) + "</span><b>" + esc(L("Semak \u203a", "Check \u203a")) + "</b></a>" +
+        '<a class="exn-row" href="#guide"><span>' + esc(L("Panduan perjalanan percuma", "Free travel guide")) + "</span><b>" + esc(L("Buka \u203a", "Open \u203a")) + "</b></a>" +
+      "</div>" +
+      '<h2 class="ex-h">' + esc(L("Disyorkan", "Recommended")) + "</h2>" +
+      '<div class="ex-row">' + REC.map(function (n) {
+        var p = PLACES.find(function (q) { return q[0] === n; });
+        return '<a class="ex-card exf-rec" href="' + placeHref(p) + '"' + placeAttrs(p) + '><img loading="lazy" alt="" src="' + BASE + p[2] + '.jpg"><b>' + esc(p[0]) + "</b><small>" + esc(L(cName(p[1]).ms, cName(p[1]).en)) + "</small></a>";
+      }).join("") + "</div>" +
+      '<a class="ex-list" href="#country"><span><b>' + esc(L("Semua tentang " + cName(C).ms, "All about " + cName(C).en)) + "</b><small>" + esc(L("Bandar, makan, sempadan, panduan & semua fungsi", "Towns, food, border, guide & all features")) + "</small></span><i>\u203a</i></a>" +
+      "</section>";
+  }
+
+  // Utama (#home) = Explore front only. The old home content moves to the country page (#country).
+  var orig = window.fxHome;
+  window.fxHome = async function (el) {
+    var n = (location.hash || "#home").slice(1).split("?")[0] || "home";
+    if (n === "home") {
+      try { var x = ctx(); el.innerHTML = frontHTML(x); var f = el.querySelector(".ex"); bindSearch(f, x); bindTowns(f, x); document.body.classList.add("is-front"); return; }
+      catch (e) { console.warn("explore", e); }
+    }
+    if (orig) await orig(el);
+  };
+  async function viewCountry(el, x) {
+    var home = (0, eval)("views").home; await home(el); if (orig) await orig(el);
+    el.insertAdjacentHTML("afterbegin", exploreHTML(x));
+    var ex = el.querySelector(".ex"); bindSearch(ex, x); bindTowns(ex, x);
+    document.body.classList.add("is-home");
+    if (window.NBN_FX.community && window.NBN_FX.community.bindRatings) try { window.NBN_FX.community.bindRatings(el, x); } catch (e) {}
+  }
+  window.addEventListener("hashchange", function () { var n = (location.hash || "#home").slice(1).split("?")[0]; if (n !== "country") document.body.classList.remove("is-home"); if (n !== "home" && n !== "") document.body.classList.remove("is-front"); });
+
+  // "Lihat semua" — Destinasi popular grid with country chips (Figma 413:5226)
+  function viewPopular(el, x) {
+    var L = x.L, f = "ALL";
+    function draw() {
+      var list = PLACES.filter(function (p) { return f === "ALL" || p[1] === f; });
+      el.innerHTML = '<h1>' + esc(L("Destinasi popular", "Popular destinations")) + "</h1>" +
+        '<div class="pills">' + [["ALL", "Semua", "All"]].concat(COUNTRIES.map(function (k) { return [k.c, k.ms, k.en]; })).map(function (c) {
+          return '<button class="pill' + (f === c[0] ? " on" : "") + '" data-f="' + c[0] + '">' + esc(L(c[1], c[2])) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="ex-grid">' + list.map(function (p) {
+          return '<a class="ex-pop" href="' + placeHref(p) + '"' + placeAttrs(p) + ' style="background-image:linear-gradient(180deg,transparent 40%,#091224cc),url(' + BASE + p[2] + '.jpg)"><b>' + esc(p[0]) + "</b><small>" + esc(L(cName(p[1]).ms, cName(p[1]).en) + " · " + L(p[3], p[4])) + "</small></a>";
+        }).join("") + "</div>";
+      el.querySelectorAll("[data-f]").forEach(function (b) { b.onclick = function () { f = b.dataset.f; draw(); }; });
+      bindTowns(el, x);
+    }
+    draw();
+  }
+
+  // Location page (#place?n=Name): photo, short info and the actions that already exist
+  function viewPlace(el, x) {
+    var L = x.L, n = new URLSearchParams((location.hash.split("?")[1]) || "").get("n") || "";
+    var p = PLACES.find(function (q) { return q[0] === n; });
+    var t = townOf(n, x), tt = t && (x.towns || []).find(function (k) { return k.name === t; });
+    if (!p && !t) { el.innerHTML = "<h1>" + esc(L("Tiada hasil", "No result")) + '</h1><p class="muted">' + esc(n) + '</p><a class="btn" href="#popular">' + esc(L("Lihat destinasi popular", "See popular destinations")) + "</a>"; return; }
+    var name = p ? p[0] : t, img = p ? p[2] : HERO[C];
+    var sub = [L(cName(C).ms, cName(C).en), p ? L(p[3], p[4]) : (tt && (tt.region || tt.state)) || ""].filter(Boolean).join(" \u00b7 ");
+    var meta = tt && tt.count ? tt.count + " " + L("tempat dalam app", "places in the app") : "";
+    el.innerHTML = '<section class="ex">' +
+      '<div class="exp-hero" style="background-image:linear-gradient(180deg,transparent 30%,#091224d9),url(' + BASE + img + '.jpg)"><h1>' + esc(name) + "</h1><p>" + esc(sub) + "</p></div>" +
+      (meta ? '<p class="muted">' + esc(meta) + "</p>" : "") +
+      (t ? "" : '<p class="muted">' + esc(L("Bandar ini belum ada senarai penuh. Pilih bandar terdekat dalam Plan atau Peta.", "This town has no full list yet. Pick a nearby town in Plan or Map.")) + "</p>") +
+      (t ? '<div class="exp-acts">' +
+        '<a class="btn" href="#plan" data-town="' + esc(t || "") + '">' + esc(L("Plan trip", "Plan trip")) + "</a>" +
+        '<a class="btn ghost" href="#eat" data-town="' + esc(t || "") + '">' + esc(L("Makan halal & surau", "Halal food & prayer")) + "</a>" +
+        '<a class="btn ghost" href="#map" data-town="' + esc(t || "") + '">' + esc(L("Lihat peta", "See map")) + "</a>" +
+      "</div>" : '<a class="btn" href="#popular">' + esc(L("Lihat destinasi popular", "See popular destinations")) + "</a>") +
+      '<a class="ex-list" href="#country"><span><b>' + esc(L("Semua tentang " + cName(C).ms, "All about " + cName(C).en)) + "</b><small>" + esc(L("Bandar, sempadan, panduan & semua fungsi", "Towns, border, guide & all features")) + "</small></span><i>\u203a</i></a>" +
+      "</section>";
+    el.querySelectorAll("[data-town]").forEach(function (a) { a.addEventListener("click", function () { if (a.dataset.town) x.setTown(a.dataset.town); }); });
+  }
+  window.NBN_FX = window.NBN_FX || {};
+  window.NBN_FX.explore = { views: { popular: viewPopular, country: viewCountry, place: viewPlace } };
+})();
