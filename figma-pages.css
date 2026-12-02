@@ -1,0 +1,19 @@
+/* NBN Figma look for the info pages (About 436:562, Terma & Syarat 476:5735, Terma Snap & Earn 476:5771, Privacy 88:72).
+   Look only: same text and links. Loaded after each page's own <style>. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+html body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%) fixed!important;color:#142549!important;max-width:480px!important;margin:0 auto!important;padding:20px 16px 48px!important;line-height:1.5!important;font-size:14px}
+html body main{max-width:none!important;padding:0!important;margin:0!important;background:none!important}
+html body .top{display:none!important}
+.fp-head{display:flex;align-items:center;gap:12px;padding:44px 0 12px;border-bottom:1px solid #E3E6EE;margin-bottom:12px}
+.fp-back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 6px 0 0;border:0;background:none;color:#142549;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.fp-back svg{width:18px;height:18px}
+.fp-head h1{margin:0!important;font-size:22px!important;line-height:1.25!important;font-weight:700!important;color:#142549!important;letter-spacing:-.3px}
+html body .fine{color:#455374!important;font-size:13px!important}
+html body h2{font-size:15px!important;font-weight:700!important;color:#142549!important;margin:0 0 8px!important}
+html body p,html body li,html body dd,html body dt{color:#455374;font-size:13.5px}
+html body a{color:#142549!important;font-weight:600}
+.fp-card,html body .card{background:#fff!important;border:1px solid #E3E6EE!important;border-radius:22px!important;box-shadow:0 5px 14px rgba(20,37,73,.05)!important;padding:16px!important;margin:0 0 12px!important}
+.fp-card>:last-child{margin-bottom:0!important}
+html body .card h2{margin-top:16px!important}html body .card h2:first-child{margin-top:0!important}
+html body ul,html body ol{padding-left:18px}
+html body table{border-collapse:collapse;width:100%}html body td,html body th{border-color:#E3E6EE!important;padding:6px!important}

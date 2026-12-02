@@ -620,10 +620,10 @@ if(typeof applyLang === 'function') applyLang();
     gb.onclick=()=>{
       const ms=(typeof LANG!=='undefined'&&LANG==='ms');
       const data=ms?GUIDE_MS:GUIDE_EN;
-      const o=document.createElement('div'); o.style.cssText='position:fixed;inset:0;z-index:9996;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:60px 14px 14px;overflow:auto';
+      const o=document.createElement('div'); o.style.cssText='position:fixed;inset:0;z-index:9996;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:60px 14px 14px;overflow:auto'; o.id='guideSheet';
       const box=document.createElement('div'); box.style.cssText='background:#FFFBEF;border-radius:18px;padding:16px;max-width:520px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:8px';
       const h=document.createElement('div'); h.style.cssText='display:flex;justify-content:space-between;align-items:center'; h.innerHTML='<b style="font-size:18px;color:#0A2A66"></b><button type="button" aria-label="Close" style="border:0;background:#F3EED9;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer">×</button>';
-      h.querySelector('b').textContent='📖 '+(ms?'Panduan':'Guide'); box.appendChild(h);
+      h.querySelector('b').textContent=(ms?'Panduan':'Guide'); box.appendChild(h);
       data.forEach((g,i)=>{ const d=document.createElement('details'); d.style.cssText='border:1px solid #EDE3C3;border-radius:12px;padding:10px 12px;background:#FFFDF3'; if(i===0) d.open=true;
         d.innerHTML='<summary style="font-weight:800;color:#0A2A66;cursor:pointer;font-size:14.5px"></summary><ul style="margin:8px 0 0;padding:0;list-style:none;color:#14284A;font-size:14px;line-height:1.5"></ul>';
         d.querySelector('summary').textContent=g[0]; const u=d.querySelector('ul'); g[1].forEach(x=>{ const li=document.createElement('li'); li.textContent=x; u.appendChild(li); }); box.appendChild(d); });

@@ -513,9 +513,9 @@ html body #guideTopBtn{left:auto!important;right:96px!important}
 html body .hero .brand .mark{align-self:flex-start!important;margin-left:0!important;margin-right:0!important}
 
 /* Shop <-> Explore toggle (Figma 194:244) */
-.nbn-switch{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;height:32px;min-width:104px;padding:0 16px 0 4px;border-radius:999px;background:#14254B;color:#fff!important;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:none!important;border:1px solid #ffffff40;box-shadow:0 6px 16px #14254b33;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-.nbn-switch i{width:24px;height:24px;border-radius:50%;background:#FFE378;flex:none;box-shadow:0 2px 6px #0003;transition:transform .34s cubic-bezier(.4,0,.2,1);will-change:transform}.nbn-switch span{transition:opacity .2s ease}
-.nbn-switch.rev{flex-direction:row-reverse;padding:0 4px 0 14px}
+.nbn-switch{display:inline-flex;align-items:center;justify-content:flex-start;gap:0;height:32px;min-width:104px;padding:0 6px 0 4px;border-radius:999px;background:#14254B;color:#fff!important;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:none!important;border:1px solid #ffffff40;box-shadow:0 6px 16px #14254b33;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.nbn-switch i{width:24px;height:24px;border-radius:50%;background:#FFE378;flex:none;box-shadow:0 2px 6px #0003;transition:transform .34s cubic-bezier(.4,0,.2,1);will-change:transform}.nbn-switch span{flex:1;text-align:center;transition:opacity .2s ease}
+.nbn-switch.rev{flex-direction:row-reverse;padding:0 4px 0 6px}
 .nbn-switch.go i{transform:translateX(var(--d,52px))}.nbn-switch.go span{opacity:0}
 .nbn-fade{position:fixed;inset:0;z-index:100001;background:#fff;opacity:0;pointer-events:none;transition:opacity .28s ease}.nbn-fade.on{opacity:1}
 .nbn-switch:focus-visible{outline:3px solid #FFE378;outline-offset:2px}
@@ -594,7 +594,10 @@ html body .tabbar button.on{background:transparent!important}
 html body .tabbar button.on svg{background:#FFE378}
 /* ===== figma-all: every Shop page uses the Figma Main app look (Wallet 194:388, Orders 436:434, Profile 436:492) ===== */
 html body,html body button,html body input,html body select,html body textarea{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important}
-body:not(.on-home) .hero .nbn-switch,body:not(.on-home) #guideTopBtn{display:none!important}
+body:not(.on-home) .hero .nbn-switch{display:none!important}
+html body #guideTopBtn{display:none!important}
+html body .list .item.p-guide{cursor:pointer!important;align-items:center!important}
+html body .list .item.p-guide .chev{margin-left:auto;color:#142549;font-size:18px}
 body:not(.on-home) .hero{background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 body:not(.on-home) .hero .brand{justify-content:flex-start!important}
 body:not(.on-home) .hero .top,body:not(.on-home) .hero .brand{justify-content:flex-start!important;align-items:flex-start!important;text-align:left!important}
@@ -658,6 +661,14 @@ html body #joinForm #otpAgain{align-self:stretch!important;height:48px;border-ra
 html body #joinForm #otpAgain:not([hidden]){display:flex}
 html body #joinForm #orEmail{color:#455374!important}
 html body .bandbtn{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:12px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;color:#142549!important;font-weight:600!important}
+/* Guide sheet (Figma 86:246) */
+html body #guideSheet{background:rgba(20,37,73,.35)!important}
+html body #guideSheet>div{background:linear-gradient(180deg,#FFF6D6,#fff 60%)!important;border-radius:22px!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 10px 30px rgba(20,37,73,.18)!important;max-width:448px!important}
+html body #guideSheet b{color:#142549!important;font-size:20px!important;font-weight:700!important}
+html body #guideSheet button[aria-label=Close]{background:#fff!important;border:1px solid #E3E6EE!important;color:#142549!important;width:40px!important;height:40px!important}
+html body #guideSheet details{background:#fff!important;border:1px solid #E3E6EE!important;border-radius:16px!important;padding:12px 14px!important}
+html body #guideSheet summary{color:#142549!important;font-weight:700!important}
+html body #guideSheet li{color:#455374!important}
 /* Categories page (Figma 86:258) */
 #catsPage{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);padding:64px 16px 110px}
 #catsPage[hidden]{display:none}
@@ -2135,6 +2146,12 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
   if(card&&pay) card.appendChild(pay);
   var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var PI={loggedInAs:SV+'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',cbPaidTo:SV+'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2M3 10h18"/></svg>',plan:SV+'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>',language:SV+'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'};
+  /* Guide lives in Profile now (same guide sheet as the old top button) */
+  (function(){ var list=document.querySelector('#me .list'), g=document.getElementById('guideTopBtn'); if(!list||!g||list.querySelector('.p-guide')) return;
+    var it=document.createElement('div'); it.className='item p-guide'; it.setAttribute('role','button'); it.tabIndex=0;
+    it.innerHTML='<span class="p-ic">'+SV+'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><div class="t"><span class="sub">Guide</span><span class="name">How to use NBN</span></div><span class="chev" aria-hidden="true">›</span>';
+    it.onclick=function(){ g.click(); }; it.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); g.click(); } };
+    list.appendChild(it); })();
   document.querySelectorAll('#me .list .item').forEach(function(it){ var sub=it.querySelector('.sub'); var k=sub&&sub.getAttribute('data-t'); if(k&&PI[k]&&!it.querySelector('.p-ic')){ var i=document.createElement('span'); i.className='p-ic'; i.innerHTML=PI[k]; it.insertBefore(i,it.firstChild); } });
   var EMO=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F1E6}-\u{1F1FF}\u2139\u2194-\u21AA\u231A-\u23FF\u25AA-\u25FE\u2934\u2935\u3030\u303D\u3297\u3299\uFE0F\u200D\u20E3]/gu;
   var IN='h1,h2,h3,h4,label,button,summary,legend,th,b,strong,small,.name,.sub,.btn-wide,.seg,.tb-mn,.soonapp,.v2chipslab,.v2sechead,.ml,.howrow,.soon-hero,.tb-txt';
