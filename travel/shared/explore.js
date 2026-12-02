@@ -142,24 +142,75 @@
     }
     if (orig) await orig(el);
   };
+  // Country hub (Figma 520:5602 TH, 523:5602 MY, 523:5664 ID): functions first, all functions, then destinations.
+  // Every link is a route the app already has (taken from the old feature tiles), so nothing is lost.
+  var HSV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var HIC = {
+    plan: HSV + '<path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3z"/><path d="M9 3v15M15 6v15"/></svg>',
+    eat: HSV + '<path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v5M10 3v8a3 3 0 0 1-3 3"/><path d="M17 21V3c-2 1.5-3 4-3 7v4h3"/></svg>',
+    road: HSV + '<path d="M5 21 9 3M19 21 15 3M12 4v3M12 11v3M12 18v2"/></svg>',
+    guide: HSV + '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>',
+    community: HSV + '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>',
+    trip: HSV + '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>'
+  };
+  var CHIP_ORDER = { MY: ["map", "group", "talk", "stories", "challenges", "jumaat", "alerts", "ramadan", "share", "invite", "docs", "shop", "customs", "kids"],
+    TH: ["map", "group", "queue", "talk", "stories", "challenges", "jumaat", "alerts", "ramadan", "share", "invite", "docs", "shop", "customs"],
+    ID: ["map", "group", "talk", "stories", "challenges", "jumaat", "alerts", "ramadan", "share", "invite", "docs", "shop", "customs", "events"] };
+  function hubHTML(x, tiles) {
+    var L = x.L, nm = L(cName(C).ms, cName(C).en), road = { MY: "road", TH: "cross", ID: "entry" }[C];
+    var mains = [
+      ["plan", "plan", L("Plan & AI", "Plan & AI"), L("Rancang perjalanan", "Plan your trip")],
+      ["eat", "eat", L("Makan & Ibadah", "Food & prayer"), L("Makan, surau & masjid", "Food, surau & mosques")],
+      [road, "road", C === "MY" ? L("Jalan & R&R", "Roads & R&R") : L("Jalan & Sempadan", "Roads & border"), C === "MY" ? L("Lebuhraya & hentian", "Highways & stops") : C === "TH" ? L("Lintasan, jalan & R&R", "Crossings, roads & R&R") : L("Perjalanan & lintasan", "Travel & crossings")],
+      ["guide", "guide", L("Panduan", "Guide"), L("Hotel, bantuan & acara", "Hotels, help & events")],
+      ["community", "community", L("Komuniti", "Community"), L("Forum, cerita & foto", "Forum, stories & photos")],
+      ["group", "trip", L("Trip Saya", "My trip"), L("Kumpulan & dokumen", "Group & documents")]
+    ];
+    var mainSet = { plan: 1, eat: 1, guide: 1, community: 1 }; mainSet[road] = 1;
+    var seen = {}, chips = [];
+    tiles.forEach(function (t) { if (!mainSet[t.h] && !seen[t.h]) { seen[t.h] = 1; chips.push(t); } });
+    var ord = CHIP_ORDER[C] || [];
+    chips.sort(function (a, b) { var i = ord.indexOf(a.h), j = ord.indexOf(b.h); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+    var towns = x.towns || [], groups = {}, order = [];
+    towns.forEach(function (t) { var g = t.group || t.state || t.region || ""; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(t); });
+    var destH = C === "TH" ? L("Bandar seluruh Thailand", "Towns across Thailand") : L("Destinasi seluruh " + nm, "Destinations across " + nm);
+    var destS = C === "TH" ? L("Cari atau lihat semua bandar", "Search or see all towns") : L("Cari atau lihat semua destinasi", "Search or see all destinations");
+    return '<section class="hub">' +
+      "<h1>" + esc(nm) + "</h1>" +
+      '<p class="hub-sub">' + esc(L("Pilih apa yang anda mahu buat di " + nm + ".", "Choose what you want to do in " + nm + ".")) + "</p>" +
+      '<h2 class="hub-h">' + esc(L("Terus ke fungsi", "Go straight to")) + "</h2>" +
+      '<div class="hub-main">' + mains.map(function (m) {
+        return '<a class="hub-card" href="#' + m[0] + '"><i class="hub-ic">' + HIC[m[1]] + "</i><b>" + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></a>";
+      }).join("") + "</div>" +
+      '<h2 class="hub-h">' + esc(L("Semua fungsi", "All features")) + "</h2>" +
+      '<div class="hub-chips">' + chips.map(function (t) { return '<a href="#' + esc(t.h) + '">' + esc(t.label) + "</a>"; }).join("") + "</div>" +
+      '<details class="hub-dest"><summary><b>' + esc(destH) + " (" + towns.length + ")</b><span>" + esc(destS) + " \u203a</span></summary>" +
+        '<form class="ex-search" role="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input list="hubTowns" name="q" autocomplete="off" placeholder="' + esc(L("Taip destinasi", "Type a destination")) + '" aria-label="' + esc(L("Cari destinasi", "Search destination")) + '"><datalist id="hubTowns">' +
+        towns.map(function (t) { return '<option value="' + esc(t.name) + '">'; }).join("") + "</datalist></form>" +
+        order.map(function (g) {
+          return (g ? '<h3 class="ex-g">' + esc(g) + "</h3>" : "") + groups[g].map(function (t) {
+            var sub = [t.region || t.state || "", t.count ? t.count + " " + L("tempat", "places") : ""].filter(Boolean).join(" \u00b7 ");
+            return '<div class="ex-town"><span><b>' + esc(t.name) + "</b><small>" + esc(sub) + '</small></span><a class="btn small ghost" href="#plan" data-town="' + esc(t.name) + '">Plan</a><a class="btn small ghost" href="#eat" data-town="' + esc(t.name) + '">' + esc(L("Makan", "Eat")) + "</a></div>";
+          }).join("");
+        }).join("") + "</details>" +
+      "</section>";
+  }
   async function viewCountry(el, x) {
     var home = (0, eval)("views").home; await home(el); if (orig) await orig(el);
-    el.insertAdjacentHTML("afterbegin", exploreHTML(x));
-    var ex = el.querySelector(".ex"); bindSearch(ex, x); bindTowns(ex, x);
-    // All features right after Countries; Popular locations, Book, towns and guide go below the features
-    try {
-      var rows = ex.querySelectorAll(":scope > .ex-hrow"), cut = rows[1], fh = ex.querySelector(":scope > h2.ex-h:last-of-type");
-      if (cut && fh) {
-        ex.insertBefore(fh, cut);
-        var more = document.createElement("section"); more.className = "ex ex-more";
-        while (cut) { var nx = cut.nextSibling; more.appendChild(cut); cut = nx; }
-        el.appendChild(more);
-      }
-    } catch (e) { console.warn("explore order", e); }
-    document.body.classList.add("is-home");
-    if (window.NBN_FX.community && window.NBN_FX.community.bindRatings) try { window.NBN_FX.community.bindRatings(el, x); } catch (e) {}
+    // collect the feature tiles the old page rendered (same routes, same labels), plus the ID calendar link
+    var tiles = [];
+    el.querySelectorAll("a.tile[href^='#']").forEach(function (a) {
+      var c = a.cloneNode(true); c.querySelectorAll("span,small").forEach(function (n) { n.remove(); });
+      var lab = c.textContent.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, "").trim();
+      if (lab) tiles.push({ h: a.getAttribute("href").slice(1), label: lab });
+    });
+    if (el.querySelector("a[href='#events']")) tiles.push({ h: "events", label: x.L("Kalendar", "Calendar") });
+    el.innerHTML = hubHTML(x, tiles);
+    var hub = el.querySelector(".hub"); bindSearch(hub, x); bindTowns(hub, x);
+    document.body.classList.add("is-home", "is-hub");
   }
-  window.addEventListener("hashchange", function () { var n = (location.hash || "#home").slice(1).split("?")[0]; if (n !== "country") document.body.classList.remove("is-home"); if (n !== "home" && n !== "") document.body.classList.remove("is-front"); });
+  window.addEventListener("hashchange", function () { var n = (location.hash || "#home").slice(1).split("?")[0]; if (n !== "country") document.body.classList.remove("is-home", "is-hub"); if (n !== "home" && n !== "") document.body.classList.remove("is-front"); });
 
   // "Lihat semua" — Destinasi popular grid with country chips (Figma 413:5226)
   function viewPopular(el, x) {
