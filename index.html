@@ -674,6 +674,16 @@ html body button[style*="#EE4D2D"]{background:#142549!important;border-radius:14
 html body div:has(>button[data-cat]){grid-template-columns:1fr 1fr!important;gap:10px!important}
 html body button[data-cat]{grid-column:auto!important;min-height:44px;background:rgba(255,255,255,.44)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;border-radius:10px!important;color:#142549!important;font-weight:600!important;font-size:13px!important;text-align:center!important;padding:10px 8px!important}
 html body .btn-wide,html body .sbtn,html body .tb-btn,html body .v2paste,html body .seg button,html body .langs button,html body .ms-cta,html body #googleBtn,html body #skipLogin,html body #otpAgain,html body .tabbar button,html body #guideSheet button{text-align:center!important;justify-content:center!important}
+/* Search results (Figma 436:246) - look only, same links */
+html body #results .back{align-self:stretch!important;height:44px;border-radius:999px!important;background:#fff!important;border:1px solid #E3E6EE!important;color:#142549!important;font-weight:600!important;display:flex;align-items:center;justify-content:center;text-decoration:none!important}
+html body #results .note,html body #results #cbByShop,html body #results .soon{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:22px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;color:#142549!important}
+html body #results .soon{padding:14px 16px!important;font-weight:600}
+html body #results #cbByShop>div{background:#F7F8FB!important;color:#142549!important}
+html body #results #cbByShop>div[style*="FFF3B0"],html body #results #cbByShop>div[style*="255, 243, 176"]{background:#FFE378!important}
+html body #results .btn{display:flex!important;align-items:center;justify-content:center;min-height:48px;border-radius:999px!important;font-weight:700!important;text-align:center!important;box-shadow:none!important}
+html body #results .btn.primary{background:#FFE378!important;color:#142549!important;border:0!important}
+html body #results .btn:not(.primary){background:#fff!important;color:#142549!important;border:1px solid #E3E6EE!important}
+html body #results #resultsHead{color:#142549!important;font-weight:600}
 /* Categories page (Figma 86:258) */
 #catsPage{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);padding:64px 16px 110px}
 #catsPage[hidden]{display:none}
@@ -2159,7 +2169,7 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
     list.appendChild(it); })();
   document.querySelectorAll('#me .list .item').forEach(function(it){ var sub=it.querySelector('.sub'); var k=sub&&sub.getAttribute('data-t'); if(k&&PI[k]&&!it.querySelector('.p-ic')){ var i=document.createElement('span'); i.className='p-ic'; i.innerHTML=PI[k]; it.insertBefore(i,it.firstChild); } });
   var EMO=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F1E6}-\u{1F1FF}\u2139\u2194-\u21AA\u231A-\u23FF\u25AA-\u25FE\u2934\u2935\u3030\u303D\u3297\u3299\uFE0F\u200D\u20E3]/gu;
-  var IN='h1,h2,h3,h4,label,button,summary,legend,th,b,strong,small,.name,.sub,.btn-wide,.seg,.tb-mn,.soonapp,.v2chipslab,.v2sechead,.ml,.howrow,.soon-hero,.tb-txt';
+  var IN='h1,h2,h3,h4,label,button,summary,legend,th,b,strong,small,a.btn,.soon,.name,.sub,.btn-wide,.seg,.tb-mn,.soonapp,.v2chipslab,.v2sechead,.ml,.howrow,.soon-hero,.tb-txt';
   function clean(root){ if(!root) return; var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,l=[]; while((n=w.nextNode())) l.push(n);
     l.forEach(function(t){ var p=t.parentElement; if(!p||!p.closest(IN)||p.closest('option,textarea,input,select,[contenteditable],.soon-ic,.nbn-keep-emoji,#langs')) return;
       var v=t.nodeValue; EMO.lastIndex=0; if(!EMO.test(v)) return; EMO.lastIndex=0;
