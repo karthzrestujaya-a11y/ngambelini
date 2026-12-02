@@ -261,3 +261,5 @@ body.is-place main#view{padding-top:0}
 .nbn-switch:focus-visible{outline:3px solid #FFE378;outline-offset:2px}
 .exf-hero{position:relative}
 .exf-hero .nbn-switch{position:absolute;top:16px;right:16px}
+/* every button: text centred */
+.btn,a.btn,button.btn,.btn.gold,.btn.ghost{justify-content:center;text-align:center}

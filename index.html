@@ -669,6 +669,11 @@ html body #guideSheet button[aria-label=Close]{background:#fff!important;border:
 html body #guideSheet details{background:#fff!important;border:1px solid #E3E6EE!important;border-radius:16px!important;padding:12px 14px!important}
 html body #guideSheet summary{color:#142549!important;font-weight:700!important}
 html body #guideSheet li{color:#455374!important}
+/* Shop by category buttons (Figma 194:58 category tiles) + all buttons centred */
+html body button[style*="#EE4D2D"]{background:#142549!important;border-radius:14px!important;min-height:44px;padding:0 14px!important;font-weight:700!important}
+html body div:has(>button[data-cat]){grid-template-columns:1fr 1fr!important;gap:10px!important}
+html body button[data-cat]{grid-column:auto!important;min-height:44px;background:rgba(255,255,255,.44)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;border-radius:10px!important;color:#142549!important;font-weight:600!important;font-size:13px!important;text-align:center!important;padding:10px 8px!important}
+html body .btn-wide,html body .sbtn,html body .tb-btn,html body .v2paste,html body .seg button,html body .langs button,html body .ms-cta,html body #googleBtn,html body #skipLogin,html body #otpAgain,html body .tabbar button,html body #guideSheet button{text-align:center!important;justify-content:center!important}
 /* Categories page (Figma 86:258) */
 #catsPage{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);padding:64px 16px 110px}
 #catsPage[hidden]{display:none}
