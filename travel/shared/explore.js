@@ -166,7 +166,7 @@
       ["community", "community", L("Komuniti", "Community"), L("Forum, cerita & foto", "Forum, stories & photos")],
       ["group", "trip", L("Trip Saya", "My trip"), L("Kumpulan & dokumen", "Group & documents")]
     ];
-    var mainSet = { plan: 1, eat: 1, guide: 1, community: 1 }; mainSet[road] = 1;
+    var mainSet = { plan: 1, eat: 1, guide: 1, community: 1, group: 1 }; mainSet[road] = 1; // no chip repeats a main card
     var seen = {}, chips = [];
     tiles.forEach(function (t) { if (!mainSet[t.h] && !seen[t.h]) { seen[t.h] = 1; chips.push(t); } });
     var ord = CHIP_ORDER[C] || [];
@@ -206,6 +206,9 @@
       if (lab) tiles.push({ h: a.getAttribute("href").slice(1), label: lab });
     });
     if (el.querySelector("a[href='#events']")) tiles.push({ h: "events", label: x.L("Kalendar", "Calendar") });
+    // features that were only in the old footer or menu, so every old function is reachable from the hub
+    if (C === "TH") { tiles.push({ h: "scan", label: x.L("Imbas menu/harga", "Scan menu/price") }); tiles.push({ h: "merchant", label: x.L("Daftar kedai", "List your shop") }); }
+    tiles.push({ h: "help", label: x.L("Bantuan", "Help") });
     // keep the old notices (Halal Hunters, Friday prayer, free guide, monsoon, school holidays): same elements, moved under the function cards
     var notes = [], grid = el.querySelector(".grid6");
     if (grid) [].slice.call(el.children).forEach(function (n) {
