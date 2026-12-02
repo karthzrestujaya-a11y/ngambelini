@@ -592,6 +592,57 @@ html body .tabbar button{background:transparent!important;font-size:12px!importa
 html body .tabbar button svg{box-sizing:content-box;width:20px;height:20px;padding:7px;border-radius:17px}
 html body .tabbar button.on{background:transparent!important}
 html body .tabbar button.on svg{background:#FFE378}
+/* ===== figma-all: every Shop page uses the Figma Main app look (Wallet 194:388, Orders 436:434, Profile 436:492) ===== */
+html body,html body button,html body input,html body select,html body textarea{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important}
+body:not(.on-home) .hero .nbn-switch,body:not(.on-home) #guideTopBtn{display:none!important}
+body:not(.on-home) .hero{background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+body:not(.on-home) .hero .brand{justify-content:flex-start!important}
+body:not(.on-home) .hero .top,body:not(.on-home) .hero .brand{justify-content:flex-start!important;align-items:flex-start!important;text-align:left!important}
+body:not(.on-home) .hero .brand .mark{width:48px!important;height:48px!important;margin:0!important;border-radius:12px!important}
+html body .hero .pagetitle{font-size:24px!important;font-weight:700!important;color:#142549!important;letter-spacing:-.3px!important;text-align:left!important;line-height:1.25!important}
+html body .view h1{color:#142549!important;font-weight:700!important;letter-spacing:-.3px}
+html body .view h2,html body .tb-h{color:#142549!important;font-weight:700!important}
+html body .fine{color:#455374!important}
+/* segmented buttons (Cash back / Invite friends) */
+html body .seg{background:transparent!important;border:0!important;box-shadow:none!important;gap:10px!important;padding:0!important}
+html body .seg button{height:44px;border-radius:12px!important;background:rgba(255,255,255,.44)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;color:#142549!important;font-weight:600!important;font-size:14px!important}
+html body .seg button.on{background:#142549!important;border-color:#142549!important;color:#fff!important}
+/* Wallet jar */
+html body .tb-card{display:block!important;background:rgba(20,37,73,.94)!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:15px!important;box-shadow:0 5px 14px rgba(20,37,73,.14)!important;padding:16px!important;color:#fff!important}
+html body .tb-card .tb-jar{display:none!important}
+html body .tb-card small[data-t="tbName"]{color:#FFE378!important;font-size:14px!important;font-weight:700!important}
+html body .tb-card .tb-big{color:#fff!important;font-size:30px!important;font-weight:700!important}
+html body .tb-card .tb-mn{color:#fff!important;font-size:14px!important;font-weight:500!important;margin:6px 0 10px!important}
+html body .tb-card .tb-txt{width:100%!important}
+html body .tb-card .tb-pills{width:100%!important;display:flex!important;flex-direction:column!important;gap:8px!important}
+html body .tb-card .tb-pills>div{width:100%!important;box-sizing:border-box!important;flex:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;min-height:44px;padding:0 12px!important;border-radius:9px!important;background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.8)!important}
+html body .tb-card .tb-pills small,html body .tb-card .tb-pills b{color:#142549!important;font-size:13px!important}
+html body .tb-card .tb-pills b{font-size:14px!important;font-weight:700!important}
+html body .tb-card .tb-pay{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 0 0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important}
+html body .tb-card .tb-pay b{color:#fff!important;font-size:14px!important}
+html body .tb-card .tb-pay small{color:#fff!important;font-size:13px!important;display:block;margin-top:6px}
+html body .tb-btn{background:rgba(255,255,255,.75)!important;color:#142549!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:10px!important;min-height:44px;padding:0 14px!important;font-weight:700!important}
+html body .tb-orders,html body .tb-empty{background:rgba(255,255,255,.44)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:12px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;color:#455374!important}
+html body .tb-orders{padding:14px!important}
+html body .tb-orders .tb-empty{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+/* Profile list */
+html body #me h1{display:none!important}
+html body .list{background:transparent!important;border:0!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+html body .list .item{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:22px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;padding:16px!important;display:flex!important;gap:12px!important;align-items:flex-start!important}
+html body .list .item .p-ic{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#FFE9A8;color:#142549}
+html body .list .item .p-ic svg{width:20px;height:20px}
+html body .list .item .sub{color:#455374!important;font-size:13px!important}
+html body .list .item .name{color:#142549!important;font-weight:600!important;font-size:15px!important}
+html body .langs button{border-radius:999px!important;background:#fff!important;border:1px solid #E3E6EE!important;color:#142549!important;font-weight:600!important}
+html body .langs button.on{background:#142549!important;border-color:#142549!important;color:#fff!important}
+html body .soonapp{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:22px!important;color:#142549!important;padding:16px!important;font-weight:600}
+html body .btn-wide{background:#142549!important;color:#fff!important;border-radius:999px!important;min-height:48px;font-weight:700!important;box-shadow:none!important}
+html body #logoutBtn{background:#fff!important;color:#142549!important;border:1px solid #E3E6EE!important}
+html body .sbtn{background:#142549!important;color:#fff!important;border-radius:10px!important;font-weight:700!important}
+html body input:not([type=checkbox]):not([type=radio]):not([type=file]),html body select{border-radius:12px!important;border:1px solid #E3E6EE!important;background:#fff!important;color:#142549!important}
+html body .link{color:#142549!important}
+html body .howrow{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:12px!important;color:#142549!important}
+html body .ajak,html body .snapcard,html body .ed{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:22px!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;color:#142549!important}
 /* Categories page (Figma 86:258) */
 #catsPage{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(180deg,#FFF0BC 0%,#FFFAEE 47%,#E9F1FC 100%);padding:64px 16px 110px}
 #catsPage[hidden]{display:none}
@@ -2060,6 +2111,27 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
   /* shop cards: Sephora / Watsons / JD / Xiaomi / More shops open the More shops page straight away */
   var ch=document.getElementById('v2Chips');
   if(ch) ch.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b&&b.dataset.go==='more'&&typeof window.openMoreShops==='function'){ e.stopImmediatePropagation(); window.openMoreShops(); } },true);
+})();
+</script>
+<script>
+/* figma-all helpers: jar card holds the DuitNow box (same elements), Profile rows get Figma icons, no emoji in labels/buttons/titles */
+(function(){
+  var card=document.querySelector('#tabung .tb-card'), pay=document.querySelector('#tabung .tb-pay');
+  if(card&&pay) card.appendChild(pay);
+  var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var PI={loggedInAs:SV+'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',cbPaidTo:SV+'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2M3 10h18"/></svg>',plan:SV+'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>',language:SV+'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'};
+  document.querySelectorAll('#me .list .item').forEach(function(it){ var sub=it.querySelector('.sub'); var k=sub&&sub.getAttribute('data-t'); if(k&&PI[k]&&!it.querySelector('.p-ic')){ var i=document.createElement('span'); i.className='p-ic'; i.innerHTML=PI[k]; it.insertBefore(i,it.firstChild); } });
+  var EMO=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F1E6}-\u{1F1FF}\u2139\u2194-\u21AA\u231A-\u23FF\u25AA-\u25FE\u2934\u2935\u3030\u303D\u3297\u3299\uFE0F\u200D\u20E3]/gu;
+  var IN='h1,h2,h3,h4,label,button,summary,legend,th,b,strong,small,.name,.sub,.btn-wide,.seg,.tb-mn,.soonapp,.v2chipslab,.v2sechead,.ml,.howrow,.soon-hero,.tb-txt';
+  function clean(root){ if(!root) return; var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,l=[]; while((n=w.nextNode())) l.push(n);
+    l.forEach(function(t){ var p=t.parentElement; if(!p||!p.closest(IN)||p.closest('option,textarea,input,select,[contenteditable],.soon-ic,.nbn-keep-emoji,#langs')) return;
+      var v=t.nodeValue; EMO.lastIndex=0; if(!EMO.test(v)) return; EMO.lastIndex=0;
+      var nv=v.replace(EMO,'').replace(/ {2,}/g,' '); if(!t.previousSibling) nv=nv.replace(/^\s+/,'');
+      if(!nv.trim()&&!(p.textContent.replace(v,'').trim())) return;
+      t.nodeValue=nv; }); }
+  var q=0, app=document.querySelector('.app')||document.body;
+  function soon(){ if(q) return; q=requestAnimationFrame(function(){ q=0; clean(app); var c=document.getElementById('catsPage'); if(c) clean(c); }); }
+  new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,characterData:true}); soon();
 })();
 </script>
 </body></html>
