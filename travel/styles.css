@@ -306,3 +306,8 @@ a.shoprow .shop-go{background:#F4F5F8!important;color:#142549!important}
 .hub-card{padding:6px 6px 12px!important;min-height:0!important;overflow:hidden}
 .hub-card .hub-ph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:8px;background:#F4F5F8}
 .hub-card b,.hub-card small{padding:0 6px}
+/* smaller: photo as a small thumbnail on the left, text on the right */
+.hub-card{display:grid!important;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;padding:10px!important}
+.hub-card .hub-ph{grid-row:1/3;width:48px!important;height:48px!important;aspect-ratio:1/1!important;margin:0!important;border-radius:10px}
+.hub-card b,.hub-card small{padding:0!important;min-width:0}
+.hub-card b{align-self:end;font-size:14px}.hub-card small{align-self:start;font-size:11.5px;line-height:1.3}
