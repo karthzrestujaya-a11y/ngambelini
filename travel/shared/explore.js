@@ -206,7 +206,24 @@
       if (lab) tiles.push({ h: a.getAttribute("href").slice(1), label: lab });
     });
     if (el.querySelector("a[href='#events']")) tiles.push({ h: "events", label: x.L("Kalendar", "Calendar") });
+    // keep the old notices (Halal Hunters, Friday prayer, free guide, monsoon, school holidays): same elements, moved under the function cards
+    var notes = [], grid = el.querySelector(".grid6");
+    if (grid) [].slice.call(el.children).forEach(function (n) {
+      if (n === grid || (n.compareDocumentPosition(grid) & 4) === 0) return; // only nodes before the old feature grid
+      if (n.matches(".hero,.ex,h1,h2,.grid6")) return;
+      notes.push(n);
+    });
     el.innerHTML = hubHTML(x, tiles);
+    if (notes.length) {
+      var box = document.createElement("div"); box.className = "hub-notes";
+      notes.forEach(function (n) {
+        var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, null), t, l = [];
+        while ((t = w.nextNode())) l.push(t);
+        l.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, ""); });
+        box.appendChild(n);
+      });
+      var main = el.querySelector(".hub-main"); if (main) main.parentNode.insertBefore(box, main.nextSibling);
+    }
     var hub = el.querySelector(".hub"); bindSearch(hub, x); bindTowns(hub, x);
     document.body.classList.add("is-home", "is-hub");
   }

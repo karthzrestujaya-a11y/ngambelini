@@ -297,3 +297,8 @@ a.shoprow .shop-go{background:#F4F5F8!important;color:#142549!important}
 .hub-dest summary b{font-size:16px}.hub-dest summary span{font-size:13px;color:#455374}
 .hub-dest[open] summary{margin-bottom:12px}
 @media (max-width:370px){.hub-chips{grid-template-columns:repeat(2,1fr)}}
+.hub-notes{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.hub-notes>*{margin:0!important;padding:10px 12px!important;border-radius:12px!important;background:#FFF8DC!important;border:1px solid #F0E2A8!important;color:#142549!important;font-size:12.5px!important;line-height:1.4!important;box-shadow:none!important}
+.hub-notes b,.hub-notes strong{font-size:13px}
+.hub-notes>.fxcards{background:transparent!important;border:0!important;padding:0!important;display:flex;flex-direction:column;gap:8px}
+.hub-notes>.fxcards>*{margin:0!important;padding:10px 12px!important;border-radius:12px!important;background:#FFF8DC!important;border:1px solid #F0E2A8!important;color:#142549!important;font-size:12.5px!important;box-shadow:none!important}
