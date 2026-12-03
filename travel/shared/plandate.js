@@ -99,7 +99,7 @@
     // no emoji on this page; the mic button gets an icon instead
     var w = document.createTreeWalker(view, NodeFilter.SHOW_TEXT, null), t, list = [];
     while ((t = w.nextNode())) list.push(t);
-    list.forEach(function (n) { if (EMO.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(EMO, "").replace(/^\s+/, function (s) { return s.indexOf("\n") >= 0 ? s : ""; }); EMO.lastIndex = 0; });
+    list.forEach(function (n) { if (n.nodeValue.trim() === "✕") return; /* delete button */ if (EMO.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(EMO, "").replace(/^\s+/, function (s) { return s.indexOf("\n") >= 0 ? s : ""; }); EMO.lastIndex = 0; });
     [].forEach.call(view.querySelectorAll("option"), function (o) { o.textContent = o.textContent.replace(EMO, "").trim(); });
     var mic = view.querySelector("#pmic"); if (mic && !mic.textContent.trim()) { mic.innerHTML = MIC; mic.setAttribute("aria-label", L("Cakap", "Speak")); }
     // date fields replace the visible "how many days" picker (the select stays, hidden, and is what the app reads)
