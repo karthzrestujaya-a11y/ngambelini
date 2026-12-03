@@ -157,7 +157,7 @@
   const LINKS = {
     MY: [["MetMalaysia", "https://www.met.gov.my/"], ["Public InfoBanjir", "https://publicinfobanjir.water.gov.my/"]],
     TH: [["TMD (Thai Met Dept)", "https://www.tmd.go.th/en/"], ["MetMalaysia (laut / sea)", "https://www.met.gov.my/"]],
-    ID: [["BMKG peringatan dini", "https://www.bmkg.go.id/cuaca/peringatan-dini-cuaca"], ["BMKG gempa", "https://www.bmkg.go.id/gempabumi/gempabumi-terkini"]],
+    ID: [["BMKG peringatan dini", "https://www.bmkg.go.id/cuaca/peringatan-dini-cuaca"], ["BMKG gempa", "https://www.bmkg.go.id/gempabumi/gempabumi-terkini.bmkg"]],
   };
   const SOS = { MY: "999", TH: "191 · 1155 (Tourist Police) · 1669 (ambulans)", ID: "112" };
 
