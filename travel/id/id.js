@@ -32,9 +32,9 @@ function handleErr(e) {
 }
 async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
 function askLogin() {
-  modal(`<h2>${L("Log masuk", "Log in")}</h2><p>${L("Guna akaun NBN anda (Google). Percuma. Selepas log masuk, anda kembali ke sini.", "Use your NBN account (Google). Free. You come back here after logging in.")}</p>
-    <button class="btn" id="gLogin">G&nbsp; ${L("Log masuk dengan Google", "Log in with Google")}</button>
-    <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="/travel/#legal">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p>`, (m) => {
+  modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2><p>${L("Guna akaun NBN anda (Google). Percuma. Selepas log masuk, anda kembali ke sini.", "Use your NBN account (Google). Free. You come back here after logging in.")}</p>
+    <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
+    <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="/travel/#legal">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p><button class="btn login-later" type="button" onclick="closeModal()">${L("Nanti dulu", "Not now")}</button>`, (m) => {
     $("#gLogin", m).onclick = async () => { try { localStorage.setItem("nbn_return", "/travel/id/" + (location.hash || "#home")); } catch (e) {}
       const { error } = await window.NBN_SB.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } }); if (error) toast(error.message); };
   });
@@ -116,7 +116,7 @@ function scanCard(kind) {
 function bindScan(el, kind) {
   const inp = $("#scan-" + kind, el); if (!inp) return;
   inp.onchange = async () => { const f = inp.files[0]; if (!f) return; if (!state.me) return askLogin(); const box = $("#sout-" + kind, el);
-    box.innerHTML = `<p class="muted">⏳ ${L("AI sedang baca…", "AI is reading…")}</p>`;
+    box.innerHTML = `<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>${L("AI sedang baca…", "AI is reading…")}</p>`;
     try { const r = await api("/api/scan", { image: await readImage(f), kind, lang: state.lang, country: "ID" }); const o = r.result || {};
       const vmap = { avoid: "⛔", caution: "⚠", looks_ok: "✅", fair: "✅", a_bit_high: "⚠", tourist_price: "⛔", unreadable: "❓" };
       box.innerHTML = `<div class="card"><p><b>${vmap[o.verdict] || ""} ${esc(o.summary || "")}</b></p>${(o.items || []).filter((i) => i.flag !== "ok").map((i) => `<p class="small">• <b>${esc(i.thai)}</b> — ${esc(i.meaning)} <span class="muted">(${esc(i.why || i.flag)})</span></p>`).join("")}${o.typical_idr ? `<p class="small muted">${L("Biasa", "Typical")}: ${esc(o.typical_idr)}</p>` : ""}</div>`;
@@ -158,7 +158,7 @@ views.home = async (el) => {
 views.plan = async (el) => {
   const c = await load("country"); const t = state.data.towns.find((x) => x.town === state.town) || state.data.towns[0];
   el.innerHTML = `<h1>🛺 ${L("Plan trip AI", "AI trip planner")}</h1>${townPicker()}
-    ${t.lat ? (() => { const p = prayerTimes(new Date(), t.lat, t.lng, TZ(t.town)); return `<div class="card small"><b>🕌 ${L("Waktu solat hari ini", "Prayer times today")} · ${esc(t.town)}</b><div class="row" style="flex-wrap:wrap;gap:10px;margin-top:4px">${Object.entries(p).map(([k, v]) => `<span><b>${k}</b> ${v}</span>`).join("")}</div></div>`; })() : ""}
+    ${t.lat ? (() => { const p = prayerTimes(new Date(), t.lat, t.lng, TZ(t.town)); return `<div class="card pt">${NBN_PRAY.html(L, L("Waktu solat hari ini", "Prayer times today"), t.town, p, TZ(t.town))}</div>`; })() : ""}
     <div class="card frame"><button class="btn" id="planBtn">✨ ${L("Rancang trip saya dengan AI", "Plan my trip with AI")}</button><p class="small muted">${L("Percuma: 1 plan sehingga 3 hari.", "Free: 1 plan up to 3 days.")}</p><div id="planBox"></div></div>
     <div class="card"><h3>🤖 ${L("Tanya AI apa saja", "Ask the AI anything")}</h3><textarea id="q" placeholder="${L("Cth: Saya nak ke Batam hujung minggu ni dengan keluarga, apa perlu buat?", "E.g. Going to Batam this weekend with family, what do I need?")}"></textarea><button class="btn" id="ask">${L("Tanya AI", "Ask AI")}</button><div id="ans"></div></div>
     <p class="small"><b>${L("Cara ke", "Getting to")} ${esc(t.town)}:</b> ${esc(T(t.how_to_get))}</p>`;
@@ -173,7 +173,7 @@ views.deals = async (el) => {
 };
 async function askAI(text, box) {
   if (!text) return; if (!state.me) return askLogin();
-  box.innerHTML = `<p class="muted">⏳ ${L("AI sedang fikir…", "AI is thinking…")}</p>`;
+  box.innerHTML = `<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>${L("AI sedang fikir…", "AI is thinking…")}</p>`;
   try { const r = await api("/api/help", { text, lang: state.lang, country: "ID" }); const o = r.result || {};
     box.innerHTML = `<div class="card"><p>${esc(o.answer || "")}</p>${fxSpeak(o.answer || "")}${o.email_needed ? `<a class="btn small" href="mailto:hello@ngambelini.com?subject=NBN%20Travel%20Indonesia&body=${encodeURIComponent(text)}">✉️ ${L("Emel kami", "Email us")}</a>` : ""}<p class="small muted">${L("AI boleh silap — semak perkara penting.", "AI can be wrong — check important details.")}</p></div>`;
   } catch (e) { box.innerHTML = ""; handleErr(e); }
@@ -189,8 +189,8 @@ function planForm(box) {
   if (window.NBN_FX && NBN_FX.myhotel) { NBN_FX.myhotel.bind(box, FX()); box.addEventListener("myhotel:change", (ev) => { const n = ev.detail && ev.detail.nights; const s = $("#pd", box); if (n && s && n + 1 <= 7) s.value = String(n + 1); }); }
   $("#pgo", box).onclick = async () => {
     store.set("people", $("#pp", box).value);
-    const body = { town: state.town, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: $("#pw", box).value, mode: "", lang: state.lang, country: "ID", hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null };
-    box.innerHTML = `<p class="muted">⏳ ${L("AI sedang susun trip anda…", "AI is planning your trip…")}</p>`;
+    const body = { town: state.town, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: $("#pw", box).value + (window.NBN_LOCALTR ? NBN_LOCALTR.text() : ""), mode: "", lang: state.lang, country: "ID", hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null };
+    box.innerHTML = `<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>${L("AI sedang susun trip anda…", "AI is planning your trip…")}</p>`;
     try { const r = await api("/api/plan", body); state.plan = r.plan; store.set("plan", r.plan); renderPlan(box); } catch (e) { box.innerHTML = ""; handleErr(e); }
   };
 }
@@ -305,7 +305,7 @@ async function route() {
   $$(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === name));
   $$("[data-ms]").forEach((n) => (n.textContent = L(n.dataset.ms, n.dataset.en)));
   { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; $("#langBtn").textContent = LANG_LABEL[order[(order.indexOf(state.lang) + 1) % order.length]]; } document.documentElement.lang = state.lang;
-  el.innerHTML = `<p class="muted">⏳</p>`;
+  el.innerHTML = `<div class="nbn-load nbn-load-full" role="status"><img src="/icons/icon-192.png" alt="NBN" width="72" height="72"><b>Loading</b><i></i></div>`;
   try { await v(el); if (v === views.home) await fxHome(el); if (window.NBN_FX && NBN_FX.community && NBN_FX.community.bindRatings) NBN_FX.community.bindRatings(el, FX()); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
   window.scrollTo(0, 0);
 }

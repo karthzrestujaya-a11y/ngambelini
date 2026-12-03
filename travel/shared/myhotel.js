@@ -138,7 +138,7 @@
     if (file) file.onchange = async function () {
       var f = file.files && file.files[0]; file.value = ""; if (!f) return;
       if (!ctx.me) { if (ctx.askLogin) ctx.askLogin(); return; }
-      if (msg) msg.textContent = "⏳ " + Lx(ctx, "AI sedang baca tempahan…", "AI is reading your booking…");
+      if (msg) msg.textContent = Lx(ctx, "AI sedang baca tempahan…", "AI is reading your booking…");
       try {
         var data = await readFile(f);
         var r = await ctx.api("/api/booking", { image: data, country: ctx.country, town: townOf(ctx), lang: ctx.lang });

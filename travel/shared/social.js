@@ -187,7 +187,7 @@
           var btn = this, title = q("#sw-title", m).value.trim(), text = ta.value.trim();
           if (!title || text.length < 20) return ctx.toast(L("Isi tajuk dan cerita (sekurang-kurangnya 20 huruf).", "Fill in a title and story (at least 20 characters)."));
           if (words(text) > MAX_WORDS) return ctx.toast(L("Maks 600 patah perkataan.", "Max 600 words."));
-          btn.disabled = true; btn.textContent = "⏳";
+          btn.disabled = true; btn.textContent = "Loading…";
           var paths = [];
           try {
             paths = await uploadAll(ctx, files.map(function (f) { return f.blob; }));
@@ -222,7 +222,7 @@
       (ctx.town ? '<button class="pill' + (feedState.scope === "town" ? " on" : "") + '" data-sc="town">📍 ' + esc(ctx.town) + "</button>" : "") +
       '<button class="pill' + (feedState.scope === "all" || !ctx.town ? " on" : "") + '" data-sc="all">' + L("Semua bandar", "All towns") + "</button>" +
       tagsFor(ctx).map(function (t) { return '<button class="pill' + (feedState.tag === t.id ? " on" : "") + '" data-tag="' + t.id + '">' + t.icon + " " + esc(L(t.ms, t.en)) + "</button>"; }).join("") +
-      "</div>" + '<div id="st-list"><p class="muted">⏳</p></div><div id="st-more"></div>';
+      "</div>" + '<div id="st-list"><div class="nbn-load" role="status"><img src="/icons/icon-192.png" alt="NBN" width="56" height="56"><b>Loading</b><i></i></div></div><div id="st-more"></div>';
 
     q("#st-write", el).onclick = function () { writeForm(ctx, function (id) { location.hash = "stories?id=" + encodeURIComponent(id); }); };
     qa("[data-s]", el).forEach(function (b) { b.onclick = function () {

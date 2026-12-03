@@ -19,7 +19,7 @@
     return '<a class="' + (cls || "small") + '" target="_blank" rel="noopener" href="' + esc(gmaps(name, town, lat, lng)) + '">🗺 ' + L("Google: peta, review & gambar", "Google: map, reviews & photos") + "</a>";
   }
   function transportLine(it) {
-    return it && typeof it.transport === "string" && it.transport.trim() ? '<div class="pe-tr">🚕 ' + esc(it.transport.trim()) + "</div>" : "";
+    return it && typeof it.transport === "string" && it.transport.trim() ? '<div class="pe-tr"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v2M18 16v2"/></svg> ' + esc(it.transport.trim()) + "</div>" : "";
   }
   function itemTools(L, di, ii, n) {
     return '<span class="pe-tools">' +
@@ -78,4 +78,39 @@
   }
 
   window.NBN_PLANEDIT = { gmaps: gmaps, gmapsLink: gmapsLink, transportLine: transportLine, itemTools: itemTools, dayAdd: dayAdd, addDay: addDay, people: people, peopleSelect: peopleSelect, bind: bind };
+})();
+
+/* Prayer times card: the sun (or moon) sits on an arc at the town's current time, next prayer highlighted. Times come from each app's prayerTimes(). 3 Dec 2026 */
+(function () {
+  "use strict";
+  function e(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function min(t) { var a = t.split(":"); return +a[0] * 60 + +a[1]; }
+  var MOON = '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>';
+  var HALF = '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M4.5 11.5l1.4 1.2M19.5 11.5l-1.4 1.2"/>';
+  var IC = {
+    Subuh: MOON + '<path d="M18 4v4M16 6h4"/>',
+    Syuruk: HALF + '<path d="M12 9V3M9.5 5.500 12 3l2.500 2.500"/>',
+    Zohor: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/>',
+    Asar: '<circle cx="12" cy="14" r="4"/><path d="M12 6v1.500M4 14h1.500M18.500 14H20M6.300 8.300l1.100 1.100M17.700 8.300l-1.100 1.100M4 21h16"/>',
+    Maghrib: HALF + '<path d="M12 3v6M9.500 6.500 12 9l2.500-2.500"/>',
+    Isyak: MOON
+  };
+  function html(L, title, place, p, tz) {
+    var d = new Date(), now = (d.getUTCHours() * 60 + d.getUTCMinutes() + tz * 60) % 1440;
+    var ks = Object.keys(p), next = ks.filter(function (k) { return k !== "Syuruk" && min(p[k]) > now; })[0] || "Subuh";
+    var up = min(p.Syuruk), dn = min(p.Maghrib), day = now >= up && now < dn;
+    var f = day ? (now - up) / (dn - up) : ((now - dn + 1440) % 1440) / (1440 - dn + up);
+    var x = (60 - 48 * Math.cos(Math.PI * f)).toFixed(1), y = (52 - 38 * Math.sin(Math.PI * f)).toFixed(1);
+    var left = (min(p[next]) - now + 1440) % 1440, h = Math.floor(left / 60), m = left % 60;
+    var rays = ""; for (var i = 0; i < 8; i++) rays += '<path d="M0-10.500V-13" transform="rotate(' + i * 45 + ')"/>';
+    var orb = day ? '<circle r="7.500" fill="#FFD45A"/><g stroke="#FFD45A" stroke-width="2" stroke-linecap="round">' + rays + "</g>"
+      : '<circle r="11" fill="#142549"/><path d="M5 2.200A5.800 5.800 0 0 1-2.200-5 5.800 5.800 0 1 0 5 2.200z" fill="#FFD45A"/>';
+    return '<div class="pt-top"><div><small>' + e(title) + " · " + e(place) + "</small><b>" + e(next) + " " + e(p[next]) + "</b><span>" +
+      L((h ? h + " jam " : "") + m + " minit lagi", "in " + (h ? h + " h " : "") + m + " min") + "</span></div>" +
+      '<svg class="pt-arc" viewBox="0 0 120 66" aria-hidden="true"><path d="M12 52A48 38 0 0 1 108 52" fill="none" stroke="#C3C9D6" stroke-width="1.500" stroke-dasharray="3 4"/><path d="M2 52h116" stroke="#E3E6EE" stroke-width="1.500"/><g transform="translate(' + x + " " + y + ')">' + orb + "</g></svg></div>" +
+      '<div class="pt-g">' + ks.map(function (k) {
+        return '<div' + (k === next ? ' class="on" aria-current="true"' : "") + '><small>' + e(k) + '</small><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || "") + "</svg><b>" + e(p[k]) + "</b></div>";
+      }).join("") + "</div>";
+  }
+  window.NBN_PRAY = { html: html };
 })();

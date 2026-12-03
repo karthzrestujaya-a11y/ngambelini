@@ -158,6 +158,54 @@
   var CHIP_ORDER = { MY: ["map", "group", "talk", "stories", "challenges", "jumaat", "alerts", "ramadan", "share", "invite", "docs", "shop", "customs", "kids"],
     TH: ["map", "group", "queue", "talk", "stories", "challenges", "jumaat", "alerts", "ramadan", "share", "invite", "docs", "shop", "customs"],
     ID: ["map", "group", "talk", "stories", "challenges", "jumaat", "alerts", "ramadan", "share", "invite", "docs", "shop", "customs", "events"] };
+  // "Semua fungsi": icon tiles in small groups (3 Dec 2026, replaces the plain grey pills)
+  var FIC = {
+    map: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    queue: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    alerts: '<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="m13 12-2 4h3l-2 4"/>',
+    safe: '<path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+    help: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 4 4M14.4 14.4l4 4M18.4 5.6l-4 4M9.6 14.4l-4 4"/>',
+    docs: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    shop: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+    customs: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-5h4v5"/>',
+    events: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+    jumaat: '<path d="M4 21V11a8 8 0 0 1 16 0v10z"/><path d="M12 3v2M9 21v-5a3 3 0 0 1 6 0v5"/>',
+    ramadan: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="m17 4 .6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6z"/>',
+    talk: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    stories: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+    challenges: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/>',
+    share: '<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    invite: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>',
+    deals: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+    scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/>',
+    merchant: '<path d="M4 9 5 4h14l1 5"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 11v9h14v-9M10 20v-5h4v5"/>',
+    kids: '<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5a4.5 4.5 0 0 0 7 0"/>',
+    other: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'
+  };
+  var FGROUP = [
+    ["trip", ["map", "queue", "alerts", "safe", "help", "docs", "shop", "customs", "events", "cal", "kids"], "Persediaan & keselamatan", "Prepare & stay safe"],
+    ["faith", ["jumaat", "ramadan"], "Ibadah", "Prayer"],
+    ["social", ["talk", "stories", "challenges", "share", "invite"], "Komuniti", "Community"],
+    ["save", ["deals", "scan", "merchant"], "Jimat & kedai", "Deals & shops"]
+  ];
+  FIC.cal = FIC.events;
+  function chipGroups(chips, L) {
+    var used = {}, out = "";
+    var groups = FGROUP.map(function (g) {
+      var list = chips.filter(function (t) { return g[1].indexOf(t.h) >= 0; });
+      list.forEach(function (t) { used[t.h] = 1; });
+      return [g[0], list, L(g[2], g[3])];
+    });
+    var rest = chips.filter(function (t) { return !used[t.h]; });
+    if (rest.length) groups.push(["other", rest, L("Lain-lain", "More")]);
+    groups.forEach(function (g) {
+      if (!g[1].length) return;
+      out += '<div class="hub-fg hub-fg-' + g[0] + '"><h3>' + esc(g[2]) + '</h3><div class="hub-fgrid">' + g[1].map(function (t) {
+        return '<a href="#' + esc(t.h) + '"><i>' + HSV + (FIC[t.h] || FIC.other) + "</svg></i><span>" + esc(t.label) + "</span></a>";
+      }).join("") + "</div></div>";
+    });
+    return '<div class="hub-feats">' + out + "</div>";
+  }
   function hubHTML(x, tiles) {
     var L = x.L, nm = L(cName(C).ms, cName(C).en), road = { MY: "road", TH: "cross", ID: "entry" }[C];
     var mains = [
@@ -185,16 +233,19 @@
         return '<a class="hub-card" href="#' + m[0] + '"><img class="hub-ph" alt="" width="144" height="144" decoding="async" src="' + BASE.replace("explore/", "hub/t/") + m[1] + '.jpg"><b>' + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></a>";
       }).join("") + "</div>" +
       '<h2 class="hub-h">' + esc(L("Semua fungsi", "All features")) + "</h2>" +
-      '<div class="hub-chips">' + chips.map(function (t) { return '<a href="#' + esc(t.h) + '">' + esc(t.label) + "</a>"; }).join("") + "</div>" +
-      '<details class="hub-dest"><summary><b>' + esc(destH) + " (" + towns.length + ")</b><span>" + esc(destS) + " \u203a</span></summary>" +
+      chipGroups(chips, L) +
+      '<details class="hub-dest"><summary><i class="hub-di">' + HSV + '<path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3z"/><path d="M9 3v15M15 6v15"/></svg></i><span class="hub-dt"><b>' + esc(destH) + " (" + towns.length + ")</b><span>" +
+        esc(towns.length > 3 ? towns.slice(0, 3).map(function (t) { return t.name; }).join(", ") + " +" + (towns.length - 3) : destS) +
+        '</span></span><em class="hub-dgo">' + esc(L("Lihat", "View")) + ' <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></em></summary>' +
         '<form class="ex-search" role="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
         '<input list="hubTowns" name="q" autocomplete="off" placeholder="' + esc(L("Taip destinasi", "Type a destination")) + '" aria-label="' + esc(L("Cari destinasi", "Search destination")) + '"><datalist id="hubTowns">' +
         towns.map(function (t) { return '<option value="' + esc(t.name) + '">'; }).join("") + "</datalist></form>" +
         order.map(function (g) {
-          return (g ? '<h3 class="ex-g">' + esc(g) + "</h3>" : "") + groups[g].map(function (t) {
-            var sub = [t.region || t.state || "", t.count ? t.count + " " + L("tempat", "places") : ""].filter(Boolean).join(" \u00b7 ");
-            return '<div class="ex-town"><span><b>' + esc(t.name) + "</b><small>" + esc(sub) + '</small></span><a class="btn small ghost" href="#plan" data-town="' + esc(t.name) + '">Plan</a><a class="btn small ghost" href="#eat" data-town="' + esc(t.name) + '">' + esc(L("Makan", "Eat")) + "</a></div>";
-          }).join("");
+          return '<div class="hub-dg">' + (g ? '<h3 class="ex-g">' + esc(g) + ' <small>' + groups[g].length + "</small></h3>" : "") + groups[g].map(function (t) {
+            var reg = t.region || t.state || ""; if (reg === g) reg = ""; // the state is already the card title
+            var sub = [reg, t.count ? t.count + " " + L("tempat", "places") : ""].filter(Boolean).join(" \u00b7 ");
+            return '<div class="ex-town"><span><b>' + esc(t.name) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + '</span><a class="btn small ghost" href="#plan" data-town="' + esc(t.name) + '">Plan</a><a class="btn small ghost" href="#eat" data-town="' + esc(t.name) + '">' + esc(L("Makan", "Eat")) + "</a></div>";
+          }).join("") + "</div>";
         }).join("") + "</details>" +
       "</section>";
   }
@@ -230,6 +281,14 @@
         box.appendChild(n);
       });
       var main = el.querySelector(".hub-main"); if (main) main.parentNode.insertBefore(box, main.nextSibling);
+      box.insertAdjacentHTML("beforebegin", '<h2 class="hub-h hub-nh"><i>' + HSV + '<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i>' + esc(x.L("Makluman", "Updates")) + "</h2>");
+      // each notice gets an icon type (drawn in CSS) from its text, so the card layout itself is untouched
+      [].slice.call(box.querySelectorAll(":scope>*:not(.fxcards),:scope>.fxcards>*")).forEach(function (c) {
+        var s = c.textContent.toLowerCase();
+        c.setAttribute("data-ni", /pemburu|hunter|misi|mission/.test(s) ? "hunt" : /jumaat|friday|zohor|masjid|mosque/.test(s) ? "pray" :
+          /monsun|monsoon|cuaca|weather|hujan|rain|banjir|flood|gempa/.test(s) ? "wx" : /cuti|holiday|jalan|road|sesak|traffic|waze/.test(s) ? "road" :
+          /percuma|free|pas trip|trip pass|rm\d/.test(s) ? "pass" : "info");
+      });
     }
     var hub = el.querySelector(".hub"); bindSearch(hub, x); bindTowns(hub, x);
     document.body.classList.add("is-home", "is-hub");

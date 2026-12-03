@@ -176,7 +176,7 @@
     }
     async function run(payload, kind, q) {
       if (!ctx.me) return ctx.askLogin && ctx.askLogin();
-      $("#tkGo").disabled = true; $("#tkOut").innerHTML = '<p class="muted">⏳ ' + L("Menterjemah…", "Translating…") + "</p>";
+      $("#tkGo").disabled = true; $("#tkOut").innerHTML = '<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>' + L("Menterjemah…", "Translating…") + "</p>";
       try {
         var r = await ctx.api("/api/translate", Object.assign({ country: C, lang: apiLang }, payload));
         if (r && r.quota && ctx.me) ctx.me.quota = r.quota; $("#tkQ").innerHTML = quota();

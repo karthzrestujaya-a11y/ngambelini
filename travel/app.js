@@ -71,9 +71,9 @@ function advisoryNote(town) { const t = (state.data.towns || []).find((x) => x.n
 
 async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
 function askLogin(after) {
-  if (window.NBN_SB) return modal(`<h2>${L("Log masuk", "Log in")}</h2><p>${L("Guna akaun NBN anda (Google). Selepas log masuk, anda akan kembali ke sini.", "Use your NBN account (Google). After logging in you come back here.")}</p>
-    <button class="btn" id="gLogin">G&nbsp; ${L("Log masuk dengan Google", "Log in with Google")}</button>
-    <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="#legal" onclick="closeModal()">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p>`, (m) => {
+  if (window.NBN_SB) return modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2><p>${L("Guna akaun NBN anda (Google). Selepas log masuk, anda akan kembali ke sini.", "Use your NBN account (Google). After logging in you come back here.")}</p>
+    <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
+    <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="#legal" onclick="closeModal()">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p><button class="btn login-later" type="button" onclick="closeModal()">${L("Nanti dulu", "Not now")}</button>`, (m) => {
     $("#gLogin", m).onclick = async () => { try { localStorage.setItem("nbn_return", "/travel/" + (location.hash || "#home")); } catch (e) {}
       const { error } = await window.NBN_SB.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } }); if (error) toast(error.message); };
   });
@@ -198,8 +198,8 @@ views.plan = async (el) => {
     if (!state.me) return askLogin(() => $("#pgo").click());
     const days = +$("#pdays", el).value; if (days > (state.me.quota.plan_max_days)) return showPassOffer("days");
     store.set("people", $("#ppeople", el).value);
-    $("#pgo", el).disabled = true; pout.innerHTML = `<p class="muted">⏳ ${L("AI sedang susun plan…", "AI is building your plan…")}</p>`;
-    try { const r = await api("/api/plan", { town: state.town, days, people: $("#ppeople", el).value, budget: $("#pbudget", el).value, mode: $("#pmode", el).value, prefs: $("#pprefs", el).value, hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null, lang: apiLang() });
+    $("#pgo", el).disabled = true; pout.innerHTML = `<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>${L("AI sedang susun plan…", "AI is building your plan…")}</p>`;
+    try { const r = await api("/api/plan", { town: state.town, days, people: $("#ppeople", el).value, budget: $("#pbudget", el).value, mode: $("#pmode", el).value, prefs: $("#pprefs", el).value + (window.NBN_LOCALTR ? NBN_LOCALTR.text() : ""), hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null, lang: apiLang() });
       state.me.quota = r.quota; state.plan = r.plan; store.set("plan", r.plan); renderPlan(pout); } catch (e) { pout.innerHTML = ""; handleErr(e); }
     $("#pgo", el).disabled = false;
   };
@@ -307,7 +307,7 @@ views.eat = async (el) => {
     ${sec === "more" ? `<div class="pills">${moreCats.map((c) => `<button class="pill ${c === more ? "on" : ""}" data-more="${c}">${catName(c)}</button>`).join("")}</div>` : ""}
     ${sec === "halal" ? `<div class="card small"><b>${L("Lencana", "Badges")}:</b> ${halalBadge("certified")} ${L("ada bukti sijil", "certificate proof")} · ${halalBadge("muslim-owned")} · ${halalBadge("listed")} · ${halalBadge("unknown")}</div>
       <div class="row"><a class="btn" href="#scan">📷 ${L("Imbas menu (semak halal)", "Scan menu (halal check)")}</a></div>` : ""}
-    ${sec === "pray" && pt ? `<div class="card"><b>🕌 ${L("Waktu solat anggaran", "Approx. prayer times")} · ${esc(state.town)} (${L("waktu Thai", "Thai time")})</b><div class="row small" style="margin-top:4px">${Object.entries(pt).map(([k, v]) => `<span class="pill">${k} ${v}</span>`).join("")}</div>
+    ${sec === "pray" && pt ? `<div class="card pt">${NBN_PRAY.html(L, L("Waktu solat anggaran", "Approx. prayer times"), state.town + " (" + L("waktu Thai", "Thai time") + ")", pt, 7)}
       ${isFriday ? `<p class="small">🕌 <b>${L("Solat Jumaat", "Friday prayer")}</b>: ${L("masjid berdekatan di bawah.", "nearby mosques below.")}</p>` : ""}<p class="small muted">${L("Kiraan anggaran — sahkan dengan masjid tempatan.", "Approximate — confirm with the local mosque.")}</p></div>` : ""}
     ${base.filter((p) => !p.lat).length ? `<div class="card small">📍 <b>${L("Misi Pemburu", "Hunter mission")}:</b> ${base.filter((p) => !p.lat).length} ${L("tempat di sini belum ada pin peta. Bila anda sampai, tekan “📍 Saya di sini” — +5 mata setiap satu.", "places here have no map pin yet. When you get there, tap “📍 I'm here” — +5 points each.")}</div>` : ""}
     <div id="plist">${ex.map(extraCard).join("")}${base.map(placeCard).join("")}
@@ -375,7 +375,7 @@ views.scan = async (el) => {
     $("#khelp", el).textContent = kind === "menu" ? L("Ambil gambar menu Thai atau label makanan. AI tandakan babi, lemak babi atau arak.", "Snap a Thai menu or food label. AI flags pork, lard or alcohol.") : L("Ambil gambar tanda harga / tulis harga yang diminta. AI beritahu harga biasa.", "Snap the price tag / type the asked price. AI tells you the usual price."); });
   $("#sgo", el).onclick = async () => {
     if (!state.me) return askLogin(); const f = $("#simg", el).files[0]; if (!f) return toast(L("Pilih gambar dulu.", "Pick a photo first."));
-    $("#sgo", el).disabled = true; $("#sout", el).innerHTML = `<p class="muted">⏳ ${L("Menyemak…", "Checking…")}</p>`;
+    $("#sgo", el).disabled = true; $("#sout", el).innerHTML = `<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>${L("Menyemak…", "Checking…")}</p>`;
     try { const { dataUrl } = await readImage(f, 1280, 0.75); const r = await api("/api/scan", { image: dataUrl, kind, note: $("#snote", el).value, lang: apiLang() }); state.me.quota = r.quota; const o = r.result;
       const vtxt = { avoid: L("ELAK", "AVOID"), caution: L("BERHATI-HATI", "CAUTION"), looks_ok: L("NAMPAK OK — semak sijil", "LOOKS OK — check certificate"), unreadable: L("Tak dapat baca", "Unreadable"), fair: L("Harga patut", "Fair price"), a_bit_high: L("Sedikit mahal", "A bit high"), tourist_price: L("Harga pelancong!", "Tourist price!") }[o.verdict] || o.verdict;
       $("#sout", el).innerHTML = `<div class="card frame"><p class="v-${esc(o.verdict)}" style="font-size:20px">${esc(vtxt)}</p><p>${esc(o.summary || "")}</p>
@@ -753,7 +753,7 @@ views.help = async (el) => {
     <div class="card"><h3>✉️ ${L("Emel kami", "Email us")}</h3><p><a class="btn ghost" href="mailto:hello@ngambelini.com?subject=NBN%20Travel%20help">hello@ngambelini.com</a></p><p class="small muted">${L("Kami balas dalam 2 hari bekerja. Tiada talian telefon.", "We reply within 2 working days. No phone line.")}</p></div>
     <h3>${L("Soalan lazim", "Common questions")}</h3>${faq.map(([q, a]) => `<div class="card small"><b>${esc(q)}</b><p>${esc(a)}</p></div>`).join("")}`;
   $("#hgo", el).onclick = async () => { const text = $("#hq", el).value.trim(); if (!text) return; if (!state.me) return askLogin();
-    $("#hout", el).innerHTML = `<p class="muted">⏳</p>`;
+    $("#hout", el).innerHTML = `<div class="nbn-load" role="status"><img src="/icons/icon-192.png" alt="NBN" width="56" height="56"><b>Loading</b><i></i></div>`;
     try { const r = await api("/api/help", { text, lang: state.lang }); const o = r.result || {};
       $("#hout", el).innerHTML = `<div class="card frame"><p>${esc(o.answer || "")}</p>${fxSpeak(o.answer || "")}${o.email_needed ? `<a class="btn small" href="mailto:hello@ngambelini.com?subject=NBN%20Travel%20help&body=${encodeURIComponent(text)}">✉️ ${L("Emel kami", "Email us")}</a>` : ""}</div>`;
     } catch (e) { if (e.status === 429) { $("#hout", el).innerHTML = `<p class="small">${L("Had soalan hari ini habis. Emel hello@ngambelini.com.", "Today's question limit reached. Email hello@ngambelini.com.")}</p>`; return; } $("#hout", el).innerHTML = ""; handleErr(e); } };
@@ -765,7 +765,7 @@ async function route() {
   $$(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === name || (name === "scan" && a.dataset.tab === "eat") || (["post", "convoy"].includes(name) && a.dataset.tab === "community")));
   $$("[data-ms]").forEach((n) => (n.textContent = L(n.dataset.ms, n.dataset.en)));
   { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; $("#langBtn").textContent = LANG_LABEL[order[(order.indexOf(state.lang) + 1) % order.length]]; } document.documentElement.lang = state.lang;
-  el.innerHTML = `<p class="muted">⏳</p>`;
+  el.innerHTML = `<div class="nbn-load nbn-load-full" role="status"><img src="/icons/icon-192.png" alt="NBN" width="72" height="72"><b>Loading</b><i></i></div>`;
   try { await v(el); if (v === views.home) await fxHome(el); if (window.NBN_FX && NBN_FX.community && NBN_FX.community.bindRatings) NBN_FX.community.bindRatings(el, FX()); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
   el.focus({ preventScroll: true }); window.scrollTo(0, 0);
 }

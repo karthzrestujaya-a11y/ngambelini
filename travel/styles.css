@@ -311,3 +311,209 @@ a.shoprow .shop-go{background:#F4F5F8!important;color:#142549!important}
 .hub-card .hub-ph{grid-row:1/3;width:48px!important;height:48px!important;aspect-ratio:1/1!important;margin:0!important;border-radius:10px}
 .hub-card b,.hub-card small{padding:0!important;min-width:0}
 .hub-card b{align-self:end;font-size:14px}.hub-card small{align-self:start;font-size:11.5px;line-height:1.3}
+/* Semua fungsi: grouped icon tiles (3 Dec 2026) */
+.hub-feats{display:flex;flex-direction:column;gap:10px}
+.hub-fg{background:#fff;border:1px solid #E3E6EE;border-radius:16px;padding:12px 10px 10px;box-shadow:0 5px 14px rgba(20,37,73,.04)}
+.hub-fg h3{margin:0 4px 10px;font-size:13px;font-weight:700;color:#142549;letter-spacing:.01em}
+.hub-fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px}
+.hub-fgrid a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#142549;text-align:center;padding:2px 0;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.hub-fgrid a:active{background:#F4F5F8}
+.hub-fgrid i{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;font-style:normal;background:#E8EEFB;color:#2A4A9B}
+.hub-fgrid i svg{width:22px;height:22px}
+.hub-fgrid span{font-size:11.5px;font-weight:500;line-height:1.25;max-width:76px}
+.hub-fg-faith i{background:#E3F4EA;color:#1E7A46}
+.hub-fg-social i{background:#FFF1C7;color:#8A6100}
+.hub-fg-save i{background:#FCE6E6;color:#A42828}
+.hub-fg-other i{background:#F0EAFB;color:#5B3BA0}
+@media (max-width:340px){.hub-fgrid{grid-template-columns:repeat(3,1fr)}}
+/* Destination list: each state its own card (3 Dec 2026) */
+.hub-dg{background:#F7F8FB;border:1px solid #E3E6EE;border-radius:14px;padding:4px 12px;margin-top:12px}
+.hub-dg .ex-g{display:flex;align-items:center;gap:8px;margin:0 -12px 2px;padding:10px 12px;border-bottom:1px solid #E3E6EE;font-size:14px;font-weight:700;color:#142549}
+.hub-dg .ex-g small{font-size:11px;font-weight:600;color:#455374;background:#fff;border:1px solid #E3E6EE;border-radius:999px;padding:1px 8px}
+.hub-dg .ex-town{border-bottom:1px solid #E9ECF2}
+.hub-dg .ex-town:last-child{border-bottom:0}
+/* Semua fungsi: glass look, no colours (3 Dec 2026, overrides the coloured tiles above) */
+.hub-fg{background:radial-gradient(120% 90% at 0% 0%,#24365F 0%,#142549 55%,#0C1730 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 24px rgba(9,18,36,.18)}
+.hub-fg h3{color:rgba(255,255,255,.92)}
+.hub-fgrid a{color:rgba(255,255,255,.88)}
+.hub-fgrid a:active{background:rgba(255,255,255,.06)}
+.hub-fgrid i,.hub-fg-faith i,.hub-fg-social i,.hub-fg-save i,.hub-fg-other i{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hub-fgrid i::after{content:"";position:absolute;left:18%;right:18%;bottom:-7px;height:10px;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(6px);pointer-events:none}
+.hub-fgrid i svg{stroke-width:1.7;filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
+.hub-fgrid span{color:rgba(255,255,255,.85)}
+/* Semua fungsi: light glass, no blue background (3 Dec 2026, overrides the dark glass above) */
+.hub-fg{background:linear-gradient(180deg,#FFFFFF 0%,#F7F8FB 100%);border:1px solid #E3E6EE;box-shadow:0 8px 20px rgba(20,37,73,.06)}
+.hub-fg h3{color:#142549}
+.hub-fgrid a{color:#142549}
+.hub-fgrid a:active{background:#F4F5F8}
+.hub-fgrid i,.hub-fg-faith i,.hub-fg-social i,.hub-fg-save i,.hub-fg-other i{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(233,236,243,.7));color:#142549;border:1px solid rgba(20,37,73,.10);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(20,37,73,.05),0 6px 14px rgba(20,37,73,.10)}
+.hub-fgrid i::after{background:rgba(20,37,73,.10)}
+.hub-fgrid i svg{filter:none}
+.hub-fgrid span{color:#142549}
+/* Hub notices: white cards with a light glass icon, no yellow (3 Dec 2026) */
+.hub-notes>*:not(.fxcards),.hub-notes>.fxcards>*{position:relative;background:linear-gradient(180deg,#FFFFFF 0%,#F7F8FB 100%)!important;border:1px solid #E3E6EE!important;border-radius:14px!important;box-shadow:0 6px 16px rgba(20,37,73,.05)!important;padding:12px 12px 12px 58px!important;min-height:58px;box-sizing:border-box;color:#142549!important}
+.hub-notes [data-ni]::before{content:"";position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:11px;background:var(--ni) center/18px 18px no-repeat,linear-gradient(160deg,rgba(255,255,255,.95),rgba(233,236,243,.7));border:1px solid rgba(20,37,73,.10);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(20,37,73,.10)}
+.hub-notes [data-ni="hunt"]{--ni:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23142549" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg>')}
+.hub-notes [data-ni="pray"]{--ni:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23142549" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11a8 8 0 0 1 16 0v10z"/><path d="M12 3v2M9 21v-5a3 3 0 0 1 6 0v5"/></svg>')}
+.hub-notes [data-ni="wx"]{--ni:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23142549" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M9 20v1M13 19v2M17 20v1"/></svg>')}
+.hub-notes [data-ni="road"]{--ni:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23142549" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21 9 3M19 21 15 3M12 4v3M12 11v3M12 18v2"/></svg>')}
+.hub-notes [data-ni="pass"]{--ni:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23142549" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 6v12" stroke-dasharray="2 2"/><path d="M7 10h4M7 14h3"/></svg>')}
+.hub-notes [data-ni="info"]{--ni:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23142549" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>')}
+.hub-notes a{color:#142549;font-weight:600}
+.hub-nh{display:flex;align-items:center;gap:10px}
+.hub-nh i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;font-style:normal;color:#142549;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(233,236,243,.7));border:1px solid rgba(20,37,73,.10);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(20,37,73,.10)}
+.hub-nh i svg{width:18px;height:18px;stroke-width:1.8}
+/* Destination summary: looks tappable (3 Dec 2026) */
+.hub-dest{padding:0;overflow:hidden;box-shadow:0 8px 20px rgba(20,37,73,.07)}
+.hub-dest summary{flex-direction:row;align-items:center;gap:12px;padding:14px;-webkit-tap-highlight-color:transparent}
+.hub-dest summary:active{background:#F4F5F8}
+.hub-dest[open] summary{margin-bottom:0;border-bottom:1px solid #E3E6EE}
+.hub-dest[open]>:not(summary){margin-left:14px;margin-right:14px}
+.hub-dest[open]>.hub-dg:last-child{margin-bottom:14px}
+.hub-dest .ex-search{margin-top:14px}
+.hub-di{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;font-style:normal;color:#142549;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(233,236,243,.7));border:1px solid rgba(20,37,73,.10);box-shadow:inset 0 1px 0 #fff,0 5px 12px rgba(20,37,73,.12)}
+.hub-di svg{width:22px;height:22px;stroke-width:1.8}
+.hub-dt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hub-dest summary .hub-dt b{font-size:15px;line-height:1.25}
+.hub-dest summary .hub-dt span{font-size:12.5px;color:#455374;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hub-dgo{flex:none;display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#142549;color:#fff;font-style:normal;font-size:12.5px;font-weight:600;box-shadow:0 4px 10px rgba(20,37,73,.22)}
+.hub-dgo svg{transition:transform .2s}
+.hub-dest[open] .hub-dgo svg{transform:rotate(180deg)}
+/* Loading: NBN logo in the middle + "Loading" + striped bar, no emoji (3 Dec 2026) */
+.nbn-load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:36px 16px;color:#142549}
+.nbn-load-full{min-height:calc(100vh - 220px)}
+.nbn-load img{border-radius:18px;box-shadow:0 10px 24px rgba(20,37,73,.16);animation:nbnPulse 1.4s ease-in-out infinite}
+.nbn-load b{font-size:16px;font-weight:600;letter-spacing:.02em}
+.nbn-load i{display:block;width:160px;height:8px;border-radius:999px;background:repeating-linear-gradient(-45deg,#142549 0 8px,#E3E6EE 8px 16px);background-size:22.6px 100%;animation:nbnBar .6s linear infinite}
+@keyframes nbnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes nbnBar{to{background-position:22.6px 0}}
+.nbn-wait{display:flex;align-items:center;gap:8px}
+.nbn-spin{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #E3E6EE;border-top-color:#142549;animation:nbnSpin .8s linear infinite}
+@keyframes nbnSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.nbn-load img,.nbn-load i,.nbn-spin{animation:none}}
+/* Header log-in button: smaller (3 Dec 2026) */
+#meBtn{font-size:13px;font-weight:600;min-height:32px;height:32px;padding:0 12px;line-height:32px;max-width:130px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.top-actions{align-items:center}
+/* Real glassmorphism on the country hub: soft colour behind, see-through frosted cards on top (3 Dec 2026) */
+body.is-hub{background:
+  radial-gradient(60vmax 45vmax at 105% 8%,rgba(255,206,64,.55),transparent 60%),
+  radial-gradient(55vmax 45vmax at -10% 38%,rgba(120,160,255,.40),transparent 62%),
+  radial-gradient(55vmax 40vmax at 110% 70%,rgba(255,170,120,.35),transparent 60%),
+  radial-gradient(50vmax 40vmax at -5% 95%,rgba(150,210,255,.40),transparent 60%),
+  #F4F6FB;background-attachment:fixed}
+body.is-hub main,body.is-hub #view{background:transparent}
+body.is-hub .hub-fg,body.is-hub .hub-dest,body.is-hub .hub-card,
+body.is-hub .hub-notes>*:not(.fxcards),body.is-hub .hub-notes>.fxcards>*{
+  background:rgba(255,255,255,.42)!important;border:1px solid rgba(255,255,255,.75)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 24px rgba(20,37,73,.08)!important}
+body.is-hub .hub-dg{background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.8)}
+body.is-hub .hub-fgrid i,body.is-hub .hub-notes [data-ni]::before,body.is-hub .hub-nh i,body.is-hub .hub-di{
+  background-color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.9)}
+/* Log in card (Figma 383:4815 "Log masuk untuk berkongsi"): centred white card, gold main button, grey "Nanti dulu" (3 Dec 2026) */
+.modal:has(.login-h){align-items:center;padding:16px;background:rgba(20,37,73,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal:has(.login-h) .sheet{max-width:358px;border-radius:24px;padding:24px 20px 20px;background:#fff;border-top:0;box-shadow:0 24px 48px rgba(9,18,36,.25)}
+.modal:has(.login-h) .sheet .x{top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:#F4F5F8;font-size:16px;color:#142549;display:flex;align-items:center;justify-content:center}
+.modal:has(.login-h) .mbody{display:flex;flex-direction:column;gap:12px}
+.login-h{margin:0;padding-right:36px;font-size:22px;font-weight:700;color:#142549}
+.modal:has(.login-h) .mbody>p{margin:0;color:#142549;font-size:14px;line-height:1.45}
+.modal:has(.login-h) .btn.login-go{order:2;width:100%;min-height:48px;margin:6px 0 0;border:0;border-radius:14px;background:#FFE07A;color:#142549;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:none}
+.login-g{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#142549;font-weight:800;font-size:13px}
+.modal:has(.login-h) .btn.login-later{order:3;width:100%;min-height:48px;margin:0;border:0;border-radius:14px;background:#F2F4F9;color:#142549;font-size:15px;font-weight:600;box-shadow:none}
+.modal:has(.login-h) .mbody>p.small{order:4;margin-top:4px;text-align:center;font-size:12px;color:#455374}
+.modal:has(.login-h) .mbody>p.small a{color:#142549}
+#meBtn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:1;padding:0 14px}
+/* Sedap / Tak sedap: small pills (3 Dec 2026) */
+.nbn-rate{gap:6px!important;margin:6px 0}
+.nbn-rate .btn.small{min-height:28px;height:28px;padding:0 10px;font-size:12px;font-weight:600;border-radius:999px;line-height:1;display:inline-flex;align-items:center;gap:5px;flex:none;width:auto}
+.nbn-rate .btn.small b{font-size:12px;font-weight:700}
+/* Plan & AI (Figma 178:394) + calendar (98:441), 3 Dec 2026 */
+.plan-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:4px 0 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid #E3E6EE;box-shadow:0 6px 16px rgba(20,37,73,.06)}
+.plan-tabs a{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:999px;text-decoration:none;color:#142549;font-size:13px;font-weight:600}
+.plan-tabs a.on{background:#FFE07A}
+body.is-plan #view label{display:block;margin:0 0 6px;font-size:13px;font-weight:600;color:#142549}
+body.is-plan #view input,body.is-plan #view select,body.is-plan #view textarea{background:#fff;border:1px solid #E3E6EE;border-radius:12px;min-height:46px;font-size:14px;color:#142549;box-shadow:none}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.plan-grid>*{grid-column:1 / -1;margin:0!important}
+.plan-grid>.pf.half{grid-column:auto}
+.plan-grid>.pf>select,.plan-grid>.pf>input,.plan-grid>.pf>textarea,.plan-grid>.pf>*:not(label){width:100%;margin:0}
+.pd-dates{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:0 0 12px}
+.plan-grid>.pd-dates{margin:0!important}
+.pd-dates label{margin:0 0 6px}
+.pd-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 12px;border:1px solid #E3E6EE;border-radius:12px;background:#fff;color:#455374;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.pd-btn svg{flex:none;color:#142549}
+.pd-btn.set{color:#142549;font-weight:600}
+.pd-sum{grid-column:1 / -1;margin:0;font-size:12px}
+body.is-plan #pgo{width:100%;min-height:50px;border-radius:14px;background:#142549;color:#fff;font-weight:600}
+.pcal-ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,37,73,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pcal{width:100%;max-width:358px;background:#fff;border-radius:24px;padding:20px;box-shadow:0 24px 48px rgba(9,18,36,.25);color:#142549}
+.pcal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pcal-top b{font-size:20px;font-weight:700}
+.pcal button{font:inherit;color:#142549;cursor:pointer}
+.pcal-x,.pcal-p,.pcal-n{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:#FFF0B8}
+.pcal-p[disabled]{background:#F7F8FB;color:#B8BFCF;cursor:default}
+.pcal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.pcal-nav b{font-size:16px;font-weight:700}
+.pcal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.pcal-g i{font-style:normal;font-size:12px;font-weight:600;color:#455374;padding:4px 0}
+.pcal-d,.pcal-e{aspect-ratio:1;border-radius:50%}
+.pcal-d{border:0;background:#FFFBEA;font-size:14px;font-weight:500}
+.pcal-d[disabled]{background:transparent;color:#C3C9D6;cursor:default}
+.pcal-d.on{background:#142549;color:#fff;font-weight:700}
+.pcal-d:not([disabled]):active{background:#FFE07A}
+/* Cuti & acara (Figma 192:394), 3 Dec 2026 */
+.calx-hero{position:relative;display:flex;align-items:flex-end;min-height:146px;margin:0 0 14px;padding:14px;border-radius:20px;background-size:cover;background-position:center 35%;overflow:hidden}
+.calx-hero h1{margin:0;color:#fff;font-size:24px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.calx-hero .nbn-title{margin:0;display:flex;align-items:center;gap:10px}
+.calx-hero .nbn-back{background:#fff!important;color:#142549!important;border:0!important}
+.calx-card{background:#FAFBFD;border:1px solid #E3E6EE;border-radius:20px;padding:14px 12px;box-shadow:0 8px 20px rgba(20,37,73,.06);margin-bottom:14px}
+.calx-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calx-nav b{font-size:17px;font-weight:700;color:#142549}
+.calx-nav button{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:#F0F2F7;color:#142549;cursor:pointer}
+.calx-nav button[disabled]{opacity:.35;cursor:default}
+.calx-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0;text-align:center}
+.calx-g i{font-style:normal;font-size:12px;font-weight:600;color:#455374;padding:4px 0 8px}
+.calx-d{position:relative;height:42px;border:0;border-radius:12px;background:transparent;color:#142549;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.calx-d.has::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#142549}
+.calx-d.today{box-shadow:inset 0 0 0 1.5px #FFD45A}
+.calx-d.on{background:#142549;color:#fff;font-weight:700}
+.calx-d.on::after{background:#FFD45A}
+.calx-d[disabled]{color:#C3C9D6;cursor:default}
+.calx-d[disabled]::after{background:#C3C9D6}
+.calx-pills{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 14px;padding:0 14px;scrollbar-width:none}
+.calx-pills::-webkit-scrollbar{display:none}
+.calx-pill{flex:none;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:#F0F2F7;color:#142549;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.calx-pill.on{background:#142549;color:#fff}
+.calx-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;scroll-margin-top:80px}
+.calx-h b{font-size:16px;font-weight:700;color:#142549}
+.calx-all{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#F0F2F7;color:#142549;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.calx-list{display:flex;flex-direction:column;gap:10px}
+.calx-ev{display:flex;flex-direction:column;gap:4px;padding:14px;background:#FAFBFD;border:1px solid #E3E6EE;border-radius:16px;color:#142549}
+.calx-ev small{font-size:12px;color:#455374;font-weight:500}
+.calx-ev b{font-size:16px;font-weight:700;line-height:1.3}
+.calx-dt{font-size:13px;font-weight:600}
+.calx-st{font-size:12px;color:#455374}
+.calx-ev p{margin:2px 0 0;font-size:13px;line-height:1.45;color:#142549}
+/* Plan AI: "Di sana guna" local transport */
+.lt{margin:12px 0;border:1px solid #E3E6EE;border-radius:16px;background:#fff;color:#142549}
+.lt summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 14px;list-style:none;cursor:pointer}
+.lt summary::-webkit-details-marker{display:none}
+.lt summary::before,.lt summary::after{content:none!important}
+.lt summary b{display:block;font-size:13px;font-weight:600}
+.lt summary small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#455374}
+.lt summary svg{flex:none}
+.lt[open] summary svg{transform:rotate(180deg)}
+.lt-p{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:0 14px 8px}
+body #view .lt-p label{display:flex!important;align-items:center;gap:10px;min-height:44px;margin:0;font-size:13px;font-weight:500;color:#142549;cursor:pointer}
+body #view .lt-p input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#142549}
+body.is-plan #view .card>.row+.row{margin-top:12px}
+/* Prayer times card */
+.pt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#142549}
+.pt-top small,.pt-top span{display:block;font-size:12px;color:#455374;line-height:1.4}
+.pt-top b{display:block;font-size:20px;font-weight:700;line-height:1.35}
+.pt-arc{flex:none;width:120px;height:66px;overflow:visible}
+.pt-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:12px;text-align:center;color:#142549}
+.pt-g>div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0;border-radius:12px}
+.pt-g>.on{background:#FFE07A}
+.pt-g small{font-size:11px;line-height:1.2;color:#142549}
+.pt-g b{font-size:12px;font-weight:700}

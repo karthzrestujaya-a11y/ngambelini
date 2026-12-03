@@ -51,9 +51,9 @@ function handleErr(e) {
 }
 async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
 function askLogin() {
-  modal(`<h2>${L("Log masuk", "Log in")}</h2><p>${L("Percuma. Log masuk supaya plan AI anda disimpan.", "Free. Log in so your AI plans are saved.")}</p>
-    <button class="btn" id="gLogin">G&nbsp; ${L("Log masuk dengan Google", "Log in with Google")}</button>
-    <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="/travel/#legal">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p>`, (m) => {
+  modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2><p>${L("Percuma. Log masuk supaya plan AI anda disimpan.", "Free. Log in so your AI plans are saved.")}</p>
+    <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
+    <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="/travel/#legal">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p><button class="btn login-later" type="button" onclick="closeModal()">${L("Nanti dulu", "Not now")}</button>`, (m) => {
     $("#gLogin", m).onclick = async () => { try { localStorage.setItem("nbn_return", "/travel/my/" + (location.hash || "#home")); } catch (e) {}
       const { error } = await window.NBN_SB.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } }); if (error) toast(error.message); };
   });
@@ -144,7 +144,7 @@ views.plan = async (el) => {
   const t = curTown();
   el.innerHTML = `<h1>🛺 ${L("Plan trip AI", "AI trip planner")}</h1>
     <div class="card frame"><p class="small">${L("Pilih satu atau beberapa destinasi (road trip), AI susun ikut hari, anak-anak & bajet.", "Pick one or several destinations (road trip); the AI plans by day, kids & budget.")}</p><div id="planBox"></div></div>
-    ${t.lat ? (() => { const p = prayerTimes(new Date(), t.lat, t.lng, 8); return `<div class="card small"><b>🕌 ${L("Waktu solat anggaran", "Approx. prayer times")} · ${esc(t.town)}</b><div class="row" style="flex-wrap:wrap;gap:10px;margin-top:4px">${Object.entries(p).map(([k, v]) => `<span><b>${k}</b> ${v}</span>`).join("")}</div><p class="small muted">${L("Rujuk e-Solat JAKIM untuk waktu rasmi.", "Check JAKIM e-Solat for official times.")}</p></div>`; })() : ""}
+    ${t.lat ? (() => { const p = prayerTimes(new Date(), t.lat, t.lng, 8); return `<div class="card pt">${NBN_PRAY.html(L, L("Waktu solat anggaran", "Approx. prayer times"), t.town, p, 8)}<p class="small muted">${L("Rujuk e-Solat JAKIM untuk waktu rasmi.", "Check JAKIM e-Solat for official times.")}</p></div>`; })() : ""}
     <div id="saved"></div>`;
   planForm($("#planBox", el));
   if (state.plan) { const b = document.createElement("div"); $("#saved", el).appendChild(b); renderPlan(b); }
@@ -170,8 +170,8 @@ function planForm(box) {
   $("#pgo", box).onclick = async () => {
     if (!state.me) return askLogin();
     const towns = read(); store.set("route", towns); store.set("from", $("#pf", box).value); store.set("people", $("#pp", box).value);
-    const body = { town: towns[0], towns, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: `Starting from ${$("#pf", box).value}. ${$("#pw", box).value}`, mode: $("#pm", box).value, lang: state.lang, country: "MY", hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null };
-    const out = document.createElement("div"); box.after(out); out.innerHTML = `<p class="muted">⏳ ${L("AI sedang susun trip anda… (±20 saat)", "AI is planning your trip… (~20 s)")}</p>`; out.scrollIntoView({ behavior: "smooth" });
+    const body = { town: towns[0], towns, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: `Starting from ${$("#pf", box).value}. ${$("#pw", box).value}${window.NBN_LOCALTR ? NBN_LOCALTR.text() : ""}`, mode: $("#pm", box).value, lang: state.lang, country: "MY", hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null };
+    const out = document.createElement("div"); box.after(out); out.innerHTML = `<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>${L("AI sedang susun trip anda… (±20 saat)", "AI is planning your trip… (~20 s)")}</p>`; out.scrollIntoView({ behavior: "smooth" });
     try { const r = await api("/api/plan", body); state.plan = r.plan; store.set("plan", r.plan); renderPlan(out); } catch (e) { out.innerHTML = ""; handleErr(e); }
   };
 }
@@ -225,15 +225,38 @@ views.road = async (el) => {
     <div class="banner small">🚗 ${L("Cuti sekolah: gerak sebelum 6 pagi atau selepas 9 malam. Semak PLUSTrafik & Waze. Bantuan PLUS 1800-88-0000.", "School holidays: leave before 6am or after 9pm. Check PLUS traffic & Waze. PLUS help 1800-88-0000.")}</div>
     ${hw.map((h, i) => `<details class="card" ${i === 0 ? "open" : ""}><summary><b>${esc(h.name)}</b> · ${(h.stops || []).length} R&R</summary>${(h.stops || []).map((x) => `<div class="item"><div style="flex:1"><b>${esc(x.name)}</b> <span class="small muted">${esc(x.direction || "")}${x.km_from_kl ? " · " + esc(x.km_from_kl) + " km" : ""}</span><div>${(x.has || []).map((k) => has[k] || "").join(" ")}</div><div class="small">${esc(L(x.note_ms, x.note_en))}</div><a class="small" target="_blank" rel="noopener" href="${mapsUrl(x.name)}">🗺 ${L("Peta", "Map")}</a></div></div>`).join("")}</details>`).join("") || `<p class="muted">${L("Akan datang.", "Coming soon.")}</p>`}`;
 };
+// Cuti & acara (Figma 192:394 / 192:678): KL photo header, month calendar with a dot on days that have something, filters, event cards. 3 Dec 2026
+let calDay = "";
 views.cal = async (el) => {
   const d = await load("calendar"); const today = new Date().toISOString().slice(0, 10); const f = store.get("calk", "all");
-  const KI = { school: "🏫", public: "🎌", festival: "🎉", event: "📣" };
-  const ev = ((d && d.events) || []).filter((x) => (x.to || x.from) >= today && (f === "all" || x.kind === f)).sort((a, b) => a.from.localeCompare(b.from));
-  const fd = (s) => new Date(s + "T00:00:00").toLocaleDateString(LOCALE[state.lang] || "en-GB", { day: "numeric", month: "short" });
-  el.innerHTML = `<h1>📅 ${L("Cuti & acara", "Holidays & events")}</h1>
-    <div class="pills">${[["all", L("Semua", "All")], ["school", "🏫 " + L("Cuti sekolah", "School")], ["public", "🎌 " + L("Cuti umum", "Public")], ["festival", "🎉 Festival"], ["event", "📣 " + L("Acara", "Events")]].map(([k, v]) => `<button class="pill ${k === f ? "on" : ""}" data-k="${k}">${v}</button>`).join("")}</div>
-    <div class="card">${ev.map((x) => `<div class="item"><span style="font-size:20px">${KI[x.kind] || "📅"}</span><div style="flex:1"><b>${esc(L(x.name_ms, x.name_en))}</b><div class="small muted">${fd(x.from)}${x.to && x.to !== x.from ? " – " + fd(x.to) : ""} · ${esc(x.state || "")}</div><div class="small">${esc(L(x.impact_ms, x.impact_en))}</div></div></div>`).join("") || "—"}</div>`;
+  const KN = { school: L("Cuti sekolah", "School holiday"), public: L("Cuti umum", "Public holiday"), festival: "Festival", event: L("Acara", "Event") };
+  const all = ((d && d.events) || []).filter((x) => (x.to || x.from) >= today && (f === "all" || x.kind === f)).sort((a, b) => a.from.localeCompare(b.from));
+  let ym = store.get("calm", ""); if (!/^\d{4}-\d{2}$/.test(ym) || ym < today.slice(0, 7)) ym = today.slice(0, 7);
+  const [Y, M] = ym.split("-").map(Number);
+  const pad = (n) => String(n).padStart(2, "0"), dstr = (dd) => `${Y}-${pad(M)}-${pad(dd)}`;
+  const on = (x, s) => x.from <= s && (x.to || x.from) >= s;
+  const ev = calDay ? all.filter((x) => on(x, calDay)) : all;
+  const fd = (s) => new Date(s + "T00:00:00").toLocaleDateString(LOCALE[state.lang] || "en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const mname = new Date(Y, M - 1, 1).toLocaleDateString(LOCALE[state.lang] || "en-GB", { month: "long", year: "numeric" });
+  const first = (new Date(Y, M - 1, 1).getDay() + 6) % 7, n = new Date(Y, M, 0).getDate();
+  const wd = state.lang === "ms" ? ["Is", "Se", "Ra", "Kh", "Ju", "Sa", "Ah"] : ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  let cells = ""; for (let k = 0; k < first; k++) cells += `<span></span>`;
+  for (let dd = 1; dd <= n; dd++) {
+    const s = dstr(dd), has = all.some((x) => on(x, s)), past = s < today;
+    cells += `<button type="button" class="calx-d${has ? " has" : ""}${s === calDay ? " on" : ""}${s === today ? " today" : ""}" data-day="${s}"${past ? " disabled" : ""} aria-label="${esc(fd(s))}${has ? " · " + L("ada cuti/acara", "has holidays/events") : ""}">${dd}</button>`;
+  }
+  const canPrev = ym > today.slice(0, 7);
+  const SV = (p) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+  el.innerHTML = `<div class="calx-hero" style="background-image:linear-gradient(180deg,rgba(9,18,36,.15),rgba(9,18,36,.55)),url(../img/explore/kl.jpg)"><h1>${L("Cuti & acara", "Holidays & events")}</h1></div>
+    <div class="calx-card"><div class="calx-nav"><button type="button" data-m="-1" aria-label="${L("Bulan lepas", "Previous month")}"${canPrev ? "" : " disabled"}>${SV("m15 6-6 6 6 6")}</button><b>${esc(mname)}</b><button type="button" data-m="1" aria-label="${L("Bulan depan", "Next month")}">${SV("m9 6 6 6-6 6")}</button></div>
+      <div class="calx-g">${wd.map((w) => `<i>${w}</i>`).join("")}${cells}</div></div>
+    <div class="calx-pills">${[["all", L("Semua", "All")], ["school", L("Cuti sekolah", "School")], ["public", L("Cuti umum", "Public")], ["festival", "Festival"], ["event", L("Acara", "Events")]].map(([k, v]) => `<button class="calx-pill ${k === f ? "on" : ""}" data-k="${k}">${v}</button>`).join("")}</div>
+    <div class="calx-h"><b>${calDay ? esc(fd(calDay)) : L("Semua tarikh", "All dates")}</b>${calDay ? `<button type="button" class="calx-all" data-all="1">${L("Semua tarikh", "All dates")}</button>` : ""}</div>
+    <div class="calx-list">${ev.map((x) => `<article class="calx-ev"><small>${esc(KN[x.kind] || L("Acara", "Event"))}</small><b>${esc(L(x.name_ms, x.name_en))}</b><span class="calx-dt">${fd(x.from)}${x.to && x.to !== x.from ? " – " + fd(x.to) : ""}</span>${x.state ? `<span class="calx-st">${esc(x.state)}</span>` : ""}${L(x.impact_ms, x.impact_en) ? `<p>${esc(L(x.impact_ms, x.impact_en))}</p>` : ""}</article>`).join("") || `<p class="muted">${L("Tiada cuti atau acara pada tarikh ini.", "No holidays or events on this date.")}</p>`}</div>`;
   $$("[data-k]", el).forEach((b) => b.onclick = () => { store.set("calk", b.dataset.k); views.cal(el); });
+  $$("[data-m]", el).forEach((b) => b.onclick = () => { const t = new Date(Y, M - 1 + +b.dataset.m, 1); store.set("calm", `${t.getFullYear()}-${pad(t.getMonth() + 1)}`); calDay = ""; views.cal(el); });
+  $$("[data-day]", el).forEach((b) => b.onclick = () => { calDay = calDay === b.dataset.day ? "" : b.dataset.day; views.cal(el); const h = $(".calx-h", el); if (calDay && h) h.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  const a = $("[data-all]", el); if (a) a.onclick = () => { calDay = ""; views.cal(el); };
 };
 views.deals = async (el) => {
   el.innerHTML = `<h1>🎟️ ${L("Tempah", "Book")}</h1>${townPicker()}<p class="small muted">${L("Percuma untuk anda. Harga & bayaran di laman rakan kongsi.", "Free for you. Prices & payment on the partner's site.")}</p><div class="list">${DEALS()}</div>`;
@@ -247,7 +270,7 @@ views.help = async (el) => {
     <p class="small"><a href="/travel/#legal">${L("Privasi & Terma", "Privacy & Terms")}</a></p>`;
   $("#hgo", el).onclick = async () => {
     const text = $("#hq", el).value.trim(), box = $("#hout", el); if (!text) return; if (!state.me) return askLogin();
-    box.innerHTML = `<p class="muted">⏳</p>`;
+    box.innerHTML = `<div class="nbn-load" role="status"><img src="/icons/icon-192.png" alt="NBN" width="56" height="56"><b>Loading</b><i></i></div>`;
     try { const r = await api("/api/help", { text, lang: state.lang, country: "MY" }); const o = r.result || {}; box.innerHTML = `<div class="card"><p>${esc(o.answer || "")}</p>${fxSpeak(o.answer || "")}<p class="small muted">${L("AI boleh silap.", "AI can be wrong.")}</p></div>`; } catch (e) { box.innerHTML = ""; handleErr(e); }
   };
 };
@@ -269,7 +292,7 @@ async function route() {
   $$(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === name));
   $$("[data-ms]").forEach((n) => (n.textContent = L(n.dataset.ms, n.dataset.en)));
   { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; $("#langBtn").textContent = LANG_LABEL[order[(order.indexOf(state.lang) + 1) % order.length]]; } document.documentElement.lang = state.lang;
-  el.innerHTML = `<p class="muted">⏳</p>`;
+  el.innerHTML = `<div class="nbn-load nbn-load-full" role="status"><img src="/icons/icon-192.png" alt="NBN" width="72" height="72"><b>Loading</b><i></i></div>`;
   try { await v(el); if (v === views.home) await fxHome(el); if (window.NBN_FX && NBN_FX.community && NBN_FX.community.bindRatings) NBN_FX.community.bindRatings(el, FX()); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
   window.scrollTo(0, 0);
 }
