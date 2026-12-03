@@ -121,6 +121,40 @@
     }
     var txt = INV[curLang()] || INV.en; if(b.textContent !== txt) b.textContent = txt;
   }
+  /* 3 Dec 2026: Shopee only. Other shops (Involve Asia links) are hidden, and a typed search goes straight to Shopee.
+     To bring other shops back: delete this block. */
+  var css2 = document.createElement('style');
+  css2.textContent = 'html body #v2Chips button[data-go="more"],#shopPick button:not([data-shop="Shopee"]),#moreShopsPage,#goLazada,.nocb-shop{display:none!important}';
+  document.head.appendChild(css2);
+  window.openMoreShops = function(){}; window.openStores = function(){};
+  var SHOP_TXT = /^(🏬\s*)?(Stores|Kedai|கடைகள்|商店)$|^More shops|^Kedai lain|^Other shops/i;
+  function hideShops(){
+    var els = document.querySelectorAll('button,a,summary,[role="button"]');
+    for(var i = 0; i < els.length; i++){
+      var e = els[i]; if(e.classList.contains('nocb-shop')) continue;
+      var tx = (e.textContent || '').replace(/[›»]/g, '').trim();
+      if(tx && tx.length < 40 && SHOP_TXT.test(tx)){ var d = e.closest('details') || e; d.classList.add('nocb-shop'); }
+    }
+  }
+  function shopeeSearch(term){
+    var u = 'https://shopee.com.my/search?keyword=' + encodeURIComponent(term);
+    try{ track('search', 'shopee ' + term); }catch(e){}
+    if(typeof openShopee === 'function') openShopee(u);
+    else window.open(typeof shopeeDirect === 'function' ? shopeeDirect(u) : u, '_blank');
+  }
+  if(typeof window.search === 'function' && !window.search.__nocb){
+    var origSearch = window.search;
+    window.search = function(term, fromLinkDone){
+      var s = String(term || '').trim();
+      if(!fromLinkDone && s && !/https?:\/\//i.test(s)){ shopeeSearch(s); return; }
+      return origSearch.apply(this, arguments);
+    };
+    window.search.__nocb = true;
+  }
+  window.addEventListener('load', function(){ hideShops(); setTimeout(hideShops, 800); });
+  var t2; new MutationObserver(function(){ clearTimeout(t2); t2 = setTimeout(hideShops, 150); })
+    .observe(document.documentElement, { childList:true, subtree:true });
+
   window.addEventListener('load', function(){ invBtn(); setTimeout(invBtn, 800); });
   new MutationObserver(function(){ if(!document.getElementById('nbnInvBtn')) invBtn(); })
     .observe(document.documentElement, { childList:true, subtree:true });
