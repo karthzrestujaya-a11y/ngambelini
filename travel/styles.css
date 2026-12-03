@@ -490,17 +490,22 @@ body.is-plan #pgo{width:100%;min-height:50px;border-radius:14px;background:#1425
 .calx-st{font-size:12px;color:#455374}
 .calx-ev p{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:#142549}
 /* Plan AI: "Di sana guna" local transport */
-.lt{margin:12px 0;border:1px solid #E3E6EE;border-radius:16px;background:#fff;color:#142549}
-.lt summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 14px;list-style:none;cursor:pointer}
+.lt{margin:12px 0;color:#142549}
+.lt-t{display:block;margin:0 0 6px;font-size:12.5px;font-weight:600}
+.lt details{position:relative}
+.lt summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;box-sizing:border-box;padding:7px 12px;border:1px solid #E3E6EE;border-radius:12px;background:#fff;list-style:none;cursor:pointer}
 .lt summary::-webkit-details-marker{display:none}
 .lt summary::before,.lt summary::after{content:none!important}
-.lt summary b{display:block;font-size:12.5px;font-weight:600}
-.lt summary small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#455374}
+.lt-c{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.lt-c i{padding:4px 10px;border-radius:999px;background:#F0F2F7;font-size:12px;font-style:normal;font-weight:500;line-height:1.4}
+.lt-c em{font-size:13px;font-style:normal;color:#455374}
 .lt summary svg{flex:none}
-.lt[open] summary svg{transform:rotate(180deg)}
-.lt-p{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:0 14px 8px}
-body #view .lt-p label{display:flex!important;align-items:center;gap:10px;min-height:44px;margin:0;font-size:12.5px;font-weight:500;color:#142549;cursor:pointer}
-body #view .lt-p input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#142549}
+.lt [open] summary{border-color:#142549}.lt [open] summary svg{transform:rotate(180deg)}
+.lt-p{position:absolute;z-index:30;top:calc(100% + 6px);left:0;right:0;padding:6px;border:1px solid #E3E6EE;border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(20,37,73,.16)}
+body #view .lt-p label{display:flex!important;align-items:center;gap:12px;min-height:44px;margin:0;padding:0 10px;border-radius:10px;font-size:13.5px;font-weight:500;color:#142549;cursor:pointer}
+body #view .lt-p label:hover{background:#F6F7FA}
+body #view .lt-p input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;min-height:0;margin:0;padding:0;border:1.5px solid #8A94AB;border-radius:7px;background:#fff}
+body #view .lt-p input:checked{border-color:#FFD84D;background:#FFD84D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142549' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/16px no-repeat}
 body.is-plan #view .card>.row+.row{margin-top:12px}
 /* Prayer times card */
 .pt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#142549}
@@ -565,3 +570,6 @@ h2.hi{display:flex;align-items:center;gap:8px}
 .seg::-webkit-scrollbar{display:none}
 .seg button,.seg button+button{flex:none;min-height:34px;padding:0 11px;border:1px solid #E3E6EE;border-radius:999px;background:#F4F5F8;color:#142549;font-size:12px;font-weight:600;white-space:nowrap}
 .seg button.on{background:#FFE07A;border-color:#FFE07A;color:#142549}
+/* Popular destinations: dark strip under the photo, text stays readable on bright photos */
+.ex-pop.ex-strip{padding:0;overflow:hidden}
+.ex-strip>span{display:block;box-sizing:border-box;width:100%;min-height:74px;padding:10px 12px;background:rgba(9,18,36,.78)}.ex-strip b,.ex-strip small{display:block;line-height:1.35}

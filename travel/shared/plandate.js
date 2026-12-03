@@ -67,14 +67,15 @@
   function localPick(view) {
     var w = view.querySelector("#pprefs, #pw"); if (!w || view.querySelector(".lt")) return;
     var c = w.id === "pprefs" ? w.closest(".row") : w, lab = c.previousElementSibling;
-    var d = document.createElement("details"); d.className = "lt";
+    var d = document.createElement("div"); d.className = "lt";
     var on = getLocal();
-    d.innerHTML = '<summary><span><b>' + L("Di sana guna", "Getting around there") + '</b><small></small></span>' + SV + '<path d="m6 9 6 6 6-6"/></svg></summary><div class="lt-p">' +
-      LT.map(function (x) { return '<label><input type="checkbox" value="' + en(x) + '"' + (on.indexOf(en(x)) >= 0 ? " checked" : "") + "><span>" + L(x[0], en(x)) + "</span></label>"; }).join("") + "</div>";
+    d.innerHTML = '<b class="lt-t">' + L("Di sana guna", "Getting around there") + '</b><details><summary><span class="lt-c"></span>' + SV + '<path d="m6 9 6 6 6-6"/></svg></summary><div class="lt-p">' +
+      LT.map(function (x) { return '<label><input type="checkbox" value="' + en(x) + '"' + (on.indexOf(en(x)) >= 0 ? " checked" : "") + "><span>" + L(x[0], en(x)) + "</span></label>"; }).join("") + "</div></details>";
     c.parentNode.insertBefore(d, lab && lab.tagName === "LABEL" ? lab : c);
     function sum() {
       var t = [].map.call(d.querySelectorAll("input:checked"), function (x) { return x.nextElementSibling.textContent; });
-      d.querySelector("small").textContent = t.length ? t.join(", ") : L("Pilih Grab, bas dan lain-lain", "Choose Grab, bus and more");
+      d.querySelector(".lt-c").innerHTML = t.length ? t.map(function (x) { return "<i>" + x + "</i>"; }).join("") : "<em>" + L("Pilih kenderaan", "Choose transport") + "</em>";
+      d.querySelector("summary").setAttribute("aria-label", L("Di sana guna", "Getting around there") + ": " + (t.join(", ") || L("Pilih kenderaan", "Choose transport")));
     }
     d.addEventListener("change", function (e) {
       e.stopPropagation(); sum();
@@ -82,6 +83,13 @@
     });
     sum();
   }
+
+  // tap outside or Escape closes the list
+  function shut(e) {
+    var o = document.querySelector(".lt details[open]"); if (!o || (e.type === "click" ? o.contains(e.target) : e.key !== "Escape")) return;
+    o.open = false; if (e.type !== "click") o.querySelector("summary").focus();
+  }
+  document.addEventListener("click", shut); document.addEventListener("keydown", shut);
 
   function enhance(view) {
     var go = view.querySelector("#pgo"); if (!go || go.dataset.pd) return;

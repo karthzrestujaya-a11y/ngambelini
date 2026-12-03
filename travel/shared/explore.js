@@ -305,7 +305,7 @@
           return '<button class="pill' + (f === c[0] ? " on" : "") + '" data-f="' + c[0] + '">' + esc(L(c[1], c[2])) + "</button>";
         }).join("") + "</div>" +
         '<div class="ex-grid">' + list.map(function (p) {
-          return '<a class="ex-pop" href="' + placeHref(p) + '"' + placeAttrs(p) + ' style="background-image:linear-gradient(180deg,transparent 40%,#091224cc),url(' + BASE + p[2] + '.jpg)"><b>' + esc(p[0]) + "</b><small>" + esc(L(cName(p[1]).ms, cName(p[1]).en) + " · " + L(p[3], p[4])) + "</small></a>";
+          return '<a class="ex-pop ex-strip" href="' + placeHref(p) + '"' + placeAttrs(p) + ' style="background-image:url(' + BASE + p[2] + '.jpg)"><span><b>' + esc(p[0]) + "</b><small>" + esc(L(cName(p[1]).ms, cName(p[1]).en) + " · " + L(p[3], p[4])) + "</small></span></a>";
         }).join("") + "</div>";
       el.querySelectorAll("[data-f]").forEach(function (b) { b.onclick = function () { f = b.dataset.f; draw(); }; });
       bindTowns(el, x);
