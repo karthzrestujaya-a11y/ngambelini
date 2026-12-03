@@ -374,7 +374,7 @@ window.show = function(view){
 // ---- 24 Oct 2026: More shops page (Involve links, member id as aff_sub) ----
 const MS_LIVE = [
   ['✈️ Travel', [['Traveloka','https://invl.me/clo63vm','#0770CD'],['KKday','https://invl.me/clo646v','#FF5B5B'],['Klook','https://invl.me/clo63vo','#FF5B00'],['Accor Plus','https://invl.me/clo63wz','#1B2A5B']]],
-  ['💄 Beauty', [['Sephora','https://invl.me/clo5mes','#111111'],['Sasa','https://invl.me/clo63wq','#E4007F'],['Olive Young','https://invl.me/clo63w4','#7AC143'],['Stylevana','https://miniurl.app/clo63vu','#111111'],['Foreo','https://invl.me/clo649i','#E6007E']]],
+  ['💄 Beauty', [['Sephora','https://invl.me/clo5mes','#111111'],['Watsons','https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.my%2Fsearch%3Fkeyword%3Dwatsons%2520official%2520store&affiliate_id=12111910001&sub_id=watsons','#00A3AD'],['Sasa','https://invl.me/clo63wq','#E4007F'],['Olive Young','https://invl.me/clo63w4','#7AC143'],['Stylevana','https://miniurl.app/clo63vu','#111111'],['Foreo','https://invl.me/clo649i','#E6007E']]],
   ['👟 Sports & fashion', [['JD Sports','https://invl.me/clo5mfc','#111111'],['Juice Store','https://invl.me/clo649a','#111111']]],
   ['🛍️ Marketplaces & fashion', [['Love Bonito','https://invl.me/clo647e','#111111'],['Poplook','https://invl.me/clo649k','#C2185B'],['Bernardelli','https://invl.me/clo648x','#6B4F3A'],['Corvan','https://invol.co/clo6491','#0F766E'],['AliExpress','https://invl.me/clo642f','#E62E04'],['Shein','https://miniurl.app/clo6438','#111111']]],
   ['💚 Health & wellness', [['Pai Wellness','https://invl.me/clo6495','#2E7D32'],['Total Image','https://invl.me/clo649r','#E4002B']]],
@@ -544,7 +544,7 @@ if(typeof applyLang === 'function') applyLang();
 /* 29 Oct 2026: Shop selector under the search box. Shopee (default) = normal search. Other shops = Involve link, search word copied to clipboard. */
 (function(){
   const form=document.getElementById('searchForm'), q=document.getElementById('q'); if(!form||!q||document.getElementById('shopPick')) return;
-  const SHOPS=[['Shopee','#EE4D2D',null],['Sephora','#111111','https://invl.me/clo5mes'],['JD Sports','#111111','https://invl.me/clo5mfc'],['Xiaomi','#FF6900','https://invl.me/clo5mfg'],['AliExpress','#E62E04','https://invl.me/clo642f'],['Shein','#111111','https://miniurl.app/clo6438']];
+  const SHOPS=[['Shopee','#EE4D2D',null],['Sephora','#111111','https://invl.me/clo5mes'],['Watsons','#00A3AD','https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.my%2Fsearch%3Fkeyword%3Dwatsons%2520official%2520store&affiliate_id=12111910001&sub_id=watsons'],['JD Sports','#111111','https://invl.me/clo5mfc'],['Xiaomi','#FF6900','https://invl.me/clo5mfg'],['AliExpress','#E62E04','https://invl.me/clo642f'],['Shein','#111111','https://miniurl.app/clo6438']];
   let SHOP='Shopee'; const origPh=q.placeholder;
   const row=document.createElement('div'); row.id='shopPick'; row.setAttribute('role','group'); row.setAttribute('aria-label','Choose a shop to search in');
   row.style.cssText='display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;margin-top:-6px;-webkit-overflow-scrolling:touch;scrollbar-width:none';
@@ -634,6 +634,7 @@ if(typeof applyLang === 'function') applyLang();
   function go(term){
     const s=SHOPS.find(x=>x[0]===SHOP); if(!s||!s[2]) return false;
     term=(term||'').trim(); if(!term){ q.focus(); return true; }
+    if(/^https:\/\/shope\.ee\//.test(s[2])){ const kw=SHOP.toLowerCase()+' '+term; window.open('https://shope.ee/an_redir?origin_link='+encodeURIComponent('https://shopee.com.my/search?keyword='+kw)+'&affiliate_id=12111910001&sub_id='+encodeURIComponent(typeof subId==='function'?subId():'guest'),'_blank','noopener'); return true; }
     try{ if(navigator.clipboard) navigator.clipboard.writeText(term).catch(()=>{}); }catch(e){}
     try{ if(typeof sb!=='undefined'&&sb&&typeof USER!=='undefined'&&USER) sb.from('clicks').insert({user_id:USER.id,platform:SHOP,search_term:('shopsearch:'+SHOP+':'+term).slice(0,120),saving_rm:0}).then(()=>{}); if(typeof track==='function') track('shop_search',SHOP+':'+term); }catch(e){}
     const d=document.createElement('div'); d.style.cssText='position:fixed;inset:0;z-index:9995;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px';
