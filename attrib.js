@@ -23,12 +23,31 @@
   var ai = rd("nbn-ai");
   if (cur && /^ai_/.test(cur.src) && !ai) { ai = cur; wr("nbn-ai", ai); }
 
+
+  /* Meta Pixel (RJD Digital portfolio): page views + sign-ups from our ads. No name/email sent. */
+  var PIXEL_ID = "1807059207264851";
+  try {
+    if (!window.fbq) {
+      var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!window._fbq) window._fbq = n;
+      n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      var t = document.createElement("script"); t.async = true; t.src = "https://connect.facebook.net/en_US/fbevents.js";
+      var f = document.getElementsByTagName("script")[0]; if (f && f.parentNode) f.parentNode.insertBefore(t, f); else document.head.appendChild(t);
+    }
+    window.fbq("init", PIXEL_ID);
+    window.fbq("track", "PageView");
+  } catch (e) {}
+
   window.nbnAttr = { first: first, current: cur, ai: ai };
   /* Source to show in the visitor funnel: AI-ad visitors always count as their AI source. */
   window.nbnSrc = function (fallback) { return ai ? ai.src : (cur ? cur.src : (fallback || "direct")); };
 
   window.nbnMark = function (client, user) {
     try {
+      if (user && user.id) {
+        var rk = "nbn-fbreg-" + user.id;
+        try { if (!localStorage.getItem(rk)) { localStorage.setItem(rk, "1"); if (window.fbq) window.fbq("track", "CompleteRegistration", { content_name: location.pathname.indexOf("/travel") === 0 ? "travel" : "shop" }); } } catch (e) {}
+      }
       if (!client || !user || (!first && !ai)) return;
       var m = user.user_metadata || {};
       var needFirst = first && !m.first_src;
