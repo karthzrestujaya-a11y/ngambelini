@@ -2,6 +2,10 @@
 (function(){
 const L = window.NBN_LANGS || {};
 const add = (lang, o) => { L[lang] = Object.assign(L[lang] || {}, o); };
+add('en', { tabCats:'Categories', guideS:'Guide', guideN:'How to use NBN', soonN:'Coming soon', soonS:'New features and shops' });
+add('ms', { tabCats:'Kategori', guideS:'Panduan', guideN:'Cara guna NBN', soonN:'Akan datang', soonS:'Ciri dan kedai baharu' });
+add('zh', { tabCats:'分类', guideS:'指南', guideN:'如何使用 NBN', soonN:'即将推出', soonS:'新功能和商店' });
+add('ta', { tabCats:'வகைகள்', guideS:'வழிகாட்டி', guideN:'NBN பயன்படுத்தும் முறை', soonN:'விரைவில்', soonS:'புதிய அம்சங்கள், கடைகள்' });
 add('en', { yourSavings:'Duit balik keluarga NBN', ttlItem:'Item', ttlBand:'⚖️ Compare per unit', ttlJoin:'Log in',
   bandBtn:'⚖️ Compare size / shop (price per unit)', bandAdd:'➕ Another size or shop? Add a link to compare',
   bandSub:'Paste 2–3 Shopee links, then type each price and size.', bandLink:'Shopee link (optional)', bandPrice:'Price (RM)', bandSize:'Size',
@@ -291,12 +295,12 @@ sb2.style.marginTop = '10px'; sb2.onclick = openStores; hb.after(sb2);
 bb.style.display = 'none'; sb2.style.display = 'none'; hb.style.display = 'none'; /* 30 Oct: video button removed; text Guide tab replaces it */
 
 // ---- 22 Oct: Shop by category (items picked from Shopee affiliate offers, data in /cats.json) ----
-add('en', { catT:'🛒 Shop by category', catSub:'Popular items with cash back. Tap to buy on Shopee.', catNote:'Prices from Shopee, checked {d}. Price may change: Shopee shows the final price. Cash back is an estimate, paid after Shopee confirms the order.',
+add('en', { catT:'Shop by category', catSub:'Popular items with cash back. Tap to buy on Shopee.', catNote:'Prices from Shopee, checked {d}. Price may change: Shopee shows the final price. Cash back is an estimate, paid after Shopee confirms the order.',
   catCb:'💸 Est. cash back ~{a}', catCbNo:'💸 Cash back available', catBuy:'Buy on Shopee', catSold:'{n} sold', catLoad:'Loading…', catErr:'Could not load. Check your internet and try again.',
-  c_xtra:'🔥 Highest cash back', c_laris:'⭐ Best sellers', c_dapur:'🍚 Kitchen', c_bayi:'👶 Baby & kids', c_rumah:'🏠 Home', c_cantik:'💄 Health & beauty', c_elektrik:'⚡ Appliances', c_dobi:'🧺 Laundry & cleaning', c_kereta:'🚗 Car', c_sekolah:'🎒 School', c_raya:'🪔 Deepavali' });
-add('ms', { catT:'🛒 Beli ikut kategori', catSub:'Barang popular yang ada duit balik. Tekan untuk beli di Shopee.', catNote:'Harga dari Shopee, disemak {d}. Harga boleh berubah: harga akhir ikut Shopee. Duit balik ialah anggaran, dibayar selepas Shopee sahkan pesanan.',
+  c_xtra:'Highest cash back', c_laris:'Best sellers', c_dapur:'Kitchen', c_bayi:'Baby & kids', c_rumah:'Home', c_cantik:'Health & beauty', c_elektrik:'Appliances', c_dobi:'Laundry & cleaning', c_kereta:'Car', c_sekolah:'School', c_raya:'Deepavali' });
+add('ms', { catT:'Beli ikut kategori', catSub:'Barang popular yang ada duit balik. Tekan untuk beli di Shopee.', catNote:'Harga dari Shopee, disemak {d}. Harga boleh berubah: harga akhir ikut Shopee. Duit balik ialah anggaran, dibayar selepas Shopee sahkan pesanan.',
   catCb:'💸 Anggaran duit balik ~{a}', catCbNo:'💸 Ada duit balik', catBuy:'Beli di Shopee', catSold:'{n} terjual', catLoad:'Sedang buka…', catErr:'Tak dapat buka. Semak internet dan cuba lagi.',
-  c_xtra:'🔥 Duit balik tinggi', c_laris:'⭐ Paling laris', c_dapur:'🍚 Dapur', c_bayi:'👶 Bayi & kanak-kanak', c_rumah:'🏠 Rumah', c_cantik:'💄 Kesihatan & kecantikan', c_elektrik:'⚡ Elektrik', c_dobi:'🧺 Dobi & cuci', c_kereta:'🚗 Kereta', c_sekolah:'🎒 Sekolah', c_raya:'🪔 Deepavali' });
+  c_xtra:'Duit balik tinggi', c_laris:'Paling laris', c_dapur:'Dapur', c_bayi:'Bayi & kanak-kanak', c_rumah:'Rumah', c_cantik:'Kesihatan & kecantikan', c_elektrik:'Elektrik', c_dobi:'Dobi & cuci', c_kereta:'Kereta', c_sekolah:'Sekolah', c_raya:'Deepavali' });
 ['ta','zh'].forEach(l => add(l, Object.assign({}, L.en, L[l] || {}, { yourSavings:'Duit balik keluarga NBN' })));
 const CATS = ['xtra','laris','dapur','bayi','rumah','cantik','elektrik','dobi'];
 let CATDATA = null;
@@ -312,10 +316,10 @@ function catCard(x, key){
     <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
       <div style="font-size:13px;font-weight:700;color:#1d2a22;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${x.n.replace(/</g,'&lt;')}</div>
       <div><b style="color:#EE4D2D;font-size:16px">${rm(x.p)}</b>${disc}</div>
-      <div style="font-size:11.5px;color:#5b665f">⭐ ${x.r.toFixed(1)} · ${tt('catSold',{n:soldTxt(x.sold)})}${x.mall ? ' · <b style="color:#D0011B">Mall</b>' : ''}</div>
+      <div style="font-size:11.5px;color:#455374"><svg viewBox="0 0 24 24" width="12" height="12" fill="#E0A400" aria-hidden="true" style="vertical-align:-1.5px"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.500 20.200l1-6.200L3 9.600l6.200-.9z"/></svg> ${x.r.toFixed(1)} · ${tt('catSold',{n:soldTxt(x.sold)})}${x.mall ? ' · <b style="color:#D0011B">Mall</b>' : ''}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px">
-        <span style="font-size:12px;font-weight:800;color:#1E4A8A;background:#E6EDFA;border-radius:8px;padding:3px 7px">${cbShow >= 0.1 ? tt('catCb',{a:rm(cbShow)}) : tt('catCbNo')}</span>
-        <button type="button" data-cbuy="${x.id}" data-ck="${key}" style="border:0;background:#EE4D2D;color:#fff;font-weight:800;font-size:13px;border-radius:10px;padding:8px 10px;cursor:pointer;white-space:nowrap">${tt('catBuy')} ›</button>
+        <span class="cat-cb" style="font-size:12px;font-weight:800;color:#1E4A8A;background:#E6EDFA;border-radius:8px;padding:3px 7px">${cbShow >= 0.1 ? tt('catCb',{a:rm(cbShow)}) : tt('catCbNo')}</span>
+        <button type="button" data-cbuy="${x.id}" data-ck="${key}" style="margin-left:auto;border:0;background:#EE4D2D;color:#fff;font-weight:800;font-size:13px;border-radius:10px;padding:8px 10px;cursor:pointer;white-space:nowrap">${tt('catBuy')} ›</button>
       </div></div></div>`;
 }
 async function openCat(key){
@@ -342,7 +346,7 @@ const catBox = mk('div', '', '');
 catBox.style.cssText = 'margin-top:12px;background:#fff;border:1.5px solid #C9A227;border-radius:16px;padding:12px';
 function drawCats(){
   const tile = (k, wide) => `<button type="button" data-cat="${k}" style="border:1.5px solid #EDE3C3;background:${wide ? '#FFF6D6' : '#FFFDF6'};border-radius:12px;padding:10px 6px;font-weight:800;font-size:12.5px;color:#0A2A66;cursor:pointer;line-height:1.25;${wide ? 'grid-column:span 3;font-size:14px;text-align:left;padding:11px 12px' : ''}">${tt('c_' + k)}</button>`;
-  catBox.innerHTML = `<div style="font-weight:900;color:#0A2A66;font-size:16px">${tt('catT')}</div><div style="font-size:12.5px;color:#5b665f;margin:2px 0 10px">${tt('catSub')}</div>
+  catBox.innerHTML = `<div style="font-weight:700;color:#142549;font-size:17px">${tt('catT')}</div><div style="font-size:12.5px;color:#5b665f;margin:2px 0 10px">${tt('catSub')}</div>
    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${tile('xtra',1)}${tile('laris',1)}${CATS.slice(2).map(k => tile(k)).join('')}</div>`;
 }
 drawCats();
@@ -501,7 +505,7 @@ async function drawTop(){
     const d = await catData(); const seen = new Set();
     topItems = [].concat(d.cats.xtra || [], d.cats.laris || []).filter(x => x && !seen.has(x.id) && seen.add(x.id))
       .map(x => ({ x, cb: x.p * x.cr / 100 * CUSTOMER_SHARE })).sort((a, b) => b.cb - a.cb).slice(0, 3).map(o => o.x);
-    topBox.innerHTML = `<div><div style="font-weight:900;color:#0A2A66;font-size:16px">${tt('topT')}</div><div style="font-size:12.5px;color:#5b665f">${tt('topSub')}</div></div>` + topItems.map(x => catCard(x, 'top')).join('');
+    topBox.innerHTML = `<div><div style="font-weight:700;color:#142549;font-size:17px">${tt('topT')}</div><div style="font-size:12.5px;color:#5b665f">${tt('topSub')}</div></div>` + topItems.map(x => catCard(x, 'top')).join('');
   }catch(e){ topBox.innerHTML = ''; }
 }
 topBox.onclick = e => {
@@ -589,7 +593,7 @@ if(typeof applyLang === 'function') applyLang();
     bar.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
     if(which==='all'){
       const h=document.createElement('h3'); h.textContent=MS?'Semua kategori':'All categories'; panel.appendChild(h);
-      TABS.forEach(t=>{ const i=btn(t[1]+' '+lab(t),'it',()=>{ close(); window.openCat&&window.openCat(t[0]); }); panel.appendChild(i); });
+      TABS.forEach(t=>{ const i=btn(lab(t),'it',()=>{ close(); window.openCat&&window.openCat(t[0]); }); panel.appendChild(i); });
     } else if(which==='stores'){
       const h=document.createElement('h3'); h.textContent=MS?'Kedai lain: pilih kedai, lepas tu taip barang di kotak carian':'Other shops: pick a shop, then type the item in the search box'; panel.appendChild(h);
       const w=document.createElement('div'); w.className='cn-stores'; w.appendChild(row); panel.appendChild(w);
@@ -606,7 +610,7 @@ if(typeof applyLang === 'function') applyLang();
    ['Other shops?',['Shopee is live now. Other shops are under the Stores tab.']]
 ];
   const allB=btn('☰ '+(MS?'Kategori':'Categories'),'all',()=>show('all',allB)); bar.appendChild(allB);
-  TABS.forEach(t=>bar.appendChild(btn(t[1]+' '+lab(t),'',()=>{ close(); window.openCat&&window.openCat(t[0]); })));
+  TABS.forEach(t=>{ const b=btn(lab(t),'',()=>{ close(); window.openCat&&window.openCat(t[0]); }); b.dataset.k=t[0]; bar.appendChild(b); });
   const stB=btn('🏬 '+(MS?'Kedai':'Stores'),'',()=>show('stores',stB)); bar.appendChild(stB);
   document.addEventListener('click',e=>{ if(open&&!nav.contains(e.target)) close(); });
   form.after(nav);

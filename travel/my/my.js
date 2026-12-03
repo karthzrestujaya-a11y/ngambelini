@@ -61,7 +61,7 @@ function askLogin() {
 function showPassOffer(reason) {
   const c = (state.cfg && state.cfg.pass) || { launch_promo_active: true, launch_price: 5.92, name_ms: "Pas Trip 7 Hari", name_en: "7-Day Trip Pass" }; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
   const why = { plans: L("Plan AI percuma anda sudah digunakan.", "Your free AI plan is used."), help: L("Soalan AI percuma hari ini sudah habis.", "Today's free AI questions are used up.") }[reason] || "";
-  modal(`<h2>🎫 ${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
+  modal(`<h2>${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
     <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b></p><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
     <ul><li>${L("Plan AI road trip tanpa had (guna adil)", "Unlimited AI road-trip plans (fair use)")}</li><li>${L("Plan sehingga 14 hari", "Plans up to 14 days")}</li><li>${L("Lebih banyak soalan AI", "More AI questions")}</li></ul>
     <button class="btn" id="buyPass">${L("Bayar dengan DuitNow QR / FPX", "Pay with DuitNow QR / FPX")}</button></div>
@@ -96,7 +96,7 @@ function GROUPS() {
   const rest = ts.filter((t) => !used.has(t.town)); if (rest.length) out.push([L("Lain-lain", "Others"), rest]);
   return out.filter(([, l]) => l.length);
 }
-const halalBadge = (h) => h === "local" ? `<span class="badge b-cert">🟢 ${L("Kedai Melayu/Muslim — semak logo halal", "Malay/Muslim eatery — check halal logo")}</span>` : h === "certified" ? `<span class="badge b-cert">✔ ${L("Halal (JAKIM / Muslim)", "Halal (JAKIM / Muslim)")}</span>` : h === "muslim-owned" ? `<span class="badge b-cert">✔ ${L("Milik Muslim", "Muslim-run")}</span>` : h === "non-halal" ? `<span class="badge b-check">🚫 ${L("Bukan halal", "Non-halal")}</span>` : h === "unknown" ? `<span class="badge b-check">⚠ ${L("Tanya status halal", "Ask about halal")}</span>` : "";
+const halalBadge = (h) => h === "local" ? `<span class="badge b-cert">${L("Kedai Melayu/Muslim — semak logo halal", "Malay/Muslim eatery — check halal logo")}</span>` : h === "certified" ? `<span class="badge b-cert">✔ ${L("Halal (JAKIM / Muslim)", "Halal (JAKIM / Muslim)")}</span>` : h === "muslim-owned" ? `<span class="badge b-cert">✔ ${L("Milik Muslim", "Muslim-run")}</span>` : h === "non-halal" ? `<span class="badge b-check">${L("Bukan halal", "Non-halal")}</span>` : h === "unknown" ? `<span class="badge b-check">⚠ ${L("Tanya status halal", "Ask about halal")}</span>` : "";
 const CAT = { family: "👨‍👩‍👧", theme_park: "🎢", nature: "🌳", beach: "🏖", island: "🏝", museum: "🏛", attraction: "📸", mall: "🛍", shopping: "🛍", market: "🧺", mosque: "🕌", halal_restaurant: "🍛", restaurant: "🍜" };
 function placeCard(p) {
   return `<div class="card place"><h3>${CAT[p.category] || ""} ${esc(p.name)} ${p.kids ? `<span class="badge b-cert">🧒 ${L("Sesuai anak", "Kid-friendly")}</span>` : ""}</h3>${p.food ? `<div>${halalBadge(p.halal_status)}</div>` : ""}<div class="meta">${esc(p.area_address || "")}${p.hours ? " · 🕒 " + esc(p.hours) : ""}${p.price ? " · 💵 " + esc(p.price) : ""}</div><p class="small">${esc(L(p.note_ms, p.note_en))}</p>

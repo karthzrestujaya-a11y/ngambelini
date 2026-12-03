@@ -194,7 +194,7 @@
       r.addTo(state.grid); shown++;
     }
     var info = document.getElementById("nbn-unx-count");
-    if (info) info.textContent = shown ? ctx.L("❓ " + shown + " petak belum diterokai — tekan satu untuk tambah tempat (+10 mata)", "❓ " + shown + " unexplored cells — tap one to add a place (+10 points)") : "";
+    if (info) info.textContent = shown ? ctx.L(shown + " petak belum diterokai — tekan satu untuk tambah tempat (+10 mata)", shown + " unexplored cells — tap one to add a place (+10 points)") : "";
   }
 
   function addHere(ctx, town, ll) {
@@ -281,7 +281,7 @@
     var towns = (ctx.towns || []).filter(function (t) { return typeof t.lat === "number"; });
     var cur = ctx.town && towns.find(function (t) { return t.name === ctx.town; }) ? ctx.town : "";
     el.innerHTML = "<h2>🗺 " + L("Peta", "Map") + "</h2>" +
-      "<div class='nbn-maptools'><select id='mtown'><option value=''>🌏 " + L("Semua bandar", "All towns") + "</option>" + towns.map(function (t) { return "<option " + (t.name === cur ? "selected" : "") + ">" + esc(t.name) + "</option>"; }).join("") + "</select>" +
+      "<div class='nbn-maptools'><select id='mtown'><option value=''>" + L("Semua bandar", "All towns") + "</option>" + towns.map(function (t) { return "<option " + (t.name === cur ? "selected" : "") + ">" + esc(t.name) + "</option>"; }).join("") + "</select>" +
       "<button class='btn small' id='mnear'>📍 " + L("Dekat saya", "Near me") + "</button><button class='btn small' id='munx'>❓ " + L("Zon diterokai", "Explore zones") + "</button></div>" +
       "<div class='pills'>" + GROUPS.map(function (g) { return "<button class='pill " + (state.on[g[0]] ? "on" : "") + "' data-g='" + g[0] + "'>" + g[1] + " " + L(g[2], g[3]) + "</button>"; }).join("") + "</div>" +
       "<div id='nbnmap' class='nbnmap'><p class='muted' style='padding:16px'>" + L("Memuatkan peta…", "Loading map…") + "</p></div>" +

@@ -41,7 +41,13 @@
     thumb: '<path d="M7 11v9H3v-9zM7 11l4-8c2 0 3 1 2.5 3.500L13 9h6a2 2 0 0 1 2 2.500l-1.5 7A2 2 0 0 1 17.5 20H7"/>',
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
     school: '<path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/>',
-    home: '<path d="M3 11 12 4l9 7M5 10v10h14V10"/>'
+    home: '<path d="M3 11 12 4l9 7M5 10v10h14V10"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
+    sound: '<path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    med: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+    leaf: '<path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>',
+    coffee: '<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.500a2.500 2.500 0 0 1 0 5H17M8 3v2M12 3v2"/>'
   };
   function icon(n, size) {
     return '<svg class="nbi" viewBox="0 0 24 24"' + (size ? ' style="width:' + size + "px;height:" + size + 'px"' : "") + ' fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.info) + "</svg>";
@@ -75,8 +81,12 @@
 
   // ---------- emoji -> line icon (Figma has no emoji) ----------
   var M = { "🕒": "clock", "🕐": "clock", "⏰": "clock", "⏳": "clock", "📍": "pin", "🗺": "map", "📞": "phone", "💵": "cash", "💰": "cash", "💱": "cash", "🌙": "moon", "🌌": "moon", "☪": "moon", "☀": "sun", "🌅": "sun", "🕌": "mosque", "🌦": "rain", "⛈": "rain", "💧": "drop", "🌊": "drop", "💨": "wind", "⚡": "bolt", "🚨": "alert", "⚠": "alert", "🌋": "alert", "🔒": "lock", "ℹ": "info", "💡": "info", "🗣": "chat", "💬": "chat", "🚗": "car", "🚙": "car", "🚕": "car", "🚌": "bus", "🚍": "bus", "⛴": "ship", "🏨": "bed", "🍛": "eat", "🍳": "eat", "📋": "doc", "📄": "doc", "📝": "doc", "🛡": "shield", "🏆": "cup", "👑": "cup", "🛍": "bag", "🌐": "globe", "✈": "plane", "🎟": "ticket", "🎫": "ticket", "📅": "cal", "🗓": "cal", "✅": "check", "📷": "camera", "🔎": "search", "✉": "mail", "❤": "heart", "🤍": "heart", "👍": "thumb", "🗑": "trash", "🏫": "school" };
+  // only when the emoji stands alone (map pins, buttons, list markers), so people's own posts keep their emoji
+  var ONE = { "⚙": "edit", "🔊": "sound", "🎤": "mic", "🏥": "med", "🩺": "med", "🎌": "cal", "🚦": "car", "⛔": "alert", "🎉": "cal", "🍜": "eat", "☕": "coffee", "🎢": "smile", "📸": "camera", "🌿": "leaf", "🏛": "school", "🏖": "sun", "🏝": "sun", "🏮": "bag", "💆": "smile" };
   var RE = new RegExp("(" + Object.keys(M).join("|") + ")\\uFE0F?", "gu");
   function swap(t) {
+    var one = ONE[t.nodeValue.replace(/\uFE0F/g, "").trim()];
+    if (one) { var o = document.createElement("span"); o.className = "nbe"; o.innerHTML = icon(one); t.parentNode.replaceChild(o, t); return true; }
     var v = t.nodeValue; RE.lastIndex = 0; if (!RE.test(v)) return false; RE.lastIndex = 0;
     var f = document.createDocumentFragment(), at = 0, m;
     while ((m = RE.exec(v))) {

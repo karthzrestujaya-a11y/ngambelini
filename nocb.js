@@ -15,8 +15,8 @@
     gateT:'Log in to save your history', gateSkip:'Continue without logging in',
     storesCb:'✅ Coming soon', storesNo:'🔎 Price check only',
     storesNote:'Today NBN works with Shopee. Other shops will be added step by step.', storesActive:'Active',
-    catSub:'Popular items. Tap to buy on Shopee.', catCb:'⭐ Popular', catCbNo:'⭐ Popular', c_xtra:'🔥 Hot today',
-    topT:'🔥 Hot deals today', topSub:'Tap Buy to shop on Shopee.', gHi:'Paste your Shopee link above 👆 then buy as usual!',
+    catSub:'Popular items. Tap to buy on Shopee.', catCb:'⭐ Popular', catCbNo:'⭐ Popular', c_xtra:'Hot today',
+    topT:'Hot deals today', topSub:'Tap Buy to shop on Shopee.', gHi:'Paste your Shopee link above, then buy as usual!',
     wB:"Hi, I'm Dayang! Paste a Shopee link and buy as usual. Going on a trip? Open Travel for free guides.",
     wInv:'🤝 Invite a friend to NBN.', wInvB:'Invite friends'
   };
@@ -31,24 +31,24 @@
     gateT:'Log masuk untuk simpan sejarah anda', gateSkip:'Teruskan tanpa log masuk',
     storesCb:'✅ Akan datang', storesNo:'🔎 Semak harga sahaja',
     storesNote:'Buat masa ini NBN guna Shopee. Kedai lain akan ditambah satu demi satu.', storesActive:'Aktif',
-    catSub:'Barang popular. Tekan untuk beli di Shopee.', catCb:'⭐ Popular', catCbNo:'⭐ Popular', c_xtra:'🔥 Hangat hari ni',
-    topT:'🔥 Hangat hari ni', topSub:'Tekan Beli untuk beli di Shopee.', gHi:'Tampal link Shopee kat atas 👆 lepas tu beli macam biasa!',
+    catSub:'Barang popular. Tekan untuk beli di Shopee.', catCb:'⭐ Popular', catCbNo:'⭐ Popular', c_xtra:'Hangat hari ni',
+    topT:'Hangat hari ni', topSub:'Tekan Beli untuk beli di Shopee.', gHi:'Tampal link Shopee kat atas, lepas tu beli macam biasa!',
     wB:'Hai, saya Dayang! Tampal link Shopee, beli macam biasa. Nak melancong? Buka Travel untuk panduan percuma.',
     wInv:'🤝 Ajak kawan guna NBN.', wInvB:'Ajak kawan'
   };
   var ZH = Object.assign({}, EN, {
     st4:'收到商品', yourSavings:'我的订单', cbTitle:'用 NBN 聪明购物 🛒', v2eyebrow:'聪明购物，节省时间', v2title:'粘贴任何链接，聪明购物。',
     v2chipslab:'NBN 上的商店', commissionNote:'您通过我们的链接购买时，我们可能获得少量佣金。您不需多付。',
-    trackMsg:'登录以保存您的记录。', gateT:'登录以保存您的记录', gateSkip:'不登录继续', topT:'🔥 今日热门', c_xtra:'🔥 今日热门',
-    topSub:'点击购买，前往 Shopee。', gHi:'在上方粘贴 Shopee 链接 👆 然后照常购买！', catSub:'热门商品。点击在 Shopee 购买。'
+    trackMsg:'登录以保存您的记录。', gateT:'登录以保存您的记录', gateSkip:'不登录继续', topT:'今日热门', c_xtra:'今日热门',
+    topSub:'点击购买，前往 Shopee。', gHi:'在上方粘贴 Shopee 链接，然后照常购买！', catSub:'热门商品。点击在 Shopee 购买。'
   });
   var TA = Object.assign({}, EN, {
     st4:'பொருள் வந்து சேரும்', yourSavings:'என் ஆர்டர்கள்', cbTitle:'NBN உடன் புத்திசாலியாக வாங்குங்கள் 🛒',
     v2eyebrow:'புத்திசாலியாக வாங்குங்கள், நேரத்தை மிச்சப்படுத்துங்கள்', v2title:'எந்த லிங்கையும் ஒட்டுங்கள். புத்திசாலியாக வாங்குங்கள்.',
     v2chipslab:'NBN-இல் உள்ள கடைகள்', commissionNote:'எங்கள் லிங்க் மூலம் வாங்கும்போது எங்களுக்கு சிறிய கமிஷன் கிடைக்கலாம். நீங்கள் கூடுதலாக செலுத்த வேண்டாம்.',
     trackMsg:'உங்கள் வரலாற்றைச் சேமிக்க உள்நுழையவும்.', gateT:'உங்கள் வரலாற்றைச் சேமிக்க உள்நுழையவும்', gateSkip:'உள்நுழையாமல் தொடரவும்',
-    topT:'🔥 இன்றைய ஹாட்', c_xtra:'🔥 இன்றைய ஹாட்', topSub:'Shopee-யில் வாங்க Buy அழுத்தவும்.',
-    gHi:'மேலே Shopee லிங்கை ஒட்டுங்கள் 👆 பிறகு வழக்கம்போல் வாங்குங்கள்!', catSub:'பிரபலமான பொருட்கள். Shopee-யில் வாங்க தட்டவும்.'
+    topT:'இன்றைய ஹாட்', c_xtra:'இன்றைய ஹாட்', topSub:'Shopee-யில் வாங்க Buy அழுத்தவும்.',
+    gHi:'மேலே Shopee லிங்கை ஒட்டுங்கள், பிறகு வழக்கம்போல் வாங்குங்கள்!', catSub:'பிரபலமான பொருட்கள். Shopee-யில் வாங்க தட்டவும்.'
   });
   add('en', EN); add('ms', MS); add('zh', ZH); add('ta', TA);
 
@@ -59,7 +59,7 @@
   } catch(e) {}
 
   var css = document.createElement('style');
-  css.textContent = 'html body #tabSave,#miniSave,#guestBar,#wSeg,#tabung,#earnDash,#cbByShop,#ajakBox,#wsAjak,#wallet .note.warn,.nocb-hide{display:none!important}';
+  css.textContent = 'html body #tabSave,#miniSave,#guestBar,#wSeg,#tabung,#earnDash,#cbByShop,#ajakBox,#wsAjak,#wallet .note.warn,.cat-cb,.nocb-hide{display:none!important}';
   document.head.appendChild(css);
 
   function hideMe(){

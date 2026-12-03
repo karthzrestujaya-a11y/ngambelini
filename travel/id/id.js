@@ -42,7 +42,7 @@ function askLogin() {
 function showPassOffer(reason) {
   const c = state.cfg.pass; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
   const why = { days: L("Plan lebih 3 hari perlukan Pas Trip.", "Plans longer than 3 days need the Trip Pass."), plans: L("Plan percuma anda sudah digunakan.", "Your free plan is used.") }[reason] || "";
-  modal(`<h2>🎫 ${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
+  modal(`<h2>${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
     <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b></p><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
     <ul><li>${L("Plan AI sehingga 7 hari", "AI plans up to 7 days")}</li><li>${L("Lebih banyak soalan & imbasan AI", "More AI questions & scans")}</li></ul>
     <button class="btn" id="buyPass">${L("Beli Pas", "Buy Pass")}</button></div>
@@ -66,7 +66,7 @@ const DEALS = () => {
 };
 function townPicker() { return `<label class="small muted">📍 ${L("Bandar", "Town")}</label><select id="townSel">${(state.data.towns || []).map((t) => `<option ${t.town === state.town ? "selected" : ""}>${esc(t.town)}</option>`).join("")}</select>`; }
 function bindTown(el, re) { const s = $("#townSel", el); if (s) s.onchange = () => { state.town = s.value; store.set("town", state.town); re(el); }; }
-const halalBadge = (h) => h === "muslim-owned" ? `<span class="badge b-cert">✔ ${L("Milik Muslim", "Muslim-run")}</span>` : h === "local" ? `<span class="badge b-cert">🟢 ${L("Makanan tempatan, kawasan Muslim — cari logo halal", "Local food, Muslim area — look for halal logo")}</span>` : h === "unknown" ? `<span class="badge b-check">⚠ ${L("Tanya status halal", "Ask about halal")}</span>` : h === "non-halal" ? `<span class="badge b-check">🚫 ${L("Bukan halal", "Non-halal")}</span>` : "";
+const halalBadge = (h) => h === "muslim-owned" ? `<span class="badge b-cert">✔ ${L("Milik Muslim", "Muslim-run")}</span>` : h === "local" ? `<span class="badge b-cert">${L("Makanan tempatan, kawasan Muslim — cari logo halal", "Local food, Muslim area — look for halal logo")}</span>` : h === "unknown" ? `<span class="badge b-check">⚠ ${L("Tanya status halal", "Ask about halal")}</span>` : h === "non-halal" ? `<span class="badge b-check">${L("Bukan halal", "Non-halal")}</span>` : "";
 function placeCard(p) {
   return `<div class="card place"><h3>${esc(p.name)}</h3>${p.food ? `<div>${halalBadge(p.halal_status)}</div>` : ""}<div class="meta">${esc(p.area_address)}</div><p class="small">${esc(L(p.note_ms, p.note_en))}</p>
     ${p.food ? fxRate(p) : ""}<a class="small" target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : mapsUrl(p.name + " " + p.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`;
@@ -288,7 +288,7 @@ views.help = async (el) => {
     <div class="card"><h3>🤖 ${L("Tanya AI kami", "Ask our AI")}</h3><textarea id="hq"></textarea><button class="btn" id="hgo">${L("Tanya", "Ask")}</button><div id="hout"></div></div>
     <div class="card"><h3>✉️ ${L("Emel kami", "Email us")}</h3><a class="btn ghost" href="mailto:hello@ngambelini.com?subject=NBN%20Travel%20Indonesia">hello@ngambelini.com</a><p class="small muted">${L("Balasan dalam 2 hari bekerja. Tiada talian telefon.", "Reply within 2 working days. No phone line.")}</p></div>
     <div class="card small"><b>${L("Masalah tempahan hotel/tiket?", "Booking problem?")}</b><p>${L("Tempahan dibuat di laman rakan kongsi (Traveloka, Tiket.com, Klook). Hubungi khidmat pelanggan mereka — hanya mereka boleh ubah atau pulangkan wang.", "Bookings are made on the partner's site (Traveloka, Tiket.com, Klook). Contact their customer service — only they can change or refund it.")}</p></div>
-    ${(ex().word_traps || []).length ? `<div class="card"><h3>😅 ${L("Perkataan sama, maksud lain", "Same word, different meaning")}</h3>${ex().word_traps.map((w) => `<p class="small"><b>${esc(w.word)}</b> — 🇲🇾 ${esc(L(w.malaysia_means_ms, w.malaysia_means_en))} · 🇮🇩 ${esc(L(w.indonesia_means_ms, w.indonesia_means_en))}</p>`).join("")}</div>` : ""}
+    ${(ex().word_traps || []).length ? `<div class="card"><h3>😅 ${L("Perkataan sama, maksud lain", "Same word, different meaning")}</h3>${ex().word_traps.map((w) => `<p class="small"><b>${esc(w.word)}</b> — Malaysia: ${esc(L(w.malaysia_means_ms, w.malaysia_means_en))} · Indonesia: ${esc(L(w.indonesia_means_ms, w.indonesia_means_en))}</p>`).join("")}</div>` : ""}
     ${(ex().useful_phrases || []).length ? `<div class="card"><h3>🗣 ${L("Frasa berguna", "Useful phrases")}</h3>${ex().useful_phrases.map((x) => `<p class="small"><b>${esc(x.id)}</b><br><span class="muted">${esc(L(x.ms, x.en))}</span></p>`).join("")}</div>` : ""}
     <p class="small"><a href="/travel/#legal">${L("Privasi & Terma", "Privacy & Terms")}</a></p>`;
   $("#hgo", el).onclick = () => askAI($("#hq", el).value.trim(), $("#hout", el));

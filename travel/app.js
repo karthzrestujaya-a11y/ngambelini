@@ -64,7 +64,7 @@ const GROUP_ORDER = ["Selatan / South", "Bangkok & Tengah / Central", "Timur / E
 function groupLabel(g) { const [ms, en] = g.split(" / "); return L(ms, en || ms); }
 function townPicker() {
   const towns = state.data.towns || [];
-  return `<div class="row" style="margin:6px 0"><label style="margin:0">📍</label><select id="townSel" style="flex:1">${GROUP_ORDER.map((g) => { const ts = towns.filter((t) => t.group === g); return ts.length ? `<optgroup label="${esc(groupLabel(g))}">${ts.map((t) => `<option value="${esc(t.name)}" ${t.name === state.town ? "selected" : ""}>${esc(t.name)}${t.advisory ? " ⚠" : ""} (${t.count})</option>`).join("")}</optgroup>` : ""; }).join("")}</select></div>`;
+  return `<div class="row" style="margin:6px 0"><label style="margin:0">📍</label><select id="townSel" style="flex:1">${GROUP_ORDER.map((g) => { const ts = towns.filter((t) => t.group === g); return ts.length ? `<optgroup label="${esc(groupLabel(g))}">${ts.map((t) => `<option value="${esc(t.name)}" ${t.name === state.town ? "selected" : ""}>${esc(t.name)}${t.advisory ? L(" · amaran", " · advisory") : ""} (${t.count})</option>`).join("")}</optgroup>` : ""; }).join("")}</select></div>`;
 }
 function bindTownPicker(root, rerender) { const s = $("#townSel", root); if (s) s.onchange = () => { state.town = s.value; store.set("town", state.town); rerender(); }; }
 function advisoryNote(town) { const t = (state.data.towns || []).find((x) => x.name === town); return t && t.advisory ? `<div class="banner warn">⚠ ${esc(L(state.data.content.advisory.ms, state.data.content.advisory.en))} <a href="${state.data.content.advisory.source}" target="_blank" rel="noopener">${L("Sumber", "Source")}</a></div>` : ""; }
@@ -89,12 +89,12 @@ function showPassOffer(reason) {
   const c = state.cfg.pass; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
   const why = { days: L("Plan lebih 3 hari perlukan Pas Trip.", "Plans longer than 3 days need the Trip Pass."), plans: L("Plan percuma anda sudah digunakan. Trip baharu perlukan Pas Trip.", "Your free plan is used. A new trip needs the Trip Pass."),
     scans: L("3 imbasan percuma sudah habis.", "Your 3 free scans are used."), translations: L("Terjemahan percuma sudah habis.", "Free translations are used."), photo_posts: L("2 foto percuma sudah habis.", "Your 2 free photos are used."), convoy: L("Mod konvoi & chat kumpulan dalam Pas Trip.", "Convoy mode & group chat are in the Trip Pass.") }[reason] || "";
-  modal(`<h2>🎫 ${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
+  modal(`<h2>${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
     <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b> ${c.launch_promo_active ? `<s class="muted" style="font-size:16px">RM${c.normal_price.toFixed(2)}</s> <span class="badge b-cert">${L("Promo pelancaran", "Launch promo")}</span>` : ""}</p>
     <p class="muted">${L("Sah 7 hari", "Valid 7 days")}</p>
     <ul><li>${L("Plan AI untuk trip sehingga 7 hari", "AI plans for trips up to 7 days")}</li><li>${L("100 imbasan menu / harga", "100 menu / price scans")}</li><li>${L("Penterjemah suara tanpa had", "Unlimited voice translator")}</li><li>${L("Foto post tanpa had", "Unlimited photo posts")}</li><li>${L("Chat kumpulan & mod konvoi", "Group chat & convoy mode")}</li></ul>
     <button class="btn" id="buyPass">${L("Beli Pas", "Buy Pass")}</button></div>
-    <div class="card"><b>🖼 ${L("Pek foto", "Photo pack")}: ${state.cfg.photo_pack.photos} ${L("foto", "photos")} RM${state.cfg.photo_pack.price.toFixed(2)}</b><br><button class="btn small ghost" id="buyPhotos" style="margin-top:6px">${L("Beli pek foto", "Buy photo pack")}</button></div>
+    <div class="card"><b>${L("Pek foto", "Photo pack")}: ${state.cfg.photo_pack.photos} ${L("foto", "photos")} RM${state.cfg.photo_pack.price.toFixed(2)}</b><br><button class="btn small ghost" id="buyPhotos" style="margin-top:6px">${L("Beli pek foto", "Buy photo pack")}</button></div>
     <p class="small muted">${L("Tempahan hotel, tour & eSIM sentiasa percuma untuk semua.", "Hotel, tour & eSIM booking links are always free for everyone.")}</p>`, (m) => {
     $("#buyPass", m).onclick = () => checkout("pass"); $("#buyPhotos", m).onclick = () => checkout("photo_pack");
   });
@@ -179,7 +179,7 @@ views.plan = async (el) => {
   if (!state.plan || state.plan.town !== state.town) { const sp = store.get("plan", null); state.plan = sp && sp.town === state.town ? sp : null; }
   el.innerHTML = `<h1>🛺 ${L("Plan Trip AI", "AI Trip Planner")}</h1>${quotaMini()}
     ${townPicker()}
-    <div class="card"><div class="row"><div style="flex:1"><label>${L("Berapa hari", "Days")}</label><select id="pdays">${[1, 2, 3, 4, 5, 6, 7].map((d) => `<option ${d === 3 ? "selected" : ""} value="${d}">${d}${d > 3 ? " 🎫" : ""}</option>`).join("")}</select></div>
+    <div class="card"><div class="row"><div style="flex:1"><label>${L("Berapa hari", "Days")}</label><select id="pdays">${[1, 2, 3, 4, 5, 6, 7].map((d) => `<option ${d === 3 ? "selected" : ""} value="${d}">${d}${d > 3 ? L(" · perlu Pas", " · needs Pass") : ""}</option>`).join("")}</select></div>
       <div style="flex:1"><label>${L("Berapa orang", "People")}</label>${PE.peopleSelect(L, "ppeople", store.get("people", ""))}</div></div>
       <div class="row"><div style="flex:1"><label>${L("Bajet (RM)", "Budget (RM)")}</label><input id="pbudget" inputmode="numeric" placeholder="1500"></div>
       <div style="flex:1"><label>${L("Perjalanan", "Travel")}</label><select id="pmode"><option value="car">${L("Kereta", "Car")}</option><option value="flight">${L("Kapal terbang", "Flight")}</option><option value="bus">${L("Bas / kereta api", "Bus / train")}</option></select></div></div>
@@ -412,7 +412,7 @@ views.cross = async (el) => {
       [L("Simpan resit insurans & denda (jika ada) dalam Pek Dokumen", "Keep insurance & any fine receipts in the Document Pack")],
       [L("Semak senarai Balik Malaysia: buah, daging, rokok, vape", "Check the Balik Malaysia list: fruit, meat, cigarettes, vapes")],
       [L("Tukar baki baht atau simpan untuk trip seterusnya", "Change leftover baht or keep it for the next trip")]].map(([t], i) => `<label class="check"><input type="checkbox" data-exit="${i}" ${(store.get("exit", {}))[i] ? "checked" : ""}> <span>${esc(t)}</span></label>`).join("")}
-      <a class="small" href="#safe">🇲🇾 ${L("Senarai Balik Malaysia", "Balik Malaysia list")}</a></div>
+      <a class="small" href="#safe">${L("Senarai Balik Malaysia", "Balik Malaysia list")}</a></div>
     <h2>📁 ${L("Pek dokumen (simpan dalam telefon sahaja)", "Document pack (stored on your phone only)")}</h2><div class="card" id="docpack"></div>`;
   $$("[data-exit]", el).forEach((cb) => cb.onchange = () => { const x = store.get("exit", {}); x[cb.dataset.exit] = cb.checked; store.set("exit", x); });
   $$("[data-q]", el).forEach((b) => b.onclick = async () => {
@@ -457,7 +457,7 @@ views.safe = async (el) => {
   const c = state.data.content; const safe = await load("safe"); const phrases = state.data.phrases || [];
   const fines = (safe && safe.fines) || [];
   el.innerHTML = `<h1>🛡️ ${L("Selamat", "Safe")}</h1>
-    <h2>🆘 SOS</h2><div class="card">${c.emergency.concat(safe && safe.emergency && safe.emergency.malaysian_consulate_songkhla ? [{ label: L("Konsulat Malaysia, Songkhla", "Malaysian Consulate, Songkhla"), tel: String(safe.emergency.malaysian_consulate_songkhla.phone || "").split("/")[0].trim() }] : []).concat(safe && safe.emergency && safe.emergency.malaysian_embassy_bangkok && safe.emergency.malaysian_embassy_bangkok.emergency ? [{ label: L("Kedutaan Malaysia (kecemasan)", "Malaysian Embassy (emergency)"), tel: String(safe.emergency.malaysian_embassy_bangkok.emergency).split("/")[0].trim() }] : []).map((x) => `<a class="btn" style="margin:4px" href="tel:${esc(x.tel)}">📞 ${esc(x.label)} ${esc(x.tel)}</a>`).join("")}</div>
+    <h2>🆘 SOS</h2><div class="card sos">${c.emergency.concat(safe && safe.emergency && safe.emergency.malaysian_consulate_songkhla ? [{ label: L("Konsulat Malaysia, Songkhla", "Malaysian Consulate, Songkhla"), tel: String(safe.emergency.malaysian_consulate_songkhla.phone || "").split("/")[0].trim() }] : []).concat(safe && safe.emergency && safe.emergency.malaysian_embassy_bangkok && safe.emergency.malaysian_embassy_bangkok.emergency ? [{ label: L("Kedutaan Malaysia (kecemasan)", "Malaysian Embassy (emergency)"), tel: String(safe.emergency.malaysian_embassy_bangkok.emergency).split("/")[0].trim() }] : []).map((x) => { const n = x.label.split(" / "); return NBN_UI.row({ i: "phone", t: esc(L(n[0], n[1] || n[0])), r: esc(x.tel), href: "tel:" + esc(x.tel.replace(/[^\d+]/g, "")) }); }).join("")}</div>
     <h2>🚔 ${L("Perisai Saman", "Saman Shield")}</h2>
     <div class="card"><b>${L("Kesalahan biasa rakyat Malaysia (denda maksimum)", "Common offences by Malaysians (maximum fines)")}</b>
       ${fines.length ? `<table>${fines.map((f) => `<tr><td>${esc(L(f.offence_ms, f.offence_en))}</td><td><b>${esc(typeof f.fine_thb_max === "number" ? f.fine_thb_max.toLocaleString() : f.fine_thb_max)}</b> ฿</td></tr>`).join("")}</table>` :
@@ -468,13 +468,13 @@ views.safe = async (el) => {
     ${safe && safe.car_checklist ? `<div class="card"><b>${L("Semakan kereta sebelum bertolak", "Car check before leaving")}</b>${safe.car_checklist.map((s, i) => `<label class="check"><input type="checkbox"> <span>${esc(L(s.ms, s.en))}</span></label>`).join("")}</div>` : ""}
     ${advisoryNote("Narathiwat").replace("warn", "warn")}
     <h2>🗣 ${L("Penterjemah suara", "Voice translator")}</h2>${quotaLine()}
-    <div class="card"><div class="row"><input id="trin" style="flex:1" placeholder="${L("Cakap atau taip dalam BM…", "Speak or type…")}"><button class="btn small ghost" id="trmic">🎤</button><button class="btn small" id="trgo">➜ ไทย</button></div>
+    <div class="card"><div class="row"><input id="trin" style="flex:1" placeholder="${L("Cakap atau taip dalam BM…", "Speak or type…")}"><button class="btn small ghost" id="trmic">🎤</button><button class="btn small gold" id="trgo">➜ ไทย</button></div>
       <div class="row" style="margin-top:6px"><button class="btn small ghost" id="trth">🎤 ${L("Orang Thai cakap → BM", "Thai speaks → Malay")}</button></div><div id="trout" class="result" style="margin-top:8px"></div></div>
     <h2>💬 ${L("Frasa Thai", "Thai phrases")} (${phrases.length})</h2><input id="phq" placeholder="${L("Cari: halal, berapa, tandas…", "Search: halal, how much, toilet…")}"><div id="phlist"></div>
     <p class="small muted">${L("Frasa disemak oleh AI. Jumpa yang salah?", "Phrases checked by AI. Found a mistake?")} <a href="#" id="phrep">${L("Lapor", "Report")}</a></p>
     <h2>💱 ${L("Wang", "Money")}</h2><div class="banner small">💡 ${L("Bayar QR: tunggu skrin \"Berjaya\" dan tunjuk kepada peniaga sebelum pergi — ramai peniaga Thai mengadu bayaran QR gagal.", "QR payment: wait for the \"Successful\" screen and show the seller before leaving — many Thai sellers report failed QR transfers.")}</div><div class="card"><div class="row"><input id="rm" inputmode="decimal" placeholder="RM" style="flex:1"><span>=</span><input id="thb" inputmode="decimal" placeholder="฿" style="flex:1"></div>
       <p class="small muted">RM1 ≈ ${c.money.rate} ฿ (${esc(c.money.rate_date)}). ATM: ${esc(c.money.atm_fee)}</p><ul class="small">${(state.lang === "ms" ? c.money.tips_ms : c.money.tips_en).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-      <a class="btn small" href="#scan">💵 ${L("Semak harga patut (anti-scam)", "Check a fair price (anti-scam)")}</a></div>
+      <a class="btn small gold" href="#scan">💵 ${L("Semak harga patut (anti-scam)", "Check a fair price (anti-scam)")}</a></div>
     ${safe && safe.fair_prices ? `<div class="card"><b>${L("Harga biasa", "Typical prices")}</b><table>${safe.fair_prices.map((f) => `<tr><td>${esc(L(f.item_ms, f.item_en))}</td><td>${esc(f.town)}</td><td>${esc(f.typical_thb_low)}–${esc(f.typical_thb_high)} ฿${f.estimate ? " *" : ""}</td></tr>`).join("")}</table><p class="small muted">* ${L("anggaran", "estimate")}</p></div>` : ""}
     ${safe && safe.balik_malaysia ? `<h2>🇲🇾 ${L("Senarai semak Balik Malaysia", "Balik Malaysia checklist")}</h2><div class="card"><table>${safe.balik_malaysia.map((b) => `<tr><td><b>${esc(L(b.item_ms, b.item_en))}</b></td><td class="small">${esc(b.rule)}</td></tr>`).join("")}</table></div>` : ""}
     ${safe && safe.emergency ? `<h2>🚑 ${L("Kecemasan", "Emergencies")}</h2>${["steps_lost_passport", "steps_accident", "steps_breakdown"].filter((k) => safe.emergency[k]).map((k) => `<div class="card"><b>${{ steps_lost_passport: L("Pasport hilang", "Lost passport"), steps_accident: L("Kemalangan", "Accident"), steps_breakdown: L("Kereta rosak", "Breakdown") }[k]}</b><ol class="small">${[].concat(L(safe.emergency[k].ms, safe.emergency[k].en) || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>`).join("")}` : ""}`;

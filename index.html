@@ -114,7 +114,7 @@ body:not(.on-home) .hero .pagetitle{font-size:19px!important;margin:6px 0 0!impo
 .fn-list{display:flex;flex-direction:column;gap:10px}.fn-row .fn-lab{display:flex;justify-content:space-between;font-size:13.5px;color:#0A2A66;margin-bottom:4px;font-weight:600}.fn-row .fn-lab b{font-family:var(--display)}.fn-bar{height:14px;border-radius:99px;background:#efe7cc;overflow:hidden}.fn-bar i{display:block;height:100%;border-radius:99px}.fn-bar .c0{background:#7A8CA5}.fn-bar .c1{background:#FFC400}.fn-bar .c2{background:#1E4A8A}.fn-bar .c3{background:#2e9d5b}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: one phone-width column, three views (home, results, compare) swapped in place. */
 :root{
@@ -577,7 +577,7 @@ html body #miniSave .ms-row{background:#FFE378!important;border-radius:9px!impor
 html body #miniSave .v2prog{display:none!important}
 html body #miniSave .v2progtxt{color:#fff!important;font-size:13px!important;font-weight:500!important}
 html body #miniSave .ms-cta{position:static!important;align-self:flex-start;border-radius:10px!important;min-height:44px;padding:0 12px!important;background:#FFE378!important;color:#142549!important}
-html body .v2sechead small{color:#455374!important;font-size:13px!important;font-weight:700!important}
+html body .v2sechead small{display:none!important}
 html body .v2sechead b{color:#142549!important;font-size:21px!important;font-weight:700!important}
 html body .steps4{gap:7px!important}
 html body .steps4 li{background:#fff!important;border:1px solid #E7D7A2!important;border-radius:12px!important;min-height:62px;box-shadow:none!important;padding:6px 4px!important}
@@ -1073,7 +1073,7 @@ body.on-cats .tabbar{z-index:70!important}
   <button type="button" id="tabHome" class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tabHome">Home</span></button>
   
   <button type="button" id="tabSave"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4"/></svg><span data-t="tabSave">Wallet</span></button>
-  <button type="button" id="tabSoon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Categories</span></button>
+  <button type="button" id="tabSoon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-t="tabCats">Categories</span></button>
   <button type="button" id="tabMe"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tabMe">Profile</span></button>
 </nav>
 <div class="toast" id="toast" hidden></div>
@@ -2168,7 +2168,7 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
 (function(){
   var SV='<svg viewBox="0 0 24 24" fill="none" stroke="#142549" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var IC={
-    'Top cash back':SV+'<circle cx="8" cy="15" r="5"/><circle cx="16" cy="9" r="5"/><path d="M16 7v2.5l1.5 1"/></svg>',
+    'Hot':SV+'<path d="M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.500 2C12 9 11 6 12 3z"/></svg>',
     'Best sellers':SV+'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>',
     'Food & kitchen':SV+'<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 7c0-1 1-1.5 1-2.5M14 7c0-1 1-1.5 1-2.5"/></svg>',
     'Baby & kids':SV+'<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0M12 3c-1 1.5-1 3 0 4"/></svg>',
@@ -2179,16 +2179,16 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
     'Laundry':SV+'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M11 6h2"/></svg>',
     'Stores':SV+'<path d="M3 9 5 4h14l2 5"/><path d="M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>'
   };
-  function nm(b){ return (b.textContent||'').replace(/[^\w&\s]/g,'').replace(/\s+/g,' ').trim(); }
   var tab=document.getElementById('tabSoon'); if(!tab) return;
   var pg=document.createElement('div'); pg.id='catsPage'; pg.hidden=true; document.body.appendChild(pg);
   var allowSoon=false;
   function build(){
     var bar=document.querySelector('#catNav .cn-bar'); var btns=bar?[].slice.call(bar.querySelectorAll('button:not(.all)')):[];
-    pg.innerHTML='<div class="cp-in"><div class="cp-head"><img src="/icons/icon-192.png" alt="" width="48" height="48"><h2>Categories</h2></div><div class="cp-grid"></div>'
-      +'<button type="button" class="cp-more" id="cpMore"><span>Coming your way<small>Travel, more shops &amp; what\'s next</small></span><span aria-hidden="true">›</span></button></div>';
+    pg.innerHTML='<div class="cp-in"><div class="cp-head"><img src="/icons/icon-192.png" alt="" width="48" height="48"><h2>'+t('tabCats')+'</h2></div><div class="cp-grid"></div>'
+      +'<button type="button" class="cp-more" id="cpMore"><span>'+t('soonN')+'<small>'+t('soonS')+'</small></span><span aria-hidden="true">›</span></button></div>';
     var g=pg.querySelector('.cp-grid');
-    btns.forEach(function(b){ var n=nm(b), k=Object.keys(IC).find(function(x){return n.indexOf(x)===0;})||'Stores';
+    btns.forEach(function(b){ var n=b.textContent.trim(), k={xtra:'Hot',laris:'Best sellers',dapur:'Food & kitchen',bayi:'Baby & kids',rumah:'Home',cantik:'Health & beauty',elektrik:'Electronics',dobi:'Laundry'}[b.dataset.k]||'Stores';
+      if(k==='Stores'&&b.matches('.nocb-shop')) return;
       var t=document.createElement('button'); t.type='button'; t.innerHTML='<i>'+IC[k]+'</i>'; t.appendChild(document.createTextNode(n));
       t.onclick=function(){ hide(); var h=document.getElementById('tabHome'); if(h) h.click(); setTimeout(function(){ b.click(); var nav=document.getElementById('catNav'); if(nav) nav.scrollIntoView({behavior:'smooth',block:'start'}); },60); };
       g.appendChild(t); });
@@ -2217,7 +2217,7 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
   /* Guide lives in Profile now (same guide sheet as the old top button) */
   (function(){ var list=document.querySelector('#me .list'), g=document.getElementById('guideTopBtn'); if(!list||!g||list.querySelector('.p-guide')) return;
     var it=document.createElement('div'); it.className='item p-guide'; it.setAttribute('role','button'); it.tabIndex=0;
-    it.innerHTML='<span class="p-ic">'+SV+'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><div class="t"><span class="sub">Guide</span><span class="name">How to use NBN</span></div><span class="chev" aria-hidden="true">›</span>';
+    it.innerHTML='<span class="p-ic">'+SV+'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><div class="t"><span class="sub" data-t="guideS">Guide</span><span class="name" data-t="guideN">How to use NBN</span></div><span class="chev" aria-hidden="true">›</span>';
     it.onclick=function(){ g.click(); }; it.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); g.click(); } };
     list.appendChild(it); })();
   document.querySelectorAll('#me .list .item').forEach(function(it){ var sub=it.querySelector('.sub'); var k=sub&&sub.getAttribute('data-t'); if(k&&PI[k]&&!it.querySelector('.p-ic')){ var i=document.createElement('span'); i.className='p-ic'; i.innerHTML=PI[k]; it.insertBefore(i,it.firstChild); } });
