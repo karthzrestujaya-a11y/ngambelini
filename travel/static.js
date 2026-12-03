@@ -9,6 +9,8 @@
   var sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
   window.NBN_STATIC = true;
   if (sb) window.NBN_SB = sb;
+  /* Mark users who came from AI ads (see /attrib.js) */
+  if (sb && window.nbnMark) { try { sb.auth.getSession().then(function (r) { var s = r && r.data && r.data.session; if (s) window.nbnMark(sb, s.user); }); sb.auth.onAuthStateChange(function (e, s) { if (s) window.nbnMark(sb, s.user); }); } catch (e) {} }
   function json(status, obj) { return Promise.resolve(new Response(JSON.stringify(obj), { status: status, headers: { "Content-Type": "application/json" } })); }
   function fn(token, payload, name) {
     return realFetch(SB_URL + "/functions/v1/" + (name || "travel-pay"), { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, apikey: SB_KEY }, body: JSON.stringify(payload) })

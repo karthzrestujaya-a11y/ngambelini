@@ -351,6 +351,7 @@ body.no-tabs .tabbar{display:none}
 .hrow .bar{grid-column:1/-1;height:8px;border-radius:0 4px 4px 0;background:var(--s1)}
 </style>
 
+<script src="/attrib.js?v=2612040210"></script>
 <script src="/vendor/supabase.js"></script>
 <script src="/vendor/html5-qrcode.min.js" defer></script>
 <script src="/pricesheet.js"></script>
@@ -1416,7 +1417,7 @@ let USER = null;
 const SID = (()=>{ try{ let v = localStorage.getItem('nbn-sid'); if(!v){ v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('nbn-sid', v); } return v; }catch(e){ return 'x' + Math.random().toString(36).slice(2,14); } })();
 const SRC = (()=>{ try{ const p = new URLSearchParams(location.search); let v = p.get('utm_source') || (p.get('fbclid') ? 'facebook' : '') || (p.get('ttclid') ? 'tiktok' : '');
   if(!v && document.referrer){ const h = new URL(document.referrer).hostname; if(h !== location.hostname) v = h.replace(/^(www|m|l|lm|web)\./,'').split('.')[0]; }
-  return (v || 'direct').toLowerCase().slice(0,30); }catch(e){ return 'direct'; } })();
+  v = (v || 'direct').toLowerCase().slice(0,30); return window.nbnSrc ? window.nbnSrc(v) : v; }catch(e){ return 'direct'; } })();
 function track(ev, detail){ try{ if(!sb) return; sb.from('events').insert({ sid: SID, ev, src: SRC, detail: detail ? String(detail).slice(0,120) : null, user_id: USER ? USER.id : null }).then(()=>{}); }catch(e){} }
 track('visit', location.pathname);
 const GUEST_TXT = { en:'💰 Try it free. Log in only when you want cash back.', ms:'💰 Cuba percuma. Log masuk hanya bila nak duit balik.', ta:'💰 இலவசமாக முயற்சி செய்யுங்கள். பணம் திரும்ப வேண்டுமெனில் மட்டும் உள்நுழையவும்.', zh:'💰 免费试用。要拿回扣时再登录。' };
@@ -1510,6 +1511,7 @@ async function loadMySavings(){
   $('waiting').removeAttribute('data-t'); $('waiting').textContent = wait.length ? t('waiting',{a:rm(w)}) + ' (' + wait.length + ')' : t('nothingWaiting');
 }
 async function afterLogin(){
+  try{ if(window.nbnMark) window.nbnMark(sb, USER); }catch(e){}
   let { data: prof, error: pe } = await sb.from('profiles').select('invite_code, is_admin').eq('id', USER.id).maybeSingle();
   if(pe){ ({ data: prof } = await sb.from('profiles').select('invite_code').eq('id', USER.id).maybeSingle()); }
   $('adminBtn').hidden = !(prof && prof.is_admin);
