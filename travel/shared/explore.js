@@ -3,6 +3,8 @@
 (function () {
   var C = window.NBN_COUNTRY || "TH";
   var BASE = C === "TH" ? "img/explore/" : "../img/explore/";
+  // warm the 6 Country hub thumbnails (7 KB each) as soon as Explore loads, so the cards never show empty
+  ["plan", "eat", "road", "guide", "community", "trip"].forEach(function (n) { var i = new Image(); i.src = BASE.replace("explore/", "hub/t/") + n + ".jpg"; });
   var SITE = { MY: "/travel/my/", TH: "/travel/", ID: "/travel/id/" };
   var COUNTRIES = [
     { c: "MY", ms: "Malaysia", en: "Malaysia", img: "kl", sub_ms: "62 destinasi", sub_en: "62 destinations" },
@@ -180,7 +182,7 @@
       '<p class="hub-sub">' + esc(L("Pilih apa yang anda mahu buat di " + nm + ".", "Choose what you want to do in " + nm + ".")) + "</p>" +
       '<h2 class="hub-h">' + esc(L("Terus ke fungsi", "Go straight to")) + "</h2>" +
       '<div class="hub-main">' + mains.map(function (m) {
-        return '<a class="hub-card" href="#' + m[0] + '"><img class="hub-ph" loading="lazy" alt="" width="480" height="360" src="' + BASE.replace("explore/", "hub/") + m[1] + '.jpg"><b>' + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></a>";
+        return '<a class="hub-card" href="#' + m[0] + '"><img class="hub-ph" alt="" width="144" height="144" decoding="async" src="' + BASE.replace("explore/", "hub/t/") + m[1] + '.jpg"><b>' + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></a>";
       }).join("") + "</div>" +
       '<h2 class="hub-h">' + esc(L("Semua fungsi", "All features")) + "</h2>" +
       '<div class="hub-chips">' + chips.map(function (t) { return '<a href="#' + esc(t.h) + '">' + esc(t.label) + "</a>"; }).join("") + "</div>" +
