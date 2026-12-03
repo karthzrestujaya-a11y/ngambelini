@@ -252,6 +252,7 @@
     box.innerHTML = "<p class='small muted'>" + L("Mencari lokasi anda… (lokasi tidak disimpan)", "Finding you… (location is not stored)") + "</p>";
     navigator.geolocation.getCurrentPosition(function (pos) {
       var la = pos.coords.latitude, ln = pos.coords.longitude;
+      if (window.NBN_NEAR) NBN_NEAR.find(la, ln).then(function (t) { if (t && t.c !== ctx.country) NBN_NEAR.go(t, "map", true); }); // the phone is in another country: open that map
       if (state.meMarker) state.meMarker.remove();
       state.meMarker = window.L.marker([la, ln], { icon: window.L.divIcon({ className: "", html: '<div class="nbn-me"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), zIndexOffset: 1000 }).addTo(map);
       map.setView([la, ln], 15);
@@ -316,6 +317,7 @@
     });
     el.querySelector("#mtown").onchange = function (e) { var v = e.target.value; if (v && ctx.setTown) ctx.setTown(v); goTown(v); };
     el.querySelector("#mnear").onclick = function () { nearMe(ctx, el.querySelector("#mnearbox")); };
+    try { if (sessionStorage.getItem("nbn_near")) { sessionStorage.removeItem("nbn_near"); setTimeout(function () { var b = el.querySelector("#mnear"); if (b) b.click(); }, 300); } } catch (e) {}
     el.querySelector("#munx").onclick = function (e) {
       state.showUnx = !state.showUnx; e.currentTarget.classList.toggle("ghost", !state.showUnx);
       var t = towns.find(function (x) { return x.name === el.querySelector("#mtown").value; });

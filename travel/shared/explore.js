@@ -351,10 +351,35 @@
 
   // "Guna lokasi semasa" (Figma 473:5602): GPS only on tap, picks the nearest town, never sent anywhere
   function km(a, b, c, d) { var R = 6371, x = (c - a) * Math.PI / 180, y = (d - b) * Math.PI / 180; var h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin(y / 2) * Math.sin(y / 2); return 2 * R * Math.asin(Math.sqrt(h)); }
+  // nearest town in any of the three countries: { c, name, d }. Only the town lists are downloaded; the position stays on the phone
+  var ALL = null, PRE = { TH: "nbnt_", MY: "nbnm_", ID: "nbni_" };
+  function nearest(la, lo) {
+    ALL = ALL || Promise.all(Object.keys(SITE).map(function (c) {
+      return fetch(SITE[c] + "data/towns.json").then(function (r) { return r.json(); }).then(function (l) { return l.map(function (t) { return { c: c, name: t.name || t.town, la: parseFloat(t.lat), lo: parseFloat(t.lng) }; }); })
+        .catch(function () { ALL = null; return c === C ? (ctx().towns || []).map(function (t) { return { c: c, name: t.name, la: parseFloat(t.lat), lo: parseFloat(t.lng) }; }) : []; });
+    })).then(function (a) { return [].concat.apply([], a); });
+    return ALL.then(function (l) {
+      var best = null;
+      l.forEach(function (t) { if (isNaN(t.la) || isNaN(t.lo)) return; var d = km(la, lo, t.la, t.lo); if (!best || d < best.d) best = { c: t.c, name: t.name, d: d }; });
+      return best && best.d <= 150 ? best : null;
+    });
+  }
+  // open the same page (map or food) in the country the phone is in
+  function goCountry(t, page, near) {
+    try { localStorage.setItem(PRE[t.c] + "town", JSON.stringify(t.name)); if (near) sessionStorage.setItem("nbn_near", "1"); } catch (e) {}
+    location.href = SITE[t.c] + "#" + page;
+  }
+  window.NBN_NEAR = { find: nearest, go: goCountry };
+  function addCountries(v) {
+    if ((location.hash || "").slice(1).split("?")[0] !== "map" || v.querySelector(".map-c")) return;
+    var h = v.querySelector("h1,h2"); if (!h) return; h = h.closest(".nbn-title") || h;
+    h.insertAdjacentHTML("afterend", '<div class="tb2 map-c">' + COUNTRIES.map(function (k) { return '<a href="' + SITE[k.c] + '#map"' + (k.c === C ? ' class="on" aria-current="true"' : "") + ">" + esc(k.en) + "</a>"; }).join("") + "</div>");
+  }
   function addGps() {
     var n = (location.hash || "#home").slice(1).split("?")[0];
     if (n !== "eat" && n !== "map") return;
-    var v = document.getElementById("view"); if (!v || v.querySelector(".gps-row")) return;
+    var v = document.getElementById("view"); if (!v) return;
+    addCountries(v); if (v.querySelector(".gps-row")) return;
     var sel = v.querySelector("select"); if (!sel) return;
     var x = ctx(), L = x.L;
     var host = sel.closest(".row") || sel;
@@ -364,12 +389,13 @@
       if (!navigator.geolocation) { m.textContent = L("Telefon ini tidak menyokong lokasi. Pilih bandar sendiri.", "This phone has no location. Pick a town."); return; }
       b.disabled = true; m.textContent = L("Mencari lokasi\u2026", "Finding your location\u2026");
       navigator.geolocation.getCurrentPosition(function (pos) {
+        nearest(pos.coords.latitude, pos.coords.longitude).then(function (best) {
         b.disabled = false;
-        var la = pos.coords.latitude, lo = pos.coords.longitude, best = null, bd = 1e9;
-        (x.towns || []).forEach(function (t) { var a = parseFloat(t.lat), o = parseFloat(t.lng); if (isNaN(a) || isNaN(o)) return; var d = km(la, lo, a, o); if (d < bd) { bd = d; best = t; } });
-        if (!best || bd > 150) { m.textContent = L("Tiada bandar kami berhampiran anda. Pilih bandar sendiri.", "None of our towns is near you. Pick a town."); return; }
-        x.setTown(best.name); m.textContent = L("Bandar terdekat: ", "Nearest town: ") + best.name + " (" + Math.round(bd) + " km)";
+        if (best && best.c !== C) return goCountry(best, n);
+        if (!best) { m.textContent = L("Tiada bandar kami berhampiran anda. Pilih bandar sendiri.", "None of our towns is near you. Pick a town."); return; }
+        x.setTown(best.name); m.textContent = L("Bandar terdekat: ", "Nearest town: ") + best.name + " (" + Math.round(best.d) + " km)";
         var r = x.route; if (typeof r === "function") r();
+        });
       }, function () { b.disabled = false; m.textContent = L("Lokasi tidak dibenarkan. Pilih bandar sendiri di atas.", "Location not allowed. Pick a town above."); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
     });
   }
