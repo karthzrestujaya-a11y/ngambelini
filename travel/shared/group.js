@@ -131,7 +131,7 @@
   async function holidayBanner(ctx) {
     const L = ctx.L; const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // Malaysia date
     const w = (await rushWeekends()).find((x) => today >= x.show_from && today <= x.sun); if (!w) return "";
-    const fmt = (s) => new Date(s + "T00:00:00Z").toLocaleDateString(ctx.lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short", timeZone: "UTC" });
+    const fmt = (s) => new Date(s + "T00:00:00Z").toLocaleDateString((window.NBN_LOCALE ? window.NBN_LOCALE() : "en-GB"), { day: "numeric", month: "short", timeZone: "UTC" });
     const head = ctx.country === "MY"
       ? L("Hujung minggu terakhir cuti sekolah — lebuh raya & sempadan Balik Malaysia dijangka sesak. Gerak awal pagi.", "Last weekend of the school holidays — highways and borders back to Malaysia expected to be jammed. Leave early morning.")
       : L("Balik Malaysia hujung minggu ini dijangka sesak — gerak awal pagi.", "Going back to Malaysia this weekend is expected to be jammed — leave early morning.");
@@ -318,7 +318,7 @@
       const b = box();
       $$("[data-gt]", b).forEach((x) => (x.onclick = () => { tab = x.dataset.gt; ctx.store.set("group_tab", tab); show(); }));
       $("#ginv", b).onclick = async () => {
-        const text = L(`Jom sertai kumpulan trip "${g.name}" di NBN Travel. Kod: ${g.code}`, `Join my trip group "${g.name}" on NBN Travel. Code: ${g.code}`);
+        const text = (ctx.lang === "zh" ? `来加入我在 NBN Travel 的行程团体 "${g.name}"。代码：${g.code}` : ctx.lang === "ta" ? `NBN Travel-இல் என் பயணக் குழு "${g.name}"-இல் சேருங்கள். குறியீடு: ${g.code}` : L(`Jom sertai kumpulan trip "${g.name}" di NBN Travel. Kod: ${g.code}`, `Join my trip group "${g.name}" on NBN Travel. Code: ${g.code}`));
         if (navigator.share) { try { await navigator.share({ title: "NBN Travel", text, url: invite }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
         window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + invite), "_blank", "noopener");
       };
@@ -329,7 +329,7 @@
       $$("[data-live]", b).forEach((x) => (x.onclick = () => {
         const h = +x.dataset.live;
         if (!navigator.geolocation) return ctx.toast(L("Peranti tidak sokong lokasi.", "Device doesn't support location."));
-        if (!confirm(L(`Kongsi lokasi live dengan ahli "${g.name}" sahaja selama ${h} jam?`, `Share your live location with "${g.name}" members only for ${h} h?`))) return;
+        if (!confirm((ctx.lang === "zh" ? `只与 "${g.name}" 成员分享实时位置 ${h} 小时？` : ctx.lang === "ta" ? `"${g.name}" உறுப்பினர்களுடன் மட்டும் ${h} மணிநேரம் நேரலை இருப்பிடத்தைப் பகிரவா?` : L(`Kongsi lokasi live dengan ahli "${g.name}" sahaja selama ${h} jam?`, `Share your live location with "${g.name}" members only for ${h} h?`)))) return;
         navigator.geolocation.getCurrentPosition(async (p) => {
           try { await ctx.api("/api/group/loc", { code, lat: p.coords.latitude, lng: p.coords.longitude, hours: h, start: true });
             ctx.store.set(liveKey(code), Date.now() + h * 3600e3); live.last = Date.now(); show(); } catch (e) { errMsg(ctx, e); }

@@ -42,7 +42,7 @@
   const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return ymd(d); };
   const dayDiff = (a, b) => Math.round((new Date(a + "T00:00:00Z") - new Date(b + "T00:00:00Z")) / 864e5);
   const addMin = (hhmm, m) => { const [h, mi] = hhmm.split(":").map(Number); const t = (((h * 60 + mi + m) % 1440) + 1440) % 1440; return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
-  const fmtDate = (ctx, iso) => { const d = new Date(iso + "T00:00:00Z"); return d.toLocaleDateString(ctx.lang === "en" ? "en-GB" : "ms-MY", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
+  const fmtDate = (ctx, iso) => { const d = new Date(iso + "T00:00:00Z"); return d.toLocaleDateString((window.NBN_LOCALE ? window.NBN_LOCALE() : "en-GB"), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
   const townObj = (ctx) => (ctx.towns || []).find((t) => t.name === ctx.town || t.town === ctx.town) || null;
   const inTown = (ctx, p) => (p.town || "") === ctx.town;
   const mapsLink = (ctx, p) => ctx.mapsUrl ? ctx.mapsUrl(p.google_maps_search_query || (p.name + " " + (p.town || ctx.town))) : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + (p.town || ctx.town));
@@ -168,9 +168,9 @@
     a.official.slice(0, 2).forEach((w) => msgs.push(esc(L((w.warning_issue || {}).title_bm || "Amaran cuaca", (w.warning_issue || {}).title_en || "Weather warning")) + " (MetMalaysia)"));
     if (ISLANDS_MY.test(ctx.town) || ctx.country === "TH") a.marine.slice(0, 1).forEach(() => msgs.push(L("Amaran laut bergelora — semak sebelum naik bot", "Rough-sea warning — check before boat trips") + " (MetMalaysia)"));
     if (a.flood && !a.flood.stale && a.flood.items.some((r) => /WARNING|DANGER/.test(r.water_level_indicator))) msgs.push(L("Paras air sungai tinggi di negeri ini (JPS)", "High river levels in this state (JPS)"));
-    if (a.quake) msgs.push(L(`Gempa M${a.quake.mag} ~${a.quake.dist} km (BMKG)`, `M${a.quake.mag} quake ~${a.quake.dist} km away (BMKG)`) + (a.quake.tsunami ? " — " + L("berpotensi tsunami!", "tsunami potential!") : ""));
+    if (a.quake) msgs.push((ctx.lang === "zh" ? `M${a.quake.mag} 地震，约 ${a.quake.dist} 公里外 (BMKG)` : ctx.lang === "ta" ? `M${a.quake.mag} நிலநடுக்கம் ~${a.quake.dist} கிமீ தொலைவில் (BMKG)` : L(`Gempa M${a.quake.mag} ~${a.quake.dist} km (BMKG)`, `M${a.quake.mag} quake ~${a.quake.dist} km away (BMKG)`)) + (a.quake.tsunami ? " — " + L("berpotensi tsunami!", "tsunami potential!") : ""));
     const bad = (a.days || []).filter((d) => rainLevel(d.rain) || d.gust >= 60);
-    if (bad.length) { const d = bad[0]; msgs.push((rainLevel(d.rain) ? L(`Hujan lebat dijangka ${fmtDate(ctx, d.day)} (~${Math.round(d.rain)} mm)`, `Heavy rain expected ${fmtDate(ctx, d.day)} (~${Math.round(d.rain)} mm)`) : L(`Angin kencang ${fmtDate(ctx, d.day)} (~${Math.round(d.gust)} km/j)`, `Strong wind ${fmtDate(ctx, d.day)} (~${Math.round(d.gust)} km/h)`)) + " · " + L("ramalan", "forecast")); }
+    if (bad.length) { const d = bad[0]; msgs.push((rainLevel(d.rain) ? (ctx.lang === "zh" ? `预计 ${fmtDate(ctx, d.day)} 有大雨 (~${Math.round(d.rain)} mm)` : ctx.lang === "ta" ? `${fmtDate(ctx, d.day)} கனமழை எதிர்பார்க்கப்படுகிறது (~${Math.round(d.rain)} mm)` : L(`Hujan lebat dijangka ${fmtDate(ctx, d.day)} (~${Math.round(d.rain)} mm)`, `Heavy rain expected ${fmtDate(ctx, d.day)} (~${Math.round(d.rain)} mm)`)) : (ctx.lang === "zh" ? `${fmtDate(ctx, d.day)} 强风 (~${Math.round(d.gust)} km/h)` : ctx.lang === "ta" ? `${fmtDate(ctx, d.day)} பலத்த காற்று (~${Math.round(d.gust)} km/h)` : L(`Angin kencang ${fmtDate(ctx, d.day)} (~${Math.round(d.gust)} km/j)`, `Strong wind ${fmtDate(ctx, d.day)} (~${Math.round(d.gust)} km/h)`))) + " · " + L("ramalan", "forecast")); }
     if (!msgs.length) return "";
     return `<div class="banner warn">⛈ <b>${esc(ctx.town)}</b>: ${msgs.slice(0, 2).join(" · ")} <a href="#alerts">${L("Butiran", "Details")} →</a></div>`;
   }
@@ -235,9 +235,9 @@
     const late = places.filter((p) => !all24.includes(p) && LATE.test(hoursOf(p)));
     const bazNotes = (ctx.places || []).filter((p) => inTown(ctx, p) && /bazar ramadan|ramadan bazaar|ramadhan/i.test((p.note_en || "") + (p.description_en || "") + (p.name || "")));
     const ev = await rayaEvents(ctx);
-    const head = s.phase === "ramadan" ? L(`🌙 Hari ke-${s.day} Ramadan ${RAMADAN.hijri} (anggaran)`, `🌙 Ramadan ${RAMADAN.hijri} day ${s.day} (approx.)`)
+    const head = s.phase === "ramadan" ? (ctx.lang === "zh" ? `🌙 斋月 ${RAMADAN.hijri} 第 ${s.day} 天（约）` : ctx.lang === "ta" ? `🌙 ரமலான் ${RAMADAN.hijri} நாள் ${s.day} (தோராயம்)` : L(`🌙 Hari ke-${s.day} Ramadan ${RAMADAN.hijri} (anggaran)`, `🌙 Ramadan ${RAMADAN.hijri} day ${s.day} (approx.)`))
       : s.phase === "raya" ? L("🎉 Selamat Hari Raya Aidilfitri! Maaf zahir & batin", "🎉 Selamat Hari Raya Aidilfitri!")
-      : L(`Ramadan ${RAMADAN.hijri} dijangka ${fmtDate(ctx, RAMADAN.start)} – ${fmtDate(ctx, RAMADAN.end)} 2027; Raya ~${fmtDate(ctx, RAMADAN.raya)} (anggaran, ikut rukyah)`, `Ramadan ${RAMADAN.hijri} expected ${fmtDate(ctx, RAMADAN.start)} – ${fmtDate(ctx, RAMADAN.end)} 2027; Raya ~${fmtDate(ctx, RAMADAN.raya)} (approx., moon sighting)`);
+      : (ctx.lang === "zh" ? `斋月 ${RAMADAN.hijri} 预计 ${fmtDate(ctx, RAMADAN.start)} – ${fmtDate(ctx, RAMADAN.end)} 2027；开斋节约 ${fmtDate(ctx, RAMADAN.raya)}（估计，以见月为准）` : ctx.lang === "ta" ? `ரமலான் ${RAMADAN.hijri}: ${fmtDate(ctx, RAMADAN.start)} – ${fmtDate(ctx, RAMADAN.end)} 2027 (எதிர்பார்ப்பு); பெருநாள் ~${fmtDate(ctx, RAMADAN.raya)} (தோராயம், பிறை பார்த்து உறுதி)` : L(`Ramadan ${RAMADAN.hijri} dijangka ${fmtDate(ctx, RAMADAN.start)} – ${fmtDate(ctx, RAMADAN.end)} 2027; Raya ~${fmtDate(ctx, RAMADAN.raya)} (anggaran, ikut rukyah)`, `Ramadan ${RAMADAN.hijri} expected ${fmtDate(ctx, RAMADAN.start)} – ${fmtDate(ctx, RAMADAN.end)} 2027; Raya ~${fmtDate(ctx, RAMADAN.raya)} (approx., moon sighting)`));
     const placeRow = (p) => `<div class="item"><div style="flex:1"><b>${esc(p.name)}</b> ${halalTag(ctx, p.halal_status)}<div class="small muted">${esc(p.area_address || "")}${hoursOf(p) ? " · 🕒 " + esc(hoursOf(p)) : ""}</div><a class="small" target="_blank" rel="noopener" href="${mapsLink(ctx, p)}">🗺 Google Maps</a></div></div>`;
     const TIPS = {
       MY: [L("Datang 45–60 min sebelum berbuka; juadah popular cepat habis.", "Arrive 45–60 min before iftar; popular items sell out."), L("Bawa wang tunai kecil & beg sendiri; ada gerai terima QR (DuitNow).", "Bring small cash & your own bag; some stalls take QR (DuitNow)."), L("Parkir sesak — jalan kaki atau datang awal.", "Parking is tight — walk or come early.")],
@@ -351,7 +351,7 @@
     if (s.phase !== "off") {
       if (s.on) {
         const p = timesFor(ctx, s.today);
-        out.push(`<div class="card frame"><b>🌙 ${s.phase === "raya" ? L("Selamat Hari Raya!", "Selamat Hari Raya!") : s.phase === "ramadan" ? L(`Ramadan hari ke-${s.day}`, `Ramadan day ${s.day}`) : L("Ramadan hampir tiba (anggaran 8 Feb)", "Ramadan is near (approx. 8 Feb)")}</b>
+        out.push(`<div class="card frame"><b>🌙 ${s.phase === "raya" ? L("Selamat Hari Raya!", "Selamat Hari Raya!") : s.phase === "ramadan" ? (ctx.lang === "zh" ? `斋月第 ${s.day} 天` : ctx.lang === "ta" ? `ரமலான் நாள் ${s.day}` : L(`Ramadan hari ke-${s.day}`, `Ramadan day ${s.day}`)) : L("Ramadan hampir tiba (anggaran 8 Feb)", "Ramadan is near (approx. 8 Feb)")}</b>
           ${p && s.phase === "ramadan" ? `<div class="small">Imsak ${addMin(p.Subuh, -10)} · ${L("Berbuka", "Iftar")} <b>${p.Maghrib}</b> · ${ctx.esc(ctx.town)}</div>` : ""}
           <div class="row"><a class="btn small" href="#ramadan">${L("Mod Ramadan", "Ramadan mode")} →</a><button class="btn small ghost" onclick="NBN_FX.seasonal._mode(false)">${L("Sembunyi", "Hide")}</button></div></div>`);
       } else out.push(`<p class="small"><a href="#" onclick="NBN_FX.seasonal._mode(true);return false">🌙 ${L("Hidupkan mod Ramadan", "Turn on Ramadan mode")}</a></p>`);

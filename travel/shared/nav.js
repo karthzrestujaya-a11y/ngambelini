@@ -41,7 +41,7 @@
   ].filter(Boolean);
 
   function lang() { try { return (0, eval)("state").lang === "ms" ? "ms" : "en"; } catch (e) { return "ms"; } }
-  function T(ms, en) { return lang() === "ms" ? ms : en; }
+  function T(ms, en) { try { var f = (0, eval)("L"); if (typeof f === "function") return f(ms, en); } catch (e) {} return lang() === "ms" ? ms : en; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function href(h) { return /^\//.test(h) ? h : "#" + h; }
 

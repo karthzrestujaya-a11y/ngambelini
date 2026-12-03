@@ -43,7 +43,7 @@
     if (m < 60) return ctx.L(Math.max(1, m) + " min lalu", Math.max(1, m) + " min ago");
     if (m < 1440) return ctx.L(Math.round(m / 60) + " jam lalu", Math.round(m / 60) + " h ago");
     if (m < 10080) return ctx.L(Math.round(m / 1440) + " hari lalu", Math.round(m / 1440) + " d ago");
-    return new Date(t).toLocaleDateString(ctx.lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short", year: "numeric" });
+    return new Date(t).toLocaleDateString((window.NBN_LOCALE ? window.NBN_LOCALE() : "en-GB"), { day: "numeric", month: "short", year: "numeric" });
   }
   function err(ctx, e) {
     if (e && e.status === 401) return ctx.askLogin();

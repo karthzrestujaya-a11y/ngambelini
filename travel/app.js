@@ -6,10 +6,11 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const store = { get: (k, d) => { try { const v = localStorage.getItem("nbnt_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set: (k, v) => { try { localStorage.setItem("nbnt_" + k, JSON.stringify(v)); } catch (e) {} } };
 
-const state = { lang: store.get("lang", "ms"), town: store.get("town", "Hat Yai"), me: null, cfg: null, data: {}, plan: null, queue: {} };
+const state = { lang: (() => { try { return JSON.parse(localStorage.getItem("nbn_lang")) || store.get("lang", "ms"); } catch (e) { return store.get("lang", "ms"); } })(), town: store.get("town", "Hat Yai"), me: null, cfg: null, data: {}, plan: null, queue: {} };
 const L = (ms, en) => { if (state.lang === "en") return en; if (state.lang === "ms") return ms; const t = state.i18n && state.i18n[ms + "|" + en]; return (t && t[state.lang]) || en; };
 const LANG_CYCLE = ["ms", "en", "zh", "ta"]; const LANG_LABEL = { ms: "BM", en: "EN", zh: "中文", ta: "தமிழ்" };
-const apiLang = () => (state.lang === "ms" ? "ms" : "en");
+const apiLang = () => state.lang;
+const LOCALE = { ms: "ms-MY", en: "en-GB", zh: "zh-CN", ta: "ta-IN" }; window.NBN_LOCALE = () => LOCALE[state.lang] || "en-GB";
 let DEVICE = store.get("device", null); if (!DEVICE) { DEVICE = "d" + Math.random().toString(36).slice(2) + Date.now().toString(36); store.set("device", DEVICE); }
 
 // ---------- API ----------
@@ -60,7 +61,7 @@ function quotaMini() {
   return `<details class="mini"><summary>ℹ️ ${head}</summary><p class="small muted" style="margin:4px 0">${L("Trip sehingga 3 hari: 1 plan PERCUMA (ubah suai pun percuma). Trip sehingga 7 hari: Pas Trip.", "Trips up to 3 days: 1 FREE plan (edits are free too). Trips up to 7 days: Trip Pass.")}</p>${quotaLine()}</details>`;
 }
 const GROUP_ORDER = ["Selatan / South", "Bangkok & Tengah / Central", "Timur / East", "Utara / North", "Timur Laut / Isaan", "Lain / Other"];
-function groupLabel(g) { const [ms, en] = g.split(" / "); return state.lang === "ms" ? ms : (en || ms); }
+function groupLabel(g) { const [ms, en] = g.split(" / "); return L(ms, en || ms); }
 function townPicker() {
   const towns = state.data.towns || [];
   return `<div class="row" style="margin:6px 0"><label style="margin:0">📍</label><select id="townSel" style="flex:1">${GROUP_ORDER.map((g) => { const ts = towns.filter((t) => t.group === g); return ts.length ? `<optgroup label="${esc(groupLabel(g))}">${ts.map((t) => `<option value="${esc(t.name)}" ${t.name === state.town ? "selected" : ""}>${esc(t.name)}${t.advisory ? " ⚠" : ""} (${t.count})</option>`).join("")}</optgroup>` : ""; }).join("")}</select></div>`;
@@ -748,7 +749,7 @@ views.help = async (el) => {
     <h3>${L("Soalan lazim", "Common questions")}</h3>${faq.map(([q, a]) => `<div class="card small"><b>${esc(q)}</b><p>${esc(a)}</p></div>`).join("")}`;
   $("#hgo", el).onclick = async () => { const text = $("#hq", el).value.trim(); if (!text) return; if (!state.me) return askLogin();
     $("#hout", el).innerHTML = `<p class="muted">⏳</p>`;
-    try { const r = await api("/api/help", { text, lang: state.lang === "en" ? "en" : "ms" }); const o = r.result || {};
+    try { const r = await api("/api/help", { text, lang: state.lang }); const o = r.result || {};
       $("#hout", el).innerHTML = `<div class="card frame"><p>${esc(o.answer || "")}</p>${fxSpeak(o.answer || "")}${o.email_needed ? `<a class="btn small" href="mailto:hello@ngambelini.com?subject=NBN%20Travel%20help&body=${encodeURIComponent(text)}">✉️ ${L("Emel kami", "Email us")}</a>` : ""}</div>`;
     } catch (e) { if (e.status === 429) { $("#hout", el).innerHTML = `<p class="small">${L("Had soalan hari ini habis. Emel hello@ngambelini.com.", "Today's question limit reached. Email hello@ngambelini.com.")}</p>`; return; } $("#hout", el).innerHTML = ""; handleErr(e); } };
 };
@@ -763,7 +764,7 @@ async function route() {
   try { await v(el); if (v === views.home) await fxHome(el); if (window.NBN_FX && NBN_FX.community && NBN_FX.community.bindRatings) NBN_FX.community.bindRatings(el, FX()); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
   el.focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
-$("#langBtn").onclick = () => { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; state.lang = order[(order.indexOf(state.lang) + 1) % order.length]; store.set("lang", state.lang); refreshMe(); route(); };
+$("#langBtn").onclick = () => { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; state.lang = order[(order.indexOf(state.lang) + 1) % order.length]; store.set("lang", state.lang); try { localStorage.setItem("nbn_lang", JSON.stringify(state.lang)); } catch (e) {} refreshMe(); route(); };
 $("#meBtn").onclick = () => (state.me ? (location.hash = "community") : askLogin());
 window.addEventListener("hashchange", route);
 

@@ -141,7 +141,7 @@
       if (msg) msg.textContent = "⏳ " + Lx(ctx, "AI sedang baca tempahan…", "AI is reading your booking…");
       try {
         var data = await readFile(f);
-        var r = await ctx.api("/api/booking", { image: data, country: ctx.country, town: townOf(ctx), lang: ctx.lang === "en" ? "en" : "ms" });
+        var r = await ctx.api("/api/booking", { image: data, country: ctx.country, town: townOf(ctx), lang: ctx.lang });
         if (r && r.quota && ctx.me) ctx.me.quota = r.quota;
         var o = (r && r.result) || {};
         if (!o.hotel_name) { if (msg) msg.textContent = "⚠ " + Lx(ctx, "Tak dapat baca nama hotel. Cuba gambar lebih jelas atau taip sendiri.", "Couldn't read the hotel name. Try a clearer picture or type it in."); return; }

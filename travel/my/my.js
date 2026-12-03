@@ -4,8 +4,10 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = { get: (k, d) => { try { const v = localStorage.getItem("nbnm_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem("nbnm_" + k, JSON.stringify(v)); } catch (e) {} } };
-const state = { lang: store.get("lang", "ms"), town: store.get("town", "Kuala Lumpur"), me: null, cfg: null, data: {}, plan: store.get("plan", null) };
-const L = (ms, en) => (state.lang === "en" ? en : ms);
+const state = { lang: (() => { try { return JSON.parse(localStorage.getItem("nbn_lang")) || store.get("lang", "ms"); } catch (e) { return store.get("lang", "ms"); } })(), town: store.get("town", "Kuala Lumpur"), me: null, cfg: null, data: {}, plan: store.get("plan", null) };
+const L = (ms, en) => { if (state.lang === "en") return en; if (state.lang === "ms") return ms; const t = state.i18n && state.i18n[ms + "|" + en]; return (t && t[state.lang]) || en; };
+const LANG_CYCLE = ["ms", "en", "zh", "ta"]; const LANG_LABEL = { ms: "BM", en: "EN", zh: "中文", ta: "தமிழ்" };
+const LOCALE = { ms: "ms-MY", en: "en-GB", zh: "zh-CN", ta: "ta-IN" }; window.NBN_LOCALE = () => LOCALE[state.lang] || "en-GB";
 const T = (o, k) => (o ? L(o[k + "_ms"] ?? o.ms ?? o[k + "_en"] ?? o.en, o[k + "_en"] ?? o.en ?? o[k + "_ms"] ?? o.ms) : "");
 const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 
@@ -227,7 +229,7 @@ views.cal = async (el) => {
   const d = await load("calendar"); const today = new Date().toISOString().slice(0, 10); const f = store.get("calk", "all");
   const KI = { school: "🏫", public: "🎌", festival: "🎉", event: "📣" };
   const ev = ((d && d.events) || []).filter((x) => (x.to || x.from) >= today && (f === "all" || x.kind === f)).sort((a, b) => a.from.localeCompare(b.from));
-  const fd = (s) => new Date(s + "T00:00:00").toLocaleDateString(state.lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short" });
+  const fd = (s) => new Date(s + "T00:00:00").toLocaleDateString(LOCALE[state.lang] || "en-GB", { day: "numeric", month: "short" });
   el.innerHTML = `<h1>📅 ${L("Cuti & acara", "Holidays & events")}</h1>
     <div class="pills">${[["all", L("Semua", "All")], ["school", "🏫 " + L("Cuti sekolah", "School")], ["public", "🎌 " + L("Cuti umum", "Public")], ["festival", "🎉 Festival"], ["event", "📣 " + L("Acara", "Events")]].map(([k, v]) => `<button class="pill ${k === f ? "on" : ""}" data-k="${k}">${v}</button>`).join("")}</div>
     <div class="card">${ev.map((x) => `<div class="item"><span style="font-size:20px">${KI[x.kind] || "📅"}</span><div style="flex:1"><b>${esc(L(x.name_ms, x.name_en))}</b><div class="small muted">${fd(x.from)}${x.to && x.to !== x.from ? " – " + fd(x.to) : ""} · ${esc(x.state || "")}</div><div class="small">${esc(L(x.impact_ms, x.impact_en))}</div></div></div>`).join("") || "—"}</div>`;
@@ -266,16 +268,18 @@ async function route() {
   const name = (location.hash || "#home").slice(1).split("?")[0]; const v = views[name] || fxView(name) || views.home; const el = $("#view");
   $$(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === name));
   $$("[data-ms]").forEach((n) => (n.textContent = L(n.dataset.ms, n.dataset.en)));
-  $("#langBtn").textContent = state.lang === "ms" ? "EN" : "BM"; document.documentElement.lang = state.lang;
+  { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; $("#langBtn").textContent = LANG_LABEL[order[(order.indexOf(state.lang) + 1) % order.length]]; } document.documentElement.lang = state.lang;
   el.innerHTML = `<p class="muted">⏳</p>`;
   try { await v(el); if (v === views.home) await fxHome(el); if (window.NBN_FX && NBN_FX.community && NBN_FX.community.bindRatings) NBN_FX.community.bindRatings(el, FX()); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
   window.scrollTo(0, 0);
 }
-$("#langBtn").onclick = () => { state.lang = state.lang === "ms" ? "en" : "ms"; store.set("lang", state.lang); refreshMe(); route(); };
+$("#langBtn").onclick = () => { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; state.lang = order[(order.indexOf(state.lang) + 1) % order.length]; store.set("lang", state.lang); try { localStorage.setItem("nbn_lang", JSON.stringify(state.lang)); } catch (e) {} refreshMe(); route(); };
 $("#meBtn").onclick = () => (state.me ? toast(L("Anda sudah log masuk.", "You're logged in.")) : askLogin());
 window.addEventListener("hashchange", route);
 (async function init() {
   const [cfg, towns] = await Promise.all([api("/api/config").catch(() => ({})), load("towns"), load("places")]);
   state.cfg = cfg; if (!(towns || []).find((t) => t.town === state.town) && (towns || []).length) state.town = towns[0].town;
+  try { const r = await fetch("../data/i18n.json"); if (r.ok) state.i18n = await r.json(); } catch (e) {}
+  if (!state.i18n && !["ms", "en"].includes(state.lang)) state.lang = "en";
   fxInit(); await refreshMe(); route();
 })();

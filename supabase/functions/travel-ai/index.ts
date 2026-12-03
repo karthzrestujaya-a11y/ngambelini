@@ -88,7 +88,8 @@ Deno.serve(async (req) => {
   const user = u?.user;
   if (!user) return json({ error: "login_required" }, 401);
   const uid = user.id;
-  const lang = body.lang === "en" ? "en" : "ms";
+  const lang = ["en", "zh", "ta"].includes(body.lang) ? body.lang : "ms";
+  const LN = (l: string, malay: string) => l === "en" ? "English" : l === "zh" ? "Simplified Chinese (as Malaysian Chinese read it; keep place names in their usual form)" : l === "ta" ? "Tamil (as Malaysian Tamil speakers read it; keep place names in their usual form)" : malay;
   const ID = body.country === "ID"; const MY = body.country === "MY"; const CTRY = ID ? "Indonesia" : MY ? "Malaysia" : "Thailand";
   const q = await quota(db, uid);
 
@@ -136,7 +137,7 @@ HOTEL (user's own booking): "${hName}"${clean(H.area, 120) ? `, ${clean(H.area, 
     const pool = tl.flatMap((tn) => (allPlaces as any[]).filter((p) => p.town === tn && (nonHalalOk || !FOODCAT.test(String(p.category || "")) || p.category === "halal_restaurant" || HALALOK.includes(String(p.halal_status || "")))).sort((a, b) => (nonHalalOk ? Number(b.category === "restaurant") - Number(a.category === "restaurant") : 0)).slice(0, per))
       .map((p) => `${p.id}|${p.name}|${p.category}|${p.halal_status}|${p.kids ? "kids" : ""}|${p.town}|${p.area_address || ""}`).join("\n");
     const prompt = `You plan trips in ${CTRY} for Malaysian travellers, most of them Muslim. Reply ONLY with JSON: {"title":str,"budget_note":str,"days":[{"day":n,"title":str,"items":[{"time":"HH:MM","place_id":str|null,"title":str,"kind":"eat|see|pray|travel|shop|rest","note":str,"transport":str}]}],"tips":[str]}.
-Write in ${lang === "en" ? "English" : "natural Malaysian Malay (KL style, friendly)"}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. ${MY ? `This is a trip INSIDE Malaysia, usually by car during school holidays: give realistic drive times between towns, suggest R&R/rest stops on long drives, and favour places marked "kids" when children are going.${tl.length > 1 ? ` It is a road trip through these towns in this order: ${tl.join(" → ")}; split the days sensibly and add travel legs.` : ""} ` : ""}${nonHalalOk ? "The user asked for non-halal food: include some meals from restaurant entries (non-halal), and say clearly in the note that it is non-halal; still label halal_restaurant ones as halal. " : ""}Food only from halal_restaurant entries${nonHalalOk ? " or restaurant entries" : ""}${ID && !nonHalalOk ? " (never suggest any other restaurant from your own knowledge, e.g. Chinese seafood places with unknown halal status; if you need more meals, write 'Nasi Padang nearby')" : ""}; never claim a place is certified unless halal_status is certified. Food stops must come only from the list above (halal_restaurant entries or halal_status certified / muslim-owned / local); never add a cafe, dim sum or other eatery from your own knowledge — if you need another meal, write a generic halal option like "Nasi kandar / gerai Melayu berdekatan". Keep travel times realistic. Respect the budget in RM.${hotelRule} In each item set "transport" to how to get there from the previous stop, short, in the reply language (e.g. "Grab ±10 min", "tuk-tuk", "jalan kaki 5 min", "kereta api"); "" for the first item of a day.
+Write in ${LN(lang, "natural Malaysian Malay (KL style, friendly)")}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. ${MY ? `This is a trip INSIDE Malaysia, usually by car during school holidays: give realistic drive times between towns, suggest R&R/rest stops on long drives, and favour places marked "kids" when children are going.${tl.length > 1 ? ` It is a road trip through these towns in this order: ${tl.join(" → ")}; split the days sensibly and add travel legs.` : ""} ` : ""}${nonHalalOk ? "The user asked for non-halal food: include some meals from restaurant entries (non-halal), and say clearly in the note that it is non-halal; still label halal_restaurant ones as halal. " : ""}Food only from halal_restaurant entries${nonHalalOk ? " or restaurant entries" : ""}${ID && !nonHalalOk ? " (never suggest any other restaurant from your own knowledge, e.g. Chinese seafood places with unknown halal status; if you need more meals, write 'Nasi Padang nearby')" : ""}; never claim a place is certified unless halal_status is certified. Food stops must come only from the list above (halal_restaurant entries or halal_status certified / muslim-owned / local); never add a cafe, dim sum or other eatery from your own knowledge — if you need another meal, write a generic halal option like "Nasi kandar / gerai Melayu berdekatan". Keep travel times realistic. Respect the budget in RM.${hotelRule} In each item set "transport" to how to get there from the previous stop, short, in the reply language (e.g. "Grab ±10 min", "tuk-tuk", "jalan kaki 5 min", "kereta api"); "" for the first item of a day.
 Town: ${tl.join(" → ")}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${clean(body.budget, 20)}\nTravel: ${clean(body.mode, 20)}\nWishes: ${clean(body.prefs)}\n${body.edit_note ? "Change request: " + clean(body.edit_note) : ""}\nPlaces:\n${pool}`;
     const plan = await gemini(prompt);
     if (!plan || !Array.isArray(plan.days)) return json({ error: "ai_busy" }, 503);
@@ -174,7 +175,7 @@ PRIVACY: do NOT output guest names, email addresses, phone numbers, booking/conf
     const m = String(body.image || "").match(/^data:(image\/\w+);base64,(.+)$/);
     if (!m) return json({ error: "image_required" }, 400);
     if (m[2].length > 2_800_000) return json({ error: "image_too_big" }, 413);
-    const L = lang === "en" ? "English" : "natural Malaysian Malay";
+    const L = LN(lang, "natural Malaysian Malay");
     const prompt = ID ? (body.kind === "price"
       ? `You check prices for Malaysian tourists in Indonesia (about RM1 = Rp4,400). Reply ONLY JSON: {"verdict":"fair|a_bit_high|tourist_price|unreadable","item":str,"price_idr":num|null,"price_rm":num|null,"typical_idr":str,"summary":str} in ${L}. Typical 2026: nasi Padang meal Rp25,000-60,000, warung meal Rp15,000-40,000, short Grab ride Rp15,000-40,000, car with driver per day Rp600,000-900,000 (Bali/Yogya/Bandung), 60-min massage Rp100,000-250,000 (more in Batam/Bali spas), bottled water Rp4,000-8,000. If unsure say so; never accuse the seller.`
       : `You read Indonesian food menus and labels for Muslim Malaysian travellers. Reply ONLY JSON: {"verdict":"avoid|caution|looks_ok|unreadable","items":[{"thai":str,"meaning":str,"flag":"pork|lard|alcohol|blood|non_halal_meat|ok|unknown","why":str}],"summary":str}. Put the original menu text in "thai". Watch for babi, B1/B2 (dog/pork in Batak food), BPK (babi panggang Karo), bak/char siu, lap cheong, saren/dideh (blood), arak, ang ciu, mirin, sake, "non-halal". Note if an MUI/BPJPH halal logo is visible. Write meaning/why/summary in ${L}. Never claim certified halal unless a halal logo is visible.`) : body.kind === "price"
@@ -193,7 +194,7 @@ PRIVACY: do NOT output guest names, email addresses, phone numbers, booking/conf
     const TGT: Record<string, string> = { th: "Thai", id: "Bahasa Indonesia", zh: "Simplified Chinese (Mandarin)", ta: "Tamil", en: "English", ms: "Malaysian Malay" };
     const tgt = String(body.target || "");
     if (TGT[tgt] || body.image) {
-      const Lx = lang === "en" ? "English" : "natural Malaysian Malay";
+      const Lx = LN(lang, "natural Malaysian Malay");
       const traps = ID ? ` Malay and Indonesian share words with DIFFERENT meanings (e.g. butuh = need in Indonesian but vulgar in Malay; budak = slave in Indonesian, child in Malay; pusing = dizzy in Indonesian, turn in Malay; percuma = useless/in vain in Indonesian, free in Malay; kereta = train in Indonesian (a car is mobil); bisa = can in Indonesian, venom in Malay; seronok = indecent in Indonesian; banci, gampang, butuh, pantat are rude in one of them). If the text contains such a word, list it in "traps" as {"word":str,"malay":str,"indonesia":str} (meanings written in ${Lx}); otherwise "traps":[].` : "";
       const local = ID ? "Bahasa Indonesia" : MY ? "Chinese, Tamil or English" : "Thai";
       const im = body.image ? String(body.image).match(/^data:(image\/\w+);base64,(.+)$/) : null;
@@ -230,7 +231,7 @@ PRIVACY: do NOT output guest names, email addresses, phone numbers, booking/conf
     if ((await count(db, uid, "help", ago(864e5))) >= 20) return json({ error: "help_limit" }, 429);
     if (MY && !q.pass && (await count(db, uid, "help", ago(864e5))) >= 10) return json({ error: "pass_required", reason: "help" }, 402);
     const qn = clean(body.text, 500); if (!qn) return json({ error: "text_required" }, 400);
-    const L = lang === "en" ? "English" : "simple Malaysian Malay";
+    const L = LN(lang, "simple Malaysian Malay");
     const prompt = MY ? `You are the NBN Travel Malaysia helpline (ngambelini.com/travel/my), for Malaysians travelling inside Malaysia, often families in the school holidays. Answer in ${L}, short (max 80 words), friendly, practical.
 FACTS (only use these plus well-known general knowledge; if unsure say so and give the email):
 - NBN is owned by Restu Jaaya Dot Net Sdn Bhd. Help email: hello@ngambelini.com (reply within 2 working days). No phone helpline.
@@ -275,7 +276,7 @@ Question: ${qn}`;
 
   if (body.action === "caption") {
     if (q.photo_posts_left <= 0) return json({ error: "pass_required", reason: "photo_posts" }, 402);
-    const L = lang === "en" ? "English" : "Malaysian Malay (KL casual)";
+    const L = LN(lang, "Malaysian Malay (KL casual)");
     const prompt = `Write a short social caption (max 220 chars) in ${L} for a Malaysian traveller's photo in ${CTRY} for Instagram/Threads/Facebook. Friendly, no false claims, no "halal" claim. End with 3-5 hashtags incl. #NgamBeliNi and the town. Reply ONLY JSON: {"caption":str}\nPlace: ${clean(body.place, 80)}\nTown: ${clean(body.town, 40)}\nMood: ${clean(body.mood, 80)}`;
     const out = await gemini(prompt);
     if (!out) return json({ error: "ai_busy" }, 503);
