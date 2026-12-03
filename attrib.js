@@ -38,7 +38,18 @@
     window.fbq("track", "PageView");
   } catch (e) {}
 
-  window.nbnAttr = { first: first, current: cur, ai: ai };
+  /* Google tag (Google Ads 814-514-4803, kaarti@rjd7.com): page views for Performance Max. */
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    if (!document.querySelector('script[src*="GTM-N3DL9LH4"]')) {
+      var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtm.js?id=GTM-N3DL9LH4";
+      document.head.appendChild(g);
+    }
+    window.gtag("js", new Date());
+  } catch (e) {}
+
+  window.nbnAttr ={ first: first, current: cur, ai: ai };
   /* Source to show in the visitor funnel: AI-ad visitors always count as their AI source. */
   window.nbnSrc = function (fallback) { return ai ? ai.src : (cur ? cur.src : (fallback || "direct")); };
 
