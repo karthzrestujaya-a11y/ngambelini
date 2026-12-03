@@ -217,7 +217,7 @@
     const pts = me ? me.points || 0 : 0; const next = LEVELS.find((x) => x.min > pts); const prev = [...LEVELS].reverse().find((x) => x.min <= pts);
     const pct = next ? Math.round(((pts - (prev ? prev.min : 0)) / (next.min - (prev ? prev.min : 0))) * 100) : 100;
     const qs = quests(ctx, town, comm); const recent = (comm || []).slice(0, 8);
-    el.innerHTML = `<h1>🏆 ${L("Komuniti Pemburu Halal", "Halal Hunter Community")}</h1>
+    el.innerHTML = `<h1>${L("Pemburu Halal", "Halal Hunters")}</h1>
       ${me ? `<div class="card frame"><div><b style="font-size:18px">${esc(me.name)}</b><div class="small">${me.level ? "🏅 " + esc(me.level) : L("Belum ada tahap", "No level yet")} · ${pts} ${L("mata", "points")} · ${me.places_added || 0} ${L("tempat", "places")}</div></div>
         <div class="progress" style="margin:8px 0"><i style="width:${pct}%"></i></div><div class="small muted">${next ? `${next.min - pts} ${L("mata lagi ke", "points to")} ${next.name}` : L("Tahap tertinggi!", "Top level!")}</div>
         <div class="row" style="margin-top:6px">${(me.badges || []).map((b) => `<span class="badge b-cert">${esc(L(b.ms, b.en))}</span>`).join("")}</div>
@@ -227,7 +227,7 @@
       : `<div class="card"><p>${L("Log masuk untuk kumpul mata, lencana & mahkota bandar.", "Log in to earn points, badges & town crowns.")}</p><button class="btn" id="cxlogin">${L("Log masuk", "Log in")}</button></div>`}
       <div class="row" style="margin:6px 0"><label style="margin:0">📍</label><select id="cxtown" style="flex:1">${(ctx.towns || []).map((t) => `<option value="${esc(t.name)}" ${t.name === town ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></div>
       <h2>🗺 ${L("Misi harta karun", "Treasure hunt quests")} · ${esc(town)}</h2>
-      <div class="card">${qs.length ? qs.map((x) => `<div class="item"><div style="flex:1">❓ <b>${esc(catName(x.category, L))}</b> — ${x.have}/${x.target} ${L("dijumpai", "found")}<div class="progress"><i style="width:${Math.round((x.have / x.target) * 100)}%"></i></div></div><button class="btn small ghost" data-addcat="${esc(x.category)}">➕</button></div>`).join("") : `<p class="muted">${L("Bandar ini lengkap — terus kemas kini!", "This town is well covered — keep updating!")}</p>`}
+      <div class="card">${qs.length ? qs.map((x) => `<div class="item"><div style="flex:1"><b>${esc(catName(x.category, L))}</b> — ${x.have}/${x.target} ${L("dijumpai", "found")}<div class="progress"><i style="width:${Math.round((x.have / x.target) * 100)}%"></i></div></div><button class="btn small ghost" data-addcat="${esc(x.category)}">+</button></div>`).join("") : `<p class="muted">${L("Bandar ini lengkap — terus kemas kini!", "This town is well covered — keep updating!")}</p>`}
         <button class="btn" id="cxadd" style="margin-top:8px">➕ ${L("Tambah tempat (+10)", "Add a place (+10)")}</button>
         <p class="small muted">${L("Mata: tempat baharu 10 · foto sijil halal 20 · kemas kini 5 · jawapan diundi 2. Had: 50 mata, 5 tempat, 3 sijil sehari. Tanda halal ✔ hanya dengan foto sijil.", "Points: new place 10 · halal certificate photo 20 · update 5 · upvoted answer 2. Caps: 50 pts, 5 places, 3 certificates a day. Halal ✔ only with a certificate photo.")}</p></div>
       ${recent.length ? `<h2>🔎 ${L("Baru ditemui Pemburu", "Recently found by Hunters")}</h2>${recent.map((p) => `<div class="card place has-gear"><button class="gear" data-cxupd="${esc(p.id)}" title="Kemas kini / Update" aria-label="Kemas kini / Update">⚙</button><h3>${esc(p.name)}</h3>
@@ -240,8 +240,7 @@
       <div class="card">${(lb.top || []).length ? `<table>${lb.top.map((x, i) => `<tr><td>${i === 0 ? "👑" : i + 1}</td><td>${esc(x.name)}</td><td>${esc(x.level || "")}</td><td><b>${x.pts}</b></td></tr>`).join("")}</table>` : `<p class="muted">${L("Belum ada — jadi Raja/Ratu bandar ini!", "Empty — become this town's King/Queen!")}</p>`}
         <p class="small muted">${L("Papan reset setiap 1hb. Tahap kekal selamanya.", "Board resets on the 1st. Levels stay forever.")}</p></div>
       ${(lb.crowns || []).length ? `<div class="card"><b>👑 ${L("Mahkota bandar", "Town crowns")}</b><p class="small">${lb.crowns.map((c) => `${esc(c.title)}: ${esc(c.name)}`).join(" · ")}</p></div>` : ""}
-      ${(lb.hall_of_fame || []).length ? `<div class="card"><b>🏛 Hall of Fame ${new Date().getFullYear()}</b><p class="small">${lb.hall_of_fame.map((h, i) => `${i + 1}. ${esc(h.name)} (${h.pts})`).join(" · ")}</p></div>` : ""}
-      <h2>💬 ${L("Forum", "Forum")} · ${esc(town)}</h2><div id="cxforum"></div>`;
+      ${(lb.hall_of_fame || []).length ? `<div class="card"><b>🏛 Hall of Fame ${new Date().getFullYear()}</b><p class="small">${lb.hall_of_fame.map((h, i) => `${i + 1}. ${esc(h.name)} (${h.pts})`).join(" · ")}</p></div>` : ""}`;
     const rerender = () => view(el, ctx);
     $("#cxtown", el).onchange = (e) => { ctx.setTown(e.target.value); ctx.town = e.target.value; rerender(); };
     if ($("#cxlogin", el)) $("#cxlogin", el).onclick = () => ctx.askLogin(rerender);
@@ -251,18 +250,23 @@
     $$("[data-addcat]", el).forEach((b) => b.onclick = () => addPlaceForm(ctx, { category: b.dataset.addcat, ...done }));
     $$("[data-cxupd]", el).forEach((b) => b.onclick = () => { const p = recent.find((x) => x.id === b.dataset.cxupd); if (p) updatePlace(p, ctx); });
     bindRatings(el, ctx);
-    renderForum($("#cxforum", el), ctx);
+  }
+  async function forumView(el, ctx) {
+    const L = ctx.L, town = townOf(ctx);
+    el.innerHTML = `<h1>${L("Forum", "Forum")}</h1>${NBN_UI.tabs("forum", L)}<select id="cxtown" aria-label="${L("Bandar", "Town")}">${(ctx.towns || []).map((t) => `<option value="${ctx.esc(t.name)}" ${t.name === town ? "selected" : ""}>${ctx.esc(t.name)}</option>`).join("")}</select><div id="cxforum"></div>${NBN_UI.commMore(L)}`;
+    $("#cxtown", el).onchange = (e) => { ctx.setTown(e.target.value); ctx.town = e.target.value; forumView(el, ctx); };
+    await renderForum($("#cxforum", el), ctx);
   }
 
   async function homeCards(ctx) {
     const town = townOf(ctx); if (!town) return "";
     const n = quests(ctx, town, []).length; const L = ctx.L;
-    return `<a class="card" href="#community" style="display:block;text-decoration:none;color:inherit">🏆 <b>${L("Pemburu Halal", "Halal Hunters")}</b> · ${ctx.esc(town)}
+    return `<a class="card" href="#hunter" style="display:block;text-decoration:none;color:inherit">🏆 <b>${L("Pemburu Halal", "Halal Hunters")}</b> · ${ctx.esc(town)}
       <div class="small muted">${n ? `🗺 ${n} ${L("misi pemburu — tambah tempat, dapat mata", "hunter quests — add places, earn points")}` : L("Forum, papan pendahulu & mahkota bandar", "Forum, leaderboard & town crowns")}</div></a>`;
   }
 
   NBN_FX.community = {
-    views: { community: view },
+    views: { hunter: view, forum: forumView },
     tiles: [{ hash: "community", icon: "🏆", ms: "Komuniti", en: "Community", sub_ms: "Pemburu Halal", sub_en: "Halal Hunters" }],
     homeCards,
     // helpers for other modules / the lead

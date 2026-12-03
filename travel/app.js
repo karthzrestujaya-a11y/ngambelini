@@ -69,9 +69,9 @@ function townPicker() {
 function bindTownPicker(root, rerender) { const s = $("#townSel", root); if (s) s.onchange = () => { state.town = s.value; store.set("town", state.town); rerender(); }; }
 function advisoryNote(town) { const t = (state.data.towns || []).find((x) => x.name === town); return t && t.advisory ? `<div class="banner warn">⚠ ${esc(L(state.data.content.advisory.ms, state.data.content.advisory.en))} <a href="${state.data.content.advisory.source}" target="_blank" rel="noopener">${L("Sumber", "Source")}</a></div>` : ""; }
 
-async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
+async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
 function askLogin(after) {
-  if (window.NBN_SB) return modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2><p>${L("Guna akaun NBN anda (Google). Selepas log masuk, anda akan kembali ke sini.", "Use your NBN account (Google). After logging in you come back here.")}</p>
+  if (window.NBN_SB) return modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2>
     <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
     <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="#legal" onclick="closeModal()">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p><button class="btn login-later" type="button" onclick="closeModal()">${L("Nanti dulu", "Not now")}</button>`, (m) => {
     $("#gLogin", m).onclick = async () => { try { localStorage.setItem("nbn_return", "/travel/" + (location.hash || "#home")); } catch (e) {}
@@ -502,27 +502,39 @@ function listen(lang, cb) {
 }
 
 views.deals = async (el) => {
-  const P = state.cfg.partners;
-  el.innerHTML = `<h1>🎟️ ${L("Deal & Tempahan", "Deals & Bookings")}</h1>${townPicker()}
-    <p class="muted">${L("Tempah terus di laman rakan kongsi. Harga & terma ikut laman mereka.", "Book directly on partner sites. Prices & terms are theirs.")}</p>
-    <div class="card"><h3>🏨 ${L("Hotel di", "Hotels in")} ${esc(state.town)}</h3><div class="row">${["traveloka", "expedia", "agoda", "tripcom"].filter((k) => P[k]).map((k) => `<a class="btn gold" target="_blank" rel="noopener sponsored" href="${partnerUrl(k)}">${esc(P[k].label)}</a>`).join("")}</div>
-      <p class="small muted">${L("Bandingkan untuk harga terbaik yang dijumpai.", "Compare for the best price found.")}</p></div>
-    <div class="card"><h3>⛵ ${L("Tour & pulau", "Tours & islands")}</h3><p class="small">${L("Phi Phi, James Bond Island, 4 Pulau Krabi, Koh Lipe — semak pilihan makan tengah hari halal.", "Phi Phi, James Bond Island, Krabi 4 Islands, Koh Lipe — check halal lunch options.")}</p><a class="btn gold" target="_blank" rel="noopener sponsored" href="${partnerUrl("klook")}">🎟 Klook: tour &amp; tiket ${esc(state.town)}</a>${["kkday", "pelago"].filter((k) => P[k]).map((k) => `<a class="btn gold" style="margin-top:6px" target="_blank" rel="noopener sponsored" href="${partnerUrl(k)}">${esc(P[k].label)}</a>`).join("")}</div>
-    <div class="card"><h3>✈️ ${L("Tiket penerbangan", "Flights")}</h3><div class="row">${["airasia", "airpaz", "expedia"].filter((k) => P[k]).map((k) => `<a class="btn gold" target="_blank" rel="noopener sponsored" href="${partnerUrl(k)}">${esc(P[k].label)}</a>`).join("")}</div></div>
-    <div class="card"><h3>📶 eSIM Thai</h3><a class="btn gold" target="_blank" rel="noopener sponsored" href="${partnerUrl("esim")}">${esc(P.esim.label)}</a></div>
-    <div class="card"><h3>🚌 ${L("Bas & kereta api ke Hat Yai", "Bus & train to Hat Yai")}</h3><div class="row"><a class="btn gold" target="_blank" rel="noopener sponsored" href="${partnerUrl("easybook")}">${esc(P.easybook.label)}</a>${P.busonline ? `<a class="btn gold" target="_blank" rel="noopener sponsored" href="${partnerUrl("busonline")}">${esc(P.busonline.label)}</a>` : ""}<a class="btn gold" target="_blank" rel="noopener sponsored" href="https://12go.asia/en/travel/kuala-lumpur/hat-yai">12Go</a></div></div>
-    <div class="card"><h3>🛡 ${L("Insurans untuk ke Thai", "Insurance for Thailand")}</h3><a class="btn gold" target="_blank" rel="noopener sponsored" href="${partnerUrl("carinsurance")}">🚗 ${esc(P.carinsurance.label)}</a>${P.bikeinsurance ? `<a class="btn gold" style="margin-top:6px" target="_blank" rel="noopener sponsored" href="${partnerUrl("bikeinsurance")}">🏍 ${esc(P.bikeinsurance.label)}</a>` : ""}${P.travelinsurance ? `<a class="btn gold" style="margin-top:6px" target="_blank" rel="noopener sponsored" href="${partnerUrl("travelinsurance")}">🏥 ${esc(P.travelinsurance.label)}</a>` : ""}<p class="small muted">${L("Pautan rujukan sahaja, bukan nasihat insurans.", "Referral link only, not insurance advice.")}</p></div>
-    <h2>🏷 ${L("Kod promo rasmi", "Official promo codes")}</h2><div class="card">${state.cfg.promo_codes.length ? state.cfg.promo_codes.map((p) => `<div class="item"><b>${esc(p.partner)}</b> <code>${esc(p.code)}</code> <span class="small muted">${esc(p.desc)}</span></div>`).join("") : `<p class="muted">${L("Akan datang — kod rasmi daripada rakan kongsi.", "Coming soon — official partner codes.")}</p>`}</div>
+  const P = state.cfg.partners, U = NBN_UI;
+  const d = (k, name, sub, ic) => (P[k] ? U.deal(partnerUrl(k), k, name, sub, ic) : "");
+  el.innerHTML = U.dealHead(L("Tempah", "Book"), L("Pilih destinasi", "Choose destination"), townPicker()) + `<div class="bks">
+    ${d("traveloka", "Traveloka", L("Hotel & homestay " + state.town, "Hotels & homestays in " + state.town))}
+    ${d("tripcom", "Trip.com", L("Hotel di " + state.town, "Hotels in " + state.town))}
+    ${d("klook", "Klook", L("Tiket & tour di " + state.town, "Tickets & tours in " + state.town))}
+    ${d("easybook", "EasyBook", L("Bas, feri & ETS", "Bus, ferry & ETS"))}
+    ${d("busonline", "Bus Online Ticket", L("Tiket bas ekspres", "Express bus tickets"))}
+    ${d("kkday", "KKday", L("Tiket tarikan & tour", "Attraction tickets & tours"))}
+    ${d("pelago", "Pelago", L("Tour & aktiviti", "Tours & activities"))}
+    ${d("airasia", "AirAsia", L("Penerbangan", "Flights"))}
+    ${d("airpaz", "Airpaz", L("Banding tiket penerbangan", "Compare flights"))}
+    ${d("expedia", "Expedia", L("Hotel & resort", "Hotels & resorts"))}</div>
+    <p class="small muted">${L("Harga dan bayaran di laman rakan kongsi.", "Prices and payment are on the partner's site.")}</p>
+    <h2>${L("Lain-lain untuk trip Thailand", "More for your Thailand trip")}</h2><div class="bks">
+    ${d("agoda", "Agoda", L("Hotel di " + state.town, "Hotels in " + state.town), "bed")}
+    ${d("esim", "eSIM Thai", P.esim ? P.esim.label : "", "phone")}
+    ${U.deal("https://12go.asia/en/travel/kuala-lumpur/hat-yai", "twelvego", "12Go", L("Bas & kereta api ke Hat Yai", "Bus & train to Hat Yai"), "bus")}
+    ${d("carinsurance", L("Insurans kereta", "Car insurance"), P.carinsurance ? P.carinsurance.label : "", "car")}
+    ${d("bikeinsurance", L("Insurans motosikal", "Motorbike insurance"), P.bikeinsurance ? P.bikeinsurance.label : "", "shield")}
+    ${d("travelinsurance", L("Insurans perjalanan", "Travel insurance"), P.travelinsurance ? P.travelinsurance.label : "", "shield")}</div>
+    <p class="small muted">${L("Pautan rujukan sahaja, bukan nasihat insurans.", "Referral link only, not insurance advice.")}</p>
+    ${state.cfg.promo_codes.length ? `<h2>${L("Kod promo rasmi", "Official promo codes")}</h2><div class="card">${state.cfg.promo_codes.map((p) => `<div class="item"><b>${esc(p.partner)}</b> <code>${esc(p.code)}</code> <span class="small muted">${esc(p.desc)}</span></div>`).join("")}</div>` : ""}
     <p class="small muted">${L("NBN mungkin menerima komisen daripada tempahan melalui pautan ini, tanpa kos tambahan kepada anda.", "NBN may earn a commission from bookings via these links, at no extra cost to you.")}</p>`;
   bindTownPicker(el, () => views.deals(el));
 };
 
-views.community = async (el) => {
+views.hunter = async (el) => {
   const me = state.me; const lb = await api("/api/leaderboard?town=" + encodeURIComponent(state.town)).catch(() => ({ top: [], crowns: [], hall_of_fame: [] }));
   const t = (state.data.towns || []).find((x) => x.name === state.town);
   const lv = state.cfg.points.levels; const pts = me ? me.points : 0; const next = lv.find((x) => x.min > pts);
   const prev = [...lv].reverse().find((x) => x.min <= pts); const pct = next ? Math.round(((pts - (prev ? prev.min : 0)) / (next.min - (prev ? prev.min : 0))) * 100) : 100;
-  el.innerHTML = `<h1>🏆 ${L("Komuniti Pemburu Halal", "Halal Hunter Community")}</h1>
+  el.innerHTML = `<h1>${L("Pemburu Halal", "Halal Hunters")}</h1>
     ${me ? `<div class="card frame"><div class="row" style="justify-content:space-between"><div><b style="font-size:18px">${esc(me.name)}</b><div class="small">${me.level ? "🏅 " + me.level : L("Belum ada tahap", "No level yet")} · ${pts} ${L("mata", "points")} · ${me.places_added} ${L("tempat", "places")}</div></div><button class="btn small ghost" id="lout">${L("Log keluar", "Log out")}</button></div>
       <div class="progress" style="margin:8px 0"><i style="width:${pct}%"></i></div><div class="small muted">${next ? `${next.min - pts} ${L("mata lagi ke", "points to")} ${next.name}` : L("Tahap tertinggi!", "Top level!")}</div>
       <div class="row" style="margin-top:6px">${me.badges.map((b) => `<span class="badge b-cert">${esc(L(b.ms, b.en))}</span>`).join("")}</div>
@@ -531,21 +543,23 @@ views.community = async (el) => {
       : `<div class="card"><p>${L("Log masuk untuk kumpul mata, lencana & mahkota bandar.", "Log in to earn points, badges & town crowns.")}</p><button class="btn" id="lin">${L("Log masuk", "Log in")}</button></div>`}
     ${townPicker()}
     <h2>🗺 ${L("Misi harta karun", "Treasure hunt quests")} · ${esc(state.town)}</h2>
-    <div class="card">${t && t.quests.length ? t.quests.map((q) => `<div class="item"><div style="flex:1">❓ <b>${catName(q.category)}</b> — ${q.have}/${q.target} ${L("dijumpai", "found")}<div class="progress"><i style="width:${Math.round((q.have / q.target) * 100)}%"></i></div></div></div>`).join("") : `<p class="muted">${L("Bandar ini lengkap — terus kemas kini!", "This town is well covered — keep updating!")}</p>`}
+    <div class="card">${t && t.quests.length ? t.quests.map((q) => `<div class="item"><div style="flex:1"><b>${catName(q.category)}</b> — ${q.have}/${q.target} ${L("dijumpai", "found")}<div class="progress"><i style="width:${Math.round((q.have / q.target) * 100)}%"></i></div></div></div>`).join("") : `<p class="muted">${L("Bandar ini lengkap — terus kemas kini!", "This town is well covered — keep updating!")}</p>`}
       <button class="btn" id="addPlace" style="margin-top:8px">➕ ${L("Tambah tempat (+10)", "Add a place (+10)")}</button>
       <p class="small muted">${L("Mata: tempat baharu 10 · foto sijil halal 20 · kemas kini 5 · jawapan diundi 2. Had: 50 mata, 5 tempat, 3 sijil sehari. Tanda halal ✔ hanya dengan foto sijil.", "Points: new place 10 · halal certificate photo 20 · update 5 · upvoted answer 2. Caps: 50 pts, 5 places, 3 certificates a day. Halal ✔ only with a certificate photo.")}</p></div>
     <h2>👑 ${L("Papan pendahulu bulan ini", "This month's leaderboard")} · ${esc(state.town)}</h2>
     <div class="card">${lb.top.length ? `<table>${lb.top.map((x, i) => `<tr><td>${i === 0 ? "👑" : i + 1}</td><td>${esc(x.name)}</td><td>${x.level || ""}</td><td><b>${x.pts}</b></td></tr>`).join("")}</table>` : `<p class="muted">${L("Belum ada — jadi Raja/Ratu bandar ini!", "Empty — become this town's King/Queen!")}</p>`}
       <p class="small muted">${L("Papan reset setiap 1hb. Tahap kekal selamanya.", "Board resets on the 1st. Levels stay forever.")}</p></div>
     ${lb.crowns.length ? `<div class="card"><b>👑 ${L("Mahkota bandar", "Town crowns")}</b><p class="small">${lb.crowns.map((c) => `${esc(c.title)}: ${esc(c.name)}`).join(" · ")}</p></div>` : ""}
-    ${lb.hall_of_fame.length ? `<div class="card"><b>🏛 Hall of Fame ${new Date().getFullYear()}</b><p class="small">${lb.hall_of_fame.map((h, i) => `${i + 1}. ${esc(h.name)} (${h.pts})`).join(" · ")}</p></div>` : ""}
-    <h2>💬 ${L("Forum", "Forum")} · ${esc(state.town)}</h2><div id="forum"></div>`;
-  bindTownPicker(el, () => views.community(el));
+    ${lb.hall_of_fame.length ? `<div class="card"><b>🏛 Hall of Fame ${new Date().getFullYear()}</b><p class="small">${lb.hall_of_fame.map((h, i) => `${i + 1}. ${esc(h.name)} (${h.pts})`).join(" · ")}</p></div>` : ""}`;
+  bindTownPicker(el, () => views.hunter(el));
   if ($("#lin", el)) $("#lin", el).onclick = () => askLogin();
   if ($("#lout", el)) $("#lout", el).onclick = async () => { await api("/api/logout", {}); state.me = null; await refreshMe(); route(); };
   if ($("#shareBadge", el)) $("#shareBadge", el).onclick = () => shareBadgeCard();
   $("#addPlace", el).onclick = () => addPlaceForm("halal");
-  renderForum($("#forum", el));
+};
+views.forum = async (el) => {
+  el.innerHTML = `<h1>${L("Forum", "Forum")}</h1>${NBN_UI.tabs("forum", L)}${townPicker()}<div id="forum"></div>${NBN_UI.commMore(L)}`;
+  bindTownPicker(el, () => views.forum(el)); await renderForum($("#forum", el));
 };
 function addPlaceForm(sec) {
   if (!state.me) return askLogin(() => addPlaceForm(sec));
@@ -676,10 +690,10 @@ views.legal = async (el) => {
 };
 
 // ---------- Guide (extra datasets) ----------
-const GUIDE = [
-  ["shopping", "🛍", "Beli-belah", "Shopping"], ["hotels", "🏨", "Hotel mesra Muslim", "Muslim-friendly hotels"], ["transport", "🚆", "Pengangkutan", "Getting around"],
-  ["help", "🏥", "Hospital & bantuan", "Hospitals & help"], ["events", "🎉", "Acara 2026–27", "Events 2026–27"], ["seasons", "🌦", "Masa terbaik", "Best time to go"],
-  ["family", "👨‍👩‍👧", "Keluarga & tempat ibadat", "Family & faith"], ["scams", "🚨", "Scam & keselamatan", "Scams & safety"], ["practical", "📶", "SIM, ATM & adab", "SIM, ATM & etiquette"], ["driving", "🚗", "Pandu kereta ke Thailand", "Drive your car to Thailand"],
+const GUIDE = [ // order as in Figma 315:2444
+  ["driving", "Pandu kereta", "Driving"], ["hotels", "Hotel", "Hotels"], ["family", "Keluarga & ibadat", "Family & faith"], ["shopping", "Beli-belah", "Shopping"],
+  ["transport", "Pengangkutan", "Getting around"], ["help", "Hospital & bantuan", "Hospitals & help"], ["events", "Acara 2026–27", "Events 2026–27"], ["seasons", "Masa terbaik", "Best time to go"],
+  ["scams", "Scam & keselamatan", "Scams & safety"], ["practical", "SIM, ATM & adab", "SIM, ATM & etiquette"],
 ];
 const pickText = (o, base) => L(o[base + "_ms"] ?? o[base + "_en"] ?? o[base], o[base + "_en"] ?? o[base + "_ms"] ?? o[base]);
 function genericCard(o) {
@@ -705,21 +719,19 @@ const HELP_ORDER = ["tourist_police", "hospital", "clinic", "pharmacy", "immigra
 const SEC_LABEL = { sections: ["Langkah demi langkah", "Step by step"], crossings: ["Sempadan untuk kereta", "Car border crossings"], points: ["Perkara penting", "Key points"], tourist_police: ["Polis pelancong", "Tourist police"], hospital: ["Hospital", "Hospitals"], clinic: ["Klinik", "Clinics"], pharmacy: ["Farmasi", "Pharmacies"], immigration: ["Imigresen (lanjut visa)", "Immigration (visa extension)"], consulate: ["Konsulat", "Consulates"], embassy: ["Kedutaan", "Embassies"], airports: ["Lapangan terbang", "Airports"], intercity: ["Antara bandar", "Between cities"], ferries: ["Feri", "Ferries"], city: ["Dalam bandar", "Getting around town"], car_rental: ["Sewa kereta", "Car rental"], bangkok_rail: ["Tren Bangkok (BTS/MRT)", "Bangkok trains (BTS/MRT)"], ride_hailing_by_town: ["Grab / Bolt ikut bandar", "Grab / Bolt by town"], motorbike_rental: ["Sewa motosikal", "Motorbike rental"], ride_hailing: ["Grab / Bolt", "Grab / Bolt"], stations_halal_mosque: ["Stesen dekat halal / masjid", "Stations near halal food / mosques"] };
 const secTitle = (k) => (SEC_LABEL[k] ? L(SEC_LABEL[k][0], SEC_LABEL[k][1]) : k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()));
 const townMatch = (o) => /\(Malaysia\)/.test(o.town || "") ? true : !o.town && !o.towns ? true : o.town ? o.town === state.town : (o.towns || []).some((t) => String(t).toLowerCase().includes(state.town.toLowerCase()) || /all|semua|thailand|nationwide/i.test(t));
-views.guide = async (el) => {
-  el.innerHTML = `<h1>📚 ${L("Panduan Thailand", "Thailand Guide")}</h1><div class="grid6">${GUIDE.map(([k, ic, ms, en]) => `<a class="tile" href="#g-${k}"><span>${ic}</span>${L(ms, en)}</a>`).join("")}</div>`;
-};
+views.guide = (el) => guideView(el, "driving");
 async function guideView(el, key) {
-  const g = GUIDE.find((x) => x[0] === key); const file = { seasons: "seasons_templates", family: "faith_family", scams: "scams_safety" }[key] || key;
-  const d = await load(file); const head = `<h1>${g[1]} ${L(g[2], g[3])}</h1><p><a href="#guide">← ${L("Panduan", "Guide")}</a></p>`;
-  if (!d) { el.innerHTML = head + `<div class="card"><p class="muted">${L("Data sedang disediakan.", "Data is being prepared.")}</p></div>`; return; }
+  const file = { seasons: "seasons_templates", family: "faith_family", scams: "scams_safety" }[key] || key, perTown = ["shopping", "hotels", "help", "family"].includes(key);
+  const d = await load(file); const head = `<h1>${L("Panduan Thailand", "Thailand Guide")}</h1>${perTown ? townPicker() : ""}<div class="gt" role="tablist">${GUIDE.map(([k, ms, en]) => `<button role="tab" data-gt="${k}"${k === key ? ' class="on" aria-selected="true"' : ""}>${L(ms, en)}</button>`).join("")}</div>`;
+  const tabs = () => { $$("[data-gt]", el).forEach((b) => b.onclick = () => { history.replaceState(null, "", "#g-" + b.dataset.gt); guideView(el, b.dataset.gt); }); const on = $(".gt .on", el); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 40; };
+  if (!d) { el.innerHTML = head + `<div class="card"><p class="muted">${L("Data sedang disediakan.", "Data is being prepared.")}</p></div>`; tabs(); return; }
   let sections = Object.entries(d).filter(([k, v]) => Array.isArray(v) && k !== "templates" && k !== "meta");
   if (key === "help") { const by = {}; (d.help || []).forEach((o) => (by[o.type] = by[o.type] || []).push(o)); sections = HELP_ORDER.filter((t) => by[t]).map((t) => [t, by[t]]); }
-  const perTown = ["shopping", "hotels", "help", "family"].includes(key);
-  el.innerHTML = head + (perTown ? townPicker() : "") + sections.map(([k, arr]) => {
+  el.innerHTML = head + sections.map(([k, arr]) => {
     const list = perTown || key === "events" || key === "scams" ? arr.filter((o) => !perTown || townMatch(o)) : arr;
     return `<h2>${esc(secTitle(k))} (${list.length})</h2>${list.slice(0, 120).map(genericCard).join("") || `<p class="muted">${L("Tiada untuk bandar ini lagi.", "None for this town yet.")}</p>`}`;
   }).join("") + Object.entries(d).filter(([k, v]) => !Array.isArray(v) && typeof v === "object").filter(([k]) => k !== "meta").map(([k, v]) => `<h2>${esc(secTitle(k))}</h2>${Object.values(v).every((x) => x && typeof x === "object") ? Object.entries(v).map(([kk, vv]) => Array.isArray(vv) ? `<h3>${esc(secTitle(kk))}</h3>` + vv.map(genericCard).join("") : genericCard({ topic: secTitle(kk), ...vv })).join("") : genericCard(v)}`).join("");
-  if (perTown) bindTownPicker(el, () => guideView(el, key));
+  tabs(); if (perTown) bindTownPicker(el, () => guideView(el, key));
 }
 GUIDE.forEach(([k]) => (views["g-" + k] = (el) => guideView(el, k)));
 
@@ -770,7 +782,7 @@ async function route() {
   el.focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
 $("#langBtn").onclick = () => { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; state.lang = order[(order.indexOf(state.lang) + 1) % order.length]; store.set("lang", state.lang); try { localStorage.setItem("nbn_lang", JSON.stringify(state.lang)); } catch (e) {} refreshMe(); route(); };
-$("#meBtn").onclick = () => (state.me ? (location.hash = "community") : askLogin());
+$("#meBtn").onclick = () => (state.me ? (location.hash = "hunter") : askLogin());
 window.addEventListener("hashchange", route);
 
 (async function init() {

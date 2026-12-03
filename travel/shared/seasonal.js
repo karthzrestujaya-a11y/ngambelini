@@ -183,14 +183,15 @@
       <div class="small muted">${L("Sah hingga", "Valid to")} ${esc(String(w.valid_to || "").replace("T", " ").slice(0, 16))} · MetMalaysia</div>
       <details><summary class="small">${L("Baca teks penuh", "Read full text")}</summary><p class="small">${esc(L(w.text_bm, w.text_en))}</p></details></div>`;
     const off = a.official.map((w) => warnCard(w, false)).join("") + a.marine.map((w) => warnCard(w, true)).join("");
-    const days = a.days ? `<div class="card"><b>🌦 ${L("Ramalan 3 hari", "3-day forecast")}</b> <span class="small muted">(Open-Meteo)</span>
-      ${a.days.map((d) => { const lv = rainLevel(d.rain); return `<div class="item"><span class="t">${fmtDate(ctx, d.day)}</span><div style="flex:1">💧 ${Math.round(d.rain)} mm · 💨 ${Math.round(d.gust)} km/${L("j", "h")}${d.code >= 95 ? " · ⚡ " + L("ribut petir", "thunderstorm") : ""}
-        ${lv === 2 ? ` <span class="badge b-check">${L("Hujan sangat lebat", "Very heavy rain")}</span>` : lv === 1 ? ` <span class="badge b-check">${L("Hujan lebat", "Heavy rain")}</span>` : ""}${d.gust >= 60 ? ` <span class="badge b-check">${L("Angin kencang", "Strong wind")}</span>` : ""}</div></div>`; }).join("")}
+    const days = a.days ? `<h2 class="hi">${NBN_UI.icon("rain", 20)}${L("Ramalan 3 hari", "3-day forecast")}</h2><div class="card"> <span class="small muted">(Open-Meteo)</span>
+      ${a.days.map((d) => { const lv = rainLevel(d.rain); return NBN_UI.row({ t: fmtDate(ctx, d.day),
+        s: [lv === 2 ? L("Hujan sangat lebat", "Very heavy rain") : lv === 1 ? L("Hujan lebat", "Heavy rain") : "", d.gust >= 60 ? L("Angin kencang", "Strong wind") : "", d.code >= 95 ? L("ribut petir", "thunderstorm") : ""].filter(Boolean).join(" · "),
+        r: `${NBN_UI.icon("drop", 15)} ${Math.round(d.rain)} mm &nbsp;${NBN_UI.icon("wind", 15)} ${Math.round(d.gust)} km/${L("j", "h")}` }); }).join("")}
       <p class="small muted">${L("Had: hujan ≥ 50 mm/hari = lebat, ≥ 100 mm = sangat lebat; tiupan ≥ 60 km/j. Ini ramalan model, bukan amaran rasmi.", "Thresholds: rain ≥ 50 mm/day = heavy, ≥ 100 mm = very heavy; gusts ≥ 60 km/h. Model forecast, not an official warning.")}</p></div>`
       : `<p class="muted">${L("Ramalan tidak dapat dimuatkan sekarang.", "Forecast unavailable right now.")}</p>`;
     const flood = ctx.country !== "MY" ? "" : !a.flood ? "" : a.flood.stale
       ? `<div class="card small">🌊 <b>${L("Banjir", "Floods")}</b>: ${L("data paras sungai terbuka tidak dikemas kini — semak terus di Public InfoBanjir.", "open river-level data is not up to date — check Public InfoBanjir directly.")} <a target="_blank" rel="noopener" href="https://publicinfobanjir.water.gov.my/">publicinfobanjir.water.gov.my</a></div>`
-      : a.flood.items.length ? `<div class="card"><b>🌊 ${L("Stesen paras air tinggi (JPS)", "High river-level stations (JPS)")}</b>${a.flood.items.slice(0, 8).map((r) => `<div class="item"><div style="flex:1"><b>${esc(r.station_name)}</b> <span class="badge b-check">${esc(r.water_level_indicator)}</span><div class="small muted">${esc(r.district || "")} · ${esc(r.water_level_trend || "")} · ${esc(r.water_level_update_datetime)}</div></div></div>`).join("")}</div>`
+      : a.flood.items.length ? `<h2 class="hi">${NBN_UI.icon("alert", 20)}${L("Stesen paras air tinggi (JPS)", "High river-level stations (JPS)")}</h2><div class="card">${a.flood.items.slice(0, 8).map((r) => `<div class="item"><div style="flex:1"><b>${esc(r.station_name)}</b> <span class="badge b-check">${esc(r.water_level_indicator)}</span><div class="small muted">${esc(r.district || "")} · ${esc(r.water_level_trend || "")} · ${esc(r.water_level_update_datetime)}</div></div></div>`).join("")}</div>`
       : `<div class="card small">🌊 ${L("Tiada stesen sungai pada paras amaran di negeri ini.", "No river stations at alert level in this state.")}</div>`;
     const quake = a.quake ? `<div class="banner warn">🌋 ${L("Gempa", "Earthquake")} M${a.quake.mag} · ~${a.quake.dist} km · ${esc(a.quake.when)}<br><span class="small">${esc(a.quake.where)}</span>${a.quake.tsunami ? `<br><b>${L("BMKG: berpotensi tsunami — jauhi pantai.", "BMKG: tsunami potential — keep away from the beach.")}</b>` : ""}</div>` : "";
     el.innerHTML = `<h1>⛈ ${L("Amaran cuaca & banjir", "Weather & flood alerts")}</h1><p class="muted">${esc(ctx.town)}</p>
@@ -252,23 +253,25 @@
     const mode = s.mode;
     el.innerHTML = `<h1>🌙 ${L("Ramadan & Raya", "Ramadan & Raya")}</h1>
       <div class="banner">${head}</div>
-      ${s.phase !== "off" ? `<label class="small"><input type="checkbox" id="rmode" ${mode !== "off" ? "checked" : ""}> ${L("Tunjuk mod Ramadan di laman utama", "Show Ramadan mode on home page")}</label>` : ""}
-      ${today ? `<div class="card frame"><b>${esc(ctx.town)} · ${fmtDate(ctx, s.today)}</b>
-        <div class="row" style="flex-wrap:wrap;gap:12px;margin-top:6px;font-size:18px"><span>🌌 Imsak <b>${addMin(today.Subuh, -10)}</b></span><span>🕌 Subuh <b>${today.Subuh}</b></span><span>🌅 ${L("Berbuka", "Iftar")} <b>${today.Maghrib}</b></span><span>🌙 Isyak/${L("Tarawih", "Tarawih")} <b>${today.Isyak}</b></span></div>
-        <p class="small muted">${L("Imsak = Subuh − 10 min. Berbuka = Maghrib.", "Imsak = Subuh − 10 min. Iftar = Maghrib.")} ${officialTimes(ctx)}</p></div>` : `<p class="muted">${L("Koordinat bandar tiada — waktu tidak dapat dikira.", "Town coordinates missing — cannot compute times.")}</p>`}
-      ${rows.length ? `<div class="card"><b>📅 ${L("Jadual 7 hari", "7-day timetable")}${s.phase === "pre" || s.phase === "off" ? ` (${L("dari 1 Ramadan, anggaran", "from 1 Ramadan, approx.")})` : ""}</b>
-        ${rows.map((r) => `<div class="item"><span class="t">${fmtDate(ctx, r.iso)}</span><div style="flex:1">Imsak ${addMin(r.p.Subuh, -10)} · ${L("Berbuka", "Iftar")} <b>${r.p.Maghrib}</b></div></div>`).join("")}</div>` : ""}
-      <div class="card"><b>🛍 ${L("Bazar Ramadan", "Ramadan bazaars")}</b>
+      ${today ? `<div class="card">
+        ${s.phase !== "off" ? NBN_UI.row({ i: "moon", t: L("Mod Ramadan", "Ramadan mode"), s: L("Tunjuk di laman utama", "Show on home page"), r: `<input type="checkbox" id="rmode" aria-label="${L("Mod Ramadan", "Ramadan mode")}" ${mode !== "off" ? "checked" : ""}>` }) : ""}
+        ${NBN_UI.row({ i: "clock", t: "Imsak", s: L("Subuh − 10 min", "Subuh − 10 min"), r: addMin(today.Subuh, -10) })}
+        ${NBN_UI.row({ i: "sun", t: "Subuh", s: esc(ctx.town) + " · " + fmtDate(ctx, s.today), r: today.Subuh })}
+        ${NBN_UI.row({ i: "clock", t: L("Berbuka", "Iftar"), s: "Maghrib", r: today.Maghrib })}
+        ${NBN_UI.row({ i: "mosque", t: L("Tarawih", "Tarawih"), s: L("Selepas Isyak", "After Isyak"), r: today.Isyak })}
+        <p class="small muted">${officialTimes(ctx)}</p></div>` : `<p class="muted">${L("Koordinat bandar tiada — waktu tidak dapat dikira.", "Town coordinates missing — cannot compute times.")}</p>`}
+      ${rows.length ? `<div class="card">${NBN_UI.row({ i: "cal", t: L("Jadual 7 hari", "7-day timetable"), s: s.phase === "pre" || s.phase === "off" ? L("dari 1 Ramadan, anggaran", "from 1 Ramadan, approx.") : "", body: rows.map((r) => `<div class="item"><span class="t">${fmtDate(ctx, r.iso)}</span><div style="flex:1">Imsak ${addMin(r.p.Subuh, -10)} · ${L("Berbuka", "Iftar")} <b>${r.p.Maghrib}</b></div></div>`).join("") })}</div>` : ""}
+      <h2 class="hi">${NBN_UI.icon("bag", 20)}${L("Bazar Ramadan", "Ramadan bazaars")}</h2><div class="card">
         ${ev.bazaars.map((b) => `<p class="small"><b>${esc(L(b.name_ms, b.name_en))}</b><br>${esc(L(b.description_ms, b.description_en))}${b.uncertain ? ` <span class="muted">(${L("anggaran", "approx.")})</span>` : ""}</p>`).join("")}
         ${bazNotes.slice(0, 5).map((p) => `<p class="small">📍 <b>${esc(p.name)}</b> — ${esc(L(p.note_ms || p.description_ms || "", p.note_en || p.description_en || ""))} <a target="_blank" rel="noopener" href="${mapsLink(ctx, p)}">🗺</a></p>`).join("")}
         <ul class="small">${TIPS.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
         <a class="small" target="_blank" rel="noopener" href="${ctx.mapsUrl ? ctx.mapsUrl("bazar ramadan " + ctx.town) : "#"}">🗺 ${L("Cari bazar berhampiran di Google Maps", "Find nearby bazaars on Google Maps")}</a></div>
-      <div class="card"><b>🍳 ${L("Makan sahur", "Sahur food")}</b> <span class="small muted">${L("(dari data kami sahaja)", "(from our data only)")}</span>
+      <h2 class="hi">${NBN_UI.icon("eat", 20)}${L("Makan sahur", "Sahur food")}</h2><div class="card"> <span class="small muted">${L("(dari data kami sahaja)", "(from our data only)")}</span>
         ${all24.length ? `<p class="small"><b>${L("Buka 24 jam", "Open 24 hours")}</b></p>${all24.slice(0, 10).map(placeRow).join("")}` : ""}
         ${late.length ? `<p class="small"><b>${L("Tutup lewat (selepas 1 pagi)", "Closes late (after 1am)")}</b></p>${late.slice(0, 10).map(placeRow).join("")}` : ""}
         ${!all24.length && !late.length ? `<p class="small muted">${L("Tiada kedai halal dengan waktu buka lewat dalam data kami untuk bandar ini. Tanya hotel anda atau semak Google Maps.", "No halal places with late hours in our data for this town. Ask your hotel or check Google Maps.")}</p>` : ""}
         <p class="small muted">${L("Waktu boleh berubah masa Ramadan — sahkan dahulu.", "Hours may change in Ramadan — confirm first.")}</p></div>
-      <div class="card"><b>🚗 ${L("Amaran sesak musim Raya", "Raya travel-jam warning")}</b><p class="small">${esc(JAM)}</p>
+      <h2 class="hi">${NBN_UI.icon("car", 20)}${L("Amaran sesak musim Raya", "Raya travel-jam warning")}</h2><div class="card"><p class="small">${esc(JAM)}</p>
         ${ev.jams.map((e) => `<div class="item"><span class="t">${esc((e.s || "").slice(5))}</span><div style="flex:1"><b>${esc(L(e.name_ms, e.name_en))}</b><div class="small">${esc(L(e.impact_ms || e.description_ms || "", e.impact_en || e.description_en || ""))}</div></div></div>`).join("")}
         ${ctx.country === "TH" ? `<a class="btn small ghost" href="#cross">🛂 ${L("Laporan barisan sempadan", "Border queue reports")}</a>` : ""}</div>
       <p class="small muted">${L("Tarikh Ramadan & Raya adalah anggaran dan tertakluk kepada pengumuman rasmi (rukyah).", "Ramadan & Raya dates are approximate and subject to official announcement (moon sighting).")}</p>`;
@@ -293,14 +296,13 @@
     const list = data.concat(comm.filter((x) => !seen.has(String(x.name).toLowerCase())));
     const k = KHUTBAH[ctx.country];
     el.innerHTML = `<h1>🕌 ${L("Solat Jumaat", "Friday prayer")}</h1>
-      <div class="card frame"><b>${f.isToday ? L("Hari ini Jumaat", "Today is Friday") : L("Jumaat seterusnya", "Next Friday")} · ${fmtDate(ctx, f.iso)} · ${esc(ctx.town)}</b>
-        ${p ? `<div style="font-size:18px;margin-top:6px">☀ Zohor ~<b>${p.Zohor}</b> · ${L("sampai sebelum", "arrive by")} <b>${addMin(p.Zohor, -30)}</b></div>` : ""}
-        <p class="small">⏰ ${L("Datang 30 minit awal — masjid popular cepat penuh, dan khutbah bermula sekitar waktu Zohor.", "Arrive 30 minutes early — popular mosques fill up, and the khutbah starts around Zohor time.")}</p>
-        <p class="small">🗣 ${esc(L(k[0], k[1]))}</p><p class="small muted">${officialTimes(ctx)}</p></div>
-      ${list.length ? list.map((m) => `<div class="card"><b>🕌 ${esc(m.name)}</b>${m.source === "community" ? ` <span class="badge b-check">${L("komuniti", "community")}</span>` : ""}
-          <div class="small muted">${esc(m.area_address || m.note || "")}</div><p class="small">${esc(L(m.note_ms || m.description_ms || "", m.note_en || m.description_en || ""))}</p>
-          <div class="row"><a class="btn small ghost" target="_blank" rel="noopener" href="${mapsLink(ctx, m)}">🗺 Google Maps</a>
-          ${f.isToday ? `<button class="btn small" data-ci="${esc(m.id || m.name)}" data-nm="${esc(m.name)}">✅ ${L("Saya solat di sini", "I prayed here")}</button>` : ""}</div></div>`).join("")
+      <div class="card">${NBN_UI.row({ i: "clock", t: L("Zohor Jumaat", "Friday Zohor") + " · " + esc(ctx.town), s: (f.isToday ? L("Hari ini Jumaat", "Today is Friday") : L("Jumaat seterusnya", "Next Friday")) + " · " + fmtDate(ctx, f.iso), r: p ? p.Zohor : "" })}
+        ${p ? `<p class="small">${L("Sampai sebelum", "Arrive by")} <b>${addMin(p.Zohor, -30)}</b>. ${L("Masjid popular cepat penuh.", "Popular mosques fill up early.")}</p>` : ""}
+        <p class="small">${esc(L(k[0], k[1]))}</p><p class="small muted">${officialTimes(ctx)}</p></div>
+      <h2 class="hi">${NBN_UI.icon("mosque", 20)}${L("Masjid berhampiran", "Mosques nearby")}</h2>
+      ${list.length ? `<div class="card">${list.map((m) => NBN_UI.row({ i: "pin", t: esc(m.name), s: esc(m.area_address || m.note || "") + (m.source === "community" ? " · " + L("komuniti", "community") : ""), open: f.isToday && list.length < 3,
+          body: `<p>${esc(L(m.note_ms || m.description_ms || "", m.note_en || m.description_en || ""))}</p><div class="row"><a class="btn small ghost" target="_blank" rel="noopener" href="${mapsLink(ctx, m)}">${L("Peta & rating Google", "Map & Google rating")}</a>
+          ${f.isToday ? `<button class="btn small" data-ci="${esc(m.id || m.name)}" data-nm="${esc(m.name)}">${L("Saya solat di sini", "I prayed here")}</button>` : ""}</div>` })).join("")}</div>`
         : `<p class="muted">${L("Tiada masjid dalam data kami untuk bandar ini.", "No mosques in our data for this town.")} <a target="_blank" rel="noopener" href="${ctx.mapsUrl ? ctx.mapsUrl("masjid " + ctx.town) : "#"}">${L("Cari 'masjid' di Google Maps", "Search 'masjid' on Google Maps")}</a></p>`}
       <p class="small muted">${L("Daftar masuk Jumaat adalah peribadi (tidak dipaparkan kepada orang lain) dan dikira untuk cabaran.", "Friday check-ins are private (not shown to anyone) and count for challenges.")} <a href="#challenges">🏆 ${L("Cabaran", "Challenges")}</a></p>`;
     el.querySelectorAll("[data-ci]").forEach((b) => b.onclick = async () => {
@@ -312,7 +314,7 @@
 
   // ---------- Challenges ----------
   const GO = { places_added: "#eat", place_updates: "#eat", jumaat_checkins: "#jumaat" };
-  const GO_TH = { photo_posts: "#post", queue_reports: "#cross", forum_replies: "#community" };
+  const GO_TH = { photo_posts: "#post", queue_reports: "#cross", forum_replies: "#forum" };
   async function viewChallenges(el, ctx) {
     const L = ctx.L, esc = ctx.esc;
     el.innerHTML = `<h1>🏆 ${L("Cabaran", "Challenges")}</h1><p class="muted">${L("memuatkan…", "loading…")}</p>`;

@@ -1,85 +1,78 @@
 <!doctype html>
-<html lang="th">
+<html lang="ms">
 <head>
 <script>window.NBN_V="2612030816";(function(f){window.fetch=function(u,o){if(typeof u==="string"&&/(^|\/)data\/[^?]+\.json$/.test(u))u+="?v="+window.NBN_V;return f.call(this,u,o)}})(window.fetch);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NBN Travel · สำหรับร้านค้า / Untuk Peniaga / For Shops</title>
-<meta name="theme-color" content="#8B1E1E">
+<title>NBN Travel · Untuk peniaga / สำหรับร้านค้า / For shop owners</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#ffffff">
 <style>
-  :root { --cream:#FFF8E7; --red:#8B1E1E; --gold:#C9A227; --ink:#2b2118; --muted:#6d5d4b; --line:#06C755; }
+  :root { --navy:#142549; --yel:#FFE378; --ink:#091224; --muted:#52617E; --line:#E3E6EE; --soft:#F4F5F8; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.5 -apple-system,"Segoe UI",Roboto,"Noto Sans Thai",Tahoma,sans-serif; }
-  .band { background:var(--gold); height:14px; position:relative; }
-  .band:after { content:""; position:absolute; left:0; right:0; bottom:-10px; height:10px;
-    background:radial-gradient(circle at 10px 0, var(--gold) 10px, transparent 10.5px) repeat-x; background-size:20px 10px; }
-  header { padding:22px 16px 6px; display:flex; align-items:center; justify-content:space-between; gap:8px; max-width:640px; margin:0 auto; }
-  .logo { font-weight:800; font-size:22px; color:var(--red); letter-spacing:.3px; text-decoration:none; }
-  .logo span { color:var(--gold); }
-  .langs { display:flex; gap:4px; }
-  .langs button { border:1.5px solid var(--red); background:#fff; color:var(--red); border-radius:16px; padding:4px 10px; font-weight:700; font-size:13px; cursor:pointer; }
-  .langs button.on { background:var(--red); color:#fff; }
-  main { max-width:640px; margin:0 auto; padding:0 16px 40px; }
-  h1 { color:var(--red); font-size:24px; margin:10px 0 4px; }
-  h2 { color:var(--red); font-size:19px; margin:0 0 8px; }
-  .card { background:#fff; border:1px solid #ecdcb2; border-top:4px solid var(--gold); border-radius:12px; padding:16px; margin:14px 0; box-shadow:0 1px 3px rgba(0,0,0,.05); }
-  ul { padding-left:20px; margin:6px 0; } li { margin:4px 0; }
-  .price { display:flex; gap:10px; flex-wrap:wrap; }
-  .price > div { flex:1 1 170px; border:1.5px solid var(--gold); border-radius:10px; padding:10px; background:#fffdf6; }
-  .price b { color:var(--red); font-size:18px; display:block; }
-  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; border:0; border-radius:10px; padding:13px; font-size:16px; font-weight:700; cursor:pointer; margin:8px 0; text-decoration:none; }
-  .btn.google { background:#fff; color:#333; border:1.5px solid #dadce0; }
-  .btn.line { background:var(--line); color:#fff; }
-  .btn.red { background:var(--red); color:#fff; }
-  .btn.gold { background:var(--gold); color:#2b2118; }
-  .btn.small { width:auto; display:inline-flex; padding:8px 12px; font-size:14px; margin:6px 6px 0 0; }
+  body { margin:0; -webkit-text-size-adjust:100%; text-size-adjust:100%; background:#fff; color:var(--ink); font:14px/1.5 Inter,"Noto Sans Thai",system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif; }
+  .top { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line); }
+  .top > div { display:flex; align-items:center; justify-content:space-between; gap:8px; max-width:640px; margin:0 auto; padding:8px 16px; }
+  .logo { display:flex; align-items:center; gap:10px; color:var(--navy); font-weight:700; text-decoration:none; }
+  .logo img { width:40px; height:40px; border-radius:10px; }
+  .langs { display:flex; gap:6px; }
+  .langs button { min-width:44px; min-height:44px; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:22px; padding:0 10px; font:inherit; font-weight:600; font-size:12.5px; cursor:pointer; }
+  .langs button.on { background:var(--yel); border-color:var(--yel); }
+  main { max-width:640px; margin:0 auto; padding:16px 16px 130px; }
+  .ttl { display:flex; align-items:center; gap:12px; margin:0 0 16px; }
+  .back { flex:none; display:flex; align-items:center; justify-content:center; width:44px; height:44px; border:0; border-radius:50%; background:var(--soft); color:var(--navy); cursor:pointer; }
+  h1 { color:var(--navy); font-size:20px; line-height:1.25; margin:0; }
+  h2 { color:var(--navy); font-size:15px; margin:0 0 10px; }
+  .hero { display:flex; align-items:center; gap:12px; padding:18px 16px; border-radius:18px; background:#FFF0C9; border:1px solid var(--line); color:var(--navy); }
+  .hero svg { flex:none; } .hero b { display:block; } .hero small { display:block; color:var(--muted); font-size:12.5px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px; margin:14px 0; }
+  ul { padding-left:20px; margin:0; } li { margin:6px 0; }
+  .price > div { padding:12px 0; border-top:1px solid var(--line); } .price > div:first-child { padding-top:0; border:0; } .price > div:last-child { padding-bottom:0; }
+  .price span { color:var(--muted); font-size:12.5px; }
+  .price b { color:var(--navy); display:block; white-space:pre-line; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:48px; border:0; border-radius:14px; padding:12px 16px; font:inherit; font-weight:700; cursor:pointer; margin:8px 0; text-decoration:none; color:var(--navy); }
+  .btn.google { background:#fff; border:1px solid #C9CFDC; }
+  .btn.line { background:#06C755; color:#06260f; }
+  .btn.red, .btn.gold { background:var(--yel); }
+  .btn.ghost { background:var(--soft); }
+  .btn.small { width:auto; display:inline-flex; min-height:44px; padding:8px 14px; font-size:13px; margin:6px 6px 0 0; }
   .btn:disabled { opacity:.55; cursor:default; }
-  label { display:block; font-weight:600; margin:10px 0 4px; font-size:14px; }
-  input, select, textarea { width:100%; padding:10px; border:1.5px solid #d8c79a; border-radius:8px; font:inherit; background:#fff; }
-  .seg { display:flex; gap:8px; } .seg label { flex:1; margin:0; border:1.5px solid #d8c79a; border-radius:8px; padding:10px; text-align:center; cursor:pointer; background:#fff; }
-  .seg input { display:none; } .seg input:checked + span { color:var(--red); font-weight:800; }
-  .seg label:has(input:checked) { border-color:var(--red); background:#fbefe9; }
-  .note { background:#fff4d6; border-left:4px solid var(--gold); padding:10px 12px; border-radius:6px; margin:10px 0; }
-  .err { color:#b00020; font-weight:600; min-height:1em; }
-  .ok { color:#1d6b2e; font-weight:600; }
-  .shop { border:1px solid #ecdcb2; border-radius:10px; padding:10px; margin:8px 0; background:#fffdf6; }
-  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:700; margin-right:4px; }
+  label { display:block; font-weight:600; margin:14px 0 6px; font-size:13px; color:var(--navy); }
+  input, select, textarea { width:100%; min-height:48px; padding:12px; border:1px solid var(--line); border-radius:14px; font:inherit; font-size:16px; background:#fff; color:var(--ink); }
+  .seg { display:flex; gap:8px; } .seg label { flex:1; margin:0; border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center; cursor:pointer; background:#fff; }
+  .seg label { position:relative; } .seg input, .up input { position:absolute; inset:0; width:100%; height:100%; min-height:0; opacity:0; cursor:pointer; }
+  .seg label:has(input:checked) { border-color:var(--yel); background:var(--yel); }
+  .up { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:104px; padding:14px; border:2px dashed #D5DAE6; border-radius:18px; background:var(--soft); color:var(--muted); font-weight:500; text-align:center; overflow-wrap:anywhere; }
+  .up em { font-style:normal; font-weight:600; color:var(--navy); } .up em:empty { display:none; }
+  .seg label:focus-within, .up:focus-within, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid #1F5FD0; outline-offset:2px; }
+  .note { background:#FFF4C7; padding:12px; border-radius:14px; margin:14px 0; }
+  .err { color:#A11B1B; font-weight:600; } .ok { color:#1d6b2e; font-weight:600; }
+  .shop { border:1px solid var(--line); border-radius:14px; padding:12px; margin:8px 0; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:700; margin:4px 4px 0 0; }
   .b-pending { background:#fff0c2; color:#7a5a00; } .b-approved { background:#d9f2df; color:#1d6b2e; } .b-rejected { background:#f8d7da; color:#842029; }
-  .b-halal { background:#e2f3e7; color:#11603a; } .b-nonhalal { background:#eee; color:#444; } .b-feat { background:var(--gold); color:#2b2118; }
-  .muted { color:var(--muted); font-size:14px; }
+  .b-halal { background:#e2f3e7; color:#11603a; } .b-nonhalal { background:#eee; color:#444; } .b-feat { background:var(--yel); color:var(--navy); }
+  .muted { color:var(--muted); font-size:13px; }
   .hidden { display:none !important; }
-  footer { text-align:center; font-size:13px; color:var(--muted); padding:16px; }
-  footer a { color:var(--red); }
+  footer { text-align:center; font-size:12.5px; color:var(--muted); padding:8px 0; } footer a { display:inline-block; padding:8px 0; color:var(--navy); }
+  .tabs { position:fixed; z-index:30; left:12px; right:12px; bottom:max(8px,calc(env(safe-area-inset-bottom) - 20px)); display:grid; grid-template-columns:repeat(5,1fr); align-items:end; max-width:616px; margin:0 auto; border:1px solid var(--line); border-radius:22px; background:#fff; box-shadow:0 8px 24px #14254b1f; }
+  .tabs a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:62px; padding:6px 0; color:var(--navy); text-decoration:none; font-size:11.5px; font-weight:500; line-height:1.1; }
+  .tabs span { display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; }
+  .tabs .mid span { width:56px; height:56px; margin:-26px 0 4px; background:var(--navy); color:#fff; border:3px solid var(--yel); box-shadow:0 6px 16px #14254b40; }
 </style>
 </head>
 <body>
-<div class="band"></div>
-<header>
-  <a class="logo" href="./">NBN <span>Travel</span></a>
+<header class="top"><div>
+  <a class="logo" href="./"><img src="/icons/icon-192.png" alt="NBN" width="40" height="40">Travel</a>
   <div class="langs" id="langs">
-    <button data-l="th" class="on">ไทย</button><button data-l="ms">BM</button><button data-l="en">EN</button>
+    <button type="button" data-l="ms">BM</button><button type="button" data-l="en">EN</button><button type="button" data-l="th" lang="th">ไทย</button>
   </div>
-</header>
+</div></header>
 <main>
-  <h1 data-t="title"></h1>
-  <p class="muted" data-t="subtitle"></p>
+  <div class="ttl"><button type="button" class="back" id="back" aria-label="Kembali / Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h1 data-t="page"></h1></div>
+  <div class="hero"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 5 4h14l1 5"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 11v9h14v-9M10 20v-5h4v5"/></svg><div><b data-t="title"></b><small data-t="subtitle"></small></div></div>
 
   <div id="unavailable" class="note hidden" data-t="unavailable"></div>
   <div id="failed" class="note hidden" data-t="failed"></div>
-
-  <section class="card" id="why">
-    <h2 data-t="why_h"></h2>
-    <ul><li data-t="why1"></li><li data-t="why2"></li><li data-t="why3"></li><li data-t="why4"></li></ul>
-  </section>
-
-  <section class="card" id="pricing">
-    <h2 data-t="price_h"></h2>
-    <div class="price">
-      <div><span data-t="p_trial_t"></span><b data-t="p_trial"></b></div>
-      <div><span data-t="p_ver_t"></span><b data-t="p_ver"></b></div>
-      <div><span data-t="p_feat_t"></span><b data-t="p_feat"></b><span class="muted" data-t="p_feat_note"></span></div>
-    </div>
-  </section>
 
   <section class="card" id="login">
     <h2 data-t="login_h"></h2>
@@ -97,7 +90,7 @@
   <section class="card hidden" id="account">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <h2 style="margin:0"><span data-t="hello"></span> <span id="ownerName"></span></h2>
-      <button class="btn small" id="logout" style="background:#eee" data-t="logout"></button>
+      <button class="btn small ghost" id="logout" data-t="logout"></button>
     </div>
     <p class="muted" id="ownerEmail"></p>
     <h2 data-t="my_shops"></h2>
@@ -136,26 +129,46 @@
       <label for="sAddr" data-t="f_addr"></label><textarea id="sAddr" rows="2" maxlength="300"></textarea>
       <label for="sPhone" data-t="f_phone"></label><input id="sPhone" type="tel" maxlength="30">
       <label for="sLine" data-t="f_line"></label><input id="sLine" maxlength="60">
-      <label for="sPhoto" data-t="f_photo"></label><input id="sPhoto" type="file" accept="image/*">
+      <label class="up"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="f_photo"></span><em></em><input id="sPhoto" type="file" accept="image/*"></label>
       <div id="certBox">
-        <label for="sCert" data-t="f_cert"></label><input id="sCert" type="file" accept="image/*">
+        <label class="up"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="f_cert"></span><em></em><input id="sCert" type="file" accept="image/*"></label>
         <p class="muted" data-t="f_cert_note"></p>
       </div>
       <label for="sDeal" data-t="f_deal"></label><input id="sDeal" maxlength="160">
       <p class="muted" data-t="f_deal_note"></p>
       <button class="btn red" type="submit" id="saveBtn" data-t="save"></button>
-      <button class="btn hidden" type="button" id="cancelEdit" style="background:#eee" data-t="cancel"></button>
+      <button class="btn ghost hidden" type="button" id="cancelEdit" data-t="cancel"></button>
       <div class="err" id="formErr"></div><div class="ok" id="formOk"></div>
     </form>
   </section>
-</main>
+
+  <section class="card" id="why">
+    <h2 data-t="why_h"></h2>
+    <ul><li data-t="why1"></li><li data-t="why2"></li><li data-t="why3"></li><li data-t="why4"></li></ul>
+  </section>
+
+  <section class="card" id="pricing">
+    <h2 data-t="price_h"></h2>
+    <div class="price">
+      <div><span data-t="p_trial_t"></span><b data-t="p_trial"></b></div>
+      <div><span data-t="p_ver_t"></span><b data-t="p_ver"></b></div>
+      <div><span data-t="p_feat_t"></span><b data-t="p_feat"></b><span class="muted" data-t="p_feat_note"></span></div>
+    </div>
+  </section>
 <footer>
   <a href="./#legal" data-t="legal"></a> · <a href="mailto:hello@ngambelini.com">hello@ngambelini.com</a><br>
   NBN – Ngam Beli Ni · Restu Jaaya Dot Net Sdn Bhd
 </footer>
+</main>
+<nav class="tabs" aria-label="Menu"><a href="./#home"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span><i style="font-style:normal" data-t="n_home"></i></a><a href="./#eat"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 21V3c-2 1.5-3 4-3 7v4h3"/></svg></span><i style="font-style:normal" data-t="n_eat"></i></a><a href="./#community" class="mid"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg></span><i style="font-style:normal" data-t="n_com"></i></a><a href="./#plan"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><i style="font-style:normal" data-t="n_trip"></i></a><a href="./#map"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></span><i style="font-style:normal" data-t="n_map"></i></a></nav>
 <script src="/vendor/supabase.js"></script>
 <script src="static.js?v=2612030816"></script>
 <script>
+document.getElementById("back").onclick = function () { if (history.length > 1) history.back(); else location.href = "./"; };
+document.querySelectorAll(".up input").forEach(function (i) { // show the chosen photo's name
+  function name() { i.parentNode.querySelector("em").textContent = i.files[0] ? i.files[0].name : ""; }
+  i.addEventListener("change", name); i.form.addEventListener("reset", function () { setTimeout(name, 0); });
+});
 document.addEventListener("click", function (e) {
   var g = e.target.closest("#btnGoogle"), l = e.target.closest("#btnLine");
   if (g) { e.preventDefault(); try { localStorage.setItem("nbn_return", "/travel/merchant.html"); } catch (x) {}
@@ -165,6 +178,6 @@ document.addEventListener("click", function (e) {
 });
 if (/line_error/.test(location.hash)) { setTimeout(function () { alert("LINE login did not finish. Please try again, or use Google. / เข้าสู่ระบบด้วย LINE ไม่สำเร็จ กรุณาลองอีกครั้ง"); history.replaceState(null, "", location.pathname); }, 300); }
 </script>
-<script src="merchant-page.js?v=2612030816"></script>
+<script src="merchant-page.js?v=2612041710"></script>
 </body>
 </html>

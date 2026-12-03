@@ -30,9 +30,9 @@ function handleErr(e) {
   if (e.status === 429) return toast(L("Had hari ini dicapai. Emel hello@ngambelini.com.", "Today's limit reached. Email hello@ngambelini.com."));
   toast(e.message === "ai_busy" ? L("AI sibuk. Cuba lagi sebentar.", "AI is busy. Try again shortly.") : L("Ralat. Cuba lagi.", "Error. Try again."));
 }
-async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
+async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
 function askLogin() {
-  modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2><p>${L("Guna akaun NBN anda (Google). Percuma. Selepas log masuk, anda kembali ke sini.", "Use your NBN account (Google). Free. You come back here after logging in.")}</p>
+  modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2>
     <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
     <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="/travel/#legal">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p><button class="btn login-later" type="button" onclick="closeModal()">${L("Nanti dulu", "Not now")}</button>`, (m) => {
     $("#gLogin", m).onclick = async () => { try { localStorage.setItem("nbn_return", "/travel/id/" + (location.hash || "#home")); } catch (e) {}
@@ -62,7 +62,7 @@ const DEALS = () => {
   if (state.town === "Batam") list.push(["easybook", "⛴", "EasyBook", L("Feri JB ↔ Batam", "Ferry JB ↔ Batam")]);
   const extra = {};
   return list.map(([k, ic, name, sub]) => { const tt = (state.data.towns || []).find((x) => x.town === state.town) || {};
-    const url = (k === "klook" && tt.tour_url ? tt.tour_url : extra[k] || (p[k] && p[k].url) || "").replace("{city}", encodeURIComponent(state.town || "")); return url ? `<a class="item" target="_blank" rel="noopener sponsored" href="${esc(url)}"><span style="font-size:22px">${ic}</span><div style="flex:1"><b>${name}</b><div class="small muted">${esc(sub)}</div></div>›</a>` : ""; }).join("");
+    const url = (k === "klook" && tt.tour_url ? tt.tour_url : extra[k] || (p[k] && p[k].url) || "").replace("{city}", encodeURIComponent(state.town || "")); return NBN_UI.deal(url, k, name, sub, "ticket"); }).join("");
 };
 function townPicker() { return `<label class="small muted">📍 ${L("Bandar", "Town")}</label><select id="townSel">${(state.data.towns || []).map((t) => `<option ${t.town === state.town ? "selected" : ""}>${esc(t.town)}</option>`).join("")}</select>`; }
 function bindTown(el, re) { const s = $("#townSel", el); if (s) s.onchange = () => { state.town = s.value; store.set("town", state.town); re(el); }; }
@@ -138,7 +138,7 @@ views.home = async (el) => {
       <a class="tile" href="#entry"><span>🛂</span>${L("Masuk", "Entry")}<small>${L("Kad ketibaan", "Arrival card")}</small></a>
       <a class="tile" href="#safe"><span>🛡️</span>${L("Selamat", "Safe")}<small>${L("Harga patut & scam", "Fair prices & scams")}</small></a>
       <a class="tile" href="#deals"><span>🎟️</span>${L("Deal", "Deals")}<small>${L("Hotel & tour", "Hotels & tours")}</small></a>
-      <a class="tile" href="/travel/#community"><span>🏆</span>${L("Komuniti", "Community")}<small>${L("Forum NBN", "NBN forum")}</small></a>
+      <a class="tile" href="#community"><span>🏆</span>${L("Komuniti", "Community")}<small>${L("Forum NBN", "NBN forum")}</small></a>
     </div><a class="btn gold" style="width:100%;justify-content:center" href="#guide">📚 ${L("Panduan penuh: hotel, tempat menarik, beli-belah, plan sedia…", "Full guide: hotels, sights, shopping, ready plans…")}</a>
     ${upNext(await load("events"))}
     <div class="quota">${L("Percuma", "Free")}: 🛺 ${L("1 plan AI (≤3 hari)", "1 AI plan (≤3 days)")} · 🤖 ${L("20 soalan AI sehari", "20 AI questions a day")}</div>
@@ -168,7 +168,7 @@ views.plan = async (el) => {
   if (state.plan && state.plan.town === state.town) renderPlan($("#planBox", el));
 };
 views.deals = async (el) => {
-  el.innerHTML = `<h1>🎟️ ${L("Deal", "Deals")}</h1>${townPicker()}<p class="small muted">${L("Percuma. Harga & bayaran di laman rakan kongsi.", "Free. Prices & payment on the partner's site.")}</p><div class="list">${DEALS()}</div>`;
+  el.innerHTML = NBN_UI.dealHead(L("Tempah", "Book"), L("Pilih destinasi", "Choose destination"), townPicker()) + `<div class="bks">${DEALS()}</div><p class="small muted">${L("Harga dan bayaran di laman rakan kongsi.", "Prices and payment are on the partner's site.")}</p>`;
   bindTown(el, views.deals);
 };
 async function askAI(text, box) {
@@ -238,15 +238,17 @@ views.eat = async (el) => {
 };
 views.entry = async (el) => {
   const c = await load("country"); const b = await load("border");
-  el.innerHTML = `<h1>🛂 ${L("Masuk Indonesia", "Entering Indonesia")}</h1>
-    <div class="card"><ol>${c.entry.map((e) => `<li>${esc(T(e))}</li>`).join("")}</ol></div>
-    ${(ex().arrival_card_steps || []).length ? `<div class="card frame"><h3>📝 ${L("Cara isi kad 'All Indonesia'", "How to fill the 'All Indonesia' card")}</h3><ol class="small">${ex().arrival_card_steps.map((x) => `<li>${esc(T(x))}</li>`).join("")}</ol></div>` : ""}
-    <div class="card"><h3>⛴ ${L("Feri ke Batam", "Ferry to Batam")}</h3><ul class="small">${c.ferry.map((e) => `<li>${esc(T(e))}</li>`).join("")}</ul></div>
-    ${b ? `<details class="card"><summary><b>🚗 ${esc(L(b.name_ms, b.name_en))}</b></summary>
-      <p class="small"><b>🕒</b> ${esc(L(b.opening_hours_ms, b.opening_hours_en))}</p>
-      ${[["steps", "🧭", L("Langkah", "Steps"), "ol"], ["documents", "📄", L("Dokumen", "Documents"), "ul"], ["own_car", "🚙", L("Bawa kereta sendiri", "Driving your own car"), "ul"], ["buses", "🚌", L("Bas Kuching ↔ Pontianak", "Kuching ↔ Pontianak buses"), "ul"], ["tips", "💡", L("Tip", "Tips"), "ul"]].map(([k, ic, h, tag]) => (b[k] || []).length ? `<h4>${ic} ${h}</h4><${tag} class="small">${b[k].map((x) => `<li>${esc(L(x.ms, x.en))}${x.price ? ` <span class="muted">· 💵 ${esc(x.price)}</span>` : ""}</li>`).join("")}</${tag}>` : "").join("")}
-      <p class="small muted">${L("Untuk rakyat Sarawak. Semak waktu & peraturan sebelum pergi.", "For Sarawakians. Check hours & rules before you go.")}</p></details>` : ""}
-    ${(ex().alerts || []).length ? `<div class="card"><h3>📲 ${L("App & laman rasmi berguna", "Useful official apps & sites")}</h3>${ex().alerts.map((a) => `<p class="small"><b>${esc(a.name)}</b> — ${esc(L(a.what_ms, a.what_en))}${a.url ? ` <a target="_blank" rel="noopener" href="${esc(a.url)}">↗</a>` : ""}</p>`).join("")}</div>` : ""}
+  const U = NBN_UI, ul = (a, f, tag = "ul") => `<${tag}>${a.map((x) => `<li>${f(x)}</li>`).join("")}</${tag}>`, t = (e) => esc(T(e));
+  const bl = (k, tag) => ul(b[k], (x) => esc(L(x.ms, x.en)) + (x.price ? ` <span class="muted">· ${esc(x.price)}</span>` : ""), tag), steps = ex().arrival_card_steps || [];
+  el.innerHTML = `<h1>${L("Masuk Indonesia", "Entering Indonesia")}</h1><div class="card">
+    ${U.row({ i: "info", t: L("Syarat masuk", "Entry rules"), s: L("Visa, pasport & bebas cukai", "Visa, passport & duty-free"), body: ul(c.entry, t, "ol"), open: true })}
+    ${steps.length ? U.row({ i: "doc", t: L("Cara isi kad 'All Indonesia'", "How to fill the 'All Indonesia' card"), s: L("Langkah demi langkah", "Step by step"), body: ul(steps, t, "ol") }) : ""}
+    ${U.row({ i: "ship", t: L("Feri ke Batam", "Ferry to Batam"), s: L("Waktu, terminal, dokumen", "Times, terminals, documents"), body: ul(c.ferry, t) })}
+    ${b && (b.own_car || []).length ? U.row({ i: "car", t: L("Bawa kereta sendiri", "Driving your own car"), s: L("Dokumen kenderaan", "Vehicle documents"), body: bl("own_car") }) : ""}
+    ${b && (b.buses || []).length ? U.row({ i: "bus", t: L("Bas Kuching ↔ Pontianak", "Kuching ↔ Pontianak buses"), s: L("Untuk rakyat Sarawak", "For Sarawakians"), body: bl("buses") }) : ""}
+    ${b ? U.row({ i: "pin", t: esc(L(b.name_ms, b.name_en)), s: L("Waktu buka & langkah", "Opening hours & steps"), body: `<p>${esc(L(b.opening_hours_ms, b.opening_hours_en))}</p>` + [["steps", L("Langkah", "Steps"), "ol"], ["documents", L("Dokumen", "Documents"), "ul"], ["tips", L("Tip", "Tips"), "ul"]].map(([k, h, tag]) => (b[k] || []).length ? `<b>${h}</b>${bl(k, tag)}` : "").join("") }) : ""}</div>
+    ${(ex().alerts || []).length ? `<h2>${L("App & laman rasmi berguna", "Useful official apps & sites")}</h2><div class="card">${ex().alerts.map((a) => U.row({ i: "link", t: esc(a.name), s: esc(L(a.what_ms, a.what_en)), href: a.url ? esc(a.url) : "", ext: 1 })).join("")}</div>` : ""}
+    <h2 class="hi">${U.icon("phone", 20)}${L("Kecemasan", "Emergency")}</h2><div class="card">${U.row({ i: "shield", t: L("Hospital & farmasi", "Hospitals & pharmacy"), s: L("Telefon dulu untuk sahkan unit kecemasan. Bawa pasport & insurans.", "Call first to confirm the ER. Bring passport & insurance."), href: "#safe" })}</div>
     <p class="small muted">${L("Disemak", "Checked")}: ${esc(c.last_checked)} · ${L("Peraturan boleh berubah — semak laman rasmi.", "Rules can change — check official sites.")}</p>`;
 };
 views.safe = async (el) => {
@@ -263,17 +265,22 @@ views.safe = async (el) => {
   $("#rm", el).oninput = (e) => ($("#idr", el).value = e.target.value ? Math.round(parseFloat(e.target.value) * rate).toLocaleString("id-ID") : "");
   $("#idr", el).oninput = (e) => { const v = parseFloat(String(e.target.value).replace(/\D/g, "")); $("#rm", el).value = v ? (v / rate).toFixed(2) : ""; };
 };
+function guideTabs(el, secs) { // Figma guide: one section at a time
+  const key = store.get("gtab", secs[0][0]), on = secs.some((s) => s[0] === key) ? key : secs[0][0];
+  const show = (k) => { $$("[data-gt]", el).forEach((b) => { b.classList.toggle("on", b.dataset.gt === k); b.setAttribute("aria-selected", b.dataset.gt === k); }); $$("[data-gs]", el).forEach((b) => (b.hidden = b.dataset.gs !== k)); };
+  el.insertAdjacentHTML("beforeend", `<div class="gt" role="tablist">${secs.map(([k, n]) => `<button role="tab" data-gt="${k}">${n}</button>`).join("")}</div>${secs.map(([k, , h]) => `<div data-gs="${k}" hidden>${h}</div>`).join("")}`);
+  $$("[data-gt]", el).forEach((b) => b.onclick = () => { store.set("gtab", b.dataset.gt); show(b.dataset.gt); }); show(on);
+}
 views.guide = async (el) => {
   await load("health");
   const ps = state.data.places.filter((p) => p.town === state.town && !p.food && p.category !== "mosque");
   const hs = ((await load("hotels")) || []).filter((h) => h.town === state.town);
-  el.innerHTML = `<h1>📖 ${L("Panduan", "Guide")}</h1>${townPicker()}
-    ${(() => { const rp = (ex().ready_plans || []).find(inTown); return rp ? `<div class="card frame"><h3>🗓 ${esc(L(rp.title_ms, rp.title_en))}</h3>${(rp.days_plan || []).map((d) => `<b>${L("Hari", "Day")} ${d.day}</b><ul class="small">${(L(d.items_ms, d.items_en) || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`).join("")}<p class="small muted">${L("Plan sedia (percuma). Nak plan ikut bajet & keluarga anda? Guna AI di Utama.", "Ready plan (free). Want one for your budget & family? Use the AI on Home.")}</p></div>` : ""; })()}
-    ${(() => { const tr = (((state.data.health) || {})[state.town] || {}).transport || []; return tr.length ? `<details class="card" open><summary><b>🚕 ${L("Cara bergerak", "Getting around")}</b></summary>${tr.map((x) => `<div class="item"><div style="flex:1"><b>${esc(L(x.title_ms, x.title_en))}</b><div class="small">${esc(L(x.ms, x.en))}</div>${x.price ? `<div class="small muted">💵 ${esc(x.price)}</div>` : ""}</div></div>`).join("")}<p class="small muted">${L("Harga anggaran — semak sebelum naik.", "Rough prices — check before you ride.")}</p></details>` : ""; })()}
-    ${(ex().shopping_guides || []).filter(inTown).map((g) => `<div class="card"><h3>🛍 ${esc(g.place)}</h3><p class="small">${esc(T(g))}</p><ul class="small">${(L(g.tips_ms, g.tips_en) || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
-    <h3>📸 ${L("Tempat menarik & beli-belah", "Things to do & shopping")}</h3>${ps.map(placeCard).join("") || `<p class="muted">—</p>`}
-    <h3>🏨 ${L("Hotel", "Hotels")} (${hs.length})</h3>${(() => { const t = state.data.towns.find((x) => x.town === state.town) || {}; const u = t.hotel_urls || {}; return (u.traveloka || u.tiket) ? `<div class="row" style="gap:8px;margin-bottom:8px">${u.traveloka ? `<a class="btn small" target="_blank" rel="noopener" href="${esc(u.traveloka)}">🔎 ${L("Semua hotel", "All hotels")} · Traveloka</a>` : ""}${u.tiket ? `<a class="btn small ghost" target="_blank" rel="noopener" href="${esc(u.tiket)}">🔎 Tiket.com</a>` : ""}</div>` : ""; })()}${hs.map((h) => `<div class="card small"><b>${esc(h.name)}</b>${h.type === "syariah" ? ` <span class="badge b-cert">🕌 Syariah</span>` : ""} · ${esc(h.area)}<br>${esc(L(h.note_ms, h.note_en))}<br><a target="_blank" rel="noopener" href="${mapsUrl(h.name + " " + h.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`).join("") || `<p class="small muted">${L("Cari hotel di Traveloka / Tiket.com di bawah.", "Find hotels on Traveloka / Tiket.com below.")}</p>`}
-    <div class="list">${DEALS()}</div>`;
+  el.innerHTML = `<h1>${L("Panduan Indonesia", "Indonesia Guide")}</h1>${townPicker()}`;
+  guideTabs(el, [["go", L("Tempat menarik", "Things to do"), `${ps.map(placeCard).join("") || `<p class="muted">—</p>`}`],
+    ["move", L("Cara bergerak", "Getting around"), `${(() => { const tr = (((state.data.health) || {})[state.town] || {}).transport || []; return tr.length ? `<details class="card" open><summary><b>🚕 ${L("Cara bergerak", "Getting around")}</b></summary>${tr.map((x) => `<div class="item"><div style="flex:1"><b>${esc(L(x.title_ms, x.title_en))}</b><div class="small">${esc(L(x.ms, x.en))}</div>${x.price ? `<div class="small muted">💵 ${esc(x.price)}</div>` : ""}</div></div>`).join("")}<p class="small muted">${L("Harga anggaran — semak sebelum naik.", "Rough prices — check before you ride.")}</p></details>` : ""; })()}` || `<p class="muted">—</p>`],
+    ["plan", L("Plan siap", "Ready plan"), `${(() => { const rp = (ex().ready_plans || []).find(inTown); return rp ? `<div class="card frame"><h3>🗓 ${esc(L(rp.title_ms, rp.title_en))}</h3>${(rp.days_plan || []).map((d) => `<b>${L("Hari", "Day")} ${d.day}</b><ul class="small">${(L(d.items_ms, d.items_en) || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`).join("")}<p class="small muted">${L("Plan sedia (percuma). Nak plan ikut bajet & keluarga anda? Guna AI di Utama.", "Ready plan (free). Want one for your budget & family? Use the AI on Home.")}</p></div>` : ""; })()}` || `<p class="muted">—</p>`],
+    ["shop", L("Beli-belah", "Shopping"), `${(ex().shopping_guides || []).filter(inTown).map((g) => `<div class="card"><h3>🛍 ${esc(g.place)}</h3><p class="small">${esc(T(g))}</p><ul class="small">${(L(g.tips_ms, g.tips_en) || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}` || `<p class="muted">—</p>`],
+    ["hotel", "Hotel", `${(() => { const t = state.data.towns.find((x) => x.town === state.town) || {}; const u = t.hotel_urls || {}; return (u.traveloka || u.tiket) ? `<div class="row" style="gap:8px;margin-bottom:8px">${u.traveloka ? `<a class="btn small" target="_blank" rel="noopener" href="${esc(u.traveloka)}">🔎 ${L("Semua hotel", "All hotels")} · Traveloka</a>` : ""}${u.tiket ? `<a class="btn small ghost" target="_blank" rel="noopener" href="${esc(u.tiket)}">🔎 Tiket.com</a>` : ""}</div>` : ""; })()}${hs.map((h) => `<div class="card small"><b>${esc(h.name)}</b>${h.type === "syariah" ? ` <span class="badge b-cert">🕌 Syariah</span>` : ""} · ${esc(h.area)}<br>${esc(L(h.note_ms, h.note_en))}<br><a target="_blank" rel="noopener" href="${mapsUrl(h.name + " " + h.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`).join("") || `<p class="small muted">${L("Cari hotel di Traveloka / Tiket.com di bawah.", "Find hotels on Traveloka / Tiket.com below.")}</p>`}`], ["book", L("Tempah", "Book"), `<div class="bks">${DEALS()}</div>`]]);
   bindTown(el, views.guide);
 };
 views.help = async (el) => {

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var T = {
-    th: {
+    th: { page: "สำหรับร้านค้า", n_home: "หน้าแรก", n_eat: "อาหาร", n_com: "ชุมชน", n_trip: "ทริป", n_map: "แผนที่",
       title: "ลงร้านของคุณกับ NBN Travel", subtitle: "ให้นักท่องเที่ยวชาวมาเลเซียหาร้านของคุณเจอ",
       unavailable: "ขออภัย ระบบเข้าสู่ระบบยังไม่เปิดให้ใช้ในตอนนี้ กรุณาลองใหม่ภายหลัง หรือติดต่อ hello@ngambelini.com",
       failed: "เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง",
@@ -27,7 +27,7 @@
       e_photo_too_large: "รูปใหญ่เกินไป (ไม่เกิน 2MB)", e_cert_photo_too_large: "รูปใบรับรองใหญ่เกินไป", e_slots_full: "ที่ Featured ในเมืองนี้เต็มแล้ว",
       e_name_email_required: "กรุณากรอกชื่อและอีเมลให้ถูกต้อง", e_generic: "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง", legal: "นโยบายความเป็นส่วนตัวและข้อกำหนด"
     },
-    ms: {
+    ms: { page: "Untuk peniaga", n_home: "Utama", n_eat: "Makan", n_com: "Komuniti", n_trip: "Trip", n_map: "Peta",
       title: "Senaraikan kedai anda di NBN Travel", subtitle: "Biar pelancong Malaysia jumpa kedai anda di Thailand, Indonesia dan Malaysia",
       unavailable: "Maaf, log masuk belum dibuka buat masa ini. Sila cuba lagi nanti atau hubungi hello@ngambelini.com",
       failed: "Log masuk tidak berjaya. Sila cuba lagi.",
@@ -52,7 +52,7 @@
       e_photo_too_large: "Gambar terlalu besar (maks 2MB)", e_cert_photo_too_large: "Gambar sijil terlalu besar", e_slots_full: "Tempat Featured di bandar ini sudah penuh",
       e_name_email_required: "Sila isi nama dan e-mel yang betul", e_generic: "Ada masalah. Sila cuba lagi.", legal: "Privasi & terma"
     },
-    en: {
+    en: { page: "For shop owners", n_home: "Home", n_eat: "Eat", n_com: "Community", n_trip: "Trip", n_map: "Map",
       title: "List your shop on NBN Travel", subtitle: "Help Malaysian travellers find your shop in Thailand, Indonesia and Malaysia",
       unavailable: "Sorry, login is not open yet. Please try again later or contact hello@ngambelini.com",
       failed: "Login did not complete. Please try again.",
@@ -79,14 +79,16 @@
     }
   };
   var $ = function (id) { return document.getElementById(id); };
-  var lang = "th";
+  var lang = "ms"; // the language picked here, then the app's language, then Thai for Thai phones
+  try { var app = JSON.parse(localStorage.getItem("nbn_lang")); lang = app ? (T[app] ? app : "en") : /^th/i.test(navigator.language) ? "th" : "ms"; } catch (e) {}
   try { var saved = localStorage.getItem("nbn_mlang"); if (T[saved]) lang = saved; } catch (e) {}
   var price = { trial_days: 90, verified_thb_year: 500, featured_thb_month: 500, featured_slots_per_section: 3, rm: 65, idr: "290,000" };
   var me = null;
 
   function t(k) {
     var s = (T[lang][k] || T.en[k] || k);
-    return s.replace("{m}", Math.round(price.trial_days / 30)).replace("{y}", price.verified_thb_year)
+    if (k === "p_ver" || k === "p_feat") s = s.replace(/ · /g, "\n").replace("🇹🇭", "Thailand:").replace("🇮🇩", "Indonesia:").replace("🇲🇾", "Malaysia:"); // one country per line
+    return s.replace("💳 ", "").replace("{m}", Math.round(price.trial_days / 30)).replace("{y}", price.verified_thb_year)
       .replace("{f}", price.featured_thb_month).replace("{s}", price.featured_slots_per_section).replace(/\{rm\}/g, price.rm || 65).replace(/\{idr\}/g, price.idr || "290,000");
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -142,7 +144,7 @@
         '<span class="badge b-' + esc(s.status) + '" data-status="' + esc(s.status) + '">' + esc(t("st_" + s.status)) + "</span>" +
         '<span class="badge ' + (s.halal ? "b-halal" : "b-nonhalal") + '">' + esc(t(s.halal ? "halal" : "nonhalal")) + "</span>" +
         '<div class="muted">' + esc(t("trial_end")) + ' <span class="trial-date">' + esc(s.trial_until_date || "") + "</span></div>" +
-        '<div class="feat-msg">' + feat + '</div><button class="btn small" style="background:#eee" data-edit="' + esc(s.id) + '">' + esc(t("edit")) + "</button>" +
+        '<div class="feat-msg">' + feat + '</div><button class="btn small ghost" data-edit="' + esc(s.id) + '">' + esc(t("edit")) + "</button>" +
         '<div class="err"></div></div>';
     }).join("");
   }

@@ -49,9 +49,9 @@ function handleErr(e) {
   if (e.status === 429) return toast(L("Had harian dicapai (adil untuk semua). Cuba esok.", "Daily fair-use limit reached. Try tomorrow."));
   toast(e.message === "ai_busy" ? L("AI sibuk. Cuba lagi sebentar.", "AI is busy. Try again shortly.") : L("Ralat. Cuba lagi.", "Error. Try again."));
 }
-async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? "👤 " + state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
+async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
 function askLogin() {
-  modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2><p>${L("Percuma. Log masuk supaya plan AI anda disimpan.", "Free. Log in so your AI plans are saved.")}</p>
+  modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2>
     <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
     <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="/travel/#legal">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p><button class="btn login-later" type="button" onclick="closeModal()">${L("Nanti dulu", "Not now")}</button>`, (m) => {
     $("#gLogin", m).onclick = async () => { try { localStorage.setItem("nbn_return", "/travel/my/" + (location.hash || "#home")); } catch (e) {}
@@ -74,17 +74,17 @@ async function checkout() {
 const P = () => (state.cfg && state.cfg.partners) || {};
 const DEALS = () => {
   const t = curTown(); const u = t.hotel_urls || {}; const p = P();
-  const list = [[u.traveloka || (p.traveloka && p.traveloka.url), "🏨", "Traveloka", L("Hotel & homestay " + t.town, "Hotels & homestays in " + t.town)],
-    [p.tripcom && p.tripcom.url && p.tripcom.url.replace("{city}", encodeURIComponent(t.town || "")), "🌐", "Trip.com", L("Hotel di " + t.town, "Hotels in " + t.town)],
-    [t.tour_url || (p.klook && p.klook.url), "🎟", "Klook", L("Tiket & tour di " + t.town, "Tickets & tours in " + t.town)],
-    [p.easybook && p.easybook.url, "🚌", "EasyBook", L("Bas, feri & ETS — tempah awal musim cuti", "Bus, ferry & ETS — book early in the holidays")],
-    [p.busonline && p.busonline.url, "🚍", "Bus Online Ticket", L("Tiket bas ekspres seluruh Malaysia", "Express bus tickets across Malaysia")],
-    [p.kkday && p.kkday.url, "🎫", "KKday", L("Tiket tarikan & tour", "Attraction tickets & tours")],
-    [p.pelago && p.pelago.url, "🧭", "Pelago", L("Tour & aktiviti", "Tours & activities")],
-    [p.airasia && p.airasia.url, "✈️", "AirAsia", L("Penerbangan ke Sabah, Sarawak, Langkawi, Penang", "Flights to Sabah, Sarawak, Langkawi, Penang")],
-    [p.airpaz && p.airpaz.url, "🛫", "Airpaz", L("Banding tiket penerbangan", "Compare flights")],
-    [p.expedia && p.expedia.url, "🏩", "Expedia", L("Hotel & resort", "Hotels & resorts")]];
-  return list.map(([url, ic, name, sub]) => url ? `<a class="item" target="_blank" rel="noopener sponsored" href="${esc(url)}"><span style="font-size:22px">${ic}</span><div style="flex:1"><b>${name}</b><div class="small muted">${esc(sub)}</div></div>›</a>` : "").join("");
+  const list = [[u.traveloka || (p.traveloka && p.traveloka.url), "traveloka", "Traveloka", L("Hotel & homestay " + t.town, "Hotels & homestays in " + t.town)],
+    [p.tripcom && p.tripcom.url && p.tripcom.url.replace("{city}", encodeURIComponent(t.town || "")), "tripcom", "Trip.com", L("Hotel di " + t.town, "Hotels in " + t.town)],
+    [t.tour_url || (p.klook && p.klook.url), "klook", "Klook", L("Tiket & tour di " + t.town, "Tickets & tours in " + t.town)],
+    [p.easybook && p.easybook.url, "easybook", "EasyBook", L("Bas, feri & ETS — tempah awal musim cuti", "Bus, ferry & ETS — book early in the holidays")],
+    [p.busonline && p.busonline.url, "busonline", "Bus Online Ticket", L("Tiket bas ekspres seluruh Malaysia", "Express bus tickets across Malaysia")],
+    [p.kkday && p.kkday.url, "kkday", "KKday", L("Tiket tarikan & tour", "Attraction tickets & tours")],
+    [p.pelago && p.pelago.url, "pelago", "Pelago", L("Tour & aktiviti", "Tours & activities")],
+    [p.airasia && p.airasia.url, "airasia", "AirAsia", L("Penerbangan ke Sabah, Sarawak, Langkawi, Penang", "Flights to Sabah, Sarawak, Langkawi, Penang")],
+    [p.airpaz && p.airpaz.url, "airpaz", "Airpaz", L("Banding tiket penerbangan", "Compare flights")],
+    [p.expedia && p.expedia.url, "expedia", "Expedia", L("Hotel & resort", "Hotels & resorts")]];
+  return list.map(([url, key, name, sub]) => NBN_UI.deal(url, key, name, sub)).join("");
 };
 const curTown = () => (state.data.towns || []).find((x) => x.town === state.town) || (state.data.towns || [])[0] || {};
 function townPicker() { return `<label class="small muted">📍 ${L("Destinasi", "Destination")}</label><select id="townSel">${GROUPS().map(([g, ts]) => `<optgroup label="${esc(g)}">${ts.map((t) => `<option ${t.town === state.town ? "selected" : ""}>${esc(t.town)}</option>`).join("")}</optgroup>`).join("")}</select>`; }
@@ -121,7 +121,7 @@ views.home = async (el) => {
       <a class="tile" href="#help"><span>🤖</span>${L("Tanya AI", "Ask AI")}<small>${L("Apa-apa soalan", "Any question")}</small></a>
       <a class="tile" href="#road"><span>🛣️</span>${L("Jalan & R&R", "Roads & R&R")}<small>${L("Surau, makan, minyak", "Surau, food, fuel")}</small></a>
       <a class="tile" href="#cal"><span>📅</span>${L("Cuti & acara", "Holidays & events")}<small>${L("Cuti sekolah, festival", "School breaks, festivals")}</small></a>
-      <a class="tile" href="/travel/#community"><span>🏆</span>${L("Komuniti", "Community")}<small>${L("Forum NBN", "NBN forum")}</small></a>
+      <a class="tile" href="#community"><span>🏆</span>${L("Komuniti", "Community")}<small>${L("Forum NBN", "NBN forum")}</small></a>
     </div>
     <h2>📍 ${L("Destinasi", "Destinations")} (${towns.length})</h2>
     ${GROUPS().map(([g, ts], gi) => `<details class="card" ${gi === 0 ? "open" : ""}><summary><b>${esc(g)}</b> · ${ts.length}</summary>
@@ -132,12 +132,16 @@ views.home = async (el) => {
   $$("[data-go]", el).forEach((b) => b.onclick = () => { state.town = b.dataset.town; store.set("town", state.town); location.hash = b.dataset.go; });
 };
 views.kids = async (el) => {
-  const ps = (state.data.places || []).filter((p) => p.town === state.town && p.kids && !p.food);
-  const t = curTown();
-  el.innerHTML = `<h1>🎢 ${L("Untuk anak-anak", "For the kids")}</h1>${townPicker()}
-    ${t.school_holiday_tips ? `<div class="banner small">🏫 ${esc(T(t.school_holiday_tips))}</div>` : ""}
-    ${ps.map(placeCard).join("") || `<p class="muted">${L("Belum ada — lihat Panduan.", "None yet — see Guide.")}</p>`}
-    <div class="list">${DEALS()}</div>`;
+  const all = (state.data.places || []).filter((p) => p.town === state.town && p.kids && !p.food), t = curTown(), U = NBN_UI;
+  const F = [["all", L("Semua", "All"), null], ["fun", L("Taman tema", "Theme parks"), ["theme_park", "family"]], ["nature", L("Alam", "Nature"), ["nature"]], ["museum", L("Muzium", "Museums"), ["museum"]], ["beach", L("Pantai", "Beach"), ["beach", "island"]], ["more", L("Lain-lain", "Others"), ["attraction", "mall", "shopping", "market", "mosque"]]];
+  const has = F.filter((f) => !f[2] || all.some((p) => f[2].includes(p.category))), k = store.get("kidf", "all"), f = has.find((x) => x[0] === k) || has[0];
+  const ps = all.filter((p) => !f[2] || f[2].includes(p.category));
+  el.innerHTML = `<h1>${L("Untuk anak-anak", "For the kids")}</h1>${townPicker()}
+    ${has.length > 2 ? `<div class="pills">${has.map((x) => `<button class="pill ${x === f ? "on" : ""}" data-kf="${x[0]}">${x[1]}</button>`).join("")}</div>` : ""}
+    ${ps.length ? `<div class="card">${ps.map((p) => U.row({ i: "smile", t: esc(p.name), s: esc([p.area_address, p.price].filter(Boolean).join(" · ")), body: `<p>${esc(L(p.note_ms, p.note_en))}</p>${p.hours ? `<p>${esc(p.hours)}</p>` : ""}<a class="gl" target="_blank" rel="noopener" href="${p.lat ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : mapsUrl(p.name + " " + p.town)}">${L("Peta & rating Google", "Map & Google rating")} ›</a>` })).join("")}</div>` : `<p class="muted">${L("Belum ada — lihat Panduan.", "None yet — see Guide.")}</p>`}
+    <a class="hl" href="#plan">${U.icon("cup", 22)}<div><b>${L("Jom cuti sekolah!", "School holidays!")}</b><small>${t.school_holiday_tips ? esc(T(t.school_holiday_tips)) : L("Plan trip AI ikut umur anak dan bajet", "AI trip plan by kids' age and budget")}</small></div></a>
+    <h2>${L("Tempah", "Book")}</h2><div class="bks">${DEALS()}</div>`;
+  $$("[data-kf]", el).forEach((b) => b.onclick = () => { store.set("kidf", b.dataset.kf); views.kids(el); });
   bindTown(el, views.kids);
 };
 views.plan = async (el) => {
@@ -183,7 +187,7 @@ function renderPlan(box) {
     <div class="row" style="margin-top:8px">${PE.addDay(L)}${p.edited ? `<span class="small muted">✎ ${L("Diubah sendiri — disimpan dalam telefon ini", "Edited by you — saved on this phone")}</span>` : ""}</div>
     ${(p.tips || []).length ? `<p class="small"><b>💡</b> ${p.tips.map(esc).join(" · ")}</p>` : ""}
     <div class="row"><button class="btn small ghost" id="shareP">📤 ${L("Kongsi WhatsApp", "Share on WhatsApp")}</button></div>
-    <p class="small muted">${L("AI boleh silap — semak waktu buka, harga & cuaca.", "AI can be wrong — check opening hours, prices & weather.")}</p></div><div class="list">${DEALS()}</div>`;
+    <p class="small muted">${L("AI boleh silap — semak waktu buka, harga & cuaca.", "AI can be wrong — check opening hours, prices & weather.")}</p></div><h2>${L("Tempah", "Book")}</h2><div class="bks">${DEALS()}</div>`;
   $("#shareP", box).onclick = () => { const txt = `${p.title}\n` + (p.days || []).map((d) => `Hari ${d.day}: ${d.title}\n` + (d.items || []).map((i) => `• ${i.time || ""} ${i.title}`).join("\n")).join("\n\n") + `\n\nPlan percuma: ngambelini.com/travel/my`; window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); };
   PE.bind(box, FX(), () => state.plan, (np) => { state.plan = np; store.set("plan", np); renderPlan(box); });
   if (p && p.id) fxAfterPlan(box.firstElementChild || box, p);
@@ -207,23 +211,32 @@ views.eat = async (el) => {
   bindTown(el, views.eat);
   $$("[data-sec]", el).forEach((b) => b.onclick = () => { store.set("eatsec", b.dataset.sec); views.eat(el); });
 };
+function guideTabs(el, secs) { // Figma guide: one section at a time
+  const key = store.get("gtab", secs[0][0]), on = secs.some((s) => s[0] === key) ? key : secs[0][0];
+  const show = (k) => { $$("[data-gt]", el).forEach((b) => { b.classList.toggle("on", b.dataset.gt === k); b.setAttribute("aria-selected", b.dataset.gt === k); }); $$("[data-gs]", el).forEach((b) => (b.hidden = b.dataset.gs !== k)); };
+  el.insertAdjacentHTML("beforeend", `<div class="gt" role="tablist">${secs.map(([k, n]) => `<button role="tab" data-gt="${k}">${n}</button>`).join("")}</div>${secs.map(([k, , h]) => `<div data-gs="${k}" hidden>${h}</div>`).join("")}`);
+  $$("[data-gt]", el).forEach((b) => b.onclick = () => { store.set("gtab", b.dataset.gt); show(b.dataset.gt); }); show(on);
+}
 views.guide = async (el) => {
   const t = curTown();
   const ps = (state.data.places || []).filter((p) => p.town === state.town && !p.food && p.category !== "mosque");
   const hs = ((await load("hotels")) || []).filter((h) => h.town === state.town);
-  el.innerHTML = `<h1>📖 ${L("Panduan", "Guide")}</h1>${townPicker()}
-    ${t.how_to_get ? `<div class="card"><h3>🚗 ${L("Cara ke sana", "Getting there")}</h3><p class="small">${esc(T(t.how_to_get))}</p></div>` : ""}
-    ${t.school_holiday_tips ? `<div class="card"><h3>🏫 ${L("Tip cuti sekolah", "School holiday tips")}</h3><p class="small">${esc(T(t.school_holiday_tips))}</p></div>` : ""}
-    <h3>📸 ${L("Tempat menarik", "Things to do")} (${ps.length})</h3>${ps.map(placeCard).join("") || `<p class="muted">—</p>`}
-    <h3>🏨 ${L("Hotel", "Hotels")} (${hs.length})</h3>${hs.map((h) => `<div class="card small"><b>${esc(h.name)}</b> · ${esc(h.area)}<br>${esc(L(h.note_ms, h.note_en))}<br><a target="_blank" rel="noopener" href="${mapsUrl(h.name + " " + h.town)}">🗺 ${L("Peta & rating Google", "Map & Google rating")}</a></div>`).join("")}
-    <div class="list">${DEALS()}</div>`;
+  el.innerHTML = `<h1>${L("Panduan Malaysia", "Malaysia Guide")}</h1>${townPicker()}`;
+  const map = (q) => `<a class="small" target="_blank" rel="noopener" href="${mapsUrl(q)}">${L("Peta & rating Google", "Map & Google rating")}</a>`;
+  guideTabs(el, [["go", L("Tempat menarik", "Things to do"), ps.map(placeCard).join("") || `<p class="muted">—</p>`],
+    ["way", L("Cara ke sana", "Getting there"), (t.how_to_get ? `<div class="card"><h3>${L("Cara ke sana", "Getting there")}</h3><p class="small">${esc(T(t.how_to_get))}</p></div>` : "") + (t.school_holiday_tips ? `<div class="card"><h3>${L("Tip cuti sekolah", "School holiday tips")}</h3><p class="small">${esc(T(t.school_holiday_tips))}</p></div>` : "") || `<p class="muted">—</p>`],
+    ["hotel", "Hotel", hs.map((h) => `<div class="card small"><b>${esc(h.name)}</b> · ${esc(h.area)}<br>${esc(L(h.note_ms, h.note_en))}<br>${map(h.name + " " + h.town)}</div>`).join("") || `<p class="muted">—</p>`],
+    ["book", L("Tempah", "Book"), `<div class="bks">${DEALS()}</div>`]]);
   bindTown(el, views.guide);
 };
 views.road = async (el) => {
-  const d = await load("rr"); const hw = (d && d.highways) || []; const has = { surau: "🕌", food_court: "🍛", toilet: "🚻", petrol: "⛽", ev: "🔌", playground: "🛝" };
-  el.innerHTML = `<h1>🛣️ ${L("Jalan raya & R&R", "Highways & R&R")}</h1>
-    <div class="banner small">🚗 ${L("Cuti sekolah: gerak sebelum 6 pagi atau selepas 9 malam. Semak PLUSTrafik & Waze. Bantuan PLUS 1800-88-0000.", "School holidays: leave before 6am or after 9pm. Check PLUS traffic & Waze. PLUS help 1800-88-0000.")}</div>
-    ${hw.map((h, i) => `<details class="card" ${i === 0 ? "open" : ""}><summary><b>${esc(h.name)}</b> · ${(h.stops || []).length} R&R</summary>${(h.stops || []).map((x) => `<div class="item"><div style="flex:1"><b>${esc(x.name)}</b> <span class="small muted">${esc(x.direction || "")}${x.km_from_kl ? " · " + esc(x.km_from_kl) + " km" : ""}</span><div>${(x.has || []).map((k) => has[k] || "").join(" ")}</div><div class="small">${esc(L(x.note_ms, x.note_en))}</div><a class="small" target="_blank" rel="noopener" href="${mapsUrl(x.name)}">🗺 ${L("Peta", "Map")}</a></div></div>`).join("")}</details>`).join("") || `<p class="muted">${L("Akan datang.", "Coming soon.")}</p>`}`;
+  const d = await load("rr"), hw = (d && d.highways) || [], U = NBN_UI;
+  const has = { surau: "Surau", food_court: "Food court", toilet: L("Tandas", "Toilet"), petrol: "Petrol", ev: L("Pengecas EV", "EV charger"), playground: L("Taman permainan", "Playground") };
+  const dir = (s) => /^both/.test(s) ? L("Dua-dua arah", "Both directions") : /^north/.test(s) ? L("Arah utara", "Northbound") : /^south/.test(s) ? L("Arah selatan", "Southbound") : /^east/.test(s) ? L("Arah timur", "Eastbound") : /^west/.test(s) ? L("Arah barat", "Westbound") : "";
+  el.innerHTML = `<h1>${L("Jalan raya & R&R", "Highways & R&R")}</h1>
+    <div class="card"><h3>${L("Tip cuti sekolah", "School holiday tips")}</h3><p class="small muted">${L("Gerak sebelum 6 pagi atau selepas 9 malam. Semak PLUSTrafik & Waze.", "Leave before 6am or after 9pm. Check PLUS traffic & Waze.")}</p><a class="gl" href="tel:1800880000">${L("Bantuan PLUS", "PLUS help")} 1800-88-0000</a></div>
+    <h2>${L("Lebuhraya & hentian", "Highways & stops")}</h2>
+    ${hw.map((h, i) => `<div class="card">${U.row({ t: esc(h.name), s: (h.stops || []).length + " R&R", open: i === 0, body: (h.stops || []).map((x) => `<div class="rr"><b>${esc(x.name)}</b><small>${[dir(x.direction || "")].concat((x.has || []).map((k) => has[k])).filter(Boolean).join(" · ")}</small><p>${esc(L(x.note_ms, x.note_en))}</p><a class="gl" target="_blank" rel="noopener" href="${mapsUrl(x.name)}">${L("Peta", "Map")} ›</a></div>`).join("") })}</div>`).join("") || `<p class="muted">${L("Akan datang.", "Coming soon.")}</p>`}`;
 };
 // Cuti & acara (Figma 192:394 / 192:678): KL photo header, month calendar with a dot on days that have something, filters, event cards. 3 Dec 2026
 let calDay = "";
@@ -259,7 +272,7 @@ views.cal = async (el) => {
   const a = $("[data-all]", el); if (a) a.onclick = () => { calDay = ""; views.cal(el); };
 };
 views.deals = async (el) => {
-  el.innerHTML = `<h1>🎟️ ${L("Tempah", "Book")}</h1>${townPicker()}<p class="small muted">${L("Percuma untuk anda. Harga & bayaran di laman rakan kongsi.", "Free for you. Prices & payment on the partner's site.")}</p><div class="list">${DEALS()}</div>`;
+  el.innerHTML = NBN_UI.dealHead(L("Tempah", "Book"), L("Pilih destinasi", "Choose destination"), townPicker()) + `<div class="bks">${DEALS()}</div><p class="small muted">${L("Harga dan bayaran di laman rakan kongsi.", "Prices and payment are on the partner's site.")}</p>`;
   bindTown(el, views.deals);
 };
 views.help = async (el) => {

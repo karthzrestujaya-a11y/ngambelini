@@ -14,12 +14,15 @@
   };
   function svg(k) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + "</svg>"; }
 
+  // iPhone zooms the page when a text box smaller than 16px is tapped, and stays zoomed. Pinch zoom still works there.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { var vp = document.querySelector("meta[name=viewport]"); if (vp) vp.content += ", maximum-scale=1"; }
+
   var community = "#community";
   // tab -> routes that light it up
   var TABS = [
     { k: "home", icon: "home", ms: "Utama", en: "Home", also: ["country", "popular", "place"] },
     { k: "eat", icon: "eat", ms: "Makan", en: "Eat", also: ["scan", "jumaat", "ramadan"] },
-    { k: "community", icon: "users", ms: "Komuniti", en: "Community", also: ["stories", "challenges", "post", "convoy", "share", "invite", "profile"], centre: 1, href: community },
+    { k: "community", icon: "users", ms: "Komuniti", en: "Community", also: ["forum", "hunter", "stories", "challenges", "post", "convoy", "share", "invite", "profile"], centre: 1, href: community },
     { k: "plan", icon: "trip", ms: "Trip", en: "Trip", also: ["group", "docs", "shop", "talk"] },
     { k: "map", icon: "map", ms: "Peta", en: "Map", also: [] }
   ];
@@ -36,7 +39,7 @@
       C !== "MY" && ["customs", "Kastam / balik Malaysia", "Customs / back to Malaysia"], ["docs", "Pek dokumen", "Document pack"], ["alerts", "Amaran cuaca", "Weather alerts"]]],
     ["Panduan", "Guide", [["guide", "Panduan", "Guide"], C === "MY" && ["kids", "Untuk anak-anak", "For kids"], C === "MY" && ["cal", "Kalendar cuti", "Holiday calendar"], C === "ID" && ["events", "Acara", "Events"]]],
     ["Trip Saya", "My trip", [["group", "Kumpulan", "Group"], ["shop", "Barang trip", "Trip gear"], ["deals", "Tempah", "Book"]]],
-    ["Komuniti", "Community", [[community.replace(/^#/, ""), "Komuniti", "Community"], ["stories", "Cerita", "Stories"], ["challenges", "Cabaran", "Challenges"], ["share", "Kongsi", "Share"], ["invite", "Jemput kawan", "Invite friends"], ["profile", "Profil", "Profile"], C === "TH" && ["post", "Tulis post", "Write a post"]]],
+    ["Komuniti", "Community", [[community.replace(/^#/, ""), "Cerita", "Stories"], ["forum", "Forum", "Forum"], ["hunter", "Pemburu Halal", "Halal Hunters"], ["challenges", "Cabaran", "Challenges"], ["share", "Kongsi", "Share"], ["invite", "Jemput kawan", "Invite friends"], ["profile", "Profil", "Profile"], C === "TH" && ["post", "Tulis post", "Write a post"]]],
     C === "TH" && ["Untuk peniaga & info", "Merchants & info", [["merchant", "Daftar kedai", "List your shop"], ["legal", "Terma & privasi", "Terms & privacy"]]]
   ].filter(Boolean);
 
@@ -93,7 +96,7 @@
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   // run after the app's own route() has toggled .on (it only knows exact names)
-  window.addEventListener("hashchange", function () { close(); setTimeout(mark, 0); });
+  window.addEventListener("hashchange", function () { var m = document.getElementById("modal"); if (m) m.hidden = true; close(); setTimeout(mark, 0); }); // a popup must not stay open over the next page
   // Figma inner-page header: back button before the page title (not on the 5 main tabs)
   var MAIN = ["home", "eat", "community", "plan", "map", ""];
   function addBack() {
@@ -115,8 +118,10 @@
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = w.nextNode())) list.push(n);
     list.forEach(function (t) {
-      var p = t.parentElement; if (!p || !p.closest(CLEAN_IN) || p.closest("option,textarea,input,select,[contenteditable],.nbn-keep-emoji")) return;
+      var p = t.parentElement; if (!p || p.closest("option,textarea,input,select,[contenteditable],.nbn-keep-emoji")) return;
+      if (!p.closest(CLEAN_IN)) { NBN_UI.swap(t); return; }
       var v = t.nodeValue; if (!EMO.test(v)) return; EMO.lastIndex = 0;
+      if (/^[\s\d]*$/.test(v.replace(EMO, "")) && NBN_UI.swap(t)) return; // "like 3", delete and camera buttons keep an icon
       var nv = v.replace(EMO, "").replace(/^\s+(?=\S)/, function (m) { return t.previousSibling ? " " : ""; }).replace(/ {2,}/g, " ");
       if (!nv.trim() && !(p.textContent.replace(v, "").trim())) return; // icon-only button: keep it usable
       t.nodeValue = nv;

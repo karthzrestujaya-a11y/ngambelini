@@ -210,27 +210,27 @@
     var L = ctx.L, esc = ctx.esc;
     if (feedState.tab === "following" && !ctx.me) feedState.tab = "all";
     el.innerHTML =
-      '<h1>📖 ' + L("Cerita Trip", "Trip Stories") + " " + (FLAG[ctx.country] || "") + "</h1>" +
-      '<div class="row" style="justify-content:space-between"><p class="muted" style="flex:1">' + L("Pengalaman sebenar pengembara Malaysia.", "Real experiences from Malaysian travellers.") + "</p>" +
-      '<button class="btn" id="st-write">✍️ ' + L("Tulis", "Write") + "</button></div>" +
-      '<div class="pills" id="st-sort">' +
+      '<h1>' + L("Komuniti", "Community") + "</h1>" + NBN_UI.tabs("stories", L) +
+      '<div class="st-f"><select id="st-scope" aria-label="' + L("Bandar", "Town") + '">' +
+      '<option value="all">' + L("Semua bandar", "All towns") + "</option>" +
+      (ctx.town ? '<option value="town"' + (feedState.scope === "town" ? " selected" : "") + ">" + esc(ctx.town) + "</option>" : "") + "</select>" +
+      '<select id="st-sort" aria-label="' + L("Susunan", "Sort") + '">' +
       [["new", L("Terbaru", "Latest")], ["top", L("Paling disukai", "Most liked")], ["following", L("Mengikuti", "Following")]].map(function (x) {
         var on = x[0] === "following" ? feedState.tab === "following" : feedState.tab !== "following" && feedState.sort === x[0];
-        return '<button class="pill' + (on ? " on" : "") + '" data-s="' + x[0] + '">' + esc(x[1]) + "</button>";
-      }).join("") + "</div>" +
-      '<div class="pills" id="st-scope">' +
-      (ctx.town ? '<button class="pill' + (feedState.scope === "town" ? " on" : "") + '" data-sc="town">📍 ' + esc(ctx.town) + "</button>" : "") +
-      '<button class="pill' + (feedState.scope === "all" || !ctx.town ? " on" : "") + '" data-sc="all">' + L("Semua bandar", "All towns") + "</button>" +
-      tagsFor(ctx).map(function (t) { return '<button class="pill' + (feedState.tag === t.id ? " on" : "") + '" data-tag="' + t.id + '">' + t.icon + " " + esc(L(t.ms, t.en)) + "</button>"; }).join("") +
-      "</div>" + '<div id="st-list"><div class="nbn-load" role="status"><img src="/icons/icon-192.png" alt="NBN" width="56" height="56"><b>Loading</b><i></i></div></div><div id="st-more"></div>';
+        return '<option value="' + x[0] + '"' + (on ? " selected" : "") + ">" + esc(x[1]) + "</option>";
+      }).join("") + "</select></div>" +
+      '<div class="pills">' +
+      tagsFor(ctx).map(function (t) { return '<button class="pill' + (feedState.tag === t.id ? " on" : "") + '" data-tag="' + t.id + '">' + esc(L(t.ms, t.en)) + "</button>"; }).join("") + "</div>" +
+      '<button class="btn gold st-w" id="st-write">' + L("Tulis cerita", "Write a story") + "</button>" +
+      '<div id="st-list"><div class="nbn-load" role="status"><img src="/icons/icon-192.png" alt="NBN" width="56" height="56"><b>Loading</b><i></i></div></div><div id="st-more"></div>' + NBN_UI.commMore(L);
 
     q("#st-write", el).onclick = function () { writeForm(ctx, function (id) { location.hash = "stories?id=" + encodeURIComponent(id); }); };
-    qa("[data-s]", el).forEach(function (b) { b.onclick = function () {
-      if (b.dataset.s === "following") { if (needLogin(ctx)) return; feedState.tab = "following"; }
-      else { feedState.tab = "all"; feedState.sort = b.dataset.s; }
+    q("#st-sort", el).onchange = function () {
+      if (this.value === "following") { if (needLogin(ctx)) { this.value = feedState.sort; return; } feedState.tab = "following"; }
+      else { feedState.tab = "all"; feedState.sort = this.value; }
       feedView(el, ctx);
-    }; });
-    qa("[data-sc]", el).forEach(function (b) { b.onclick = function () { feedState.scope = b.dataset.sc; feedView(el, ctx); }; });
+    };
+    q("#st-scope", el).onchange = function () { feedState.scope = this.value; feedView(el, ctx); };
     qa("[data-tag]", el).forEach(function (b) { b.onclick = function () { feedState.tag = feedState.tag === b.dataset.tag ? "" : b.dataset.tag; feedView(el, ctx); }; });
 
     var list = q("#st-list", el), more = q("#st-more", el), offset = 0, first = true;
@@ -409,6 +409,7 @@
   NBN_FX.social = {
     views: {
       stories: async function (el, ctx) { var id = params().get("id"); return id ? storyView(el, ctx, id) : feedView(el, ctx); },
+      community: feedView,
       profile: profileView
     },
     tiles: [{ hash: "stories", icon: "📖", ms: "Cerita", en: "Stories", sub_ms: "Kisah trip", sub_en: "Trip tales" }],

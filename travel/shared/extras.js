@@ -283,14 +283,17 @@
     ["Balik dari pulau bebas cukai (Langkawi, Labuan, Tioman): ada had barang bebas cukai yang dibawa keluar — semak dengan Kastam.", "Leaving duty-free islands (Langkawi, Labuan, Tioman): limits apply to duty-free goods you take out — check with Customs."],
     ["Buah, tumbuhan & haiwan ke Sabah/Sarawak mungkin perlu permit — semak dengan MAQIS.", "Fruit, plants & animals into Sabah/Sarawak may need permits — check with MAQIS."]
   ];
+  // short tag for each item (Figma 411:5098); the full rule opens below the row
+  var CTAG = { "Cigarettes / tobacco": "had", "Alcohol": "had", "Gifts, souvenirs and other goods": "had", "Indonesian kretek & tobacco": "had", "Cash": "dec", "Returning by land via Tebedu (Sarawak)": "dec",
+    "Fruits (durian, mangosteen, mango, guava, lemon etc.)": "per", "Fruits": "per", "Rice, meat, poultry, eggs": "per", "Plants, seeds, soil": "per", "Animals, birds, pets, live fish": "per", "Fireworks and firecrackers": "per",
+    "Airsoft, replica guns, knives, body armour": "ban", "Ketum (kratom)": "ban", "E-cigarettes / vape": "ban" };
+  function ruleText(ctx, rule) { var p = String(rule || "").split(" / "); return p.length > 1 ? (ctx.lang === "ms" ? p.slice(1).join(" / ") : p[0]) : String(rule || ""); } // rules are "English / Malay" (same as data/safe.json)
   function custRow(ctx, ms, en, rule, unc, src) {
-    // rules are "English / Malay" (same as data/safe.json)
-    var parts = String(rule || "").split(" / "); var txt = parts.length > 1 ? (ctx.lang === "ms" ? parts.slice(1).join(" / ") : parts[0]) : rule;
-    return '<div class="item"><div style="flex:1"><b>' + ctx.esc(T(ctx, ms, en)) + "</b>" + (unc ? ' <span class="badge b-check">' + T(ctx, "semak dengan Kastam", "check with Customs") + "</span>" : "") +
-      '<div class="small">' + ctx.esc(txt) + (src ? ' <a href="' + ctx.esc(src) + '" target="_blank" rel="noopener">' + T(ctx, "sumber", "source") + "</a>" : "") + "</div></div></div>";
+    var t = { had: [T(ctx, "Had", "Limit"), "y"], dec: [T(ctx, "Isytihar", "Declare"), "y"], per: ["Permit", "y"], ban: [T(ctx, "Dilarang", "Banned"), "r"] }[CTAG[en]] || [T(ctx, "Semak", "Check"), "y"];
+    return NBN_UI.row({ t: ctx.esc(T(ctx, ms, en)), r: NBN_UI.tag(t[0], t[1]), body: ctx.esc(ruleText(ctx, rule)) + (src ? ' <a href="' + ctx.esc(src) + '" target="_blank" rel="noopener">' + T(ctx, "sumber", "source") + "</a>" : "") + (unc ? "<br><b>" + T(ctx, "semak dengan Kastam", "check with Customs") + "</b>" : "") });
   }
   async function viewCustoms(el, ctx) {
-    el.innerHTML = '<h1>🇲🇾 ' + T(ctx, "Senarai semak Balik Malaysia", "Balik Malaysia checklist") + "</h1>";
+    el.innerHTML = "<h1>" + T(ctx, "Balik Malaysia", "Balik Malaysia") + "</h1>";
     if (ctx.country === "MY") {
       el.innerHTML += '<div class="card">' + MY_NOTES.map(function (n) { return '<div class="item"><div style="flex:1">' + ctx.esc(T(ctx, n[0], n[1])) + "</div></div>"; }).join("") + "</div>" +
         '<p class="small muted">' + T(ctx, "Ke Thailand atau Indonesia? Buka app negara itu untuk senarai Balik Malaysia penuh.", "Going to Thailand or Indonesia? Open that country's app for the full Balik Malaysia list.") + "</p>";
@@ -298,15 +301,18 @@
     }
     var list = [];
     try { var r = await fetch(dataBase(ctx) + "safe.json"); var safe = r.ok ? await r.json() : null; list = (safe && safe.balik_malaysia) || []; } catch (e) {}
-    var rows = [];
+    var rows = [], top = "";
     list.forEach(function (b) {
       var o = ctx.country === "ID" && Object.prototype.hasOwnProperty.call(ID_OVR, b.item_en) ? ID_OVR[b.item_en] : undefined;
       if (o === null) return;
+      if (/^Minimum time abroad/.test(b.item_en)) {
+        top = '<div class="hl">' + NBN_UI.icon("clock", 22) + "<div><b>" + T(ctx, "Bebas cukai selepas 72 jam", "Duty-free after 72 hours") + "</b><small>" + ctx.esc(ruleText(ctx, b.rule)) + "</small></div></div>"; return;
+      }
       var x = Object.assign({}, b, o ? { item_ms: o.ms || b.item_ms, item_en: o.en || b.item_en, rule: o.rule || b.rule, uncertain: o.uncertain != null ? o.uncertain : b.uncertain } : {});
       rows.push(custRow(ctx, x.item_ms, x.item_en, x.rule, x.uncertain, x.source_url));
     });
     if (ctx.country === "ID") ID_EXTRA.forEach(function (x) { rows.push(custRow(ctx, x.ms, x.en, x.rule, x.uncertain, null)); });
-    el.innerHTML += '<p class="muted">' + T(ctx, "Semak sebelum pulang. Isytihar jika ragu — lebih selamat.", "Check before you head home. Declare if unsure — safer.") + "</p>" +
+    el.innerHTML += top + '<h2 class="hi">' + NBN_UI.icon("bag", 20) + T(ctx, "Semak sebelum lintas", "Check before you cross") + "</h2>" +
       '<div class="card">' + (rows.join("") || '<p class="muted">' + T(ctx, "Senarai tidak dapat dimuat.", "Could not load the list.") + "</p>") + "</div>" +
       '<p class="small muted">' + T(ctx, "Peraturan boleh berubah. Rujuk Kastam (JKDM) & MAQIS untuk jawapan muktamad.", "Rules can change. Ask Customs (JKDM) & MAQIS for the final answer.") + "</p>";
   }
