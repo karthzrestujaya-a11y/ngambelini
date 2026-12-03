@@ -367,7 +367,9 @@ function langPicker(){
 const show3 = window.show;
 window.show = function(view){
   show3(view);
-  if(view === 'home' && USER && lsG('nbn-lang-chosen') !== '1') langPicker();
+  // 3 Dec 2026: no full-screen language picker after log in / sign up. Keep the current language
+  // (changeable any time in Profile > Language) and mark it chosen so the welcome card still shows.
+  if(view === 'home' && USER && lsG('nbn-lang-chosen') !== '1') lsS('nbn-lang-chosen', '1');
 };
 
 
