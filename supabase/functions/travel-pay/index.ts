@@ -123,7 +123,9 @@ Deno.serve(async (req) => {
       method: "POST",
       body: new URLSearchParams({
         userSecretKey: SECRET(), categoryCode: cat, billName: prod.name, billDescription: prod.desc,
-        billPriceSetting: "1", billPayorInfo: "0", billAmount: String(Math.round(prod.amount * 100)),
+        billPriceSetting: "1", billPayorInfo: "1", billAmount: String(Math.round(prod.amount * 100)),
+        billTo: String(user.user_metadata?.full_name || user.user_metadata?.name || (user.email || "NBN user").split("@")[0]).slice(0, 60),
+        billEmail: user.email || "", billPhone: /^0\d{8,10}$/.test(String(body.phone || "")) ? String(body.phone) : "",
         billReturnUrl: body.country === "MY" ? "https://ngambelini.com/travel/my/#paid" : body.country === "ID" ? "https://ngambelini.com/travel/id/#paid" : RETURN_URL, billCallbackUrl: FN_URL, billExternalReferenceNo: o.id,
         billPaymentChannel: "0", billExpiryDays: "1", enableDuitNowQR: "1", chargeDuitNowQR: "0",
       }),
