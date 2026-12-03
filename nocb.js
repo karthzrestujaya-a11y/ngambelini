@@ -84,4 +84,44 @@
     .observe(document.documentElement, { childList:true, subtree:true });
   /* Anyone landing on the old wallet page goes Home */
   document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#tabSave,#miniSave')){ e.preventDefault(); e.stopPropagation(); } }, true);
+
+  /* 3 Dec 2026: the invite box lived inside the hidden Wallet, so "Invite friends" did nothing.
+     Invite now opens WhatsApp straight away with the user's invite link. */
+  var INV = { en:'🤝 Invite friends on WhatsApp', ms:'🤝 Ajak kawan di WhatsApp', zh:'🤝 在 WhatsApp 邀请朋友', ta:'🤝 WhatsApp-இல் நண்பர்களை அழையுங்கள்' };
+  function curLang(){ try{ return (typeof LANG !== 'undefined' && L[LANG]) ? LANG : 'en'; }catch(e){ return 'en'; } }
+  async function inviteLink(){
+    var code = '';
+    try{
+      if(typeof sb !== 'undefined' && sb && typeof USER !== 'undefined' && USER){
+        var r = await sb.rpc('my_referrals');
+        code = (r && r.data && r.data.code) ? r.data.code : USER.id.replace(/-/g,'').slice(0,10);
+      }
+    }catch(e){ try{ if(USER) code = USER.id.replace(/-/g,'').slice(0,10); }catch(e2){} }
+    return 'https://ngambelini.com/' + (code ? '?ajak=' + code : '');
+  }
+  function invite(){
+    var w = null; try{ w = window.open('about:blank', '_blank'); }catch(e){}
+    inviteLink().then(function(link){
+      var tpl = (L[curLang()] && L[curLang()].ajakMsg) || EN.ajakMsg;
+      var url = 'https://wa.me/?text=' + encodeURIComponent(tpl.replace('{link}', link));
+      try{ track('join', 'invite_sent'); }catch(e){}
+      if(w && !w.closed) w.location.href = url; else location.href = url;
+    });
+  }
+  window.nbnInvite = invite;
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('#wInv,#nbnInvBtn')) invite(); }, true);
+  function invBtn(){
+    var me = document.getElementById('me'); if(!me) return;
+    var b = document.getElementById('nbnInvBtn');
+    if(!b){
+      b = document.createElement('button'); b.type = 'button'; b.id = 'nbnInvBtn'; b.className = 'btn-wide';
+      b.style.cssText = 'background:#25D366;color:#fff';
+      var after = document.getElementById('meWelcome') || me.firstElementChild;
+      if(after && after.parentNode === me) after.after(b); else me.prepend(b);
+    }
+    var txt = INV[curLang()] || INV.en; if(b.textContent !== txt) b.textContent = txt;
+  }
+  window.addEventListener('load', function(){ invBtn(); setTimeout(invBtn, 800); });
+  new MutationObserver(function(){ if(!document.getElementById('nbnInvBtn')) invBtn(); })
+    .observe(document.documentElement, { childList:true, subtree:true });
 })();
