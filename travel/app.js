@@ -187,7 +187,7 @@ views.plan = async (el) => {
       <label>${L("Nak buat apa? (cakap atau taip)", "What do you want? (speak or type)")}</label><div class="row"><textarea id="pprefs" style="flex:1" placeholder="${L("cth: shopping, makan seafood halal, budak kecil ikut", "e.g. shopping, halal seafood, small kids")}"></textarea><button class="btn small ghost" id="pmic" title="Voice">🎤</button></div>
       <button class="btn" id="pgo" style="margin-top:10px">✨ ${L("Buat plan saya", "Make my plan")}</button></div>
     ${tpl ? `<div id="tpl"><button class="btn ghost" id="tplgo">📋 ${L("Plan siap 3 hari (percuma, tanpa AI)", "Ready 3-day plan (free, no AI)")}</button></div>` : ""}<div id="pout"></div>
-    ${plans.length ? `<h2>${L("Plan saya", "My plans")}</h2>${plans.slice().reverse().map((p) => `<button class="pill" data-plan="${p.id}">${esc(p.title)}</button>`).join("")}` : ""}
+    ${plans.length ? `<h2>${L("Plan saya", "My plans")}</h2>${plans.slice().reverse().map((p) => `<button class="pill" data-plan="${p.id}">${esc(rlTitle(p.title))}</button>`).join("")}` : ""}
     <h2>💰 ${L("Bajet kumpulan & bahagi bil", "Group budget & split bills")}</h2><div class="card" id="split"></div>`;
   bindTownPicker(el, () => views.plan(el));
   if (window.NBN_FX && NBN_FX.myhotel) { NBN_FX.myhotel.bind(el, FX()); if (!el.__mhDays) { el.__mhDays = true; el.addEventListener("myhotel:change", (ev) => { const n = ev.detail && ev.detail.nights; const s = $("#pdays", el); if (n && s && s.querySelector(`option[value="${n + 1}"]`)) s.value = String(n + 1); }); } }
@@ -207,11 +207,16 @@ views.plan = async (el) => {
   if (state.plan) renderPlan(pout);
   renderSplit($("#split", el));
 };
+// Plan labels saved in an older language are shown in the current one (Day/Hari N, Morning/Pagi…, "Ready plan").
+const RL_TIME = { morning: ["Pagi", "Morning"], pagi: ["Pagi", "Morning"], afternoon: ["Petang", "Afternoon"], petang: ["Petang", "Afternoon"], tengahari: ["Tengah hari", "Midday"], noon: ["Tengah hari", "Midday"], evening: ["Malam", "Evening"], malam: ["Malam", "Evening"], night: ["Malam", "Night"] };
+function rlTime(t) { const k = String(t || "").trim().toLowerCase(); const p = RL_TIME[k]; return p ? L(p[0], p[1]) : (t || ""); }
+function rlDay(t, n) { const m = /^(Day|Hari)\s*(\d+)$/i.exec(String(t || "").trim()); return m ? L("Hari ", "Day ") + m[2] : (t || L("Hari ", "Day ") + n); }
+function rlTitle(t) { return String(t || "").replace(/ · (Ready plan|Plan siap)$/, " · " + L("Plan siap", "Ready plan")); }
 function renderPlan(box) {
   const p = state.plan; if (!p) return; const places = state.data.places; const PE = window.NBN_PLANEDIT;
-  box.innerHTML = `<div class="card frame"><h2 style="margin-top:0">${esc(p.title)}</h2>${p.budget_note ? `<p class="muted">${esc(p.budget_note)}</p>` : ""}${p.mock ? `<p class="small muted">${L("(Mod demo: plan dari data kami. AI penuh aktif bila disambung.)", "(Demo mode: plan from our data. Full AI when connected.)")}</p>` : ""}
-    ${(p.days || []).map((d, di) => `<div class="day"><h3>${esc(d.title || L("Hari ", "Day ") + d.day)}</h3>${(d.items || []).map((it, ii, arr) => { const pl = it.place_id ? places.find((x) => x.id === it.place_id) : null;
-      return `${PE.transportLine(it)}<div class="item"><div class="t">${esc(it.time || "")}</div><div style="flex:1"><b>${esc(it.title)}</b> ${pl ? halalBadge(pl.halal_status) : ""}<div class="small muted">${esc(it.note || "")}</div>
+  box.innerHTML = `<div class="card frame"><h2 style="margin-top:0">${esc(rlTitle(p.title))}</h2>${p.budget_note ? `<p class="muted">${esc(p.budget_note)}</p>` : ""}${p.mock ? `<p class="small muted">${L("(Mod demo: plan dari data kami. AI penuh aktif bila disambung.)", "(Demo mode: plan from our data. Full AI when connected.)")}</p>` : ""}
+    ${(p.days || []).map((d, di) => `<div class="day"><h3>${esc(rlDay(d.title, d.day))}</h3>${(d.items || []).map((it, ii, arr) => { const pl = it.place_id ? places.find((x) => x.id === it.place_id) : null;
+      return `${PE.transportLine(it)}<div class="item"><div class="t">${esc(rlTime(it.time))}</div><div style="flex:1"><b>${esc(it.title)}</b> ${pl ? halalBadge(pl.halal_status) : ""}<div class="small muted">${esc(it.note || "")}</div>
       ${pl ? PE.gmapsLink(L, pl.google_maps_search_query || pl.name, pl.google_maps_search_query ? "" : pl.town, pl.lat, pl.lng) : PE.gmapsLink(L, it.title, p.town)}</div>${PE.itemTools(L, di, ii, arr.length)}</div>`; }).join("")}
       ${PE.dayAdd(L, di)}
       <div class="row" style="margin-top:6px"><a class="btn small gold" target="_blank" rel="noopener sponsored" href="${partnerUrl("traveloka", p.town)}">🏨 Traveloka</a><a class="btn small gold" target="_blank" rel="noopener sponsored" href="${partnerUrl("agoda", p.town)}">🏨 Agoda</a><a class="btn small gold" target="_blank" rel="noopener sponsored" href="${partnerUrl("klook", p.town)}">🎟 Tour</a></div></div>`).join("")}
