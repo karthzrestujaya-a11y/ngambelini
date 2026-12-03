@@ -517,3 +517,5 @@ body.is-plan #view .card>.row+.row{margin-top:12px}
 .pt-g>.on{background:#FFE07A}
 .pt-g small{font-size:11px;line-height:1.2;color:#142549}
 .pt-g b{font-size:12px;font-weight:700}
+/* long source links must not push the page sideways */
+#view .card{overflow-wrap:anywhere}
