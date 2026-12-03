@@ -388,7 +388,7 @@ function msGo(name, url){
   const d = mk('div', '', ''); d.style.cssText = 'position:fixed;inset:0;z-index:9995;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px';
   d.innerHTML = `<div style="background:#FFFBEF;border-radius:18px;padding:18px;max-width:340px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)">
     <div style="font-weight:900;color:#0A2A66;font-size:17px">Going to ${name}</div>
-    <p style="margin:8px 0 14px;color:#3b4a41;font-size:14px;line-height:1.4">Buy through this button and your cash back is tracked for you. Cash back is paid after ${name} confirms your order.</p>
+    <p style="margin:8px 0 14px;color:#3b4a41;font-size:14px;line-height:1.4">Buy through this button to shop on ${name} as usual.</p>
     <button type="button" id="msCont" style="width:100%;border:0;border-radius:12px;background:linear-gradient(135deg,#F7E08A,#C9A227);color:#0A2A66;font-weight:900;font-size:15px;padding:12px;cursor:pointer">Continue</button>
     <button type="button" id="msCancel" style="width:100%;border:0;background:none;color:#6b756f;font-size:14px;padding:10px;cursor:pointer">Cancel</button></div>`;
   document.body.appendChild(d);
@@ -404,10 +404,10 @@ function openMoreShops(){
   const wait = MS_WAIT.map(s => `<div style="display:flex;align-items:center;gap:10px;background:#f4f1e6;border:1.5px dashed #d9cfa6;border-radius:14px;padding:10px 12px;opacity:.75">${msLogo(s[0], s[1])}<div style="flex:1;font-weight:800;color:#6b756f;font-size:15px">${s[0]}</div><div style="font-size:11px;font-weight:700;color:#8A7A3D;background:#FFF6D6;border-radius:8px;padding:3px 7px">Coming soon</div></div>`).join('');
   o.innerHTML = `<div style="max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:6px">
     <div style="display:flex;align-items:center;gap:10px"><button type="button" id="msBack" style="border:0;background:#F3EED9;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer">‹</button><h2 style="margin:0;color:#0A2A66">More shops</h2></div>
-    <p style="margin:6px 0 0;color:#3b4a41;font-size:14px">Shop through these buttons for cash back. Rezeki kita, kita kongsi.</p>
+    <p style="margin:6px 0 0;color:#3b4a41;font-size:14px">Shop through these buttons. Same price, nothing extra.</p>
     ${live}
     <details style="margin-top:14px;background:#f4f1e6;border-radius:14px;padding:4px 12px"><summary style="font-weight:800;color:#8A7A3D;cursor:pointer;padding:10px 0;list-style:none;display:flex;justify-content:space-between"><span>⏳ Waiting for approval</span><span>▾</span></summary><div style="display:grid;gap:8px;margin:0 0 10px">${wait}</div></details>
-    <p class="fine" style="margin:10px 0 0;color:#5b665f;font-size:13px">Pilot terms may change. Cash back is paid after the shop confirms your order. Some links earn NBN a small commission at no extra cost to you.</p></div>`;
+    <p class="fine" style="margin:10px 0 0;color:#5b665f;font-size:13px">Pilot terms may change. Some links earn NBN a small commission at no extra cost to you.</p></div>`;
   document.body.appendChild(o);
   o.querySelector('#msBack').onclick = () => o.remove();
   o.querySelectorAll('button[data-shop]').forEach(b => b.onclick = () => msGo(b.dataset.shop, b.dataset.url));
@@ -562,7 +562,7 @@ if(typeof applyLang === 'function') applyLang();
   /* 30 Oct: ShopBack-style category bar. Shop chips live inside the Stores panel, not on the first screen */
   row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;padding:2px';
   const MS=(typeof LANG!=='undefined'&&LANG==='ms');
-  const TABS=[['xtra','🔥','Top cash back','Duit balik tinggi'],['laris','⭐','Best sellers','Paling laris'],['dapur','🍚','Food & kitchen','Dapur'],['bayi','👶','Baby & kids','Bayi'],['rumah','🏠','Home','Rumah'],['cantik','💄','Health & beauty','Kecantikan'],['elektrik','⚡','Electronics','Elektrik'],['dobi','🧺','Laundry','Dobi']];
+  const TABS=[['xtra','🔥','Hot today','Hangat hari ni'],['laris','⭐','Best sellers','Paling laris'],['dapur','🍚','Food & kitchen','Dapur'],['bayi','👶','Baby & kids','Bayi'],['rumah','🏠','Home','Rumah'],['cantik','💄','Health & beauty','Kecantikan'],['elektrik','⚡','Electronics','Elektrik'],['dobi','🧺','Laundry','Dobi']];
   const nav=document.createElement('nav'); nav.id='catNav'; nav.setAttribute('aria-label','Categories');
   nav.innerHTML='<style>#catNav{position:relative;background:#fff;border:1.5px solid #EDE3C3;border-radius:16px;box-shadow:0 2px 10px rgba(10,42,102,.08)}'
    +'#catNav .cn-bar{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
@@ -596,15 +596,13 @@ if(typeof applyLang === 'function') applyLang();
     }
   }
   const GUIDE_MS=[
-   ['Cara beli (dapat duit balik)',['1. Buka Shopee, pilih barang, tekan Kongsi → Salin pautan.','2. Tampal pautan di kotak carian NBN.','3. Tekan Beli di Shopee dan beli macam biasa.','4. Lepas Shopee sahkan pesanan, duit balik masuk dalam tabung anda.']],
-   ['Cara guna NBN',['Cari barang atau tampal pautan Shopee di atas.','Pilih kategori di bar atas untuk lihat barang popular.','Tekan Tabung (Duit balik) untuk lihat duit balik anda.','Log masuk hanya bila nak duit balik.']],
-   ['Bila duit balik masuk?',['Tekan Beli sahaja belum dikira.','Bila Shopee sahkan pesanan: "Dalam perjalanan".','Lepas itu "Dikreditkan". Kami bayar melalui DuitNow setiap bulan bila duit balik dikreditkan sampai RM5 (letak nombor di tab Saya). Jumlah lebih kecil dibawa ke bulan depan.']],
+   ['Cara beli',['1. Buka Shopee, pilih barang, tekan Kongsi → Salin pautan.','2. Tampal pautan di kotak carian NBN.','3. Tekan Beli di Shopee dan beli macam biasa.','4. Siap! Shopee hantar barang anda.']],
+   ['Cara guna NBN',['Cari barang atau tampal pautan Shopee di atas.','Pilih kategori di bar atas untuk lihat barang popular.','Tekan Travel untuk panduan melancong.','Log masuk untuk simpan sejarah anda.']],
    ['Kedai lain?',['Shopee sudah aktif. Kedai lain ada di tab Kedai.']]
   ];
   const GUIDE_EN=[
-   ['How to purchase (and get cash back)',['1. Open Shopee, pick an item, tap Share → Copy link.','2. Paste the link in the NBN search box.','3. Tap Buy on Shopee and shop as usual.','4. After Shopee confirms your order, the cash back goes into your jar.']],
-   ['How to use NBN',['Search an item or paste a Shopee link at the top.','Pick a category in the bar to see popular items.','Open Cash back to see your jar.','Log in only when you want cash back.']],
-   ['When do I get cash back?',['Tapping Buy alone does not count.','When Shopee confirms your order: "On the way".','Then "Credited". We pay by DuitNow every month once your credited cash back reaches RM5 (set your number in Me). Smaller amounts carry forward.']],
+   ['How to purchase',['1. Open Shopee, pick an item, tap Share → Copy link.','2. Paste the link in the NBN search box.','3. Tap Buy on Shopee and shop as usual.','4. Done! Shopee delivers your order.']],
+   ['How to use NBN',['Search an item or paste a Shopee link at the top.','Pick a category in the bar to see popular items.','Open Travel for trip guides.','Log in to save your history.']],
    ['Other shops?',['Shopee is live now. Other shops are under the Stores tab.']]
 ];
   const allB=btn('☰ '+(MS?'Kategori':'Categories'),'all',()=>show('all',allB)); bar.appendChild(allB);
