@@ -232,7 +232,7 @@
     var hub = el.querySelector(".hub"); bindSearch(hub, x); bindTowns(hub, x);
     document.body.classList.add("is-home", "is-hub");
   }
-  window.addEventListener("hashchange", function () { var n = (location.hash || "#home").slice(1).split("?")[0]; if (n !== "country") document.body.classList.remove("is-home", "is-hub"); if (n !== "home" && n !== "") document.body.classList.remove("is-front"); });
+  window.addEventListener("hashchange", function () { var n = (location.hash || "#home").slice(1).split("?")[0]; if (n !== "country" && n !== "place") document.body.classList.remove("is-home", "is-hub"); if (n !== "place") document.body.classList.remove("is-place"); if (n !== "home" && n !== "") document.body.classList.remove("is-front"); });
 
   // "Lihat semua" — Destinasi popular grid with country chips (Figma 413:5226)
   function viewPopular(el, x) {
@@ -253,7 +253,7 @@
   }
 
   // Location page (#place?n=Name): photo, short info and the actions that already exist
-  function viewPlace(el, x) {
+  async function viewPlace(el, x) {
     var L = x.L, n = new URLSearchParams((location.hash.split("?")[1]) || "").get("n") || "";
     var p = PLACES.find(function (q) { return q[0] === n; });
     var t = townOf(n, x), tt = t && (x.towns || []).find(function (k) { return k.name === t; });
@@ -261,6 +261,19 @@
     var name = p ? p[0] : t, img = p ? p[2] : HERO[C];
     var sub = [L(cName(C).ms, cName(C).en), p ? L(p[3], p[4]) : (tt && (tt.region || tt.state)) || ""].filter(Boolean).join(" \u00b7 ");
     var meta = tt && tt.count ? tt.count + " " + L("tempat dalam app", "places in the app") : "";
+    // 3 Dec 2026: a town in the app opens with the whole country hub under its photo (no extra "Semua tentang" tap).
+    // The town becomes the current town, so Plan & AI, Makan & Ibadah and the notes all follow it.
+    if (t) {
+      x.setTown(t);
+      await viewCountry(el, x);
+      var hub = el.querySelector(".hub"); if (!hub) return;
+      var h = hub.querySelector("h1");
+      var hs = hub.querySelector(".hub-sub"); if (hs) hs.textContent = L("Pilih apa yang anda mahu buat di " + name + ".", "Choose what you want to do in " + name + ".");
+      hub.insertAdjacentHTML("afterbegin", '<div class="exp-hero" style="background-image:linear-gradient(180deg,transparent 30%,#091224d9),url(' + BASE + img + '.jpg)"><p>' + esc(sub + (meta ? " · " + meta : "")) + "</p></div>");
+      if (h) { h.textContent = name; var hw = h.closest(".nbn-title") || h; var hero = hub.querySelector(".exp-hero"); hero.insertBefore(hw, hero.firstChild); } // keep the back button on the photo
+      document.body.classList.add("is-place");
+      return;
+    }
     el.innerHTML = '<section class="ex">' +
       '<div class="exp-hero" style="background-image:linear-gradient(180deg,transparent 30%,#091224d9),url(' + BASE + img + '.jpg)"><h1>' + esc(name) + "</h1><p>" + esc(sub) + "</p></div>" +
       (meta ? '<p class="muted">' + esc(meta) + "</p>" : "") +
