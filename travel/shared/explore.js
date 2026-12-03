@@ -199,21 +199,23 @@
       "</section>";
   }
   async function viewCountry(el, x) {
-    var home = (0, eval)("views").home; await home(el); if (orig) await orig(el);
+    // build the old country page off-screen (never shown), only to read its features and notices
+    var old = document.createElement("div");
+    var home = (0, eval)("views").home; await home(old); if (orig) await orig(old);
     // collect the feature tiles the old page rendered (same routes, same labels), plus the ID calendar link
     var tiles = [];
-    el.querySelectorAll("a.tile[href^='#']").forEach(function (a) {
+    old.querySelectorAll("a.tile[href^='#']").forEach(function (a) {
       var c = a.cloneNode(true); c.querySelectorAll("span,small").forEach(function (n) { n.remove(); });
       var lab = c.textContent.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, "").trim();
       if (lab) tiles.push({ h: a.getAttribute("href").slice(1), label: lab });
     });
-    if (el.querySelector("a[href='#events']")) tiles.push({ h: "events", label: x.L("Kalendar", "Calendar") });
+    if (old.querySelector("a[href='#events']")) tiles.push({ h: "events", label: x.L("Kalendar", "Calendar") });
     // features that were only in the old footer or menu, so every old function is reachable from the hub
     if (C === "TH") { tiles.push({ h: "scan", label: x.L("Imbas menu/harga", "Scan menu/price") }); tiles.push({ h: "merchant", label: x.L("Daftar kedai", "List your shop") }); }
     tiles.push({ h: "help", label: x.L("Bantuan", "Help") });
     // keep the old notices (Halal Hunters, Friday prayer, free guide, monsoon, school holidays): same elements, moved under the function cards
-    var notes = [], grid = el.querySelector(".grid6");
-    if (grid) [].slice.call(el.children).forEach(function (n) {
+    var notes = [], grid = old.querySelector(".grid6");
+    if (grid) [].slice.call(old.children).forEach(function (n) {
       if (n === grid || (n.compareDocumentPosition(grid) & 4) === 0) return; // only nodes before the old feature grid
       if (n.matches(".hero,.ex,h1,h2,.grid6")) return;
       notes.push(n);
