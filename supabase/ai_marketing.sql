@@ -8,6 +8,12 @@ begin
   if not public.is_admin() then raise exception 'Admins only'; end if;
   return jsonb_build_object(
     'ai_users_total', (select count(*) from auth.users where raw_user_meta_data->>'ai_marketing' = 'true'),
+    'ai_visits', (select count(distinct sid) from public.events where ev = 'visit' and src like 'ai\_%' and "at" >= since),
+    'all_visits', (select count(distinct sid) from public.events where ev = 'visit' and "at" >= since),
+    'all_signups', (select count(*) from auth.users where created_at >= since),
+    'visits_by_src', (select coalesce(jsonb_agg(x order by x.visits desc), '[]'::jsonb) from (
+        select src, count(distinct sid) visits from public.events
+        where ev = 'visit' and src like 'ai\_%' and "at" >= since group by src) x),
     'ai_users_period', (select count(*) from auth.users where raw_user_meta_data->>'ai_marketing' = 'true' and created_at >= since),
     'by_campaign', (select coalesce(jsonb_agg(x order by x.users desc), '[]'::jsonb) from (
         select coalesce(raw_user_meta_data->>'ai_src', '?') ai_src,

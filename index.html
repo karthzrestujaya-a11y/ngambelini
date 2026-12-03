@@ -981,6 +981,7 @@ body.on-cats .tabbar{z-index:70!important}
     <div id="admGrowth" style="display:flex;flex-direction:column;gap:10px">
       <div id="grAlarm" class="gr-alarm" hidden></div>
       <div class="card"><b>🏺 NBN money jars (our 60% share)</b><div class="jars" id="jars" style="margin-top:8px"></div><p class="fine" style="margin:6px 0 0">Target RM10,000 each. Top jar fills when you confirm an order; the bottom jar is the estimate for orders still waiting (4% of listed price × 60%).</p></div>
+      <div class="card" id="aiCard"><b>🤖 AI ads overview</b> <select id="aiDays" style="float:right;font-size:13px"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="365">All</option></select><div class="gr-kpis" id="aiKpis" style="margin-top:8px"></div><div id="aiCamp" style="display:flex;flex-direction:column;gap:4px;margin-top:8px"></div><div id="aiUsers" style="display:flex;flex-direction:column;gap:2px;margin-top:8px"></div><p class="fine" style="margin:4px 0 0">People who came from our AI ads (links with utm_source=ai_…). They stay marked even if they sign up later.</p></div>
       <div class="gr-kpis" id="grKpis"></div>
       <div class="card" id="grTargets"></div>
       <div class="card" id="fnCard"><b>🚦 Visitor funnel (last 7 days)</b><div class="gr-kpis" id="fnKpis" style="margin-top:8px"></div><div id="fnSrc" style="display:flex;flex-direction:column;gap:4px;margin-top:8px"></div><p class="fine" style="margin:4px 0 0">Unique browsers at each step. Tracking started 20 Oct 2026.</p></div>
@@ -1762,7 +1763,7 @@ $('privBack').onclick = () => show(LASTVIEW || 'home');
 
 // ---- Admin: upload price sheet + cash back ----
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function seg(which){ $('segGrowth').classList.toggle('on', which==='growth'); $('admGrowth').hidden = which!=='growth'; if(which==='growth'){ loadGrowth(); loadJars(); loadEarnings(); loadMonitor(); loadFunnel(); } $('segPrices').classList.toggle('on', which==='prices'); $('segCash').classList.toggle('on', which==='cash'); $('segRep').classList.toggle('on', which==='rep'); $('segStats').classList.toggle('on', which==='stats'); $('segSnap').classList.toggle('on', which==='snap'); $('admSnap').hidden = which!=='snap'; if(which==='snap') loadSnapAdmin();
+function seg(which){ $('segGrowth').classList.toggle('on', which==='growth'); $('admGrowth').hidden = which!=='growth'; if(which==='growth'){ loadGrowth(); loadJars(); loadEarnings(); loadMonitor(); loadFunnel(); loadAiAds(); } $('segPrices').classList.toggle('on', which==='prices'); $('segCash').classList.toggle('on', which==='cash'); $('segRep').classList.toggle('on', which==='rep'); $('segStats').classList.toggle('on', which==='stats'); $('segSnap').classList.toggle('on', which==='snap'); $('admSnap').hidden = which!=='snap'; if(which==='snap') loadSnapAdmin();
   $('admPrices').hidden = which!=='prices'; $('admCash').hidden = which!=='cash'; $('admRep').hidden = which!=='rep'; $('admStats').hidden = which!=='stats';
   if(which==='cash') loadCash(); if(which==='rep'){ loadReported(); loadLinks(); } if(which==='stats') loadStats(); }
 
@@ -1916,7 +1917,22 @@ async function loadMonitor(){
 $('moSave').onclick = async () => { const v = id => $(id).value === '' ? null : Number($(id).value);
   const { error } = await sb.rpc('admin_social_set', { p_day: null, p_fb_followers: v('moFbF'), p_fb_views: v('moFbV'), p_tt_followers: v('moTtF'), p_tt_views: v('moTtV') });
   toast(error ? error.message : 'Saved'); if(!error){ ['moFbF','moFbV','moTtF','moTtV'].forEach(i => $(i).value = ''); loadMonitor(); } };
-$('grRefresh').onclick = () => { loadGrowth(); loadEarnings(); loadMonitor(); loadFunnel(); };
+$('grRefresh').onclick = () => { loadGrowth(); loadEarnings(); loadMonitor(); loadFunnel(); loadAiAds(); };
+async function loadAiAds(){
+  const K = $('aiKpis'), C = $('aiCamp'), U = $('aiUsers'); K.innerHTML = ''; C.innerHTML = ''; U.innerHTML = '';
+  const { data: a, error } = await sb.rpc('admin_ai_users', { p_days: Number($('aiDays').value) || 30 });
+  if(error || !a){ K.appendChild(el('p', error && /admin_ai_users|function/i.test(error.message) ? 'Setting up: the AI ads report goes live once its database step is run.' : (error ? error.message : 'No data'), 'fine')); return; }
+  const kpi = (v, l) => { const x = el('div', null, 'gr-kpi'); x.appendChild(el('b', String(v))); x.appendChild(el('small', l)); K.appendChild(x); };
+  const pc = (n, d) => d ? ' (' + Math.round(n * 100 / d) + '%)' : '';
+  kpi(a.ai_visits || 0, 'AI-ad visitors' + pc(a.ai_visits || 0, a.all_visits || 0));
+  kpi(a.ai_users_period || 0, 'AI-ad sign-ups' + pc(a.ai_users_period || 0, a.all_signups || 0));
+  kpi(a.ai_users_total || 0, 'AI-ad users (all time)');
+  kpi(a.ai_visits ? Math.round((a.ai_users_period || 0) * 1000 / a.ai_visits) / 10 + '%' : '–', 'visit → sign-up');
+  (a.by_campaign || []).forEach(r => C.appendChild(el('div', (r.ai_src || '?') + ' · ' + (r.ai_campaign || '-') + ': ' + r.users + ' sign-ups', 'fine')));
+  (a.visits_by_src || []).forEach(r => C.appendChild(el('div', r.src + ': ' + r.visits + ' visitors', 'fine')));
+  (a.users || []).slice(0, 10).forEach(u => U.appendChild(el('div', '• ' + u.email + ' — ' + (u.ai_campaign || u.ai_src || '') + ' — ' + new Date(u.joined).toLocaleDateString('en-MY'), 'fine')));
+}
+$('aiDays').onchange = loadAiAds;
 async function loadFunnel(){
   const K = $('fnKpis'), S = $('fnSrc'); K.className = 'fn-list'; K.innerHTML = ''; S.innerHTML = '';
   const { data: f, error } = await sb.rpc('admin_funnel', { p_days: 7 });
