@@ -73,9 +73,22 @@ async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) 
 function askLogin(after) {
   if (window.NBN_SB) return modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2>
     <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
+    <p class="small muted" id="orMail" style="text-align:center;margin:8px 0">${L("atau guna emel (kod 8 digit)", "or use your email (8-digit code)")}</p>
+    <div id="mailStep1"><input id="lmail" type="email" inputmode="email" autocomplete="email" placeholder="${L("emel anda", "your email")}"><button class="btn ghost" id="lmailGo" type="button" style="margin-top:6px">${L("Hantar kod", "Send code")}</button></div>
+    <div id="mailStep2" hidden><p class="small muted">${L("Kod dihantar ke emel anda (semak Spam juga). Taip kod di sini.", "Code sent to your email (check Spam too). Type it here.")}</p><input id="lcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="${L("Kod 8 digit", "8-digit code")}"><button class="btn" id="lcodeGo" type="button" style="margin-top:6px">${L("Log masuk", "Log in")}</button></div>
     <p class="small muted">${L("Dengan log masuk, anda setuju dengan", "By logging in you agree to the")} <a href="#legal" onclick="closeModal()">${L("Notis Privasi & Terma", "Privacy Notice & Terms")}</a>.</p><button class="btn login-later" type="button" onclick="closeModal()">${L("Nanti dulu", "Not now")}</button>`, (m) => {
     $("#gLogin", m).onclick = async () => { try { localStorage.setItem("nbn_return", "/travel/" + (location.hash || "#home")); } catch (e) {}
       const { error } = await window.NBN_SB.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } }); if (error) toast(error.message); };
+    /* In-app browsers (Facebook, Instagram, TikTok) block Google sign-in: show the email code first there. */
+    if (/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|; wv\)/i.test(navigator.userAgent || "")) { $("#gLogin", m).hidden = true; $("#gLogin", m).style.display = "none"; $("#orMail", m).hidden = true; }
+    let mail = "";
+    $("#lmailGo", m).onclick = async () => { mail = ($("#lmail", m).value || "").trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return toast(L("Masukkan emel yang betul.", "Enter a valid email."));
+      $("#lmailGo", m).disabled = true; const { error } = await window.NBN_SB.auth.signInWithOtp({ email: mail, options: { emailRedirectTo: location.origin + "/travel/" } }); $("#lmailGo", m).disabled = false;
+      if (error) return toast(error.message); $("#mailStep1", m).hidden = true; $("#mailStep2", m).hidden = false; $("#lcode", m).focus(); };
+    $("#lcodeGo", m).onclick = async () => { const token = ($("#lcode", m).value || "").replace(/\D/g, ""); if (token.length < 6) return toast(L("Taip kod dari emel.", "Type the code from the email."));
+      $("#lcodeGo", m).disabled = true; const { error } = await window.NBN_SB.auth.verifyOtp({ email: mail, token, type: "email" }); $("#lcodeGo", m).disabled = false;
+      if (error) return toast(L("Kod salah atau tamat. Cuba lagi.", "Wrong or expired code. Try again."));
+      closeModal(); await refreshMe(); toast(L("Selamat datang!", "Welcome!")); after ? after() : route(); };
   });
   if (window.NBN_STATIC) return modal(`<h2>🛠 ${L("Akan datang", "Coming soon")}</h2><p>${L("Log masuk, AI (plan trip, imbas menu, penterjemah), Trip Pass dan komuniti akan dibuka tidak lama lagi. Semua panduan, makanan halal, sempadan dan keselamatan sudah boleh guna sekarang.", "Login, AI (trip planner, menu scan, translator), Trip Pass and community open soon. All guides, halal food, border and safety info work now.")}</p>`);
   modal(`<h2>${L("Log masuk", "Log in")}</h2><p class="muted">${L("Untuk ciri AI, kami perlu kira penggunaan anda. Dalam app sebenar ini guna Google sekali tekan (sama seperti NBN).", "AI features need a login so we can count usage. In the live app this is NBN's one-tap Google login.")}</p>

@@ -351,6 +351,7 @@ body.no-tabs .tabbar{display:none}
 .hrow .bar{grid-column:1/-1;height:8px;border-radius:0 4px 4px 0;background:var(--s1)}
 </style>
 
+<script src="/attrib.js?v=2612040410"></script>
 <script src="/vendor/supabase.js"></script>
 <script src="/vendor/html5-qrcode.min.js" defer></script>
 <script src="/pricesheet.js"></script>
@@ -933,7 +934,7 @@ body.on-cats .tabbar{z-index:70!important}
         <li>💸 <b data-t="cb3a">Get paid:</b> <span data-t="cb3b">your cash back goes straight to your DuitNow (from RM5)</span></li>
       </ol>
       <p class="fine" style="margin-top:6px"><i data-t="pilotTerms">Pilot terms may change.</i> <button type="button" class="link" id="cbMore" data-t="moreInfo">More info ›</button></p>
-      <p class="fine" id="cbMoreText" hidden data-t="cbMore">Savings show as "on the way" right after you tap Buy, and become confirmed when Shopee confirms your order. We pay by DuitNow monthly once your cash back reaches RM5 and Shopee has paid us (usually 1–2 months after delivery); smaller amounts carry forward.</p>
+      <p class="fine" id="cbMoreText" hidden data-t="cbMore">Savings show as "on the way" right after you tap Buy, and become confirmed when Shopee confirms your order. We pay by DuitNow monthly once your cash back reaches RM5 and Shopee has paid us (usually 1–3 months after delivery); smaller amounts carry forward.</p>
     </div>
   </div>
   </section>
@@ -980,6 +981,7 @@ body.on-cats .tabbar{z-index:70!important}
     <div id="admGrowth" style="display:flex;flex-direction:column;gap:10px">
       <div id="grAlarm" class="gr-alarm" hidden></div>
       <div class="card"><b>🏺 NBN money jars (our 60% share)</b><div class="jars" id="jars" style="margin-top:8px"></div><p class="fine" style="margin:6px 0 0">Target RM10,000 each. Top jar fills when you confirm an order; the bottom jar is the estimate for orders still waiting (4% of listed price × 60%).</p></div>
+      <div class="card" id="aiCard"><b>🤖 AI ads overview</b> <select id="aiDays" style="float:right;font-size:13px"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="365">All</option></select><div class="gr-kpis" id="aiKpis" style="margin-top:8px"></div><div id="aiCamp" style="display:flex;flex-direction:column;gap:4px;margin-top:8px"></div><div id="aiUsers" style="display:flex;flex-direction:column;gap:2px;margin-top:8px"></div><p class="fine" style="margin:4px 0 0">People who came from our AI ads (links with utm_source=ai_…). They stay marked even if they sign up later.</p></div>
       <div class="gr-kpis" id="grKpis"></div>
       <div class="card" id="grTargets"></div>
       <div class="card" id="fnCard"><b>🚦 Visitor funnel (last 7 days)</b><div class="gr-kpis" id="fnKpis" style="margin-top:8px"></div><div id="fnSrc" style="display:flex;flex-direction:column;gap:4px;margin-top:8px"></div><p class="fine" style="margin:4px 0 0">Unique browsers at each step. Tracking started 20 Oct 2026.</p></div>
@@ -1054,7 +1056,7 @@ body.on-cats .tabbar{z-index:70!important}
     <h2>Who else sees it</h2>
     <ul>
       <li><b>Shopee</b> receives a short random code with your Buy tap (not your name or email), so its reports can show which orders came through NBN.</li>
-      <li><b>Service providers</b> that run the app for us: Supabase (database and login), Resend (login emails), Google (photo search), GitHub (website hosting). Some of them store data outside Malaysia.</li>
+      <li><b>Service providers</b> that run the app for us: Supabase (database and login), Resend (login emails), Google (photo search, and ad measurement for our Google ads), GitHub (website hosting), Meta (ad measurement: a pixel counts visits and sign-ups from our Facebook/Instagram ads; no name or email is sent). Some of them store data outside Malaysia.</li>
       <li>We do not sell your data or use it for other companies' advertising.</li>
     </ul>
     <h2>How long we keep it</h2>
@@ -1416,7 +1418,7 @@ let USER = null;
 const SID = (()=>{ try{ let v = localStorage.getItem('nbn-sid'); if(!v){ v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('nbn-sid', v); } return v; }catch(e){ return 'x' + Math.random().toString(36).slice(2,14); } })();
 const SRC = (()=>{ try{ const p = new URLSearchParams(location.search); let v = p.get('utm_source') || (p.get('fbclid') ? 'facebook' : '') || (p.get('ttclid') ? 'tiktok' : '');
   if(!v && document.referrer){ const h = new URL(document.referrer).hostname; if(h !== location.hostname) v = h.replace(/^(www|m|l|lm|web)\./,'').split('.')[0]; }
-  return (v || 'direct').toLowerCase().slice(0,30); }catch(e){ return 'direct'; } })();
+  v = (v || 'direct').toLowerCase().slice(0,30); return window.nbnSrc ? window.nbnSrc(v) : v; }catch(e){ return 'direct'; } })();
 function track(ev, detail){ try{ if(!sb) return; sb.from('events').insert({ sid: SID, ev, src: SRC, detail: detail ? String(detail).slice(0,120) : null, user_id: USER ? USER.id : null }).then(()=>{}); }catch(e){} }
 track('visit', location.pathname);
 const GUEST_TXT = { en:'💰 Try it free. Log in only when you want cash back.', ms:'💰 Cuba percuma. Log masuk hanya bila nak duit balik.', ta:'💰 இலவசமாக முயற்சி செய்யுங்கள். பணம் திரும்ப வேண்டுமெனில் மட்டும் உள்நுழையவும்.', zh:'💰 免费试用。要拿回扣时再登录。' };
@@ -1510,6 +1512,7 @@ async function loadMySavings(){
   $('waiting').removeAttribute('data-t'); $('waiting').textContent = wait.length ? t('waiting',{a:rm(w)}) + ' (' + wait.length + ')' : t('nothingWaiting');
 }
 async function afterLogin(){
+  try{ if(window.nbnMark) window.nbnMark(sb, USER); }catch(e){}
   let { data: prof, error: pe } = await sb.from('profiles').select('invite_code, is_admin').eq('id', USER.id).maybeSingle();
   if(pe){ ({ data: prof } = await sb.from('profiles').select('invite_code').eq('id', USER.id).maybeSingle()); }
   $('adminBtn').hidden = !(prof && prof.is_admin);
@@ -1760,7 +1763,7 @@ $('privBack').onclick = () => show(LASTVIEW || 'home');
 
 // ---- Admin: upload price sheet + cash back ----
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function seg(which){ $('segGrowth').classList.toggle('on', which==='growth'); $('admGrowth').hidden = which!=='growth'; if(which==='growth'){ loadGrowth(); loadJars(); loadEarnings(); loadMonitor(); loadFunnel(); } $('segPrices').classList.toggle('on', which==='prices'); $('segCash').classList.toggle('on', which==='cash'); $('segRep').classList.toggle('on', which==='rep'); $('segStats').classList.toggle('on', which==='stats'); $('segSnap').classList.toggle('on', which==='snap'); $('admSnap').hidden = which!=='snap'; if(which==='snap') loadSnapAdmin();
+function seg(which){ $('segGrowth').classList.toggle('on', which==='growth'); $('admGrowth').hidden = which!=='growth'; if(which==='growth'){ loadGrowth(); loadJars(); loadEarnings(); loadMonitor(); loadFunnel(); loadAiAds(); } $('segPrices').classList.toggle('on', which==='prices'); $('segCash').classList.toggle('on', which==='cash'); $('segRep').classList.toggle('on', which==='rep'); $('segStats').classList.toggle('on', which==='stats'); $('segSnap').classList.toggle('on', which==='snap'); $('admSnap').hidden = which!=='snap'; if(which==='snap') loadSnapAdmin();
   $('admPrices').hidden = which!=='prices'; $('admCash').hidden = which!=='cash'; $('admRep').hidden = which!=='rep'; $('admStats').hidden = which!=='stats';
   if(which==='cash') loadCash(); if(which==='rep'){ loadReported(); loadLinks(); } if(which==='stats') loadStats(); }
 
@@ -1914,7 +1917,22 @@ async function loadMonitor(){
 $('moSave').onclick = async () => { const v = id => $(id).value === '' ? null : Number($(id).value);
   const { error } = await sb.rpc('admin_social_set', { p_day: null, p_fb_followers: v('moFbF'), p_fb_views: v('moFbV'), p_tt_followers: v('moTtF'), p_tt_views: v('moTtV') });
   toast(error ? error.message : 'Saved'); if(!error){ ['moFbF','moFbV','moTtF','moTtV'].forEach(i => $(i).value = ''); loadMonitor(); } };
-$('grRefresh').onclick = () => { loadGrowth(); loadEarnings(); loadMonitor(); loadFunnel(); };
+$('grRefresh').onclick = () => { loadGrowth(); loadEarnings(); loadMonitor(); loadFunnel(); loadAiAds(); };
+async function loadAiAds(){
+  const K = $('aiKpis'), C = $('aiCamp'), U = $('aiUsers'); K.innerHTML = ''; C.innerHTML = ''; U.innerHTML = '';
+  const { data: a, error } = await sb.rpc('admin_ai_users', { p_days: Number($('aiDays').value) || 30 });
+  if(error || !a){ K.appendChild(el('p', error && /admin_ai_users|function/i.test(error.message) ? 'Setting up: the AI ads report goes live once its database step is run.' : (error ? error.message : 'No data'), 'fine')); return; }
+  const kpi = (v, l) => { const x = el('div', null, 'gr-kpi'); x.appendChild(el('b', String(v))); x.appendChild(el('small', l)); K.appendChild(x); };
+  const pc = (n, d) => d ? ' (' + Math.round(n * 100 / d) + '%)' : '';
+  kpi(a.ai_visits || 0, 'AI-ad visitors' + pc(a.ai_visits || 0, a.all_visits || 0));
+  kpi(a.ai_users_period || 0, 'AI-ad sign-ups' + pc(a.ai_users_period || 0, a.all_signups || 0));
+  kpi(a.ai_users_total || 0, 'AI-ad users (all time)');
+  kpi(a.ai_visits ? Math.round((a.ai_users_period || 0) * 1000 / a.ai_visits) / 10 + '%' : '–', 'visit → sign-up');
+  (a.by_campaign || []).forEach(r => C.appendChild(el('div', (r.ai_src || '?') + ' · ' + (r.ai_campaign || '-') + ': ' + r.users + ' sign-ups', 'fine')));
+  (a.visits_by_src || []).forEach(r => C.appendChild(el('div', r.src + ': ' + r.visits + ' visitors', 'fine')));
+  (a.users || []).slice(0, 10).forEach(u => U.appendChild(el('div', '• ' + u.email + ' — ' + (u.ai_campaign || u.ai_src || '') + ' — ' + new Date(u.joined).toLocaleDateString('en-MY'), 'fine')));
+}
+$('aiDays').onchange = loadAiAds;
 async function loadFunnel(){
   const K = $('fnKpis'), S = $('fnSrc'); K.className = 'fn-list'; K.innerHTML = ''; S.innerHTML = '';
   const { data: f, error } = await sb.rpc('admin_funnel', { p_days: 7 });
@@ -2161,7 +2179,7 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
 })();
 </script>
 <script src="/extras.js"></script>
-<script src="/nocb.js"></script>
+<script src="/cbjar.js?v=2612040915"></script>
 <script src="/offline.js"></script>
 <script>
 /* Categories tab (Figma 86:258): a grid of the same categories as the Home row. Tap = same as tapping that category on Home. */
