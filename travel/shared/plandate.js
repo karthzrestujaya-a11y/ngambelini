@@ -144,14 +144,14 @@
       openCal(L("Tarikh tamat", "End date"), min, st.b, function (d) { st.b = d; if (!st.a) st.a = d; setDates(st.a, st.b); paint(); });
     };
     paint();
-    // two columns like the design: people + budget side by side (MY / ID forms are a flat label/control list)
+    // two columns like the design: budget + transport side by side (MY / ID forms are a flat label/control list)
     var box = days.parentNode;
     if (!row && box) {
       [].slice.call(box.children).forEach(function (n) {
         if (n.tagName !== "LABEL" || n.hidden) return;
         var c = n.nextElementSibling; if (!c) return;
         var f = document.createElement("div"); f.className = "pf"; box.insertBefore(f, n); f.appendChild(n); f.appendChild(c);
-        if (c.querySelector && (c.id === "pp" || c.querySelector("#pp") || c.id === "pb")) f.classList.add("half");
+        if ((c.id === "pb" || c.id === "pm") && box.querySelector("#pm")) f.classList.add("half");
       });
       box.classList.add("plan-grid");
     }

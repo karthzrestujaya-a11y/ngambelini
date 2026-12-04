@@ -3,7 +3,7 @@
  *    Pure client side: the app passes a save(plan) callback that stores the plan and re-renders. No server call.
  *  - gmaps(): Google Maps search by place name + town first (so reviews & photos show), lat/lng only as fallback.
  *  - transportLine(): small "🚕 Grab ±10 min" line before an item when it.transport is set.
- *  - peopleSelect(): "Berapa orang" dropdown; the value stays free text for /api/plan "people".
+ *  - peopleSelect(): "Berapa orang" (adults, children); the value stays free text for /api/plan "people".
  * Exposed as window.NBN_PLANEDIT (not inside NBN_FX, so wire.js loops don't touch it).
  */
 (function () {
@@ -30,14 +30,28 @@
   function dayAdd(L, di) { return '<button type="button" class="btn small ghost" data-pe="add" data-d="' + di + '" style="margin-top:4px">＋ ' + L("Tambah aktiviti", "Add activity") + "</button>"; }
   function addDay(L) { return '<button type="button" class="btn small ghost" data-pe="addday">＋ ' + L("Tambah hari", "Add day") + "</button>"; }
 
-  function people(L) {
-    return [L("1 orang", "1 person"), L("2 dewasa", "2 adults"), L("2 dewasa + 1 anak", "2 adults + 1 child"), L("2 dewasa + 2 anak", "2 adults + 2 children"),
-      L("2 dewasa + 3 anak", "2 adults + 3 children"), L("Keluarga besar (6+)", "Big family (6+)"), L("Kumpulan kawan (3–5)", "Group of friends (3–5)")];
-  }
+  // "Berapa orang": adults and children in two small number boxes; a hidden field keeps the text ("2 dewasa + 1 anak") that /api/plan reads
+  function peopleText(L, a, c) { return a + " " + L("dewasa", a > 1 ? "adults" : "adult") + (c ? " + " + c + " " + L("anak", c > 1 ? "children" : "child") : ""); }
   function peopleSelect(L, id, selected) {
-    var opts = people(L), sel = opts.indexOf(selected) >= 0 ? selected : opts[1];
-    return '<select id="' + id + '">' + opts.map(function (o) { return "<option" + (o === sel ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>";
+    var m = /^(\d+) \D+?(?:\+ (\d+) .*)?$/.exec(selected || ""), a = m ? +m[1] : 2, c = m && m[2] ? +m[2] : 0;
+    var box = function (k, v, name) {
+      var b = function (d, n, p) { return '<button type="button" data-pq="' + d + '" aria-label="' + n + " " + name + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg></button>'; };
+      return "<span>" + name + '</span><span class="num"><input type="text" inputmode="numeric" maxlength="2" data-pk="' + k + '" value="' + v + '" aria-label="' + name + '"><span>' + b(1, L("Tambah", "More"), "m6 15 6-6 6 6") + b(-1, L("Kurang", "Fewer"), "m6 9 6 6 6-6") + "</span></span>";
+    };
+    peopleL = L;
+    return '<div class="ppl"><input type="hidden" id="' + id + '" value="' + peopleText(L, a, c) + '">' + box("a", a, L("Dewasa", "Adults")) + box("c", c, L("Kanak-kanak", "Children")) + "</div>";
   }
+  var peopleL;
+  function pplSet(inp, v) {
+    var w = inp.closest(".ppl"), kid = inp.dataset.pk === "c"; v = parseInt(v, 10);
+    inp.value = Math.min(50, Math.max(kid ? 0 : 1, isNaN(v) ? (kid ? 0 : 1) : v));
+    w.querySelector("[type=hidden]").value = peopleText(peopleL, +w.querySelector('[data-pk="a"]').value, +w.querySelector('[data-pk="c"]').value);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pq]"); if (!b) return;
+    var inp = b.closest(".num").querySelector("input"); pplSet(inp, +inp.value + +b.dataset.pq);
+  });
+  document.addEventListener("change", function (e) { if (e.target.dataset && e.target.dataset.pk) pplSet(e.target, e.target.value); });
 
   // box: element whose content renderPlan writes. getPlan(): current plan. save(plan): store + re-render.
   function bind(box, ctx, getPlan, save) {
@@ -77,7 +91,7 @@
     });
   }
 
-  window.NBN_PLANEDIT = { gmaps: gmaps, gmapsLink: gmapsLink, transportLine: transportLine, itemTools: itemTools, dayAdd: dayAdd, addDay: addDay, people: people, peopleSelect: peopleSelect, bind: bind };
+  window.NBN_PLANEDIT = { gmaps: gmaps, gmapsLink: gmapsLink, transportLine: transportLine, itemTools: itemTools, dayAdd: dayAdd, addDay: addDay, peopleSelect: peopleSelect, bind: bind };
 })();
 
 /* Prayer times card: the sun (or moon) sits on an arc at the town's current time, next prayer highlighted. Times come from each app's prayerTimes(). 3 Dec 2026 */
