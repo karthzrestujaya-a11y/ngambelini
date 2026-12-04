@@ -121,7 +121,7 @@
       }).join("") + "</div>" +
       '<h2 class="ex-h">' + esc(L("Pautan pantas", "Quick links")) + "</h2>" +
       '<div class="exn">' +
-        '<a class="exn-row" href="' + "#jumaat" + '"><span>' + esc(L("Waktu solat & masjid sekitar anda", "Prayer & mosques near you")) + "</span><b>" + esc(L("Masjid \u203a", "Mosques \u203a")) + "</b></a>" +
+        '<a class="exn-row" href="#jumaat?me"><span>' + esc(L("Waktu solat & masjid sekitar anda", "Prayer & mosques near you")) + "</span><b>" + esc(L("Masjid \u203a", "Mosques \u203a")) + "</b></a>" +
         '<a class="exn-row" href="#alerts?me"><span>' + esc(L("Cuaca di lokasi anda", "Weather where you are")) + "</span><b>" + esc(L("Semak \u203a", "Check \u203a")) + "</b></a>" +
         (C === "MY" ? '<a class="exn-row" href="#road"><span>' + esc(L("Jalan raya & R&R", "Highways & R&R")) + "</span><b>" + esc(L("Semak \u203a", "Check \u203a")) + "</b></a>" : "") +
         '<a class="exn-row" href="#guide"><span>' + esc(L("Panduan perjalanan percuma", "Free travel guide")) + "</span><b>" + esc(L("Buka \u203a", "Open \u203a")) + "</b></a>" +
@@ -370,7 +370,7 @@
     try { localStorage.setItem(PRE[t.c] + "town", JSON.stringify(t.name)); if (near) sessionStorage.setItem("nbn_near", "1"); } catch (e) {}
     location.href = SITE[t.c] + "#" + page;
   }
-  window.NBN_NEAR = { find: nearest, go: goCountry };
+  window.NBN_NEAR = { find: nearest, go: goCountry, km: km, site: SITE };
   function addCountries(v) {
     if ((location.hash || "").slice(1).split("?")[0] !== "map" || v.querySelector(".map-c")) return;
     var h = v.querySelector("h1,h2"); if (!h) return; h = h.closest(".nbn-title") || h;
@@ -409,7 +409,7 @@
     var b = document.querySelector(".brand-txt b"), sm = document.querySelector(".brand-txt small"); if (!b || !sm) return;
     if (!BRAND) BRAND = [b.innerHTML, sm.innerHTML];
     var n = (location.hash || "#home").slice(1).split("?")[0];
-    if (n === "home" || n === "" || location.hash === "#alerts?me") { b.textContent = "NBN Travel"; sm.textContent = "Ngam Beli Ni"; }
+    if (n === "home" || n === "" || /\?me$/.test(location.hash)) { b.textContent = "NBN Travel"; sm.textContent = "Ngam Beli Ni"; }
     else { b.innerHTML = BRAND[0]; sm.innerHTML = BRAND[1]; }
   }
   window.addEventListener("hashchange", brandSwap);

@@ -62,7 +62,7 @@
   }
 
   // ---------- prayer times (copied logic of prayerTimes() in app.js / id.js / my.js; takes the town's local Y/M/D) ----------
-  function prayerTimes(y, m0, d, lat, lng, tz) {
+  function prayerTimes(y, m0, d, lat, lng, tz, my) { // my: Malaysia follows JAKIM (Subuh at 18 degrees, small margins)
     const d2r = Math.PI / 180, r2d = 180 / Math.PI;
     const jd = (Date.UTC(y, m0, d) / 86400000) + 2440587.5 - lng / 360;
     const D = jd - 2451545.0; const g = (357.529 + 0.98560028 * D) % 360; const q = (280.459 + 0.98564736 * D) % 360;
@@ -72,9 +72,9 @@
     const T = (angle) => Math.acos((-Math.sin(angle * d2r) - Math.sin(lat * d2r) * Math.sin(decl * d2r)) / (Math.cos(lat * d2r) * Math.cos(decl * d2r))) * r2d / 15;
     const asrA = -Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * d2r))) * r2d;
     const fmt = (h) => { h = fix(h); const m = Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
-    return { Subuh: fmt(noon - T(20)), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + 2 / 60), Asar: fmt(noon + T(asrA)), Maghrib: fmt(noon + T(0.833) + 1 / 60), Isyak: fmt(noon + T(18)) };
+    return { Subuh: fmt(my ? noon - T(18) + 3 / 60 : noon - T(20)), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + (my ? 3 : 2) / 60), Asar: fmt(noon + T(asrA) + (my ? 2 : 0) / 60), Maghrib: fmt(noon + T(0.833) + (my ? 3 : 1) / 60), Isyak: fmt(noon + T(18) + (my ? 2 : 0) / 60) };
   }
-  const timesFor = (ctx, iso) => { const t = townObj(ctx); if (!t || t.lat == null) return null; const [y, m, d] = iso.split("-").map(Number); return prayerTimes(y, m - 1, d, +t.lat, +t.lng, tzOf(ctx.country, ctx.town).off); };
+  const timesFor = (ctx, iso) => { const t = townObj(ctx); if (!t || t.lat == null) return null; const [y, m, d] = iso.split("-").map(Number); return prayerTimes(y, m - 1, d, +t.lat, +t.lng, tzOf(ctx.country, ctx.town).off, ctx.country === "MY"); };
   const officialTimes = (ctx) => ctx.L(
     ctx.country === "MY" ? "Waktu anggaran — rujuk e-Solat JAKIM / jabatan agama negeri." : ctx.country === "ID" ? "Waktu anggaran — rujuk jadual Kemenag / masjid tempatan." : "Waktu anggaran — rujuk masjid tempatan / Pejabat Chularatchamontri.",
     ctx.country === "MY" ? "Approximate — check JAKIM e-Solat / state religious office." : ctx.country === "ID" ? "Approximate — check Kemenag schedule / local mosque." : "Approximate — check the local mosque / Chularatchamontri Office.");
@@ -175,23 +175,29 @@
     return `<div class="banner warn">⛈ <b>${esc(ctx.town)}</b>: ${msgs.slice(0, 2).join(" · ")} <a href="#alerts">${L("Butiran", "Details")} →</a></div>`;
   }
 
-  // "#alerts?me": weather for where the phone is now, in any of the three countries. The chosen trip town does not change;
+  // "#alerts?me" and "#jumaat?me": weather, prayer times and mosques for where the phone is now, in any of the three countries. The chosen trip town does not change;
   // the position stays on the phone (only the nearest town's coordinates go to the forecast service).
   async function hereCtx(ctx) {
     if (!navigator.geolocation || !window.NBN_NEAR) return null;
     const pos = await new Promise((ok) => navigator.geolocation.getCurrentPosition(ok, () => ok(null), { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }));
     const t = pos && await window.NBN_NEAR.find(pos.coords.latitude, pos.coords.longitude).catch(() => null);
-    return t ? Object.assign({}, ctx, { country: t.c, town: t.name, towns: [{ name: t.name, state: t.state, lat: t.la, lng: t.lo }] }) : pos ? { far: 1 } : null;
+    return t ? Object.assign({}, ctx, { pos: pos.coords, country: t.c, town: t.name, towns: [{ name: t.name, state: t.state, lat: t.la, lng: t.lo }] }) : pos ? { far: 1 } : null;
+  }
+  // {ctx, tabs, note} for page#?me or the chosen town; null when the user has left the page
+  async function here(el, ctx, page, title) {
+    const L = ctx.L, esc = ctx.esc, home = ctx.town, hash = location.hash, me = hash === "#" + page + "?me"; let note = "";
+    if (me) {
+      el.innerHTML = `<h1>${title}</h1><p class="muted">${L("Mencari lokasi…", "Finding your location…")}</p>`;
+      const h = await hereCtx(ctx); if (location.hash !== hash) return null;
+      if (h && h.town) ctx = h;
+      else note = `<div class="card small">${h ? L("Tiada bandar kami berhampiran anda.", "None of our towns is near you.") : L("Lokasi tidak dapat dikesan. Benarkan lokasi pada telefon, kemudian cuba lagi.", "Could not find your location. Allow location on your phone, then try again.")} ${L("Ini maklumat untuk", "This is for")} <b>${esc(home)}</b>.</div>`;
+    }
+    const on = ' class="on" aria-current="true"';
+    return { ctx, note, tabs: `<div class="tb2"><a href="#${page}?me"${me ? on : ""}>${L("Lokasi saya", "My location")}</a><a href="#${page}"${me ? "" : on}>${esc(home)}</a></div>` };
   }
   async function viewAlerts(el, ctx) {
-    const L = ctx.L, esc = ctx.esc, home = ctx.town, hash = location.hash, me = hash === "#alerts?me"; let note = "";
-    if (me) {
-      el.innerHTML = `<h1>${L("Amaran cuaca & banjir", "Weather & flood alerts")}</h1><p class="muted">${L("Mencari lokasi…", "Finding your location…")}</p>`;
-      const h = await hereCtx(ctx); if (location.hash !== hash) return;
-      if (h && h.town) ctx = h;
-      else note = `<div class="card small">${h ? L("Tiada bandar kami berhampiran anda.", "None of our towns is near you.") : L("Lokasi tidak dapat dikesan. Benarkan lokasi pada telefon, kemudian cuba lagi.", "Could not find your location. Allow location on your phone, then try again.")} ${L("Ini cuaca untuk", "This is the weather for")} <b>${esc(home)}</b>.</div>`;
-    }
-    const tabs = `<div class="tb2"><a href="#alerts?me"${me ? ' class="on" aria-current="true"' : ""}>${L("Lokasi saya", "My location")}</a><a href="#alerts"${me ? "" : ' class="on" aria-current="true"'}>${esc(home)}</a></div>`;
+    const L = ctx.L, esc = ctx.esc, hash = location.hash;
+    const w = await here(el, ctx, "alerts", L("Amaran cuaca & banjir", "Weather & flood alerts")); if (!w) return; ctx = w.ctx;
     el.innerHTML = `<h1>⛈ ${L("Amaran cuaca & banjir", "Weather & flood alerts")}</h1><p class="muted">${esc(ctx.town)} · ${L("memuatkan…", "loading…")}</p>`;
     const a = await collect(ctx); if (location.hash !== hash) return;
     const warnCard = (w, sea) => `<div class="card"><b>${sea ? "🌊" : "⚠"} ${esc(L((w.warning_issue || {}).title_bm, (w.warning_issue || {}).title_en))}</b>
@@ -209,7 +215,7 @@
       : a.flood.items.length ? `<h2 class="hi">${NBN_UI.icon("alert", 20)}${L("Stesen paras air tinggi (JPS)", "High river-level stations (JPS)")}</h2><div class="card">${a.flood.items.slice(0, 8).map((r) => `<div class="item"><div style="flex:1"><b>${esc(r.station_name)}</b> <span class="badge b-check">${esc(r.water_level_indicator)}</span><div class="small muted">${esc(r.district || "")} · ${esc(r.water_level_trend || "")} · ${esc(r.water_level_update_datetime)}</div></div></div>`).join("")}</div>`
       : `<div class="card small">🌊 ${L("Tiada stesen sungai pada paras amaran di negeri ini.", "No river stations at alert level in this state.")}</div>`;
     const quake = a.quake ? `<div class="banner warn">🌋 ${L("Gempa", "Earthquake")} M${a.quake.mag} · ~${a.quake.dist} km · ${esc(a.quake.when)}<br><span class="small">${esc(a.quake.where)}</span>${a.quake.tsunami ? `<br><b>${L("BMKG: berpotensi tsunami — jauhi pantai.", "BMKG: tsunami potential — keep away from the beach.")}</b>` : ""}</div>` : "";
-    el.innerHTML = `<h1>⛈ ${L("Amaran cuaca & banjir", "Weather & flood alerts")}</h1>${tabs}${note || `<p class="muted">${esc(ctx.town)}</p>`}
+    el.innerHTML = `<h1>⛈ ${L("Amaran cuaca & banjir", "Weather & flood alerts")}</h1>${w.tabs}${w.note || `<p class="muted">${esc(ctx.town)}</p>`}
       ${quake}${off || (ctx.country === "MY" || (ctx.country === "TH" && TH_SEA.some(([re]) => re.test(ctx.town))) ? `<div class="card small">✅ ${L("Tiada amaran MetMalaysia untuk kawasan ini sekarang.", "No MetMalaysia warning for this area right now.")}</div>` : "")}
       ${ctx.country === "TH" ? `<div class="card small">ℹ ${L("Amaran rasmi Thailand dikeluarkan oleh TMD — pautan di bawah.", "Official Thai warnings come from TMD — link below.")}</div>` : ctx.country === "ID" ? `<div class="card small">ℹ ${L("Peringatan dini rasmi Indonesia: BMKG — pautan di bawah.", "Official Indonesian early warnings: BMKG — link below.")}</div>` : ""}
       ${days}${flood}
@@ -304,18 +310,25 @@
     TH: ["Khutbah biasanya dalam bahasa Thai; di selatan (Pattani, Yala, Narathiwat, Satun, Songkhla) ramai masjid guna bahasa Melayu tempatan. Bacaan rukun dalam bahasa Arab.", "Khutbah is usually in Thai; in the south (Pattani, Yala, Narathiwat, Satun, Songkhla) many mosques use local Malay. Core parts are in Arabic."],
   };
   async function viewJumaat(el, ctx) {
-    const L = ctx.L, esc = ctx.esc; const f = nextFriday(ctx); const p = timesFor(ctx, f.iso);
-    const data = (ctx.places || []).filter((x) => x.category === "mosque" && inTown(ctx, x));
+    const L = ctx.L, esc = ctx.esc, hash = location.hash, title = L("Waktu solat & masjid", "Prayer times & mosques"), site = ctx.country;
+    const w = await here(el, ctx, "jumaat", title); if (!w) return; ctx = w.ctx;
+    const f = nextFriday(ctx), p = timesFor(ctx, f.iso), now = timesFor(ctx, ymd(lnow(tzOf(ctx.country, ctx.town).off)));
+    let pl = ctx.places || [];
+    if (ctx.country !== site) try { pl = await getJSON(window.NBN_NEAR.site[ctx.country] + "data/places.json"); pl = Array.isArray(pl) ? pl : pl.places || []; } catch (e) { pl = []; }
+    const far = (x) => ctx.pos && x.lat && x.lng ? window.NBN_NEAR.km(ctx.pos.latitude, ctx.pos.longitude, +x.lat, +x.lng) : 999;
+    const data = pl.filter((x) => x.category === "mosque" && (inTown(ctx, x) || far(x) <= 25));
     let comm = []; try { const r = await call(ctx, "places/community?town=" + encodeURIComponent(ctx.town) + "&country=" + ctx.country); comm = (Array.isArray(r) ? r : []).filter((x) => x.category === "mosque"); } catch (e) {}
     const seen = new Set(data.map((x) => x.name.toLowerCase()));
-    const list = data.concat(comm.filter((x) => !seen.has(String(x.name).toLowerCase())));
+    const list = data.concat(comm.filter((x) => !seen.has(String(x.name).toLowerCase()))).map((x) => [far(x), x]).sort((a, b) => (a[0] < 999 ? a[0] : 8) - (b[0] < 999 ? b[0] : 8)).map((x) => Object.assign({}, x[1], { km: x[0] }));
+    if (location.hash !== hash) return;
     const k = KHUTBAH[ctx.country];
-    el.innerHTML = `<h1>🕌 ${L("Solat Jumaat", "Friday prayer")}</h1>
+    el.innerHTML = `<h1>${title}</h1>${w.tabs}${w.note || `<p class="muted">${esc(ctx.town)}</p>`}
+      ${now ? `<div class="card ptm">${["Subuh", "Zohor", "Asar", "Maghrib", "Isyak"].map((n) => `<span><small>${n}</small><b>${now[n]}</b></span>`).join("")}</div>` : ""}
       <div class="card">${NBN_UI.row({ i: "clock", t: L("Zohor Jumaat", "Friday Zohor") + " · " + esc(ctx.town), s: (f.isToday ? L("Hari ini Jumaat", "Today is Friday") : L("Jumaat seterusnya", "Next Friday")) + " · " + fmtDate(ctx, f.iso), r: p ? p.Zohor : "" })}
         ${p ? `<p class="small">${L("Sampai sebelum", "Arrive by")} <b>${addMin(p.Zohor, -30)}</b>. ${L("Masjid popular cepat penuh.", "Popular mosques fill up early.")}</p>` : ""}
         <p class="small">${esc(L(k[0], k[1]))}</p><p class="small muted">${officialTimes(ctx)}</p></div>
-      <h2 class="hi">${NBN_UI.icon("mosque", 20)}${L("Masjid berhampiran", "Mosques nearby")}</h2>
-      ${list.length ? `<div class="card">${list.map((m) => NBN_UI.row({ i: "pin", t: esc(m.name), s: esc(m.area_address || m.note || "") + (m.source === "community" ? " · " + L("komuniti", "community") : ""), open: f.isToday && list.length < 3,
+      <h2 class="hi">${NBN_UI.icon("mosque", 20)}${L("Masjid berhampiran", "Mosques nearby")}</h2>${ctx.pos ? `<a class="btn small ghost" style="margin:0 0 10px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=mosque+near+me">${L("Cari masjid terdekat di Google Maps", "Find the nearest mosque on Google Maps")}</a>` : ""}
+      ${list.length ? `<div class="card">${list.map((m) => NBN_UI.row({ i: "pin", t: esc(m.name), s: (m.km < 999 ? (m.km < 10 ? m.km.toFixed(1) : Math.round(m.km)) + " km · " : "") + esc(m.area_address || m.note || "") + (m.source === "community" ? " · " + L("komuniti", "community") : ""), open: f.isToday && list.length < 3,
           body: `<p>${esc(L(m.note_ms || m.description_ms || "", m.note_en || m.description_en || ""))}</p><div class="row"><a class="btn small ghost" target="_blank" rel="noopener" href="${mapsLink(ctx, m)}">${L("Peta & rating Google", "Map & Google rating")}</a>
           ${f.isToday ? `<button class="btn small" data-ci="${esc(m.id || m.name)}" data-nm="${esc(m.name)}">${L("Saya solat di sini", "I prayed here")}</button>` : ""}</div>` })).join("")}</div>`
         : `<p class="muted">${L("Tiada masjid dalam data kami untuk bandar ini.", "No mosques in our data for this town.")} <a target="_blank" rel="noopener" href="${ctx.mapsUrl ? ctx.mapsUrl("masjid " + ctx.town) : "#"}">${L("Cari 'masjid' di Google Maps", "Search 'masjid' on Google Maps")}</a></p>`}
