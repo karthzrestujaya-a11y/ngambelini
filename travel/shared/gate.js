@@ -6,7 +6,7 @@
 (function () {
   var FREE_PAGES = 2;                       // pages a visitor may open before the lock
   var LOCK_NOW = { plan: 1, community: 1 }; // tabs that always need an account
-  var OPEN = { "": 1, home: 1, legal: 1 };   // never locked
+  var OPEN = { "": 1, home: 1, country: 1, legal: 1 };   // never locked
   var KEY = "nbn-gate-seen";
   var loggedIn = false, ready = false, lockedHash = "";
 
