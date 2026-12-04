@@ -175,10 +175,25 @@
     return `<div class="banner warn">⛈ <b>${esc(ctx.town)}</b>: ${msgs.slice(0, 2).join(" · ")} <a href="#alerts">${L("Butiran", "Details")} →</a></div>`;
   }
 
+  // "#alerts?me": weather for where the phone is now, in any of the three countries. The chosen trip town does not change;
+  // the position stays on the phone (only the nearest town's coordinates go to the forecast service).
+  async function hereCtx(ctx) {
+    if (!navigator.geolocation || !window.NBN_NEAR) return null;
+    const pos = await new Promise((ok) => navigator.geolocation.getCurrentPosition(ok, () => ok(null), { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }));
+    const t = pos && await window.NBN_NEAR.find(pos.coords.latitude, pos.coords.longitude).catch(() => null);
+    return t ? Object.assign({}, ctx, { country: t.c, town: t.name, towns: [{ name: t.name, state: t.state, lat: t.la, lng: t.lo }] }) : pos ? { far: 1 } : null;
+  }
   async function viewAlerts(el, ctx) {
-    const L = ctx.L, esc = ctx.esc;
+    const L = ctx.L, esc = ctx.esc, home = ctx.town, hash = location.hash, me = hash === "#alerts?me"; let note = "";
+    if (me) {
+      el.innerHTML = `<h1>${L("Amaran cuaca & banjir", "Weather & flood alerts")}</h1><p class="muted">${L("Mencari lokasi…", "Finding your location…")}</p>`;
+      const h = await hereCtx(ctx); if (location.hash !== hash) return;
+      if (h && h.town) ctx = h;
+      else note = `<div class="card small">${h ? L("Tiada bandar kami berhampiran anda.", "None of our towns is near you.") : L("Lokasi tidak dapat dikesan. Benarkan lokasi pada telefon, kemudian cuba lagi.", "Could not find your location. Allow location on your phone, then try again.")} ${L("Ini cuaca untuk", "This is the weather for")} <b>${esc(home)}</b>.</div>`;
+    }
+    const tabs = `<div class="tb2"><a href="#alerts?me"${me ? ' class="on" aria-current="true"' : ""}>${L("Lokasi saya", "My location")}</a><a href="#alerts"${me ? "" : ' class="on" aria-current="true"'}>${esc(home)}</a></div>`;
     el.innerHTML = `<h1>⛈ ${L("Amaran cuaca & banjir", "Weather & flood alerts")}</h1><p class="muted">${esc(ctx.town)} · ${L("memuatkan…", "loading…")}</p>`;
-    const a = await collect(ctx);
+    const a = await collect(ctx); if (location.hash !== hash) return;
     const warnCard = (w, sea) => `<div class="card"><b>${sea ? "🌊" : "⚠"} ${esc(L((w.warning_issue || {}).title_bm, (w.warning_issue || {}).title_en))}</b>
       <div class="small muted">${L("Sah hingga", "Valid to")} ${esc(String(w.valid_to || "").replace("T", " ").slice(0, 16))} · MetMalaysia</div>
       <details><summary class="small">${L("Baca teks penuh", "Read full text")}</summary><p class="small">${esc(L(w.text_bm, w.text_en))}</p></details></div>`;
@@ -194,7 +209,7 @@
       : a.flood.items.length ? `<h2 class="hi">${NBN_UI.icon("alert", 20)}${L("Stesen paras air tinggi (JPS)", "High river-level stations (JPS)")}</h2><div class="card">${a.flood.items.slice(0, 8).map((r) => `<div class="item"><div style="flex:1"><b>${esc(r.station_name)}</b> <span class="badge b-check">${esc(r.water_level_indicator)}</span><div class="small muted">${esc(r.district || "")} · ${esc(r.water_level_trend || "")} · ${esc(r.water_level_update_datetime)}</div></div></div>`).join("")}</div>`
       : `<div class="card small">🌊 ${L("Tiada stesen sungai pada paras amaran di negeri ini.", "No river stations at alert level in this state.")}</div>`;
     const quake = a.quake ? `<div class="banner warn">🌋 ${L("Gempa", "Earthquake")} M${a.quake.mag} · ~${a.quake.dist} km · ${esc(a.quake.when)}<br><span class="small">${esc(a.quake.where)}</span>${a.quake.tsunami ? `<br><b>${L("BMKG: berpotensi tsunami — jauhi pantai.", "BMKG: tsunami potential — keep away from the beach.")}</b>` : ""}</div>` : "";
-    el.innerHTML = `<h1>⛈ ${L("Amaran cuaca & banjir", "Weather & flood alerts")}</h1><p class="muted">${esc(ctx.town)}</p>
+    el.innerHTML = `<h1>⛈ ${L("Amaran cuaca & banjir", "Weather & flood alerts")}</h1>${tabs}${note || `<p class="muted">${esc(ctx.town)}</p>`}
       ${quake}${off || (ctx.country === "MY" || (ctx.country === "TH" && TH_SEA.some(([re]) => re.test(ctx.town))) ? `<div class="card small">✅ ${L("Tiada amaran MetMalaysia untuk kawasan ini sekarang.", "No MetMalaysia warning for this area right now.")}</div>` : "")}
       ${ctx.country === "TH" ? `<div class="card small">ℹ ${L("Amaran rasmi Thailand dikeluarkan oleh TMD — pautan di bawah.", "Official Thai warnings come from TMD — link below.")}</div>` : ctx.country === "ID" ? `<div class="card small">ℹ ${L("Peringatan dini rasmi Indonesia: BMKG — pautan di bawah.", "Official Indonesian early warnings: BMKG — link below.")}</div>` : ""}
       ${days}${flood}

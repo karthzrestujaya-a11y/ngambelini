@@ -122,7 +122,8 @@
       '<h2 class="ex-h">' + esc(L("Pautan pantas", "Quick links")) + "</h2>" +
       '<div class="exn">' +
         '<a class="exn-row" href="' + "#jumaat" + '"><span>' + esc(L("Waktu solat & masjid sekitar anda", "Prayer & mosques near you")) + "</span><b>" + esc(L("Masjid \u203a", "Mosques \u203a")) + "</b></a>" +
-        '<a class="exn-row" href="' + (C === "MY" ? "#road" : "#alerts") + '"><span>' + esc(L(C === "MY" ? "Jalan raya, R&R & cuaca" : "Cuaca & jalan perjalanan", C === "MY" ? "Highways, R&R & weather" : "Weather & road conditions")) + "</span><b>" + esc(L("Semak \u203a", "Check \u203a")) + "</b></a>" +
+        '<a class="exn-row" href="#alerts?me"><span>' + esc(L("Cuaca di lokasi anda", "Weather where you are")) + "</span><b>" + esc(L("Semak \u203a", "Check \u203a")) + "</b></a>" +
+        (C === "MY" ? '<a class="exn-row" href="#road"><span>' + esc(L("Jalan raya & R&R", "Highways & R&R")) + "</span><b>" + esc(L("Semak \u203a", "Check \u203a")) + "</b></a>" : "") +
         '<a class="exn-row" href="#guide"><span>' + esc(L("Panduan perjalanan percuma", "Free travel guide")) + "</span><b>" + esc(L("Buka \u203a", "Open \u203a")) + "</b></a>" +
       "</div>" +
       '<h2 class="ex-h">' + esc(L("Disyorkan", "Recommended")) + "</h2>" +
@@ -355,12 +356,12 @@
   var ALL = null, PRE = { TH: "nbnt_", MY: "nbnm_", ID: "nbni_" };
   function nearest(la, lo) {
     ALL = ALL || Promise.all(Object.keys(SITE).map(function (c) {
-      return fetch(SITE[c] + "data/towns.json").then(function (r) { return r.json(); }).then(function (l) { return l.map(function (t) { return { c: c, name: t.name || t.town, la: parseFloat(t.lat), lo: parseFloat(t.lng) }; }); })
+      return fetch(SITE[c] + "data/towns.json").then(function (r) { return r.json(); }).then(function (l) { return l.map(function (t) { return { c: c, name: t.name || t.town, state: t.state, la: parseFloat(t.lat), lo: parseFloat(t.lng) }; }); })
         .catch(function () { ALL = null; return c === C ? (ctx().towns || []).map(function (t) { return { c: c, name: t.name, la: parseFloat(t.lat), lo: parseFloat(t.lng) }; }) : []; });
     })).then(function (a) { return [].concat.apply([], a); });
     return ALL.then(function (l) {
       var best = null;
-      l.forEach(function (t) { if (isNaN(t.la) || isNaN(t.lo)) return; var d = km(la, lo, t.la, t.lo); if (!best || d < best.d) best = { c: t.c, name: t.name, d: d }; });
+      l.forEach(function (t) { if (isNaN(t.la) || isNaN(t.lo)) return; var d = km(la, lo, t.la, t.lo); if (!best || d < best.d) best = { c: t.c, name: t.name, state: t.state, la: t.la, lo: t.lo, d: d }; });
       return best && best.d <= 150 ? best : null;
     });
   }
@@ -408,7 +409,7 @@
     var b = document.querySelector(".brand-txt b"), sm = document.querySelector(".brand-txt small"); if (!b || !sm) return;
     if (!BRAND) BRAND = [b.innerHTML, sm.innerHTML];
     var n = (location.hash || "#home").slice(1).split("?")[0];
-    if (n === "home" || n === "") { b.textContent = "NBN Travel"; sm.textContent = "Ngam Beli Ni"; }
+    if (n === "home" || n === "" || location.hash === "#alerts?me") { b.textContent = "NBN Travel"; sm.textContent = "Ngam Beli Ni"; }
     else { b.innerHTML = BRAND[0]; sm.innerHTML = BRAND[1]; }
   }
   window.addEventListener("hashchange", brandSwap);
