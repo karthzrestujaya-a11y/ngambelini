@@ -74,4 +74,17 @@
       });
     } catch (e) {}
   };
+
+  /* 4 Dec 2026: travel pages log one "visit" per page load so the admin funnel and AI ads overview count travel visitors too. */
+  try {
+    if (location.pathname.indexOf("/travel") === 0) {
+      var sid = null;
+      try { sid = localStorage.getItem("nbn-sid"); if (!sid) { sid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("nbn-sid", sid); } } catch (e) { sid = "x" + Math.random().toString(36).slice(2, 14); }
+      fetch("https://okotkpoagvnrktpsftap.supabase.co/rest/v1/events", {
+        method: "POST", keepalive: true,
+        headers: { "apikey": "sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ", "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ sid: sid, ev: "visit", src: window.nbnSrc("direct"), detail: ("travel" + location.pathname).slice(0, 120) })
+      }).catch(function () {});
+    }
+  } catch (e) {}
 })();
