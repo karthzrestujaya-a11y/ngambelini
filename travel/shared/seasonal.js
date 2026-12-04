@@ -62,7 +62,7 @@
   }
 
   // ---------- prayer times (copied logic of prayerTimes() in app.js / id.js / my.js; takes the town's local Y/M/D) ----------
-  function prayerTimes(y, m0, d, lat, lng, tz, my) { // my: Malaysia follows JAKIM (Subuh at 18 degrees, small margins)
+  function prayerTimes(y, m0, d, lat, lng, tz, c) { // c: country. Margins follow the official timetables (JAKIM, Chularatchamontri, Kemenag; checked 4 Dec 2026)
     const d2r = Math.PI / 180, r2d = 180 / Math.PI;
     const jd = (Date.UTC(y, m0, d) / 86400000) + 2440587.5 - lng / 360;
     const D = jd - 2451545.0; const g = (357.529 + 0.98560028 * D) % 360; const q = (280.459 + 0.98564736 * D) % 360;
@@ -72,9 +72,10 @@
     const T = (angle) => Math.acos((-Math.sin(angle * d2r) - Math.sin(lat * d2r) * Math.sin(decl * d2r)) / (Math.cos(lat * d2r) * Math.cos(decl * d2r))) * r2d / 15;
     const asrA = -Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * d2r))) * r2d;
     const fmt = (h) => { h = fix(h); const m = Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
-    return { Subuh: fmt(my ? noon - T(18) + 3 / 60 : noon - T(20)), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + (my ? 3 : 2) / 60), Asar: fmt(noon + T(asrA) + (my ? 2 : 0) / 60), Maghrib: fmt(noon + T(0.833) + (my ? 3 : 1) / 60), Isyak: fmt(noon + T(18) + (my ? 2 : 0) / 60) };
+    const a = { MY: [3, 3, 2, 3, 2], ID: [3, 4, 3, 4, 3] }[c] || [2, 2, 2, 2, 2], high = c === "ID" && ([[-6.9, 107.6], [-0.3, 100.4]].some((h) => Math.abs(h[0] - lat) < 0.4 && Math.abs(h[1] - lng) < 0.4) ? 4 : 0); // highland towns see the sunset later
+    return { Subuh: fmt(noon - T(c === "MY" ? 18 : 20) + a[0] / 60), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + a[1] / 60), Asar: fmt(noon + T(asrA) + a[2] / 60), Maghrib: fmt(noon + T(0.833) + (a[3] + (high || 0)) / 60), Isyak: fmt(noon + T(18) + a[4] / 60) };
   }
-  const timesFor = (ctx, iso) => { const t = townObj(ctx); if (!t || t.lat == null) return null; const [y, m, d] = iso.split("-").map(Number); return prayerTimes(y, m - 1, d, +t.lat, +t.lng, tzOf(ctx.country, ctx.town).off, ctx.country === "MY"); };
+  const timesFor = (ctx, iso) => { const t = townObj(ctx); if (!t || t.lat == null) return null; const [y, m, d] = iso.split("-").map(Number); return prayerTimes(y, m - 1, d, +t.lat, +t.lng, tzOf(ctx.country, ctx.town).off, ctx.country); };
   const officialTimes = (ctx) => ctx.L(
     ctx.country === "MY" ? "Waktu anggaran — rujuk e-Solat JAKIM / jabatan agama negeri." : ctx.country === "ID" ? "Waktu anggaran — rujuk jadual Kemenag / masjid tempatan." : "Waktu anggaran — rujuk masjid tempatan / Pejabat Chularatchamontri.",
     ctx.country === "MY" ? "Approximate — check JAKIM e-Solat / state religious office." : ctx.country === "ID" ? "Approximate — check Kemenag schedule / local mosque." : "Approximate — check the local mosque / Chularatchamontri Office.");

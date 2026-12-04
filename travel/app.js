@@ -144,7 +144,8 @@ function prayerTimes(date, lat, lng, tz) {
   const T = (angle) => Math.acos((-Math.sin(angle * d2r) - Math.sin(lat * d2r) * Math.sin(decl * d2r)) / (Math.cos(lat * d2r) * Math.cos(decl * d2r))) * r2d / 15;
   const asrA = -Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * d2r))) * r2d;
   const fmt = (h) => { h = fix(h); const m = Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
-  return { Subuh: fmt(noon - T(20)), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + 2 / 60), Asar: fmt(noon + T(asrA)), Maghrib: fmt(noon + T(0.833) + 1 / 60), Isyak: fmt(noon + T(18)) };
+  // small margins so no prayer starts before the official timetable (checked 4 Dec 2026)
+  return { Subuh: fmt(noon - T(20) + 2 / 60), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + 2 / 60), Asar: fmt(noon + T(asrA) + 2 / 60), Maghrib: fmt(noon + T(0.833) + 2 / 60), Isyak: fmt(noon + T(18) + 2 / 60) };
 }
 
 // ---------- views ----------

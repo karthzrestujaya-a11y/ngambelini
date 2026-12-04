@@ -94,7 +94,9 @@ function prayerTimes(date, lat, lng, tz) {
   const T = (angle) => Math.acos((-Math.sin(angle * d2r) - Math.sin(lat * d2r) * Math.sin(decl * d2r)) / (Math.cos(lat * d2r) * Math.cos(decl * d2r))) * r2d / 15;
   const asrA = -Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * d2r))) * r2d;
   const fmt = (h) => { h = fix(h); const m = Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
-  return { Subuh: fmt(noon - T(20)), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + 2 / 60), Asar: fmt(noon + T(asrA)), Maghrib: fmt(noon + T(0.833) + 1 / 60), Isyak: fmt(noon + T(18)) };
+  // small margins so no prayer starts before the official timetable (checked 4 Dec 2026)
+  const high = [[-6.9, 107.6], [-0.3, 100.4]].some((h) => Math.abs(h[0] - lat) < 0.4 && Math.abs(h[1] - lng) < 0.4) ? 4 : 0; // highland towns see the sunset later
+  return { Subuh: fmt(noon - T(20) + 3 / 60), Syuruk: fmt(noon - T(0.833)), Zohor: fmt(noon + 4 / 60), Asar: fmt(noon + T(asrA) + 3 / 60), Maghrib: fmt(noon + T(0.833) + (4 + high) / 60), Isyak: fmt(noon + T(18) + 3 / 60) };
 }
 
 const TZ = (t) => (["Bali", "Lombok", "Makassar", "Labuan Bajo (Komodo)"].includes(t) ? 8 : 7);
