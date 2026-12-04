@@ -80,7 +80,7 @@
   };
   var $ = function (id) { return document.getElementById(id); };
   var lang = "ms"; // the language picked here, then the app's language, then Thai for Thai phones
-  try { var app = JSON.parse(localStorage.getItem("nbn_lang")); lang = app ? (T[app] ? app : "en") : /^th/i.test(navigator.language) ? "th" : "ms"; } catch (e) {}
+  try { var app = (localStorage.getItem("nbn_lang") || "").replace(/"/g, ""); lang = app ? (T[app] ? app : "en") : /^th/i.test(navigator.language) ? "th" : "ms"; } catch (e) {}
   try { var saved = localStorage.getItem("nbn_mlang"); if (T[saved]) lang = saved; } catch (e) {}
   var price = { trial_days: 90, verified_thb_year: 500, featured_thb_month: 500, featured_slots_per_section: 3, rm: 65, idr: "290,000" };
   var me = null;

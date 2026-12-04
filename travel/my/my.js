@@ -4,7 +4,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = { get: (k, d) => { try { const v = localStorage.getItem("nbnm_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem("nbnm_" + k, JSON.stringify(v)); } catch (e) {} } };
-const state = { lang: (() => { try { return JSON.parse(localStorage.getItem("nbn_lang")) || store.get("lang", "ms"); } catch (e) { return store.get("lang", "ms"); } })(), town: store.get("town", "Kuala Lumpur"), me: null, cfg: null, data: {}, plan: store.get("plan", null) };
+const state = { lang: (() => { try { return (localStorage.getItem("nbn_lang") || "").replace(/"/g, "") || store.get("lang", "ms"); } catch (e) { return store.get("lang", "ms"); } })(), town: store.get("town", "Kuala Lumpur"), me: null, cfg: null, data: {}, plan: store.get("plan", null) };
 const L = (ms, en) => { if (state.lang === "en") return en; if (state.lang === "ms") return ms; const t = state.i18n && state.i18n[ms + "|" + en]; return (t && t[state.lang]) || en; };
 const LANG_CYCLE = ["ms", "en", "zh", "ta"]; const LANG_LABEL = { ms: "BM", en: "EN", zh: "中文", ta: "தமிழ்" };
 const LOCALE = { ms: "ms-MY", en: "en-GB", zh: "zh-CN", ta: "ta-IN" }; window.NBN_LOCALE = () => LOCALE[state.lang] || "en-GB";
@@ -309,7 +309,7 @@ async function route() {
   try { await v(el); if (v === views.home) await fxHome(el); if (window.NBN_FX && NBN_FX.community && NBN_FX.community.bindRatings) NBN_FX.community.bindRatings(el, FX()); } catch (e) { console.error(e); el.innerHTML = `<p>${L("Ralat memuatkan. Muat semula.", "Load error. Refresh.")}</p>`; }
   window.scrollTo(0, 0);
 }
-$("#langBtn").onclick = () => { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; state.lang = order[(order.indexOf(state.lang) + 1) % order.length]; store.set("lang", state.lang); try { localStorage.setItem("nbn_lang", JSON.stringify(state.lang)); } catch (e) {} refreshMe(); route(); };
+$("#langBtn").onclick = () => { const order = state.i18n ? LANG_CYCLE : ["ms", "en"]; state.lang = order[(order.indexOf(state.lang) + 1) % order.length]; store.set("lang", state.lang); try { localStorage.setItem("nbn_lang", state.lang); } catch (e) {} refreshMe(); route(); };
 $("#meBtn").onclick = () => (state.me ? toast(L("Anda sudah log masuk.", "You're logged in.")) : askLogin());
 window.addEventListener("hashchange", route);
 (async function init() {

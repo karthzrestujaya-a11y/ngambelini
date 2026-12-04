@@ -1150,7 +1150,10 @@ const CATS = [
 ];
 
 const $ = id => document.getElementById(id);
+// one language for Shop and Travel: older Travel versions saved it with quotes, and Travel opens in the language shown here
+try{ const l = localStorage.getItem('nbn_lang'); if(l && l.includes('"')) localStorage.setItem('nbn_lang', l.replace(/"/g, '')); }catch(e){}
 let LANG = localStorage.getItem('nbn_lang') || 'en';
+document.addEventListener('click', e => { if(e.target.closest && e.target.closest('a[href^="/travel/"]')) try{ if(!localStorage.getItem('nbn_lang')) localStorage.setItem('nbn_lang', LANG); }catch(_){} }, true);
 function t(k, v){ const d = (window.NBN_LANGS && (NBN_LANGS[LANG] || {})); let x = (d && d[k]) || NBN_LANGS.en[k] || k; if(v) for(const key in v) x = x.split('{'+key+'}').join(v[key]); return x; }
 const LANG_SHORT = {en:'EN', ms:'BM', zh:'中文', ta:'தமிழ்'};
 function updLangTop(){
