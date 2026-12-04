@@ -977,7 +977,7 @@ body.on-cats .tabbar{z-index:70!important}
   <section id="admin" class="view" hidden style="flex-direction:column;gap:14px">
     <button class="back" type="button" data-go="me">‹ Back</button>
     <h1 style="font-size:24px">Admin</h1>
-    <div class="seg admseg" role="tablist"><button type="button" id="segGrowth" class="on">📈 Growth</button><button type="button" id="segPrices">Prices</button><button type="button" id="segCash">Cash back</button><button type="button" id="segRep">Reported</button><button type="button" id="segStats">Stats</button><button type="button" id="segSnap">Snaps</button></div>
+    <div class="seg admseg" role="tablist"><button type="button" id="segGrowth" class="on">📈 Growth</button><button type="button" id="segPrices">Prices</button><button type="button" id="segCash">Cash back</button><button type="button" id="segRep">Reported</button><button type="button" id="segStats">Stats</button><button type="button" id="segSnap">Snaps</button><button type="button" id="segUsers">👥 Users</button></div>
     <div id="admGrowth" style="display:flex;flex-direction:column;gap:10px">
       <div id="grAlarm" class="gr-alarm" hidden></div>
       <div class="card"><b>🏺 NBN money jars (our 60% share)</b><div class="jars" id="jars" style="margin-top:8px"></div><p class="fine" style="margin:6px 0 0">Target RM10,000 each. Top jar fills when you confirm an order; the bottom jar is the estimate for orders still waiting (4% of listed price × 60%).</p></div>
@@ -991,6 +991,15 @@ body.on-cats .tabbar{z-index:70!important}
         <details style="margin-top:6px"><summary class="fine">Update today's numbers</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input id="moFbF" type="number" placeholder="FB followers"><input id="moFbV" type="number" placeholder="FB views (total)"><input id="moTtF" type="number" placeholder="TikTok followers"><input id="moTtV" type="number" placeholder="TikTok views (total)"></div><button type="button" class="sbtn" id="moSave" style="margin-top:6px">Save</button></details></div>
       <div class="card" id="moMoney"><b>💵 Money pipeline</b><div id="moPipe" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div><div id="moBatches" style="margin-top:8px"></div><p class="fine" style="margin:4px 0 0">Expected pay dates are estimates (confirmed date + <span id="moPd">45</span> days). Check the Shopee Affiliate dashboard for the exact date.</p></div>
       <button type="button" class="sbtn" id="grRefresh">↻ Refresh</button>
+    </div>
+    <div id="admUsers" hidden style="display:flex;flex-direction:column;gap:10px">
+      <div class="card"><b>👥 Members &amp; payments</b> <select id="usDays" style="float:right;font-size:13px"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="3650">All</option></select>
+        <div class="gr-kpis" id="usKpis" style="margin-top:8px"></div><div id="usProd" style="margin-top:6px"></div>
+        <p class="fine" style="margin:6px 0 0">Everyone who joined or logged in during the period, plus everyone who has paid. Pas Trip and photo packs come from NBN Travel (toyyibPay).</p></div>
+      <input id="usFind" type="search" placeholder="Search email or name" style="font-size:16px;padding:10px;border-radius:12px;border:1px solid #ddd">
+      <div class="seg" role="tablist" style="flex-wrap:wrap"><button type="button" class="on" data-usf="all">All</button><button type="button" data-usf="paid">Paid</button><button type="button" data-usf="pass">Pass active</button><button type="button" data-usf="ads">From ads</button></div>
+      <div id="usList" style="display:flex;flex-direction:column;gap:8px"></div>
+      <button type="button" class="sbtn" id="usRefresh">↻ Refresh</button>
     </div>
     <div id="admPrices" hidden style="display:flex;flex-direction:column;gap:12px">
       <div class="filebox">
@@ -1766,7 +1775,7 @@ $('privBack').onclick = () => show(LASTVIEW || 'home');
 
 // ---- Admin: upload price sheet + cash back ----
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function seg(which){ $('segGrowth').classList.toggle('on', which==='growth'); $('admGrowth').hidden = which!=='growth'; if(which==='growth'){ loadGrowth(); loadJars(); loadEarnings(); loadMonitor(); loadFunnel(); loadAiAds(); } $('segPrices').classList.toggle('on', which==='prices'); $('segCash').classList.toggle('on', which==='cash'); $('segRep').classList.toggle('on', which==='rep'); $('segStats').classList.toggle('on', which==='stats'); $('segSnap').classList.toggle('on', which==='snap'); $('admSnap').hidden = which!=='snap'; if(which==='snap') loadSnapAdmin();
+function seg(which){ $('segGrowth').classList.toggle('on', which==='growth'); $('admGrowth').hidden = which!=='growth'; if(which==='growth'){ loadGrowth(); loadJars(); loadEarnings(); loadMonitor(); loadFunnel(); loadAiAds(); } $('segPrices').classList.toggle('on', which==='prices'); $('segCash').classList.toggle('on', which==='cash'); $('segRep').classList.toggle('on', which==='rep'); $('segStats').classList.toggle('on', which==='stats'); $('segSnap').classList.toggle('on', which==='snap'); $('admSnap').hidden = which!=='snap'; if(which==='snap') loadSnapAdmin(); $('segUsers').classList.toggle('on', which==='users'); $('admUsers').hidden = which!=='users'; if(which==='users') loadUsers();
   $('admPrices').hidden = which!=='prices'; $('admCash').hidden = which!=='cash'; $('admRep').hidden = which!=='rep'; $('admStats').hidden = which!=='stats';
   if(which==='cash') loadCash(); if(which==='rep'){ loadReported(); loadLinks(); } if(which==='stats') loadStats(); }
 
@@ -1946,6 +1955,49 @@ async function loadFunnel(){
     .forEach(([k, l], i) => { const n = st[k] || 0; const w = v ? Math.max(6, Math.round(n * 100 / v)) : 6; const x = el('div', null, 'fn-row'); const lab = el('div', null, 'fn-lab'); lab.appendChild(el('span', l)); lab.appendChild(el('b', String(n) + (k === 'visit' ? '' : pc(n)))); const bar = el('div', null, 'fn-bar'); const fill = el('i'); fill.style.width = w + '%'; fill.className = 'c' + (i % 4); bar.appendChild(fill); x.appendChild(lab); x.appendChild(bar); K.appendChild(x); });
   (f.by_src || []).slice(0, 6).forEach(r => S.appendChild(el('div', r.src + ': ' + r.visits + ' visits, ' + r.logins + ' sign-ups', 'fine')));
 }
+/* Admin > Users: who logged in and what they paid for */
+let usData = null, usFilter = 'all';
+const PROD = { pass: 'Pas Trip 7 hari', photo_pack: 'Pek 10 foto' };
+const myDate = d => d ? new Date(d).toLocaleString('en-MY', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '–';
+async function loadUsers(){
+  const K = $('usKpis'), P = $('usProd'), L = $('usList'); K.innerHTML = ''; P.innerHTML = ''; L.innerHTML = '';
+  const { data: d, error } = await sb.rpc('admin_users', { p_days: Number($('usDays').value) || 30 });
+  if(error || !d){ L.appendChild(el('p', error && /admin_users|function/i.test(error.message) ? 'Setting up: this report goes live once its database step (admin_users.sql) is run.' : (error ? error.message : 'No data'), 'fine')); return; }
+  usData = d;
+  const kpi = (v, l) => { const x = el('div', null, 'gr-kpi'); x.appendChild(el('b', String(v))); x.appendChild(el('small', l)); K.appendChild(x); };
+  kpi(d.users_total || 0, 'members (all time)'); kpi(d.users_period || 0, 'new in period'); kpi(d.active_period || 0, 'logged in, period');
+  kpi(d.active_today || 0, 'logged in today'); kpi(d.payers || 0, 'paying members'); kpi('RM' + Number(d.revenue || 0).toFixed(2), 'paid (all time)');
+  (d.by_product || []).forEach(r => P.appendChild(el('div', (PROD[r.product] || r.product) + ': ' + r.orders + ' paid · RM' + Number(r.amount).toFixed(2), 'fine')));
+  drawUsers();
+}
+function drawUsers(){
+  const L = $('usList'); L.innerHTML = ''; if(!usData) return;
+  const q = ($('usFind').value || '').trim().toLowerCase(), now = Date.now();
+  const list = (usData.users || []).filter(u => {
+    if(q && !((u.email || '').toLowerCase().includes(q) || (u.name || '').toLowerCase().includes(q))) return false;
+    if(usFilter === 'paid') return Number(u.paid_total) > 0;
+    if(usFilter === 'pass') return u.pass_until && new Date(u.pass_until).getTime() > now;
+    if(usFilter === 'ads') return !!u.ai_src;
+    return true; });
+  if(!list.length){ L.appendChild(el('p', 'Nobody matches.', 'fine')); return; }
+  list.slice(0, 300).forEach(u => {
+    const c = el('div', null, 'card'); c.style.padding = '10px 12px';
+    const top = el('div'); top.style.cssText = 'display:flex;justify-content:space-between;gap:8px;align-items:baseline';
+    top.appendChild(el('b', (u.name || u.email || '?') + (u.is_admin ? ' · admin' : '')));
+    top.appendChild(el('b', Number(u.paid_total) > 0 ? 'RM' + Number(u.paid_total).toFixed(2) : 'free'));
+    c.appendChild(top);
+    if(u.name) c.appendChild(el('div', u.email, 'fine'));
+    const passOn = u.pass_until && new Date(u.pass_until).getTime() > now;
+    c.appendChild(el('div', 'Joined ' + myDate(u.joined) + ' · last login ' + myDate(u.last_seen) + (u.provider ? ' · ' + u.provider : '') + (u.ai_src ? ' · from ' + u.ai_src + (u.ai_campaign ? ' (' + u.ai_campaign + ')' : '') : ''), 'fine'));
+    if(u.pass_until) c.appendChild(el('div', (passOn ? '🎫 Pas Trip active until ' : 'Pas Trip ended ') + myDate(u.pass_until), 'fine'));
+    (u.orders || []).forEach(o => c.appendChild(el('div', (o.status === 'paid' ? '✅ ' : '✗ ') + (PROD[o.product] || o.product) + ' · RM' + Number(o.amount).toFixed(2) + ' · ' + myDate(o.at) + (o.channel ? ' · ' + o.channel : ''), 'fine')));
+    L.appendChild(c);
+  });
+  if(list.length > 300) L.appendChild(el('p', 'Showing 300 of ' + list.length + '. Search to narrow down.', 'fine'));
+}
+$('usDays').onchange = loadUsers; $('usRefresh').onclick = loadUsers; $('usFind').oninput = drawUsers;
+document.querySelectorAll('[data-usf]').forEach(b => b.onclick = () => { usFilter = b.dataset.usf; document.querySelectorAll('[data-usf]').forEach(x => x.classList.toggle('on', x === b)); drawUsers(); });
+$('segUsers').onclick = () => seg('users');
 $('adminBtn').onclick = () => { show('admin'); seg('growth'); };
 $('segGrowth').onclick = () => seg('growth'); $('segPrices').onclick = () => seg('prices'); $('segCash').onclick = () => seg('cash'); $('segRep').onclick = () => seg('rep'); $('segStats').onclick = () => seg('stats'); $('segSnap').onclick = () => seg('snap');
 function loadXLSX(){ return window.XLSX ? Promise.resolve(window.XLSX) : new Promise((ok, bad) => { const sc = document.createElement('script');
