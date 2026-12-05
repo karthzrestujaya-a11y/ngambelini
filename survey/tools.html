@@ -36,8 +36,10 @@ SECTIONS.forEach(([t,items])=>{const c=document.createElement('div');c.className
 items.forEach(([n,s])=>{const r=document.createElement('div');r.className='q';r.innerHTML='<span>'+n+(s?'<small>'+s+'</small>':'')+'</span><div class="yn"><button class="y">YES</button><button class="n">NO</button></div>';
 const [y,no]=r.querySelectorAll('button');y.onclick=()=>{ans[n]='YES';y.classList.add('on');no.classList.remove('on');upd()};no.onclick=()=>{ans[n]='NO';no.classList.add('on');y.classList.remove('on');upd()};c.appendChild(r)});qs.appendChild(c)});
 const total=SECTIONS.reduce((a,s)=>a+s[1].length,0);function upd(){document.getElementById('cnt').textContent=Object.keys(ans).length+' / '+total+' answered'}upd();
-document.getElementById('go').onclick=()=>{let t='🎬 Creator Tools Survey\nName: '+(document.getElementById('nm').value||'-')+'\n';
-SECTIONS.forEach(([s,items])=>{t+='\n'+s+'\n';items.forEach(([n])=>{t+=(ans[n]==='YES'?'✅ ':ans[n]==='NO'?'❌ ':'➖ ')+n+'\n'})});
-const ex=document.getElementById('ex').value.trim();if(ex)t+='\n💬 '+ex+'\n';
+// Plain text only: iPhone WhatsApp links turn emojis into a question-mark box, so no emojis in the message.
+const plain=x=>x.replace(/[^\x20-\x7E\u00A0-\u024F\u0B80-\u0BFF]/g,'').trim();
+document.getElementById('go').onclick=()=>{let t='CREATOR TOOLS SURVEY\nName: '+(document.getElementById('nm').value.trim()||'-')+'\n';
+SECTIONS.forEach(([s,items])=>{t+='\n*'+plain(s).toUpperCase()+'*\n';items.forEach(([n])=>{t+=(ans[n]==='YES'?'YES - ':ans[n]==='NO'?'NO - ':'(skip) - ')+n+'\n'})});
+const ex=document.getElementById('ex').value.trim();if(ex)t+='\nNote: '+ex+'\n';
 location.href='https://wa.me/60124703310?text='+encodeURIComponent(t)};
 </script></body></html>
