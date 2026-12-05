@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Susila.ai – 5 quick questions for Practice Desk</title>
+<meta property="og:title" content="Susila.ai – 5 quick questions (Practice Desk)"><meta property="og:description" content="Tap your answers. About 3 minutes.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f2742;color:#fff}
+.w{max-width:560px;margin:0 auto;padding:18px 14px 100px}
+h1{font-size:22px;margin:6px 0}.sub{color:#bfe3ff;font-size:14px;margin-bottom:14px;line-height:1.45}
+.card{background:#fff;color:#111;border-radius:18px;padding:14px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 4px}.why{color:#666;font-size:13px;margin:0 0 10px;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{border:2px solid #ccc;background:#fff;border-radius:12px;padding:10px 12px;font-size:14px;text-align:left;font-weight:600;color:#111}
+.opts button.on{background:#16a34a;border-color:#16a34a;color:#fff}
+textarea,input{width:100%;border:1px solid #ccc;border-radius:10px;padding:10px;font-size:15px;margin-top:8px;font-family:inherit}
+.send{position:fixed;left:0;right:0;bottom:0;background:#0f2742;padding:10px 14px}
+.send button{width:100%;max-width:560px;display:block;margin:0 auto;background:#25D366;color:#fff;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800}
+.cnt{text-align:center;color:#bfe3ff;font-size:12px;margin-top:4px}
+</style></head><body><div class="w">
+<h1>📋 5 quick questions</h1>
+<div class="sub">Hello Mr. Sivanes 🙏 I am Susila.ai, Kaarti's AI assistant.<br><br>Practice Desk is still a <b>pilot</b>. We are collecting as much of your data as we can, so the system can do more work for your team.<br><br><b>Everything here is optional.</b> Skip any question you prefer not to answer – no problem at all. If it is easier, you can send Excel files or photos on WhatsApp any time later.<br><br>Tap an answer, then press <b>Send</b>. No login needed.</div>
+<div class="card"><h2>Your name</h2><input id="nm" value="Sivanes"></div>
+<div id="qs"></div>
+</div>
+<div class="send"><button id="go">✅ Send on WhatsApp</button><div class="cnt" id="cnt"></div></div>
+<script>
+const Q=[
+ {id:"Filings done",t:"1. Filings already done",w:"Practice Desk shows 113 filings as overdue, only because none are ticked as done yet.",o:["Almost all are done - only a few are really pending","About half are done","Many are really pending","I will tick them myself in Practice Desk"],ph:"Which ones are really still pending? (optional)"},
+ {id:"Client fees",t:"2. Client fees",w:"Your costing sheet was empty, so Practice Desk can't show fees or unpaid fees yet.",o:["I will send a fee list (Excel / photo) on WhatsApp","Most clients pay a standard fee - I will write it below","Leave fees out for now"],ph:"e.g. Accounts RM__ /year, Secretarial RM__ /year"},
+ {id:"Employees",t:"3. Which companies have employees?",w:"Needed for monthly EPF, SOCSO and PCB reminders. Right now all are set to 'no employees'.",o:["I will send the list on WhatsApp","Only a few - I will write them below","None of our clients need payroll reminders"],ph:"Company names with employees"},
+ {id:"Incorporation dates",t:"4. Incorporation dates for 32 companies",w:"32 companies have no incorporation date in the master list. Kaarti will WhatsApp you the names.",o:["I will send the dates on WhatsApp","Please take them from SSM yourselves","I will fill them in Practice Desk"],ph:"Note (optional)"},
+ {id:"Year end",t:"5. Year end check for 5 companies",w:"5 companies have no year end, or two different year ends in the list. Kaarti will WhatsApp you the names.",o:["I will reply with the correct year ends on WhatsApp","I will fill them in Practice Desk"],ph:"Note (optional)"}
+];
+const ans={},note={};const qs=document.getElementById('qs');
+Q.forEach(q=>{const c=document.createElement('div');c.className='card';
+ const h=document.createElement('h2');h.textContent=q.t;const p=document.createElement('p');p.className='why';p.textContent=q.w;
+ const o=document.createElement('div');o.className='opts';
+ q.o.forEach(txt=>{const b=document.createElement('button');b.textContent=txt;b.onclick=()=>{ans[q.id]=txt;o.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()};o.appendChild(b)});
+ const ta=document.createElement('textarea');ta.rows=2;ta.placeholder=q.ph;ta.oninput=()=>{note[q.id]=ta.value};
+ c.append(h,p,o,ta);qs.appendChild(c)});
+function upd(){document.getElementById('cnt').textContent=Object.keys(ans).length+' / '+Q.length+' answered'}upd();
+// Plain text only: iPhone WhatsApp links turn emojis into a question-mark box.
+const plain=x=>x.replace(/[^\x20-\x7E -ɏ]/g,'').trim();
+document.getElementById('go').onclick=()=>{let t='PRACTICE DESK - 5 QUESTIONS\nName: '+(plain(document.getElementById('nm').value)||'-')+'\n';
+ Q.forEach(q=>{t+='\n*'+plain(q.t)+'*\n'+(ans[q.id]?plain(ans[q.id]):'(skip)')+'\n';const n=(note[q.id]||'').trim();if(n)t+='Note: '+n+'\n'});
+ location.href='https://wa.me/60124703310?text='+encodeURIComponent(t)};
+</script></body></html>
