@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Susila.ai – Creator Tools Survey</title>
+<meta property="og:title" content="Susila.ai – Creator Tools Survey (1 min)"><meta property="og:description" content="Yes / No – நீங்க use பண்ணுற tools. 1 நிமிஷம் தான்.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#111;color:#fff}
+.w{max-width:520px;margin:0 auto;padding:18px 14px 90px}
+h1{font-size:22px;margin:6px 0}.sub{color:#25F4EE;font-size:14px;margin-bottom:14px}
+.card{background:#fff;color:#111;border-radius:18px;padding:14px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 8px}
+.q{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #eee}
+.q:first-of-type{border-top:0}.q span{font-size:15px;flex:1}.q small{display:block;color:#777;font-size:12px}
+.yn{display:flex;gap:6px}.yn button{border:2px solid #ccc;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px}
+.yn button.y.on{background:#16a34a;border-color:#16a34a;color:#fff}.yn button.n.on{background:#FE2C55;border-color:#FE2C55;color:#fff}
+input,textarea{width:100%;border:1px solid #ccc;border-radius:10px;padding:10px;font-size:15px;margin-top:4px}
+.send{position:fixed;left:0;right:0;bottom:0;background:#111;padding:10px 14px}
+.send button{width:100%;max-width:520px;display:block;margin:0 auto;background:#25D366;color:#fff;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800}
+.cnt{text-align:center;color:#aaa;font-size:12px;margin-top:4px}
+</style></head><body><div class="w">
+<h1>🎬 Creator Tools Survey</h1>
+<div class="sub">வணக்கம்! நீங்க use பண்ணுறதுக்கு <b>YES</b>, இல்லைன்னா <b>NO</b> அழுத்துங்க. 1 நிமிஷம் தான் 🙏<br>Tap YES or NO for each tool.</div>
+<div class="card"><h2>👤 உங்க பெயர் / Your name</h2><input id="nm" placeholder="e.g. Jodifun"></div>
+<div id="qs"></div>
+<div class="card"><h2>💬 வேற ஏதாவது? / Anything else?</h2><textarea id="ex" rows="3" placeholder="வேற app, mic model, ஒரு video செய்ய எவ்வளவு நேரம்..."></textarea></div>
+</div>
+<div class="send"><button id="go">✅ WhatsApp-ல அனுப்புங்க / Send</button><div class="cnt" id="cnt"></div></div>
+<script>
+const SECTIONS=[
+["🎥 Filming",[["iPhone camera"],["Wireless mic","DJI / Rode / Hollyland"],["Ring light / LED light"],["Tripod / gimbal"]]],
+["✂️ Editing",[["CapCut"],["TikTok editor (built-in)"],["VN Editor"],["InShot"],["iMovie / Clips"],["LumaFusion / Final Cut Pro"]]],
+["🎙️ Voice / AI voice",[["Lip-sync to movie dialogue","TikTok sound"],["CapCut voice effects"],["TikTok voice effects / TTS"],["ElevenLabs"],["Voicemod / Voice Changer Plus"],["Adobe Podcast (Enhance)"],["AI dubbing to Malay / English"]]],
+["🤖 AI characters",[["CapCut AI avatars"],["Hedra / Kling lip-sync"],["Midjourney / ChatGPT images"]]],
+["🎨 Covers & captions",[["Canva"],["CapCut auto-captions"]]]
+];
+const ans={};const qs=document.getElementById('qs');
+SECTIONS.forEach(([t,items])=>{const c=document.createElement('div');c.className='card';c.innerHTML='<h2>'+t+'</h2>';
+items.forEach(([n,s])=>{const r=document.createElement('div');r.className='q';r.innerHTML='<span>'+n+(s?'<small>'+s+'</small>':'')+'</span><div class="yn"><button class="y">YES</button><button class="n">NO</button></div>';
+const [y,no]=r.querySelectorAll('button');y.onclick=()=>{ans[n]='YES';y.classList.add('on');no.classList.remove('on');upd()};no.onclick=()=>{ans[n]='NO';no.classList.add('on');y.classList.remove('on');upd()};c.appendChild(r)});qs.appendChild(c)});
+const total=SECTIONS.reduce((a,s)=>a+s[1].length,0);function upd(){document.getElementById('cnt').textContent=Object.keys(ans).length+' / '+total+' answered'}upd();
+document.getElementById('go').onclick=()=>{let t='🎬 Creator Tools Survey\nName: '+(document.getElementById('nm').value||'-')+'\n';
+SECTIONS.forEach(([s,items])=>{t+='\n'+s+'\n';items.forEach(([n])=>{t+=(ans[n]==='YES'?'✅ ':ans[n]==='NO'?'❌ ':'➖ ')+n+'\n'})});
+const ex=document.getElementById('ex').value.trim();if(ex)t+='\n💬 '+ex+'\n';
+location.href='https://wa.me/60124703310?text='+encodeURIComponent(t)};
+</script></body></html>
