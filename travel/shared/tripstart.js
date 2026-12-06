@@ -29,12 +29,19 @@
   /* ---- Shopee affiliate (direct), sub_id = member id so cash back reaches the right Tabung ---- */
   var SUB = "guest";
   try { var aj = new URLSearchParams(location.search).get("ajak"); if (aj && /^[a-z0-9]{6,12}$/i.test(aj)) localStorage.setItem("nbn-ajak", aj.toLowerCase()); } catch (e) {}
-  try { if (window.NBN_SB) window.NBN_SB.auth.getSession().then(function (r) {
-    var u = r && r.data && r.data.session && r.data.session.user; if (!u) return;
-    SUB = u.id.replace(/-/g, "").slice(0, 12);
-    var code = localStorage.getItem("nbn-ajak");
-    if (code) window.NBN_SB.rpc("set_referrer", { p_code: code }).then(function () { localStorage.removeItem("nbn-ajak"); log("ref_claim", code); }, function () {});
-  }); } catch (e) {}
+  var claimed = false;
+  function whoami() { // NBN_SB is created after this file loads, so ask at use time
+    try {
+      if (!window.NBN_SB) return Promise.resolve(SUB);
+      return window.NBN_SB.auth.getSession().then(function (r) {
+        var u = r && r.data && r.data.session && r.data.session.user; if (!u) return SUB;
+        SUB = u.id.replace(/-/g, "").slice(0, 12);
+        var code = localStorage.getItem("nbn-ajak");
+        if (code && !claimed) { claimed = true; window.NBN_SB.rpc("set_referrer", { p_code: code }).then(function () { localStorage.removeItem("nbn-ajak"); log("ref_claim", code); }, function () {}); }
+        return SUB;
+      }, function () { return SUB; });
+    } catch (e) { return Promise.resolve(SUB); }
+  }
   function shopee(keyword) {
     return "https://shope.ee/an_redir?origin_link=" + encodeURIComponent("https://shopee.com.my/search?keyword=" + keyword) + "&affiliate_id=" + SHOPEE_AFF + "&sub_id=" + encodeURIComponent(SUB);
   }
@@ -143,6 +150,7 @@
     return '<a class="ts-link" href="' + href + '" target="_blank" rel="noopener sponsored" data-k="' + kind + '"><b>' + label + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + '<i>' + "›" + "</i></a>";
   }
   function tripView(el, ctx) {
+    whoami();
     var L = ctx.L, esc = ctx.esc, t = get();
     if (!t || !t.town) { location.hash = "home"; return; }
     var town = (ctx.towns || []).find(function (x) { return x.name === t.town; }) || { name: t.town };
@@ -218,7 +226,7 @@
     });
     el.addEventListener("click", function (e) {
       var a = e.target.closest("a.ts-link"); if (a) log("trip_book", a.dataset.k + "|" + town.name);
-      var s = e.target.closest("a.ts-shop"); if (s) log("buy", "trip " + s.dataset.n);
+      var s = e.target.closest("a.ts-shop"); if (s) { s.href = s.href.replace(/sub_id=[^&]*/, "sub_id=" + encodeURIComponent(SUB)); log("buy", "trip " + s.dataset.n); }
       if (e.target.closest("a.ts-nl")) log("nl_click", "trip " + town.name);
     });
     el.querySelector(".ts-wa").onclick = function () { sendWA(ctx, t, town, E); };
@@ -245,7 +253,8 @@
   }
 
   /* ---- 4. Share with friends & family, sent from the member's own WhatsApp (never from 016) ---- */
-  function share(ctx, town) {
+  function share(ctx, town) { if (SUB !== "guest") return share2(ctx, town); whoami().then(function () { share2(ctx, town); }); }
+  function share2(ctx, town) {
     var L = ctx.L;
     if (SUB === "guest") { log("share_login", town.name); return ctx.askLogin(function () { location.reload(); }); }
     var url = "https://ngambelini.com/travel/?ajak=" + SUB;
