@@ -72,7 +72,8 @@ async function quota(db: DB, uid: string) {
   }
   return {
     pass, pass_until: p?.pass_until || null, plan_max_days: F.plan_max_days,
-    free_plan_used: (await count(db, uid, "plan")) >= F.plans,
+    // 6 Dec 2026: +1 free AI plan for each friend who joined through this member's share link (profiles.referred_by).
+    free_plan_used: (await count(db, uid, "plan")) >= F.plans + ((await db.from("profiles").select("id", { count: "exact", head: true }).eq("referred_by", uid)).count || 0),
     scans_left: Math.max(0, F.scans - (await count(db, uid, "scan"))),
     translations_left: Math.max(0, F.translations - (await count(db, uid, "translate"))),
     photo_posts_left: Math.max(0, F.photo_posts + (p?.photo_credits || 0) - (await count(db, uid, "photo"))),

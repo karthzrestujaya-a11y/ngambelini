@@ -28,7 +28,13 @@
 
   /* ---- Shopee affiliate (direct), sub_id = member id so cash back reaches the right Tabung ---- */
   var SUB = "guest";
-  try { if (window.NBN_SB) window.NBN_SB.auth.getSession().then(function (r) { var u = r && r.data && r.data.session && r.data.session.user; if (u) SUB = u.id.replace(/-/g, "").slice(0, 12); }); } catch (e) {}
+  try { var aj = new URLSearchParams(location.search).get("ajak"); if (aj && /^[a-z0-9]{6,12}$/i.test(aj)) localStorage.setItem("nbn-ajak", aj.toLowerCase()); } catch (e) {}
+  try { if (window.NBN_SB) window.NBN_SB.auth.getSession().then(function (r) {
+    var u = r && r.data && r.data.session && r.data.session.user; if (!u) return;
+    SUB = u.id.replace(/-/g, "").slice(0, 12);
+    var code = localStorage.getItem("nbn-ajak");
+    if (code) window.NBN_SB.rpc("set_referrer", { p_code: code }).then(function () { localStorage.removeItem("nbn-ajak"); log("ref_claim", code); }, function () {});
+  }); } catch (e) {}
   function shopee(keyword) {
     return "https://shope.ee/an_redir?origin_link=" + encodeURIComponent("https://shopee.com.my/search?keyword=" + keyword) + "&affiliate_id=" + SHOPEE_AFF + "&sub_id=" + encodeURIComponent(SUB);
   }
@@ -196,6 +202,8 @@
       (t.who === "family" ? '<a class="ts-nl" href="https://nestlearn.one/?utm_source=nbn_trip" target="_blank" rel="noopener"><b>' + esc(L("🎮 Anak bosan dalam perjalanan? Main kuiz NestLearn", "🎮 Kids bored on the trip? Play NestLearn quizzes")) + "</b><small>" + esc(L("Darjah 4–6, ikut silibus SK, SJKC & SJKT. Daftar percuma, cuba seminggu.", "Standard 4–6, follows the SK, SJKC & SJKT syllabus. Free sign-up, try for a week.")) + "</small></a>" : "") +
       '<button class="ts-wa" type="button">' + esc(L("📲 Hantar plan saya ke WhatsApp", "📲 Send my plan to WhatsApp")) + "</button>" +
       '<p class="ts-fine" style="text-align:center">' + esc(L("Susila (016-441 3310) hantar plan & senarai anda. Percuma.", "Susila (016-441 3310) sends your plan & list. Free.")) + "</p>" +
+      '<button class="ts-share" type="button">' + esc(L("👨‍👩‍👧 Kongsi dengan kawan & keluarga", "👨‍👩‍👧 Share with friends & family")) + "</button>" +
+      '<p class="ts-fine" style="text-align:center">' + esc(L("Setiap kawan yang daftar = 1 plan AI percuma lagi untuk anda.", "Every friend who signs up = 1 more free AI plan for you.")) + "</p>" +
       '<a class="ts-full" href="#plan">' + esc(L("✨ Buat plan penuh hari demi hari (AI)", "✨ Make a full day-by-day plan (AI)")) + "</a>" +
       "</div>";
 
@@ -214,6 +222,7 @@
       if (e.target.closest("a.ts-nl")) log("nl_click", "trip " + town.name);
     });
     el.querySelector(".ts-wa").onclick = function () { sendWA(ctx, t, town, E); };
+    el.querySelector(".ts-share").onclick = function () { share(ctx, town); };
     el.querySelector(".ts-full").addEventListener("click", function () { log("trip_full", town.name); });
   }
 
@@ -233,6 +242,18 @@
       '<img src="/img/wa-016-qr.png" alt="WhatsApp QR 016-441 3310" style="width:200px;height:200px;display:block;margin:10px auto">' +
       '<p>' + ctx.esc(L("atau WhatsApp nombor ini:", "or WhatsApp this number:")) + '</p><p style="font-size:24px;font-weight:800;color:#128C7E">016-441 3310</p>' +
       '<a href="' + url + '" target="_blank" rel="noopener">' + ctx.esc(L("atau buka WhatsApp Web", "or open WhatsApp Web")) + "</a></div>");
+  }
+
+  /* ---- 4. Share with friends & family, sent from the member's own WhatsApp (never from 016) ---- */
+  function share(ctx, town) {
+    var L = ctx.L;
+    if (SUB === "guest") { log("share_login", town.name); return ctx.askLogin(function () { location.reload(); }); }
+    var url = "https://ngambelini.com/travel/?ajak=" + SUB;
+    var text = L("Saya plan trip ke " + town.name + " guna NBN Travel. Percuma: kira kos, makanan halal, tempat tinggal & bas, plan terus ke WhatsApp. Cuba:",
+      "I'm planning a trip to " + town.name + " with NBN Travel. Free: trip cost, halal food, stay & bus, plan sent to WhatsApp. Try it:");
+    log("share", town.name);
+    if (navigator.share && MOBILE) { navigator.share({ text: text, url: url }).catch(function () {}); return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank");
   }
 
   /* ---- wiring ---- */
@@ -278,6 +299,7 @@
     ".ts-shop{display:inline-flex;gap:8px;align-items:center;margin:6px 0 0 28px;padding:7px 12px;border-radius:10px;background:#EE4D2D;color:#fff;font-size:13px;font-weight:700;text-decoration:none}" +
     ".ts-cb{background:#16a34a;border-radius:8px;padding:2px 6px;font-size:11px}" +
     ".ts-nl{display:block;margin:12px 0 0;padding:14px;border-radius:16px;background:#EAF6FF;border:2px solid #7cc4f5;text-decoration:none;color:#0A2A66}.ts-nl b{display:block;font-size:15px}.ts-nl small{font-size:13px;color:#55607a}" +
+    ".ts-share{display:block;width:100%;margin-top:14px;padding:14px;border:2px solid #25D366;border-radius:14px;background:#fff;color:#128C7E;font-size:16px;font-weight:800;cursor:pointer}" +
     ".ts-wa{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:#25D366;color:#fff;font-size:17px;font-weight:800;cursor:pointer}" +
     ".ts-full{display:block;margin-top:12px;padding:13px;border-radius:14px;border:2px dashed #0A2A66;text-align:center;color:#0A2A66;font-weight:700;text-decoration:none}";
   document.head.appendChild(css);
