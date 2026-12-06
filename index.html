@@ -1,5 +1,14 @@
 <!doctype html>
 <html lang="en" data-theme="light"><head>
+<script>/* One NBN page (6 Dec 2026): ngambelini.com opens NBN Travel. The Shopee cash back engine stays here,
+   opened from the travel home with ?shop=1 (also ?paste=<link>, ?tab=wallet). Google sign-in callbacks and
+   travel logins finishing here are never redirected. */
+(function(){try{var q=location.search,h=location.hash||'';
+if(/[?&]shop=1/.test(q)){sessionStorage.setItem('nbn-shop','1');return;}
+if(sessionStorage.getItem('nbn-shop'))return;
+if(/access_token|refresh_token|[?&#]code=|error_description|type=(magiclink|recovery|signup|invite)/.test(q+h))return;
+var r=localStorage.getItem('nbn_return');if(r&&r.indexOf('/travel/')===0)return;
+location.replace('/travel/'+q);}catch(e){}})();</script>
 <meta charset="utf-8"><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ngam Beli Ni</title>
 <meta name="description" content="Shopping and travel in one app. Shop Shopee, Lazada and Watsons, plus halal travel guides for Thailand, Indonesia and Malaysia. Free.">
@@ -2204,6 +2213,15 @@ async function loadStats(){
 }
 
 renderHome(); boot().catch(()=>{ show('home'); });
+// opened from the travel home: ?paste=<Shopee link> runs the cash back check, ?tab=wallet opens the Tabung; a way back to travel
+(function(){ try{
+  const p = new URLSearchParams(location.search);
+  const paste = (p.get('paste')||'').slice(0,600), tab = p.get('tab');
+  if(paste || tab) history.replaceState(null, '', location.pathname + '?shop=1');
+  if(paste) setTimeout(()=>{ const q=$('q'); if(q){ q.value=paste; const f=$('searchForm'); if(f&&f.requestSubmit) f.requestSubmit(); else search(paste); } }, 900);
+  if(tab==='wallet') setTimeout(()=>{ const b=$('tabSave'); if(b) b.click(); }, 1200);
+  if(sessionStorage.getItem('nbn-shop')){ const a=document.createElement('a'); a.href='/travel/'; a.id='backTravel'; a.textContent='✈️ NBN Travel'; a.onclick=()=>{ try{ sessionStorage.removeItem('nbn-shop'); }catch(_){} }; a.style.cssText='position:fixed;right:12px;top:14px;z-index:60;background:#0A2A66;color:#fff;padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.2)'; document.body.appendChild(a); }
+}catch(e){} })();
 loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reachable)'; renderHome(); });
 </script>
 <script>
