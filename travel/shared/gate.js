@@ -1,10 +1,10 @@
 /* NBN Travel: "show a little, then lock".
-   Visitors who are not logged in can open the home page and 2 more pages freely.
-   On the 3rd page (or when they open Plan or Komuniti) a sign-up sheet appears that cannot be skipped;
+   Visitors who are not logged in can open the home page and 1 more page freely.
+   On the 2nd page (or when they open Plan or Komuniti) a sign-up sheet appears that cannot be skipped;
    closing it takes them back to the home page. Logged-in users never see it.
    A benefit banner sits at the top of the home page for visitors who are not logged in. */
 (function () {
-  var FREE_PAGES = 2;                       // pages a visitor may open before the lock
+  var FREE_PAGES = 1;                       // pages a visitor may open before the lock (was 2 until 6 Dec 2026)
   var LOCK_NOW = { plan: 1, community: 1 }; // tabs that always need an account
   var OPEN = { "": 1, home: 1, country: 1, legal: 1 };   // never locked
   var KEY = "nbn-gate-seen";
@@ -17,32 +17,25 @@
   function page() { return (location.hash || "").replace(/^#/, ""); }
   function tab() { return page().split(/[\/?]/)[0]; }
 
-  // Sign-up reminder: a small notification that slides up above the bottom bar on the home page.
-  // Visitors can close it; it then stays away until the next visit (this browser tab session).
-  var DISMISS = "nbn-gate-pop-off";
+  // Sign-up card: a big yellow card at the top of the home page for visitors who are not logged in.
+  // It cannot be closed (6 Dec 2026: the small closable pop-up cut sign-ups).
   function popOff() { var b = document.getElementById("nbnGateBanner"); if (b) b.remove(); }
   function banner() {
     if (loggedIn || OPEN[tab()] !== 1 || tab() === "legal") return;
-    try { if (sessionStorage.getItem(DISMISS)) return; } catch (e) {}
-    if (document.getElementById("nbnGateBanner")) return;
+    var v = document.getElementById("view"); if (!v || document.getElementById("nbnGateBanner")) return;
     var b = document.createElement("div");
-    b.id = "nbnGateBanner"; b.className = "nbn-pop"; b.setAttribute("role", "status");
-    var ic = document.createElement("img"); ic.src = "/icons/icon-192.png"; ic.alt = ""; ic.width = 40; ic.height = 40;
-    var tx = document.createElement("div");
-    var h = document.createElement("b");
-    h.textContent = T("Daftar percuma, 10 saat", "Sign up free, 10 seconds");
-    var p = document.createElement("span");
-    p.textContent = T("Plan trip AI, kumpul mata & cashback Shopee.", "AI trip plans, points & Shopee cash back.");
-    tx.appendChild(h); tx.appendChild(p);
-    var go = document.createElement("button"); go.type = "button"; go.className = "nbn-pop-go";
-    go.textContent = T("Daftar", "Sign up");
+    b.id = "nbnGateBanner";
+    b.setAttribute("style", "margin:12px 14px 4px;padding:14px;border-radius:16px;background:#FFD43B;color:#1b2340;box-shadow:0 2px 8px rgba(0,0,0,.12)");
+    var h = document.createElement("b"); h.style.fontSize = "16px";
+    h.textContent = T("🎁 Daftar percuma, 10 saat", "🎁 Sign up free, 10 seconds");
+    var p = document.createElement("div"); p.style.cssText = "font-size:14px;margin:4px 0 10px";
+    p.textContent = T("Rancang trip dengan AI, kumpul mata & lencana, dan dapat cashback Shopee dengan NBN.",
+                      "Plan trips with AI, earn points & badges, and get Shopee cash back with NBN.");
+    var go = document.createElement("button"); go.type = "button"; go.className = "btn";
+    go.textContent = T("Daftar percuma", "Sign up free");
     go.onclick = function () { if (window.askLogin) window.askLogin(); };
-    var x = document.createElement("button"); x.type = "button"; x.className = "nbn-pop-x"; x.setAttribute("aria-label", T("Tutup", "Close"));
-    x.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-    x.onclick = function () { try { sessionStorage.setItem(DISMISS, "1"); } catch (e) {} b.classList.remove("on"); setTimeout(popOff, 250); };
-    b.appendChild(ic); b.appendChild(tx); b.appendChild(go); b.appendChild(x);
-    document.body.appendChild(b);
-    setTimeout(function () { b.classList.add("on"); }, 1200);
+    b.appendChild(h); b.appendChild(p); b.appendChild(go);
+    v.insertBefore(b, v.firstChild);
   }
 
   function lock() {
