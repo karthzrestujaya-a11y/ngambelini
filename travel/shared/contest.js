@@ -45,7 +45,9 @@
     var unlocked = pg.members >= TARGET;
 
     var action;
-    if (!ctx.me) action = '<button class="ct-btn" id="ctLogin">' + esc(L("Log masuk untuk sertai", "Log in to join")) + "</button>";
+    var signup = '<button class="ct-btn ct-signup" data-ctsign>' + esc(L("Daftar PERCUMA dulu ➜", "Sign up FREE first ➜")) + "</button>" +
+      '<p class="ct-fine ct-perks">' + esc(L("✔ 1 plan trip AI percuma  ✔ Simpan plan anda  ✔ Dapat berita peraduan", "✔ 1 free AI trip plan  ✔ Save your plan  ✔ Get contest updates")) + "</p>";
+    if (!ctx.me) action = signup;
     else if (!me || !me.paid) action = '<button class="ct-btn" id="ctPass">' + esc(L("Beli Pas Trip (RM5.92) untuk sertai", "Get the Trip Pass (RM5.92) to join")) + "</button>" +
       '<p class="ct-fine">' + esc(L("Pas Trip 7 hari: plan AI sehingga 7 hari, imbas menu, terjemah, mod konvoi + layak masuk peraduan.", "7-day Trip Pass: AI plans up to 7 days, menu scan, translate, convoy mode + contest entry.")) + "</p>";
     else if (me.entries >= 5) action = '<p class="ct-ok">' + esc(L("✅ Anda sudah hantar 5 penyertaan. Semoga berjaya!", "✅ You've sent 5 entries. Good luck!")) + "</p>";
@@ -60,7 +62,8 @@
       '<div class="ct-hero"><p class="ct-kick">' + esc(L("PERADUAN FOTO NBN TRAVEL", "NBN TRAVEL PHOTO CONTEST")) + "</p>" +
         "<h1>" + esc(L("Foto Trip Terbaik 🏆", "Best Trip Photo 🏆")) + "</h1>" +
         "<p>" + esc(L("Kongsi momen trip terbaik anda. Juri kami pilih pemenang.", "Share your best trip moment. Our judges pick the winner.")) + "</p>" +
-        '<p class="ct-dates">' + esc(L("6 Dis 2026 – 31 Jan 2027", "6 Dec 2026 – 31 Jan 2027")) + "</p></div>" +
+        '<p class="ct-dates">' + esc(L("6 Dis 2026 – 31 Jan 2027", "6 Dec 2026 – 31 Jan 2027")) + "</p>" +
+        (ctx.me ? "" : '<div class="ct-herocta">' + signup + "</div>") + "</div>" +
 
       '<section class="ct-card"><h2>' + esc(L("🎁 Hadiah", "🎁 Prizes")) + "</h2>" +
         '<div class="ct-prize' + (unlocked ? " on" : "") + '"><b>📱 iPhone 18 Pro Max 256GB</b><small>' + esc(L("Dibuka bila 1,200 ahli Pas Trip", "Unlocks at 1,200 Trip Pass members")) + "</small></div>" +
@@ -82,7 +85,8 @@
       '<a class="ct-back" href="#home">‹ ' + esc(L("Kembali ke NBN Travel", "Back to NBN Travel")) + "</a></div>";
 
     var b;
-    if ((b = el.querySelector("#ctLogin"))) b.onclick = function () { ctx.askLogin(function () { ctx.route(); }); };
+    el.querySelectorAll("[data-ctsign]").forEach(function (x) { x.onclick = function () { log("contest_signup", ""); ctx.askLogin(function () { ctx.route(); }); }; });
+    if (ctx.me && (!me || !me.paid)) { var a = document.createElement("a"); a.className = "ct-free"; a.href = "#home"; a.textContent = L("Belum sedia? Plan trip percuma dulu ›", "Not ready? Plan a free trip first ›"); var pb = el.querySelector("#ctPass"); if (pb && pb.parentNode) pb.parentNode.insertBefore(a, pb.nextSibling); }
     if ((b = el.querySelector("#ctPass"))) b.onclick = function () { log("contest_pass", ""); if (typeof window.checkout === "function") window.checkout("pass"); else ctx.showPassOffer("plans"); };
     var f = el.querySelector("#ctForm");
     if (f) f.onsubmit = async function (e) {
@@ -131,6 +135,7 @@
     ".ct-bar{height:14px;border-radius:8px;background:#eef1f6;margin:10px 0 4px;overflow:hidden}.ct-bar i{display:block;height:100%;background:linear-gradient(90deg,#FFC21A,#16a34a)}" +
     ".ct-count{margin:0;font-size:14px;color:#0A2A66}" +
     ".ct-steps{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.6}" +
+    ".ct-herocta{margin-top:14px}.ct-herocta .ct-btn{background:#22C55E;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ct-herocta .ct-perks{color:#fff;opacity:.95}.ct-signup{background:#22C55E;color:#fff}.ct-free{display:block;text-align:center;margin-top:10px;font-weight:700;color:#0A2A66}" +
     ".ct-btn{display:block;width:100%;margin-top:10px;padding:14px;border:0;border-radius:14px;background:#FFC21A;color:#0A2A66;font-size:16px;font-weight:800;cursor:pointer}" +
     ".ct-form label{display:block;font-size:13px;font-weight:700;color:#0A2A66;margin-top:8px}.ct-form input,.ct-form textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cfd6e4;border-radius:10px;font-size:15px;margin-top:4px}" +
     ".ct-fine{font-size:12px;color:#6b7590;margin:6px 0 0}.ct-ok{font-weight:700;color:#16a34a}" +
