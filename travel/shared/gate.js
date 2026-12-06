@@ -47,7 +47,9 @@
     var h = body && body.querySelector(".login-h");
     if (h) {
       h.textContent = T("Daftar percuma untuk teruskan", "Sign up free to continue");
-      var why = document.createElement("p"); why.className = "small muted";
+      // order:1 keeps this right under the title (the login sheet moves every p.small to the bottom)
+      var why = document.createElement("p"); why.className = "gate-why";
+      why.style.cssText = "order:1;margin:-4px 0 0;font-size:13.5px;line-height:1.45;color:#455374";
       why.textContent = T("Anda sudah lihat beberapa halaman. Daftar percuma untuk buka semua panduan, plan trip AI dan cashback Shopee.",
                           "You've seen a few pages. Sign up free to open every guide, the AI trip planner and Shopee cash back.");
       h.parentNode.insertBefore(why, h.nextSibling);
