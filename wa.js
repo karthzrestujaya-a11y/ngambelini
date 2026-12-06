@@ -39,7 +39,7 @@
         q.innerHTML =
           '<button aria-label="Close">&#10005;</button><b>Scan with your phone</b>' +
           '<img src="/img/wa-016-qr.png" alt="WhatsApp QR code for 016-441 3310">' +
-          'WhatsApp <b>016-441 3310</b><br>Susila.ai replies in your language<br><a href="' + url + '" target="_blank" rel="noopener">or open WhatsApp Web</a>';
+          '<div style="margin:4px 0 2px;font-size:13px">or just WhatsApp this number:</div><div style="font-size:24px;font-weight:800;letter-spacing:1px;color:#128C7E">016-441 3310</div>Susila.ai replies in your language<br><a href="' + url + '" target="_blank" rel="noopener">or open WhatsApp Web</a>';
         q.querySelector("button").onclick = function () { q.remove(); };
         document.body.appendChild(q);
       });
