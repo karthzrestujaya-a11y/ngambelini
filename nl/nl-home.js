@@ -13,11 +13,12 @@
     5: [["0.6 × 40 = ?", ["2.4", "24", "240", "6.4"], 1], ["25% daripada 80 = ? / 25% of 80 = ?", ["20", "25", "40", "32"], 0]],
     6: [["Purata 12, 15, 18 = ? / Average of 12, 15, 18 = ?", ["14", "15", "16", "45"], 1], ["⅖ + ¼ = ?", ["3/9", "13/20", "3/20", "7/10"], 1]]
   };
+  function sid() { try { var s = localStorage.getItem("nlx-sid"); if (!s) { s = "nl" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("nlx-sid", s); } return s; } catch (e) { return "nl" + Math.random().toString(36).slice(2, 12); } }
   function log(d) {
     try {
       fetch("https://okotkpoagvnrktpsftap.supabase.co/rest/v1/events", { method: "POST", keepalive: true,
         headers: { apikey: "sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ", Authorization: "Bearer sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ", "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({ ev: "visit", src: "nestlearn", detail: d }) }).catch(function () {});
+        body: JSON.stringify({ sid: sid(), ev: "visit", src: "nestlearn", detail: d }) }).catch(function () {});
     } catch (e) {}
   }
   var css = document.createElement("style");
