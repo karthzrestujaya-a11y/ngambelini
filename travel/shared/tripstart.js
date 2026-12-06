@@ -193,6 +193,7 @@
             (has ? '<a class="ts-shop" href="' + shopee(n[4]) + '" target="_blank" rel="noopener sponsored" data-n="' + n[0] + '">' + esc(L("Lihat di Shopee", "See on Shopee")) + ' <span class="ts-cb">💰 ' + esc(L("Cash back ke Tabung", "Cash back to Tabung")) + "</span></a>" : "") + "</div>";
         }).join("") + "</div></section>" +
 
+      (t.who === "family" ? '<a class="ts-nl" href="https://nestlearn.one/?utm_source=nbn_trip" target="_blank" rel="noopener"><b>' + esc(L("🎮 Anak bosan dalam perjalanan? Main kuiz NestLearn", "🎮 Kids bored on the trip? Play NestLearn quizzes")) + "</b><small>" + esc(L("Darjah 4–6, ikut silibus SK, SJKC & SJKT. Daftar percuma, cuba seminggu.", "Standard 4–6, follows the SK, SJKC & SJKT syllabus. Free sign-up, try for a week.")) + "</small></a>" : "") +
       '<button class="ts-wa" type="button">' + esc(L("📲 Hantar plan saya ke WhatsApp", "📲 Send my plan to WhatsApp")) + "</button>" +
       '<p class="ts-fine" style="text-align:center">' + esc(L("Susila (016-441 3310) hantar plan & senarai anda. Percuma.", "Susila (016-441 3310) sends your plan & list. Free.")) + "</p>" +
       '<a class="ts-full" href="#plan">' + esc(L("✨ Buat plan penuh hari demi hari (AI)", "✨ Make a full day-by-day plan (AI)")) + "</a>" +
@@ -210,6 +211,7 @@
     el.addEventListener("click", function (e) {
       var a = e.target.closest("a.ts-link"); if (a) log("trip_book", a.dataset.k + "|" + town.name);
       var s = e.target.closest("a.ts-shop"); if (s) log("buy", "trip " + s.dataset.n);
+      if (e.target.closest("a.ts-nl")) log("nl_click", "trip " + town.name);
     });
     el.querySelector(".ts-wa").onclick = function () { sendWA(ctx, t, town, E); };
     el.querySelector(".ts-full").addEventListener("click", function () { log("trip_full", town.name); });
@@ -275,6 +277,7 @@
     ".ts-need-row{padding:8px 0;border-bottom:1px solid #eef1f6}.ts-need-row label{font-size:15px;display:flex;gap:8px;align-items:center}.ts-need-row input{width:20px;height:20px}" +
     ".ts-shop{display:inline-flex;gap:8px;align-items:center;margin:6px 0 0 28px;padding:7px 12px;border-radius:10px;background:#EE4D2D;color:#fff;font-size:13px;font-weight:700;text-decoration:none}" +
     ".ts-cb{background:#16a34a;border-radius:8px;padding:2px 6px;font-size:11px}" +
+    ".ts-nl{display:block;margin:12px 0 0;padding:14px;border-radius:16px;background:#EAF6FF;border:2px solid #7cc4f5;text-decoration:none;color:#0A2A66}.ts-nl b{display:block;font-size:15px}.ts-nl small{font-size:13px;color:#55607a}" +
     ".ts-wa{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:#25D366;color:#fff;font-size:17px;font-weight:800;cursor:pointer}" +
     ".ts-full{display:block;margin-top:12px;padding:13px;border-radius:14px;border:2px dashed #0A2A66;text-align:center;color:#0A2A66;font-weight:700;text-decoration:none}";
   document.head.appendChild(css);
