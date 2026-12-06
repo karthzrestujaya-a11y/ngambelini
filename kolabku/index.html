@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KolabKu — AI TikTok video tools for Malaysia, Indonesia &amp; Philippines</title>
+<title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia &amp; Philippines</title>
 <meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia and the Philippines. Turn a product photo into a selling video.">
 <meta property="og:title" content="KolabKu — your TikTok video, in local slang">
 <meta property="og:description" content="AI check, slang subtitles, edited copy, slang voice dub and photo-to-video for TikTok sellers and affiliates.">
@@ -81,7 +81,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
 <!-- ============ LANDING / LOGIN ============ -->
 <main class="wrap" id="landing">
   <span class="chip">🇲🇾 Malaysia · 🇮🇩 Indonesia · 🇵🇭 Philippines</span>
-  <h1>Your TikTok video,<br><em>in local slang.</em></h1>
+  <h1>Your short video,<br><em>in local slang.</em></h1>
+  <p class="small mute" style="margin-top:-4px">For TikTok · Instagram Reels · Facebook Reels · YouTube Shorts</p>
   <p class="mute">Upload a video. In about a minute you get an honest AI check, subtitles in real street slang, a tighter edited copy and a slang AI voice. Or snap a product photo and get a talking selling video.</p>
   <div class="feat">
     <button type="button" class="ft" data-go="video"><b>🎯 AI check</b>Score, hook, what to fix<span class="go">Try free ›</span></button>
@@ -118,7 +119,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
   <!-- VIDEO -->
   <section data-tab="video">
     <div class="card" id="vPick">
-      <h2>🎬 Upload your TikTok video</h2>
+      <h2>🎬 Upload your short video</h2>
       <p class="small mute">MP4 or MOV, up to 60 seconds. Your video stays private.</p>
       <label class="drop" for="vFile"><b>Tap to choose a video</b><span class="small mute">or drop it here</span></label>
       <input type="file" id="vFile" accept="video/mp4,video/quicktime,video/webm,video/*" class="hide">
@@ -135,6 +136,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
       </div>
       <div class="card">
         <h2>Make your new video</h2>
+        <div class="small mute">Post to</div>
+        <div class="pills" id="plat"><div class="pill on" data-p="tt">TikTok</div><div class="pill" data-p="ig">IG Reels</div><div class="pill" data-p="fb">FB Reels</div><div class="pill" data-p="yt">YT Shorts</div></div>
         <div class="stage"><canvas id="cv" width="720" height="1280"></canvas></div>
         <div class="opts">
           <label class="ck"><input type="checkbox" id="oSubs" checked> 💬 Slang subtitles</label>
@@ -160,6 +163,19 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
 
   <!-- PHOTO -> VIDEO -->
   <section data-tab="photo" class="hide">
+    <div class="card">
+      <h2>🖼️ Photo edit</h2>
+      <p class="small mute">Make your product photo look professional: clean studio shot, lifestyle scene or bold colour background.</p>
+      <div class="credit" id="eCredits"></div>
+      <label class="drop" for="eFile" id="eDrop"><b>Tap to add a product photo</b><span class="small mute">Any phone photo is fine</span></label>
+      <input type="file" id="eFile" accept="image/jpeg,image/png,image/webp" class="hide">
+      <img id="ePrev" class="cover hide" alt="">
+      <label>Style</label>
+      <div class="pills" id="eStyle"><div class="pill on" data-s="studio">⬜ Studio</div><div class="pill" data-s="scene">🏡 Lifestyle</div><div class="pill" data-s="bg">🎨 Colour</div></div>
+      <label>Anything special? (optional)</label><input type="text" id="eNotes" placeholder="e.g. add some flowers, raya theme">
+      <button class="btn" id="eGo">✨ Edit photo (1 credit)</button>
+      <div id="eOut"></div>
+    </div>
     <div class="card">
       <h2>📸 Photo → selling video</h2>
       <p class="small mute">Snap your product. AI makes an 8-second vertical video with a presenter speaking local slang. Great for affiliate posts.</p>
@@ -236,7 +252,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
 
 <nav class="tabs hide" id="tabs">
   <button data-t="video" class="on"><span>🎬</span>Video</button>
-  <button data-t="photo"><span>📸</span>Photo→Video</button>
+  <button data-t="photo"><span>📸</span>Photo</button>
   <button data-t="script"><span>📝</span>Script</button>
   <button data-t="trends"><span>🔥</span>Trends</button>
   <button data-t="more"><span>➕</span>More</button>
@@ -250,7 +266,7 @@ var SB_URL="https://okotkpoagvnrktpsftap.supabase.co", SB_KEY="sb_publishable_Ip
 var FN=SB_URL+"/functions/v1/kolabku";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var $=function(id){return document.getElementById(id)};
-var S={country:localStorage.getItem("kk-country")||"MY",session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
+var S={plat:"tt",eStyle:"studio",editPath:null,country:localStorage.getItem("kk-country")||"MY",session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3500)}
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
@@ -295,11 +311,13 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&loc
 if(localStorage.getItem("kk-wa"))waPoll();
 
 document.querySelectorAll(".ft").forEach(function(b){b.onclick=function(){try{sessionStorage.setItem("kk-go",b.dataset.go)}catch(e){}if(S.session){openTab(b.dataset.go);return}var x=$("startBox");x.scrollIntoView({behavior:"smooth",block:"center"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash");toast("Log in free first (WhatsApp or Google), then it opens.")}});
-function showLanding(){$("landing").classList.remove("hide");$("app").classList.add("hide");$("tabs").classList.add("hide");$("who").classList.add("hide")}
+function showLanding(){SHOWN=null;$("landing").classList.remove("hide");$("app").classList.add("hide");$("tabs").classList.add("hide");$("who").classList.add("hide")}
+var SHOWN=null;
 function showApp(s){
+  var uid=(s.user||{}).id;if(SHOWN===uid){return}SHOWN=uid;
   $("landing").classList.add("hide");$("app").classList.remove("hide");$("tabs").classList.remove("hide");
   var u=s.user||{},m=u.user_metadata||{};var nm=m.full_name||m.name||(m.phone)||(u.email||"").split("@")[0];
-  $("who").textContent="👤 "+String(nm).slice(0,18);$("who").classList.remove("hide");loadMe();
+  $("who").textContent="👤 "+String(nm).slice(0,18);$("who").classList.remove("hide");loadMe();redeemPilot();
   var go=null;try{go=sessionStorage.getItem("kk-go");sessionStorage.removeItem("kk-go")}catch(e){}if(go)openTab(go);
 }
 sb.auth.onAuthStateChange(function(ev,s){S.session=s;if(s)showApp(s);else showLanding();if(ev==="SIGNED_IN"&&location.hash)history.replaceState(null,"",location.pathname)});
@@ -307,9 +325,12 @@ sb.auth.getSession().then(function(r){S.session=r.data.session;if(r.data.session
 $("bOut").onclick=function(){sb.auth.signOut()};
 
 var ME=null;
+try{var pq=new URLSearchParams(location.search).get("pilot");if(pq){localStorage.setItem("kk-pilot",pq.toUpperCase());history.replaceState(null,"",location.pathname)}}catch(e){}
+function redeemPilot(){var code=null;try{code=localStorage.getItem("kk-pilot")}catch(e){}if(!code)return;
+  api("redeem",{code:code}).then(function(j){localStorage.removeItem("kk-pilot");if(j.added){toast("🎁 Pilot credits added: +"+j.added.video+" AI video, +"+j.added.photo+" photo edits");loadMe()}},function(e){if(e.code!=="retry")localStorage.removeItem("kk-pilot");toast(e.message)})}
 function loadMe(){api("me").then(function(j){ME=j;var c=j.credits,a=j.admin;
-  var t=a?'<span class="chip">♾️ Unlimited (admin)</span>':'<span class="chip">🎙️ Voice dubs: '+c.dub_credits+'</span><span class="chip">📸 AI videos: '+c.video_credits+'</span>';
-  $("pCredits").innerHTML=t;$("mCredits").innerHTML=t+'<p class="small mute" style="width:100%">Need more? WhatsApp us at <a href="https://wa.me/60164413310?text=KolabKu%20top%20up" target="_blank">016-441 3310</a>.</p>';
+  var t=a?'<span class="chip">♾️ Unlimited (admin)</span>':'<span class="chip">🎙️ Voice dubs: '+c.dub_credits+'</span><span class="chip">📸 AI videos: '+c.video_credits+'</span><span class="chip">🖼️ Photo edits: '+(c.photo_credits||0)+'</span>';
+  $("pCredits").innerHTML=t;$("eCredits").innerHTML=t;$("mCredits").innerHTML=t+'<p class="small mute" style="width:100%">Need more? WhatsApp us at <a href="https://wa.me/60164413310?text=KolabKu%20top%20up" target="_blank">016-441 3310</a>.</p>';
   $("dubLeft").textContent=a?"":"("+c.dub_credits+" left)";
 }).catch(function(){})}
 
@@ -372,11 +393,15 @@ function showResult(){
   fillCountry();vid.currentTime=Math.min(1,D/3);vid.onseeked=function(){vid.onseeked=null;drawStill()};
   window.scrollTo({top:$("vResult").offsetTop-10,behavior:"smooth"});
 }
+var PCTA={ig:{MY:"Link kat bio tau! 👆",ID:"Link ada di bio ya! 👆",PH:"Link nasa bio! 👆"},fb:{MY:"Link dalam komen! 👇",ID:"Link ada di komen! 👇",PH:"Link nasa comments! 👇"},yt:{MY:"Link kat description! 👇",ID:"Link di deskripsi! 👇",PH:"Link nasa description! 👇"}};
+var PTAGS={tt:[],ig:["#reels","#reelsinstagram"],fb:["#fbreels","#reels"],yt:["#shorts","#youtubeshorts"]};
+function ctaFor(c){return S.plat==="tt"?((S.res.cta||{})[c]||""):PCTA[S.plat][c]}
 function subsFor(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x){return{start:+x.start||0,end:+x.end||0,text:String(x.text||"")}}).filter(function(x){return x.text&&x.end>x.start})}
 function fillCountry(){
   var c=S.country,r=S.res;
   $("hBetter").innerHTML="<b>Try this hook:</b> "+esc((r.hook&&r.hook.better&&r.hook.better[c])||"");
-  var cap=((r.caption||{})[c]||"")+"\n\n"+((r.hashtags||{})[c]||[]).map(function(h){return h.charAt(0)==="#"?h:"#"+h}).join(" ");
+  var capTxt=((r.caption||{})[c]||"");if(S.plat!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link");
+  var cap=capTxt+"\n\n"+((r.hashtags||{})[c]||[]).map(function(h){return h.charAt(0)==="#"?h:"#"+h}).concat(PTAGS[S.plat]).join(" ");
   $("capBox").innerHTML=esc(cap)+'<button type="button" id="capCopy">Copy</button>';$("capCopy").onclick=function(){navigator.clipboard.writeText(cap);toast("Copied")};
   $("subList").innerHTML=subsFor(c).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("");
   $("cTitle").value=(r.title||{})[c]||"";S.dubBufs=null;
@@ -419,7 +444,7 @@ function drawFrame(o){
     var a2=Math.min(1,o.ctaT*3);cx.save();cx.globalAlpha=a2;
     cx.font="800 60px 'Plus Jakarta Sans',Arial";var cl=wrap(cx,o.cta,W-120);
     cl.forEach(function(l,i){var y=H*0.42+(i-(cl.length-1)/2)*72;cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(l,W/2,y);cx.fillStyle="#fff";cx.fillText(l,W/2,y)});
-    var by=H*0.78+Math.sin(o.ctaT*8)*14;cx.font="120px Arial";cx.fillText("🛒",W*0.2,by);cx.font="90px Arial";cx.fillText("👇",W*0.2,by-130);
+    if(S.plat==="tt"){var by=H*0.78+Math.sin(o.ctaT*8)*14;cx.font="120px Arial";cx.fillText("🛒",W*0.2,by);cx.font="90px Arial";cx.fillText("👇",W*0.2,by-130);}
     cx.restore();
   }
   cx.font="600 22px 'Plus Jakarta Sans',Arial";cx.fillStyle="rgba(255,255,255,.55)";cx.textAlign="right";cx.fillText("KolabKu",W-24,40);cx.textAlign="center";
@@ -442,7 +467,7 @@ async function getDub(){
 var RUN=null;
 function plan(){
   var c=S.country,edit=$("oEdit").checked;
-  return{keep:edit?S.keep:[{start:0,end:S.duration}],subs:$("oSubs").checked?subsFor(c):[],title:edit?((S.res.title||{})[c]||""):"",cta:edit?((S.res.cta||{})[c]||""):"",dub:$("oDub").checked};
+  return{keep:edit?S.keep:[{start:0,end:S.duration}],subs:$("oSubs").checked?subsFor(c):[],title:edit?((S.res.title||{})[c]||""):"",cta:edit?ctaFor(c):"",dub:$("oDub").checked};
 }
 async function run(record){
   if(RUN){RUN.stop=true;return}
@@ -499,7 +524,7 @@ async function run(record){
       if(rec.state!=="inactive"){await new Promise(function(r){rec.onstop=r;rec.stop()})}
       $("rProg").classList.add("hide");$("rBar").style.width="0";
       if(!stopped&&chunks.length){
-        var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]}),url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+Date.now()+"."+ext;
+        var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]}),url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+S.plat+"_"+Date.now()+"."+ext;
         var can=navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type:blob.type})]});
         $("rOut").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;margin-top:12px;max-height:70vh;background:#000"></video><a class="btn cy" href="'+url+'" download="'+name+'">⬇️ Download video</a>'+(can?'<button class="btn alt" id="shareV">📤 Share to TikTok / WhatsApp</button>':"")+(ext==="webm"?'<p class="small mute">Saved as WebM. For MP4, open KolabKu in Chrome on Android or Safari on iPhone.</p>':'')+'<p class="small mute">Posting AI voice or AI edits? Turn on TikTok\'s "AI-generated content" label.</p>';
         if(can)$("shareV").onclick=function(){navigator.share({files:[new File([blob],name,{type:blob.type})],title:"KolabKu video"}).catch(function(){})};
@@ -531,6 +556,17 @@ function pollJob(id){api("job",{id:id}).then(function(j){
   $("pOut").innerHTML='<video src="'+j.url+'" controls playsinline autoplay style="width:100%;border-radius:14px;margin-top:12px;background:#000"></video><a class="btn cy" href="'+j.url+'" download>⬇️ Download video</a><p class="small mute">AI-made video: turn on TikTok\'s "AI-generated content" label when posting.</p>';
 }).catch(function(){setTimeout(function(){pollJob(id)},8000)})}
 
+/* ---------- photo edit ---------- */
+pillGroup("eStyle",function(p){S.eStyle=p.dataset.s});
+pillGroup("plat",function(p){S.plat=p.dataset.p;if(S.res){fillCountry();drawStill()}});
+$("eFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>4e6)f=await shrink(f);
+  $("ePrev").src=URL.createObjectURL(f);$("ePrev").classList.remove("hide");$("eDrop").classList.add("hide");$("eOut").innerHTML="";
+  S.editPath=null;try{S.editPath=await upload(f)}catch(e){toast(e.message)}};
+$("eGo").onclick=async function(){if(!S.editPath){toast("Add a product photo first.");return}var b=this;busy(b,true,"Editing photo… (about 20 seconds)");
+  try{var r=await api("photo_edit",{path:S.editPath,style:S.eStyle,notes:$("eNotes").value});track("kk_photo_edit");loadMe();
+    $("eOut").innerHTML='<img class="cover" src="'+r.image+'"><a class="btn cy" href="'+r.image+'" download="KolabKu_photo.png">⬇️ Download photo</a>';
+  }catch(e){toast(e.message)}busy(b,false)};
+
 /* ---------- text tools ---------- */
 function list(arr,f){return(arr||[]).map(f).join("")}
 $("sGo").onclick=async function(){var b=this;if(!$("sLink").value.trim()&&!$("sInfo").value.trim()){toast("Paste a link or describe the product.");return}busy(b,true,"Writing scripts…");
@@ -553,7 +589,7 @@ $("rGo").onclick=async function(){var b=this;busy(b,true,"Writing replies…");
   }catch(e){toast(e.message)}busy(b,false)};
 $("plGo").onclick=async function(){var b=this;busy(b,true,"Planning your week…");
   try{var r=(await api("planner",{niche:$("plNiche").value,per_day:S.per,country:S.country})).result;track("kk_planner");
-    $("plOut").innerHTML='<table class="plan">'+list(r.days,function(d){return"<tr><td>"+esc(d.day)+"</td><td>"+list(d.posts,function(p){return"<div style='margin-bottom:6px'><b>"+esc(p.time)+"</b> · "+esc(p.format)+"<br>🪝 "+esc(p.hook)+"<br><span class='mute'>"+esc(p.idea)+"</span></div>"})+"</td></tr>"})+"</table><h3>Tips</h3><ul class='l'>"+list(r.tips,function(t){return"<li>"+esc(t)+"</li>"})+"</ul>";
+    $("plOut").innerHTML='<table class="plan">'+list(r.days,function(d){return"<tr><td>"+esc(d.day)+"</td><td>"+list(d.posts,function(p){return"<div style='margin-bottom:6px'><b>"+esc(p.time)+"</b> · "+(p.platform?"<span class='tag'>"+esc(p.platform)+"</span> ":"")+esc(p.format)+"<br>🪝 "+esc(p.hook)+"<br><span class='mute'>"+esc(p.idea)+"</span></div>"})+"</td></tr>"})+"</table><h3>Tips</h3><ul class='l'>"+list(r.tips,function(t){return"<li>"+esc(t)+"</li>"})+"</ul>";
   }catch(e){toast(e.message)}busy(b,false)};
 
 /* ---------- cover ---------- */
