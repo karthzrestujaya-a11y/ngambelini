@@ -57,10 +57,22 @@
         return json(r.ok ? 200 : r.status, r.ok ? r.j : { error: (r.j && r.j.error) || "error" });
       });
     });
-    var AI = { plan: 1, scan: 1, translate: 1, caption: 1, plans: 1, help: 1, booking: 1, moderate: 1, suggest: 0 };
+    var AI = { plan: 1, scan: 1, translate: 1, caption: 1, plans: 1, help: 1, booking: 1, moderate: 1, save_plan: 1, suggest: 0 };
     if (AI[path]) return session().then(function (s) {
+      var C = window.NBN_CONV;
+      /* 6 Dec 2026: visitors without an account may make ONE free AI plan (≤3 days); travel-ai checks it again on the server. */
+      if (!s && path === "plan" && C) {
+        if (body.plan_id) return json(401, { error: "login_required", reason: "edit" });
+        if (!C.canTryFree()) return json(401, { error: "login_required", reason: "free_used" });
+        if ((+body.days || 3) > 3) return json(401, { error: "login_required", reason: "days" });
+        return fn(SB_KEY, Object.assign(C.planPayload(body, false), { action: "plan" }), "travel-ai").then(function (r) {
+          if (r.ok && r.j && r.j.plan) C.freeDone(r.j.plan);
+          else if (r.status === 401 && r.j && r.j.reason === "free_used") C.freeDone(null);
+          return json(r.status, r.j);
+        });
+      }
       if (!s) return json(401, { error: "login_required" });
-      var payload = Object.assign({}, body, { action: path });
+      var payload = Object.assign({}, path === "plan" && C ? C.planPayload(body, true) : body, { action: path });
       return fn(s.access_token, payload, "travel-ai").then(function (r) { return json(r.status, r.j); });
     });
     if (sb) {

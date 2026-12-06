@@ -24,14 +24,15 @@ function closeModal() { $("#modal").hidden = true; }
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.classList.contains("x")) closeModal(); });
 
 function handleErr(e) {
-  if (e.status === 401) return askLogin();
+  if (e.status === 401) return askLogin(null, e.data && e.data.reason);
   if (e.status === 402) return showPassOffer(e.data && e.data.reason);
   if (e.status === 503 && /datang|soon/i.test(e.message)) return toast(L("Bayaran akan dibuka tidak lama lagi.", "Payment opens soon."));
   if (e.status === 429) return toast(L("Had hari ini dicapai. Emel hello@ngambelini.com.", "Today's limit reached. Email hello@ngambelini.com."));
   toast(e.message === "ai_busy" ? L("AI sibuk. Cuba lagi sebentar.", "AI is busy. Try again shortly.") : L("Ralat. Cuba lagi.", "Error. Try again."));
 }
 async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
-function askLogin(after) {
+function askLogin(after, why) {
+  if (window.NBN_SB && window.NBN_CONV && NBN_CONV.login({ modal, closeModal, toast, after, why, route, done: refreshMe })) return; // shared sign-up sheet (shared/convert.js)
   if (window.NBN_SB) return modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2>
     <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
     <p class="small muted" id="orMail" style="text-align:center;margin:8px 0">${L("atau guna emel (kod 8 digit)", "or use your email (8-digit code)")}</p>
@@ -194,19 +195,21 @@ async function askAI(text, box) {
   } catch (e) { box.innerHTML = ""; handleErr(e); }
 }
 function planForm(box) {
-  if (!state.me) return askLogin();
   box.innerHTML = `<label>${L("Berapa hari?", "How many days?")}</label><select id="pd">${[1, 2, 3, 4, 5, 6, 7].map((d) => `<option ${d === 3 ? "selected" : ""}>${d}</option>`).join("")}</select>
     <label>${L("Berapa orang", "People")}</label>${NBN_PLANEDIT.peopleSelect(L, "pp", store.get("people", ""))}
     <label>${L("Bajet (RM)", "Budget (RM)")}</label><input id="pb" inputmode="numeric" placeholder="1500">
     <label>${L("Nak buat apa?", "What do you want?")}</label><input id="pw" placeholder="${L("Cth: makanan laut, beli-belah, santai", "E.g. seafood, shopping, relax")}">
     ${window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.formHtml(FX()) : ""}
-    <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button>`;
+    <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button>${!state.me && window.NBN_CONV ? NBN_CONV.freeHint() : ""}`;
   if (window.NBN_FX && NBN_FX.myhotel) { NBN_FX.myhotel.bind(box, FX()); box.addEventListener("myhotel:change", (ev) => { const n = ev.detail && ev.detail.nights; const s = $("#pd", box); if (n && s && n + 1 <= 7) s.value = String(n + 1); }); }
   $("#pgo", box).onclick = async () => {
+    // Visitors: 1 free AI plan (≤3 days) without an account; after that, sign up (shared/convert.js + travel-ai).
+    if (!state.me && !(window.NBN_CONV && NBN_CONV.canTryFree())) return askLogin(() => planForm(box), "free_used");
+    if (!state.me && +$("#pd", box).value > 3) return askLogin(() => planForm(box), "days");
     store.set("people", $("#pp", box).value);
     const body = { town: state.town, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: $("#pw", box).value + (window.NBN_LOCALTR ? NBN_LOCALTR.text() : ""), mode: "", lang: state.lang, country: "ID", hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null };
     box.innerHTML = `<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>${L("AI sedang susun trip anda…", "AI is planning your trip…")}</p>`;
-    try { const r = await api("/api/plan", body); state.plan = r.plan; store.set("plan", r.plan); renderPlan(box); } catch (e) { box.innerHTML = ""; handleErr(e); }
+    try { const r = await api("/api/plan", body); state.plan = r.plan; store.set("plan", r.plan); renderPlan(box); if (r.anon && window.NBN_CONV) NBN_CONV.afterFreePlan(box, askLogin); } catch (e) { box.innerHTML = ""; handleErr(e); }
   };
 }
 function renderPlan(box) {

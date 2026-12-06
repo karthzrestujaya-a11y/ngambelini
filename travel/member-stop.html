@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- NBN Travel: stop emails to members. Linked from member-mail emails: member-stop.html?u=<user id>&s=<signature>&l=<ms|en|zh|ta>.
+     POSTs {action:"unsub", u, s} to the Supabase edge function member-mail (no login needed). Nothing happens until the button is pressed. -->
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>NBN Travel</title>
+<style>
+  body { margin:0; background:#F4F5F8; font-family:Arial,Helvetica,sans-serif; color:#142549; }
+  .box { max-width:460px; margin:40px 16px; margin-left:auto; margin-right:auto; background:#fff; border-radius:16px; border-top:4px solid #FFC934; padding:22px; }
+  .logo { font-weight:800; font-size:22px; color:#142549; text-decoration:none; } .logo span { color:#C9A227; }
+  button { background:#142549; color:#fff; border:0; border-radius:999px; padding:12px 22px; font-size:16px; font-weight:bold; cursor:pointer; }
+  button:disabled { opacity:.5; } .muted { color:#555; font-size:14px; }
+</style></head>
+<body><div class="box">
+  <a class="logo" href="./">NBN <span>Travel</span></a>
+  <p id="q"></p>
+  <p><button id="go"></button></p>
+  <p id="msg" class="muted"></p>
+</div>
+<script>
+(function () {
+  var FN = "https://okotkpoagvnrktpsftap.supabase.co/functions/v1/member-mail";
+  var T = {
+    ms: { q: "Berhenti terima e-mel daripada NBN Travel?", go: "Berhenti langganan", ok: "Selesai. Anda tidak akan terima e-mel kami lagi.", bad: "Pautan tidak sah. Sila e-mel hello@ngambelini.com", err: "Ralat. Sila cuba lagi." },
+    en: { q: "Stop emails from NBN Travel?", go: "Unsubscribe", ok: "Done. You won't get our emails any more.", bad: "This link is not valid. Please email hello@ngambelini.com", err: "Something went wrong. Please try again." },
+    zh: { q: "不再接收 NBN Travel 的邮件？", go: "取消订阅", ok: "完成。您将不会再收到我们的邮件。", bad: "链接无效。请发邮件至 hello@ngambelini.com", err: "出错了，请重试。" },
+    ta: { q: "NBN Travel மின்னஞ்சல்களை நிறுத்தவா?", go: "குழுவிலகு", ok: "முடிந்தது. இனி எங்கள் மின்னஞ்சல்கள் வராது.", bad: "இணைப்பு செல்லாது. hello@ngambelini.com-க்கு மின்னஞ்சல் அனுப்பவும்", err: "பிழை. மீண்டும் முயலவும்." }
+  };
+  var p = new URLSearchParams(location.search), l = T[p.get("l")] ? p.get("l") : "ms", t = T[l];
+  document.documentElement.lang = l;
+  var $ = function (id) { return document.getElementById(id); };
+  $("q").textContent = t.q; $("go").textContent = t.go;
+  if (!p.get("u") || !p.get("s")) { $("go").disabled = true; $("msg").textContent = t.bad; return; }
+  $("go").addEventListener("click", function () {
+    $("go").disabled = true;
+    fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "unsub", u: p.get("u"), s: p.get("s") }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (r) {
+        if (r.ok && r.j.ok) { $("msg").textContent = t.ok; $("go").style.display = "none"; }
+        else { $("msg").textContent = r.j && r.j.error === "bad_link" ? t.bad : t.err; $("go").disabled = false; }
+      })
+      .catch(function () { $("msg").textContent = t.err; $("go").disabled = false; });
+  });
+})();
+</script>
+</body></html>

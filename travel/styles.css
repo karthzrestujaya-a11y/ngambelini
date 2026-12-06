@@ -603,3 +603,15 @@ body.is-plan #view .row>label:empty{display:none}
 .ptm{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}
 .ptm small{display:block;font-size:11.5px;color:#455374}
 .ptm b{font-size:14px;color:#142549}
+/* Sign-up sheet, free AI plan and WhatsApp chat (shared/convert.js, 6 Dec 2026) */
+.modal:has(.login-h) .mbody>p.nbn-why,.modal:has(.login-h) .mbody>p.nbn-perks{order:1;text-align:left;margin:0}
+.nbn-why{color:#142549;background:#FFF6D6;border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.45}
+.nbn-perks{color:#455374;font-size:12px}
+.btn.nbn-g,.modal:has(.login-h) .btn.nbn-g{order:2;width:100%;min-height:48px;margin:2px 0 0;border:1px solid #DADCE0;border-radius:14px;background:#fff;color:#1F1F1F;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 1px 2px rgba(20,37,73,.08)}
+.btn.nbn-g svg{flex:none}
+.modal:has(.login-h) .nbn-wa-row{order:5;display:flex;justify-content:center}
+.nbn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#25D366;color:#fff!important;font-weight:600;font-size:14px;text-decoration:none}
+.nbn-wa.sm{min-height:34px;padding:0 12px;font-size:12.5px;background:#E8F8EE;color:#128C4A!important}
+.nbn-wa-home{margin:18px 0 8px;text-align:center}.nbn-wa-home .small{margin:6px 0 0}
+.nbn-after{border:1.5px solid #FFC934;background:#FFFBEA}.nbn-after h3{margin:0 0 4px;font-size:16px;color:#142549}.nbn-after .nbn-wa-row{margin-top:10px;text-align:center}
+.nbn-free{margin:8px 0 0;color:#0F7B3E;font-weight:600;font-size:12.5px}

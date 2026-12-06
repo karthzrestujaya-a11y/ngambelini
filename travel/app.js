@@ -28,7 +28,7 @@ function closeModal() { $("#modal").hidden = true; }
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.classList.contains("x")) closeModal(); });
 
 function handleErr(e) {
-  if (e.status === 401) return askLogin();
+  if (e.status === 401) return askLogin(null, e.data && e.data.reason);
   if (e.status === 402) return showPassOffer(e.data && e.data.reason);
   const map = { duplicate: L("Tempat ini sudah ada dalam senarai.", "This place is already listed."), daily_places: L("Had harian: 5 tempat baharu sehari.", "Daily limit: 5 new places a day."),
     daily_certs: L("Had harian: 3 foto sijil sehari.", "Daily limit: 3 certificate photos a day."), wait_10_min: L("Tunggu 10 minit sebelum lapor lagi.", "Wait 10 minutes before reporting again."),
@@ -70,7 +70,8 @@ function bindTownPicker(root, rerender) { const s = $("#townSel", root); if (s) 
 function advisoryNote(town) { const t = (state.data.towns || []).find((x) => x.name === town); return t && t.advisory ? `<div class="banner warn">⚠ ${esc(L(state.data.content.advisory.ms, state.data.content.advisory.en))} <a href="${state.data.content.advisory.source}" target="_blank" rel="noopener">${L("Sumber", "Source")}</a></div>` : ""; }
 
 async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
-function askLogin(after) {
+function askLogin(after, why) {
+  if (window.NBN_SB && window.NBN_CONV && NBN_CONV.login({ modal, closeModal, toast, after, why, route, done: refreshMe })) return; // shared sign-up sheet (shared/convert.js)
   if (window.NBN_SB) return modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2>
     <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
     <p class="small muted" id="orMail" style="text-align:center;margin:8px 0">${L("atau guna emel (kod 8 digit)", "or use your email (8-digit code)")}</p>
@@ -199,7 +200,7 @@ views.plan = async (el) => {
       <div style="flex:1"><label>${L("Perjalanan", "Travel")}</label><select id="pmode"><option value="car">${L("Kereta", "Car")}</option><option value="flight">${L("Kapal terbang", "Flight")}</option><option value="bus">${L("Bas / kereta api", "Bus / train")}</option></select></div></div>
       ${window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.formHtml(FX()) : ""}
       <label>${L("Nak buat apa? (cakap atau taip)", "What do you want? (speak or type)")}</label><div class="row"><textarea id="pprefs" style="flex:1" placeholder="${L("cth: shopping, makan seafood halal, budak kecil ikut", "e.g. shopping, halal seafood, small kids")}"></textarea><button class="btn small ghost" id="pmic" title="Voice">🎤</button></div>
-      <button class="btn" id="pgo" style="margin-top:10px">✨ ${L("Buat plan saya", "Make my plan")}</button></div>
+      <button class="btn" id="pgo" style="margin-top:10px">✨ ${L("Buat plan saya", "Make my plan")}</button>${!state.me && window.NBN_CONV ? NBN_CONV.freeHint() : ""}</div>
     ${tpl ? `<div id="tpl"><button class="btn ghost" id="tplgo">📋 ${L("Plan siap 3 hari (percuma, tanpa AI)", "Ready 3-day plan (free, no AI)")}</button></div>` : ""}<div id="pout"></div>
     ${plans.length ? `<h2>${L("Plan saya", "My plans")}</h2>${plans.slice().reverse().map((p) => `<button class="pill" data-plan="${p.id}">${esc(rlTitle(p.title))}</button>`).join("")}` : ""}
     <h2>💰 ${L("Bajet kumpulan & bahagi bil", "Group budget & split bills")}</h2><div class="card" id="split"></div>`;
@@ -209,12 +210,15 @@ views.plan = async (el) => {
   if (tpl) $("#tplgo", el).onclick = () => { state.plan = { id: "tpl", title: state.town + " · " + L("Plan siap", "Ready plan"), town: state.town, days: tpl.days.map((d) => ({ day: d.day, title: L("Hari ", "Day ") + d.day, items: (d.items || []).map((i) => ({ time: { morning: L("Pagi", "Morning"), afternoon: L("Petang", "Afternoon"), evening: L("Malam", "Evening") }[i.slot] || i.slot || "", place_id: i.place_id, title: i.title, note: L(i.note_ms, i.note_en), ...(i.transport ? { transport: i.transport } : {}) })) })) }; store.set("plan", state.plan); renderPlan(pout); };
   $("#pmic", el).onclick = () => listen({ ms: "ms-MY", en: "en-MY", zh: "zh-CN", ta: "ta-IN" }[state.lang] || "ms-MY", (t) => ($("#pprefs", el).value += (($("#pprefs", el).value ? " " : "") + t)));
   $("#pgo", el).onclick = async () => {
-    if (!state.me) return askLogin(() => $("#pgo").click());
-    const days = +$("#pdays", el).value; if (days > (state.me.quota.plan_max_days)) return showPassOffer("days");
+    // Visitors: 1 free AI plan (≤3 days) without an account; after that, sign up (shared/convert.js + travel-ai).
+    const anon = !state.me; const days = +$("#pdays", el).value;
+    if (anon && !(window.NBN_CONV && NBN_CONV.canTryFree())) return askLogin(() => $("#pgo").click(), "free_used");
+    if (anon && days > 3) return askLogin(() => $("#pgo").click(), "days");
+    if (!anon && days > (state.me.quota.plan_max_days)) return showPassOffer("days");
     store.set("people", $("#ppeople", el).value);
     $("#pgo", el).disabled = true; pout.innerHTML = `<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>${L("AI sedang susun plan…", "AI is building your plan…")}</p>`;
     try { const r = await api("/api/plan", { town: state.town, days, people: $("#ppeople", el).value, budget: $("#pbudget", el).value, mode: $("#pmode", el).value, prefs: $("#pprefs", el).value + (window.NBN_LOCALTR ? NBN_LOCALTR.text() : ""), hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null, lang: apiLang() });
-      state.me.quota = r.quota; state.plan = r.plan; store.set("plan", r.plan); renderPlan(pout); } catch (e) { pout.innerHTML = ""; handleErr(e); }
+      if (state.me) state.me.quota = r.quota; state.plan = r.plan; store.set("plan", r.plan); renderPlan(pout); if (r.anon && window.NBN_CONV) NBN_CONV.afterFreePlan(pout, askLogin); } catch (e) { pout.innerHTML = ""; handleErr(e); }
     $("#pgo", el).disabled = false;
   };
   $$("[data-plan]", el).forEach((b) => b.onclick = () => { state.plan = plans.find((p) => p.id === b.dataset.plan); store.set("plan", state.plan); renderPlan(pout); window.scrollTo(0, 0); });
@@ -244,7 +248,7 @@ function renderPlan(box) {
   PE.bind(box, FX(), () => state.plan, (np) => { state.plan = np; store.set("plan", np); renderPlan(box); });
   if (p.id !== "tpl") fxAfterPlan(box.firstElementChild || box, p);
   if ($("#peditgo", box)) $("#peditgo", box).onclick = async () => { const note = $("#pedit", box).value.trim(); if (!note) return;
-    try { const r = await api("/api/plan", { town: p.town, days: p.days_count || (p.days || []).length, edit_note: note, plan_id: p.id, hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null, lang: apiLang() }); state.plan = r.plan; store.set("plan", r.plan); state.me.quota = r.quota; renderPlan(box); } catch (e) { handleErr(e); } };
+    try { const r = await api("/api/plan", { town: p.town, days: p.days_count || (p.days || []).length, edit_note: note, plan_id: p.id, hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null, lang: apiLang() }); state.plan = r.plan; store.set("plan", r.plan); if (state.me) state.me.quota = r.quota; renderPlan(box); } catch (e) { handleErr(e); } };
 }
 // Group split bill: N people (Orang 1..N, tap to rename), each expense has a currency and who paid first; totals & settlement per currency.
 const SPLIT_CUR = ["RM", "THB", "IDR", "SGD"]; const SPLIT_LOCAL = "THB";
@@ -689,6 +693,7 @@ views.legal = async (el) => {
     <h3>${L("Data yang kami kumpul (PDPA 2010)", "Data we collect (PDPA 2010)")}</h3><ul>
       <li>${L("Nama & akaun log masuk — untuk kira had penggunaan, mata & pas.", "Name & login account — to count usage limits, points & passes.")}</li>
       <li>${L("ID peranti tanpa nama — untuk elak penyalahgunaan kuota percuma.", "Anonymous device ID — to prevent abuse of free quotas.")}</li>
+      <li>${L("E-mel — untuk log masuk, satu e-mel selamat datang dan paling banyak satu peringatan. Setiap e-mel ada pautan berhenti langganan. Kami tidak akan mesej anda di WhatsApp dahulu.", "Email — to log in, one welcome email and at most one reminder. Every email has an unsubscribe link. We never message you on WhatsApp first.")}</li>
       <li>${L("Laporan barisan sempadan — disimpan tanpa nama, dipadam selepas 2 hari.", "Border queue reports — kept without names, deleted after 2 days.")}</li>
       <li>${L("Lokasi konvoi — hanya bila anda tekan kongsi, disimpan 2 jam.", "Convoy location — only when you tap share, kept 2 hours.")}</li>
       <li>${L("Foto tempat & sijil yang anda hantar — dipaparkan dengan nama anda sebagai penemu.", "Place & certificate photos you submit — shown with your name as finder.")}</li>

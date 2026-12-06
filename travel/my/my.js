@@ -43,14 +43,15 @@ function shopCard(p) {
 }
 // ---------- NBN Travel Malaysia: free, AI-first, school-holiday friendly ----------
 function handleErr(e) {
-  if (e.status === 401) return askLogin();
+  if (e.status === 401) return askLogin(null, e.data && e.data.reason);
   if (e.status === 402) return showPassOffer(e.data && e.data.reason);
   if (e.status === 503 && /datang|soon/i.test(e.message)) return toast(L("Bayaran akan dibuka tidak lama lagi.", "Payment opens soon."));
   if (e.status === 429) return toast(L("Had harian dicapai (adil untuk semua). Cuba esok.", "Daily fair-use limit reached. Try tomorrow."));
   toast(e.message === "ai_busy" ? L("AI sibuk. Cuba lagi sebentar.", "AI is busy. Try again shortly.") : L("Ralat. Cuba lagi.", "Error. Try again."));
 }
 async function refreshMe() { try { state.me = await api("/api/me"); } catch (e) { state.me = null; } $("#meBtn").textContent = state.me ? state.me.name.split(" ")[0] : L("Log masuk", "Log in"); fxAfterMe(); }
-function askLogin(after) {
+function askLogin(after, why) {
+  if (window.NBN_SB && window.NBN_CONV && NBN_CONV.login({ modal, closeModal, toast, after, why, route, done: refreshMe })) return; // shared sign-up sheet (shared/convert.js)
   if (window.NBN_SB) return modal(`<h2 class="login-h">${L("Log masuk", "Log in")}</h2>
     <button class="btn login-go" id="gLogin"><span class="login-g" aria-hidden="true">G</span>${L("Log masuk dengan Google", "Log in with Google")}</button>
     <p class="small muted" id="orMail" style="text-align:center;margin:8px 0">${L("atau guna emel (kod 8 digit)", "or use your email (8-digit code)")}</p>
@@ -178,18 +179,20 @@ function planForm(box) {
     <label>${L("Kenderaan", "Transport")}</label><select id="pm"><option value="car">🚗 ${L("Kereta sendiri", "Own car")}</option><option value="public">🚆 ${L("ETS / bas", "ETS / bus")}</option><option value="flight">✈ ${L("Kapal terbang", "Flight")}</option></select>
     <label>${L("Nak buat apa?", "What do you want?")}</label><input id="pw" placeholder="${L("Cth: taman tema, pantai, makan best. (Tulis 'bukan halal OK' jika tiada masalah)", "E.g. theme parks, beach, good food. (Write 'non-halal OK' if fine)")}">
     ${window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.formHtml(FX()) : ""}
-    <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button><p class="small muted">${L("1 plan percuma (≤3 hari). Lebih: Pas Trip RM5.92 / 7 hari.", "1 free plan (≤3 days). More: Trip Pass RM5.92 / 7 days.")}</p>`;
+    <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button>${!state.me && window.NBN_CONV ? NBN_CONV.freeHint() : ""}<p class="small muted">${L("1 plan percuma (≤3 hari). Lebih: Pas Trip RM5.92 / 7 hari.", "1 free plan (≤3 days). More: Trip Pass RM5.92 / 7 days.")}</p>`;
   const read = () => $$("[data-ri]", box).map((s) => s.value);
   $$("[data-ri]", box).forEach((s) => s.onchange = () => store.set("route", read()));
   $$("[data-del]", box).forEach((b) => b.onclick = () => { const r = read(); r.splice(+b.dataset.del, 1); store.set("route", r); planForm(box); });
   const add = $("#addTown", box); if (add) add.onclick = () => { const r = read(); r.push(r[r.length - 1]); store.set("route", r); planForm(box); };
   if (window.NBN_FX && NBN_FX.myhotel) NBN_FX.myhotel.bind(box, FX());
   $("#pgo", box).onclick = async () => {
-    if (!state.me) return askLogin();
+    // Visitors: 1 free AI plan (≤3 days) without an account; after that, sign up (shared/convert.js + travel-ai).
+    if (!state.me && !(window.NBN_CONV && NBN_CONV.canTryFree())) return askLogin(() => $("#pgo", box).click(), "free_used");
+    if (!state.me && +$("#pd", box).value > 3) return askLogin(() => $("#pgo", box).click(), "days");
     const towns = read(); store.set("route", towns); store.set("from", $("#pf", box).value); store.set("people", $("#pp", box).value);
     const body = { town: towns[0], towns, days: +$("#pd", box).value, people: $("#pp", box).value, budget: $("#pb", box).value, prefs: `Starting from ${$("#pf", box).value}. ${$("#pw", box).value}${window.NBN_LOCALTR ? NBN_LOCALTR.text() : ""}`, mode: $("#pm", box).value, lang: state.lang, country: "MY", hotel: window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.get() : null };
     const out = document.createElement("div"); box.after(out); out.innerHTML = `<p class="muted nbn-wait"><span class="nbn-spin" aria-hidden="true"></span>${L("AI sedang susun trip anda… (±20 saat)", "AI is planning your trip… (~20 s)")}</p>`; out.scrollIntoView({ behavior: "smooth" });
-    try { const r = await api("/api/plan", body); state.plan = r.plan; store.set("plan", r.plan); renderPlan(out); } catch (e) { out.innerHTML = ""; handleErr(e); }
+    try { const r = await api("/api/plan", body); state.plan = r.plan; store.set("plan", r.plan); renderPlan(out); if (r.anon && window.NBN_CONV) NBN_CONV.afterFreePlan(out, askLogin); } catch (e) { out.innerHTML = ""; handleErr(e); }
   };
 }
 function renderPlan(box) {

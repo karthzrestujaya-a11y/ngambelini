@@ -3,6 +3,7 @@
 // Trip Pass (7 days) = plans up to 7 days (20/week fair use), 100 scans, 300 translations/week, 50 photo posts/day.
 // Deploy with "Verify JWT" OFF; the user's login is checked in code.
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { ANON, anonCheck, cleanTag, clientIp, sha } from "./anon.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -77,7 +78,79 @@ async function quota(db: DB, uid: string) {
     photo_posts_left: Math.max(0, F.photo_posts + (p?.photo_credits || 0) - (await count(db, uid, "photo"))),
   };
 }
+const LN = (l: string, malay: string) => l === "en" ? "English" : l === "zh" ? "Simplified Chinese (as Malaysian Chinese read it; keep place names in their usual form)" : l === "ta" ? "Tamil (as Malaysian Tamil speakers read it; keep place names in their usual form)" : malay;
 const use = (db: DB, uid: string, kind: string) => db.from("travel_usage").insert({ user_id: uid, kind });
+
+// Builds one AI trip plan (shared by members and the one free plan for visitors without an account).
+async function makePlan(body: any, lang: string, town: string, towns: string[], days: number) {
+    const ID = body.country === "ID"; const MY = body.country === "MY"; const CTRY = ID ? "Indonesia" : MY ? "Malaysia" : "Thailand";
+    const allPlaces = await places(ID ? "ID" : MY ? "MY" : "TH");
+    const FOODCAT = /restaurant|cafe|food|stall|market|bakery|dessert/i; const HALALOK = ["certified", "muslim-owned", "local"];
+    const tl = towns.length ? towns : [town]; const nonHalalOk = /non.?halal|bukan halal|non.?muslim|bukan muslim|pork|babi/i.test(String(body.prefs || ""));
+    const per = Math.max(15, Math.floor(90 / tl.length));
+    const H = body.hotel && typeof body.hotel === "object" ? body.hotel : null;
+    const hName = H ? clean(H.name, 80) : "";
+    const hDate = (s: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || "")) ? String(s) : "");
+    const hTime = (s: unknown, dflt: string) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || "")) ? String(s) : dflt);
+    const hotelRule = hName ? `
+HOTEL (user's own booking): "${hName}"${clean(H.area, 120) ? `, ${clean(H.area, 120)}` : ""}. Check-in ${hDate(H.checkin) || "day 1"} from ${hTime(H.checkin_time, "15:00")}; check-out ${hDate(H.checkout) || "last day"} by ${hTime(H.checkout_time, "12:00")}.
+- Day 1: start with the travel leg to the hotel area and a "Check-in" item (kind "rest") at the check-in time (~15:00 if not given); you may drop bags earlier and do nearby things before check-in.
+- Every day starts and ends at the hotel (first item leaves from the hotel, last item returns to it).
+- Last day: a "Check-out" item (kind "rest") by the check-out time (~12:00 if not given); plan the morning near the hotel and the rest with luggage in mind.
+- Prefer places, halal food and mosques/surau NEAR the hotel area; put the rough drive/ride time from the previous stop in each item's note (e.g. "±10 min Grab").
+- If the hotel dates cover a different number of nights than Days, follow Days but mention it in tips.
+- Never invent the hotel's facilities, prices or phone number.` : "";
+    const pool = tl.flatMap((tn) => (allPlaces as any[]).filter((p) => p.town === tn && (nonHalalOk || !FOODCAT.test(String(p.category || "")) || p.category === "halal_restaurant" || HALALOK.includes(String(p.halal_status || "")))).sort((a, b) => (nonHalalOk ? Number(b.category === "restaurant") - Number(a.category === "restaurant") : 0)).slice(0, per))
+      .map((p) => `${p.id}|${p.name}|${p.category}|${p.halal_status}|${p.kids ? "kids" : ""}|${p.town}|${p.area_address || ""}`).join("\n");
+    const prompt = `You plan trips in ${CTRY} for Malaysian travellers, most of them Muslim. Reply ONLY with JSON: {"title":str,"budget_note":str,"days":[{"day":n,"title":str,"items":[{"time":"HH:MM","place_id":str|null,"title":str,"kind":"eat|see|pray|travel|shop|rest","note":str,"transport":str}]}],"tips":[str]}.
+Write in ${LN(lang, "natural Malaysian Malay (KL style, friendly)")}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. ${MY ? `This is a trip INSIDE Malaysia, usually by car during school holidays: give realistic drive times between towns, suggest R&R/rest stops on long drives, and favour places marked "kids" when children are going.${tl.length > 1 ? ` It is a road trip through these towns in this order: ${tl.join(" → ")}; split the days sensibly and add travel legs.` : ""} ` : ""}${nonHalalOk ? "The user asked for non-halal food: include some meals from restaurant entries (non-halal), and say clearly in the note that it is non-halal; still label halal_restaurant ones as halal. " : ""}Food only from halal_restaurant entries${nonHalalOk ? " or restaurant entries" : ""}${ID && !nonHalalOk ? " (never suggest any other restaurant from your own knowledge, e.g. Chinese seafood places with unknown halal status; if you need more meals, write 'Nasi Padang nearby')" : ""}; never claim a place is certified unless halal_status is certified. Food stops must come only from the list above (halal_restaurant entries or halal_status certified / muslim-owned / local); never add a cafe, dim sum or other eatery from your own knowledge — if you need another meal, write a generic halal option like "Nasi kandar / gerai Melayu berdekatan". Keep travel times realistic. Respect the budget in RM.${hotelRule} In each item set "transport" to how to get there from the previous stop, short, in the reply language (e.g. "Grab ±10 min", "tuk-tuk", "jalan kaki 5 min", "kereta api"); "" for the first item of a day.
+Town: ${tl.join(" → ")}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${clean(body.budget, 20)}\nTravel: ${clean(body.mode, 20)}\nWishes: ${clean(body.prefs)}\n${body.edit_note ? "Change request: " + clean(body.edit_note) : ""}\nPlaces:\n${pool}`;
+    const plan = await gemini(prompt);
+    if (!plan || !Array.isArray(plan.days)) return null;
+    Object.assign(plan, { town, towns: tl, country: MY ? "MY" : ID ? "ID" : "TH", days_count: days, created: Date.now(), hotel: hName ? { name: hName, area: clean(H.area, 120) } : undefined });
+    return plan;
+}
+
+
+// ---------- one free plan for visitors without an account (added 6 Dec 2026) ----------
+// Paid-ad visitors were stopped by the sign-up wall before seeing any value. A visitor may now make ONE AI plan
+// (up to 3 days) without signing up. Server-side limits keep Gemini cost safe:
+//   - 1 plan per device per 24 h (device id from the browser, hashed),
+//   - ANON.per_ip plans per IP address per 24 h (hashed; >1 because Malaysian mobile networks share IPs (CGNAT)),
+//   - ANON.per_day plans in total per 24 h for all visitors together (hard cost cap), ANON.per_min per minute (burst cap).
+// Each try is recorded in public.events (ev 'plan_free', service role) — no new table needed; hashes only, no raw IP.
+// Edits and more plans need a free account (normal member quota applies after sign-up).
+async function anonPlan(req: Request, db: DB, body: any) {
+  const lang = ["en", "zh", "ta"].includes(body.lang) ? body.lang : "ms";
+  const MY = body.country === "MY"; const ID = body.country === "ID";
+  const days = Math.max(1, Math.min(14, Number(body.days) || 3));
+  if (days > ANON.max_days) return json({ error: "login_required", reason: "days", max: ANON.max_days }, 401);
+  const devRaw = cleanTag(body.device, 64);
+  if (devRaw.length < 8) return json({ error: "login_required", reason: "no_device" }, 401);
+  const dev = await sha("d:" + devRaw); const ipRaw = clientIp(req); const ip = ipRaw ? await sha("i:" + ipRaw) : "";
+  const why = await anonCheck(db, dev, ip);
+  if (why === "busy") return json({ error: "login_required", reason: "free_busy" }, 401);
+  if (why) return json({ error: "login_required", reason: "free_used" }, 401);
+  const cc = MY ? "MY" : ID ? "ID" : "TH";
+  // Reserve the free plan first (so parallel calls cannot get two), release it if the AI fails.
+  const { data: ev } = await db.from("events").insert({
+    sid: cleanTag(body.sid, 40).padEnd(8, "x"), ev: "plan_free", src: cleanTag(body.src, 40) || "direct",
+    detail: `travel:${cc} dev:${dev}${ip ? " ip:" + ip : ""}`.slice(0, 120),
+  }).select("id").single();
+  const town = clean(body.town, 40) || (MY ? "Kuala Lumpur" : ID ? "Batam" : "Hat Yai");
+  const towns: string[] = MY && Array.isArray(body.towns) ? body.towns.map((t: any) => clean(t, 40)).filter(Boolean).slice(0, 6) : [];
+  const plan = await makePlan({ ...body, edit_note: "" }, lang, town, towns, days);
+  if (!plan) { if (ev?.id) await db.from("events").delete().eq("id", ev.id); return json({ error: "ai_busy" }, 503); }
+  plan.id = "free-" + Date.now().toString(36); plan.anon = true;
+  return json({ plan, anon: true, quota: { pass: false, plan_max_days: ANON.max_days, free_plan_used: true, scans_left: 0, translations_left: 0, photo_posts_left: 0 } });
+}
+// Logs a member's AI plan for the sign-up funnel (ev 'plan_signed', same sid/src as the visit). Never blocks.
+async function logSigned(db: DB, body: any, uid: string) {
+  try {
+    const cc = body.country === "MY" ? "MY" : body.country === "ID" ? "ID" : "TH";
+    await db.from("events").insert({ sid: cleanTag(body.sid, 40).padEnd(8, "x"), ev: "plan_signed", src: cleanTag(body.src, 40) || "direct", detail: `travel:${cc}`, user_id: uid });
+  } catch (_) { /* ignore */ }
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -86,14 +159,26 @@ Deno.serve(async (req) => {
   const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: u } = await db.auth.getUser(jwt);
   const user = u?.user;
-  if (!user) return json({ error: "login_required" }, 401);
+  if (!user) {
+    if (body.action === "plan" && ANON.on && !body.plan_id) return anonPlan(req, db, body);
+    return json({ error: "login_required" }, 401);
+  }
   const uid = user.id;
   const lang = ["en", "zh", "ta"].includes(body.lang) ? body.lang : "ms";
-  const LN = (l: string, malay: string) => l === "en" ? "English" : l === "zh" ? "Simplified Chinese (as Malaysian Chinese read it; keep place names in their usual form)" : l === "ta" ? "Tamil (as Malaysian Tamil speakers read it; keep place names in their usual form)" : malay;
   const ID = body.country === "ID"; const MY = body.country === "MY"; const CTRY = ID ? "Indonesia" : MY ? "Malaysia" : "Thailand";
   const q = await quota(db, uid);
 
   if (body.action === "quota") return json({ quota: q });
+
+  // Saves the visitor's free plan into the new account right after sign-up (does not use the member's free plan).
+  if (body.action === "save_plan") {
+    const plan = body.plan && typeof body.plan === "object" ? body.plan : null;
+    if (!plan || !Array.isArray(plan.days) || JSON.stringify(plan).length > 60000) return json({ error: "bad_input" }, 400);
+    if ((await db.from("travel_plans").select("id", { count: "exact", head: true }).eq("user_id", uid).gte("created_at", ago(864e5))).count! >= 20) return json({ error: "fair_use" }, 429);
+    const keep = { ...plan, anon: undefined, id: undefined, saved_from_free: true };
+    const { data } = await db.from("travel_plans").insert({ user_id: uid, plan: keep }).select("id").single();
+    return json({ plan: { ...keep, id: data?.id }, quota: q });
+  }
 
   if (body.action === "plans") {
     const { data } = await db.from("travel_plans").select("id, plan").eq("user_id", uid).order("updated_at", { ascending: false }).limit(20);
@@ -118,33 +203,11 @@ Deno.serve(async (req) => {
     if (!q.pass && !isEdit && q.free_plan_used) return json({ error: "pass_required", reason: "plans" }, 402);
     if (q.pass && !isEdit && (q as any).plans_left_week <= 0) return json({ error: "fair_use" }, 429);
     }
-    const allPlaces = await places(ID ? "ID" : MY ? "MY" : "TH");
-    const FOODCAT = /restaurant|cafe|food|stall|market|bakery|dessert/i; const HALALOK = ["certified", "muslim-owned", "local"];
-    const tl = towns.length ? towns : [town]; const nonHalalOk = /non.?halal|bukan halal|non.?muslim|bukan muslim|pork|babi/i.test(String(body.prefs || ""));
-    const per = Math.max(15, Math.floor(90 / tl.length));
-    const H = body.hotel && typeof body.hotel === "object" ? body.hotel : null;
-    const hName = H ? clean(H.name, 80) : "";
-    const hDate = (s: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || "")) ? String(s) : "");
-    const hTime = (s: unknown, dflt: string) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || "")) ? String(s) : dflt);
-    const hotelRule = hName ? `
-HOTEL (user's own booking): "${hName}"${clean(H.area, 120) ? `, ${clean(H.area, 120)}` : ""}. Check-in ${hDate(H.checkin) || "day 1"} from ${hTime(H.checkin_time, "15:00")}; check-out ${hDate(H.checkout) || "last day"} by ${hTime(H.checkout_time, "12:00")}.
-- Day 1: start with the travel leg to the hotel area and a "Check-in" item (kind "rest") at the check-in time (~15:00 if not given); you may drop bags earlier and do nearby things before check-in.
-- Every day starts and ends at the hotel (first item leaves from the hotel, last item returns to it).
-- Last day: a "Check-out" item (kind "rest") by the check-out time (~12:00 if not given); plan the morning near the hotel and the rest with luggage in mind.
-- Prefer places, halal food and mosques/surau NEAR the hotel area; put the rough drive/ride time from the previous stop in each item's note (e.g. "±10 min Grab").
-- If the hotel dates cover a different number of nights than Days, follow Days but mention it in tips.
-- Never invent the hotel's facilities, prices or phone number.` : "";
-    const pool = tl.flatMap((tn) => (allPlaces as any[]).filter((p) => p.town === tn && (nonHalalOk || !FOODCAT.test(String(p.category || "")) || p.category === "halal_restaurant" || HALALOK.includes(String(p.halal_status || "")))).sort((a, b) => (nonHalalOk ? Number(b.category === "restaurant") - Number(a.category === "restaurant") : 0)).slice(0, per))
-      .map((p) => `${p.id}|${p.name}|${p.category}|${p.halal_status}|${p.kids ? "kids" : ""}|${p.town}|${p.area_address || ""}`).join("\n");
-    const prompt = `You plan trips in ${CTRY} for Malaysian travellers, most of them Muslim. Reply ONLY with JSON: {"title":str,"budget_note":str,"days":[{"day":n,"title":str,"items":[{"time":"HH:MM","place_id":str|null,"title":str,"kind":"eat|see|pray|travel|shop|rest","note":str,"transport":str}]}],"tips":[str]}.
-Write in ${LN(lang, "natural Malaysian Malay (KL style, friendly)")}. Prefer places from the list (use their place_id). Include Zohor/Asar/Maghrib prayer stops near mosques. ${MY ? `This is a trip INSIDE Malaysia, usually by car during school holidays: give realistic drive times between towns, suggest R&R/rest stops on long drives, and favour places marked "kids" when children are going.${tl.length > 1 ? ` It is a road trip through these towns in this order: ${tl.join(" → ")}; split the days sensibly and add travel legs.` : ""} ` : ""}${nonHalalOk ? "The user asked for non-halal food: include some meals from restaurant entries (non-halal), and say clearly in the note that it is non-halal; still label halal_restaurant ones as halal. " : ""}Food only from halal_restaurant entries${nonHalalOk ? " or restaurant entries" : ""}${ID && !nonHalalOk ? " (never suggest any other restaurant from your own knowledge, e.g. Chinese seafood places with unknown halal status; if you need more meals, write 'Nasi Padang nearby')" : ""}; never claim a place is certified unless halal_status is certified. Food stops must come only from the list above (halal_restaurant entries or halal_status certified / muslim-owned / local); never add a cafe, dim sum or other eatery from your own knowledge — if you need another meal, write a generic halal option like "Nasi kandar / gerai Melayu berdekatan". Keep travel times realistic. Respect the budget in RM.${hotelRule} In each item set "transport" to how to get there from the previous stop, short, in the reply language (e.g. "Grab ±10 min", "tuk-tuk", "jalan kaki 5 min", "kereta api"); "" for the first item of a day.
-Town: ${tl.join(" → ")}\nDays: ${days}\nPeople: ${clean(body.people, 40)}\nBudget RM: ${clean(body.budget, 20)}\nTravel: ${clean(body.mode, 20)}\nWishes: ${clean(body.prefs)}\n${body.edit_note ? "Change request: " + clean(body.edit_note) : ""}\nPlaces:\n${pool}`;
-    const plan = await gemini(prompt);
-    if (!plan || !Array.isArray(plan.days)) return json({ error: "ai_busy" }, 503);
-    Object.assign(plan, { town, towns: tl, country: MY ? "MY" : ID ? "ID" : "TH", days_count: days, created: Date.now(), hotel: hName ? { name: hName, area: clean(H.area, 120) } : undefined });
+    const plan = await makePlan(body, lang, town, towns, days);
+    if (!plan) return json({ error: "ai_busy" }, 503);
     let id = body.plan_id;
     if (isEdit) await db.from("travel_plans").update({ plan, updated_at: new Date().toISOString() }).eq("id", id);
-    else { const { data } = await db.from("travel_plans").insert({ user_id: uid, plan }).select("id").single(); id = data?.id; await use(db, uid, MY ? "plan_my" : "plan"); }
+    else { const { data } = await db.from("travel_plans").insert({ user_id: uid, plan }).select("id").single(); id = data?.id; await use(db, uid, MY ? "plan_my" : "plan"); await logSigned(db, body, uid); }
     plan.id = id;
     return json({ plan, quota: await quota(db, uid) });
   }
