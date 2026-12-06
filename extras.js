@@ -529,13 +529,11 @@ function welcome(){
     <div style="font-weight:900;color:#0A2A66;font-size:20px;margin:8px 0 2px">${tt('wT')}</div>
     <div style="width:120px;margin:4px auto">${jar}</div>
     <p style="margin:6px 0 14px;color:#3b4a41;font-size:14.5px;line-height:1.45">${tt('wB')}</p>
-    <div style="background:#FFF3C4;border:1.5px solid #C9A227;border-radius:12px;padding:9px 10px;margin:0 0 10px;color:#0A2A66;font-size:13.5px;font-weight:700;line-height:1.35">${tt('wInv')}</div>
     <button type="button" id="wGo" style="width:100%;border:0;border-radius:12px;background:linear-gradient(135deg,#F7E08A,#C9A227);color:#0A2A66;font-weight:900;font-size:16px;padding:13px;cursor:pointer">${tt('wGo')}</button>
-    <button type="button" id="wInv" style="width:100%;border:1.5px solid #C9A227;border-radius:12px;background:#fff;color:#0A2A66;font-weight:800;font-size:14.5px;padding:11px;margin-top:8px;cursor:pointer">${tt('wInvB')}</button>
     <div style="font-size:10.5px;color:#9aa39d;margin-top:8px">${tt('gName')}</div></div>`;
   document.body.appendChild(o);
   o.querySelector('#wGo').onclick = () => { o.remove(); window.__tbDrop = false; };
-  o.querySelector('#wInv').onclick = () => { o.remove(); window.__tbDrop = false; try{ track('welcome_invite'); }catch(e){} const t = $('tabSave'); if(t) t.click(); setTimeout(() => { const a = $('wsAjak'); if(a) a.click(); }, 250); };
+  if(o.querySelector('#wInv')) o.querySelector('#wInv').onclick = () => { o.remove(); window.__tbDrop = false; try{ track('welcome_invite'); }catch(e){} const t = $('tabSave'); if(t) t.click(); setTimeout(() => { const a = $('wsAjak'); if(a) a.click(); }, 250); };
   try{ track('welcome_shown'); }catch(e){}
 }
 const show4 = window.show;
