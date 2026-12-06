@@ -38,6 +38,7 @@ async function mailKey(sb: DB) {
 async function sendMail(to: string, subject: string, html: string, text: string, oneClick: string) {
   const key = Deno.env.get("RESEND_API_KEY");
   if (!key) return { ok: false, id: null, error: "no RESEND_API_KEY" };
+  if (/@wa\.ngambelini\.com$/i.test(to)) return { ok: false, id: null, error: "whatsapp member (no email)" }; // WhatsApp-login accounts have no real inbox
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },

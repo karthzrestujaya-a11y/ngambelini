@@ -37,7 +37,7 @@
     agree: { ms: "Dengan mendaftar, anda setuju dengan", en: "By signing up you agree to the", zh: "注册即表示您同意", ta: "பதிவு செய்வதன் மூலம் நீங்கள் ஒப்புக்கொள்கிறீர்கள்:" },
     privacy: { ms: "Notis Privasi & Terma", en: "Privacy Notice & Terms", zh: "隐私声明与条款", ta: "தனியுரிமை அறிவிப்பு & விதிமுறைகள்" },
     later: { ms: "Nanti dulu", en: "Not now", zh: "以后再说", ta: "பிறகு" },
-    inapp: { ms: "Dalam app TikTok/Facebook, Google tidak dibenarkan. Guna emel di bawah (10 saat).", en: "Google sign-in is blocked inside the TikTok/Facebook app. Use your email below (10 seconds).", zh: "在 TikTok/Facebook 应用内无法用 Google 登录。请用下方电邮（10秒）。", ta: "TikTok/Facebook செயலிக்குள் Google உள்நுழைவு தடுக்கப்படுகிறது. கீழே மின்னஞ்சலைப் பயன்படுத்தவும் (10 வினாடி)." },
+    inapp: { ms: "Dalam app TikTok/Facebook, Google tidak dibenarkan. Guna WhatsApp (paling cepat) atau emel.", en: "Google sign-in is blocked inside the TikTok/Facebook app. Use WhatsApp (fastest) or email.", zh: "在 TikTok/Facebook 应用内无法用 Google 登录。请用 WhatsApp（最快）或电邮。", ta: "TikTok/Facebook செயலிக்குள் Google உள்நுழைவு தடுக்கப்படுகிறது. WhatsApp (வேகமானது) அல்லது மின்னஞ்சலைப் பயன்படுத்தவும்." },
     perks: { ms: "Simpan plan · 1 lagi plan AI percuma · mata & cashback Shopee", en: "Save plans · 1 more free AI plan · points & Shopee cash back", zh: "保存行程 · 再送1个免费AI行程 · 积分与Shopee返现", ta: "திட்டங்களைச் சேமிக்கவும் · இன்னொரு இலவச AI திட்டம் · புள்ளிகள் & Shopee cash back" },
     why_free_used: { ms: "Plan AI percuma anda (tanpa akaun) sudah digunakan. Daftar percuma untuk dapat 1 lagi plan AI dan simpan plan anda.", en: "You've used your free AI plan (no account). Sign up free to get 1 more AI plan and keep your plans.", zh: "您已用完免注册的免费AI行程。免费注册即可再获得1个AI行程并保存行程。", ta: "கணக்கு இல்லாத இலவச AI திட்டத்தைப் பயன்படுத்திவிட்டீர்கள். இலவசமாகப் பதிவு செய்து இன்னொரு AI திட்டம் பெறுங்கள், திட்டங்களைச் சேமியுங்கள்." },
     why_days: { ms: "Plan percuma tanpa akaun: sehingga 3 hari. Daftar percuma untuk teruskan.", en: "Free plans without an account: up to 3 days. Sign up free to continue.", zh: "免注册的免费行程最多3天。免费注册即可继续。", ta: "கணக்கு இல்லாத இலவச திட்டம்: 3 நாட்கள் வரை. தொடர இலவசமாகப் பதிவு செய்யுங்கள்." },
@@ -49,6 +49,12 @@
     useMail: { ms: "Guna emel", en: "Use email", zh: "使用电邮", ta: "மின்னஞ்சல் பயன்படுத்து" },
     saved: { ms: "Plan percuma anda disimpan dalam akaun.", en: "Your free plan is saved to your account.", zh: "您的免费行程已保存到账户。", ta: "உங்கள் இலவசத் திட்டம் கணக்கில் சேமிக்கப்பட்டது." },
     tryFree: { ms: "1 plan AI PERCUMA, tanpa daftar (≤3 hari)", en: "1 FREE AI plan, no sign-up (≤3 days)", zh: "1个免费AI行程，无需注册（≤3天）", ta: "1 இலவச AI திட்டம், பதிவு தேவையில்லை (≤3 நாள்)" },
+    waLogin: { ms: "Log masuk dengan WhatsApp", en: "Continue with WhatsApp", zh: "使用 WhatsApp 继续", ta: "WhatsApp மூலம் தொடரவும்" },
+    waStep: { ms: "Tekan butang hijau, WhatsApp akan buka dengan mesej siap. Tekan Hantar, kemudian kembali ke sini.", en: "Tap the green button. WhatsApp opens with the message ready. Tap Send, then come back here.", zh: "点绿色按钮，WhatsApp 会打开并已填好信息。点发送，然后回到这里。", ta: "பச்சை பொத்தானை அழுத்தவும். செய்தி தயாராக WhatsApp திறக்கும். அனுப்பு அழுத்தி, இங்கே திரும்பவும்." },
+    waOpen: { ms: "Buka WhatsApp & hantar kod", en: "Open WhatsApp & send code", zh: "打开 WhatsApp 发送验证码", ta: "WhatsApp திறந்து குறியீட்டை அனுப்பு" },
+    waWait: { ms: "Menunggu mesej anda… (log masuk automatik)", en: "Waiting for your message… (signs in automatically)", zh: "等待您的信息…（自动登录）", ta: "உங்கள் செய்திக்காகக் காத்திருக்கிறோம்… (தானாக உள்நுழையும்)" },
+    waExp: { ms: "Kod tamat. Tekan semula untuk kod baru.", en: "Code expired. Tap again for a new code.", zh: "验证码已过期，请重新获取。", ta: "குறியீடு காலாவதியானது. புதிய குறியீட்டிற்கு மீண்டும் அழுத்தவும்." },
+    waErr: { ms: "Tidak dapat mula. Cuba lagi atau guna emel.", en: "Couldn't start. Try again or use email.", zh: "无法开始，请重试或使用电邮。", ta: "தொடங்க முடியவில்லை. மீண்டும் முயலவும் அல்லது மின்னஞ்சல் பயன்படுத்தவும்." },
     wa: { ms: "Chat dengan kami di WhatsApp", en: "Chat with us on WhatsApp", zh: "WhatsApp 联系我们", ta: "WhatsApp-இல் எங்களுடன் பேசுங்கள்" },
     waText: { ms: "Hai NBN Travel, saya ada soalan tentang trip ke ", en: "Hi NBN Travel, I have a question about a trip to ", zh: "你好 NBN Travel，我想问关于去以下地方旅行的问题：", ta: "வணக்கம் NBN Travel, இந்தப் பயணம் பற்றி கேள்வி உள்ளது: " },
     waNote: { ms: "Kami balas waktu pejabat. Kami tidak akan mesej anda dahulu.", en: "We reply in office hours. We never message you first.", zh: "我们在办公时间回复，绝不会主动发信息给您。", ta: "அலுவலக நேரத்தில் பதிலளிப்போம். நாங்கள் முதலில் உங்களுக்குச் செய்தி அனுப்ப மாட்டோம்." }
@@ -88,11 +94,11 @@
     if (!rd(key, null)) {
       wr(key, 1);
       if (pend || isNew) {
-        var how = (pend && pend.m) || ((u.app_metadata && u.app_metadata.provider) === "google" ? "google" : "email");
+        var how = (pend && pend.m) || ((u.app_metadata && u.app_metadata.provider) === "google" ? "google" : /@wa\.ngambelini\.com$/i.test(u.email || "") ? "whatsapp" : "email");
         track(isNew ? "join" : "login", "travel:" + country() + ":" + how + ":" + (isNew ? "new" : "returning"), u.id);
         if (window.fbq && isNew) try { window.fbq("track", "CompleteRegistration", { content_name: "travel" }); } catch (e) {}
       }
-      if (isNew) memberMail("welcome", s);
+      if (isNew && !/@wa\.ngambelini\.com$/i.test(u.email || "")) memberMail("welcome", s);
     }
     wr(K_PEND, null);
     var day = "nbn-seen-" + u.id + "-" + new Date().toISOString().slice(0, 10);
@@ -125,6 +131,43 @@
     return '<a class="nbn-wa' + (small ? " sm" : "") + '" target="_blank" rel="noopener" href="' + esc(waHref()) + '"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>' + esc(t("wa")) + "</span></a>";
   }
 
+  // ---------- log in with WhatsApp (code sent from the member's own WhatsApp to 016; see supabase/functions/wa-login) ----------
+  var K_WA = "nbn-wa-login", WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+  function waFn(body) { return fetch(SB_URL + "/functions/v1/wa-login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+  var waTimer = null;
+  function waPoll(onOk, onState) {
+    clearTimeout(waTimer);
+    var p = rd(K_WA, null);
+    if (!p || !p.nonce || Date.now() - p.at > 10 * 60e3) { wr(K_WA, null); if (p && onState) onState("expired"); return; }
+    waFn({ action: "check", nonce: p.nonce }).then(function (j) {
+      if (j && j.status === "ok" && j.token_hash) {
+        wr(K_WA, null);
+        var sb = window.NBN_SB; if (!sb) return;
+        sb.auth.verifyOtp({ token_hash: j.token_hash, type: "magiclink" }).then(function (r) { if (r.error) { if (onState) onState("error"); return; } onOk && onOk(); });
+        return;
+      }
+      if (j && (j.status === "expired" || j.status === "gone")) { wr(K_WA, null); if (onState) onState("expired"); return; }
+      waTimer = setTimeout(function () { waPoll(onOk, onState); }, 2500);
+    }, function () { waTimer = setTimeout(function () { waPoll(onOk, onState); }, 4000); });
+  }
+  function waStart(box, o, finish) {
+    box.innerHTML = '<p class="small muted">…</p>';
+    waFn({ action: "start" }).then(function (j) {
+      if (!j || !j.code || !j.nonce) { box.innerHTML = '<p class="small nbn-why">' + esc(t("waErr")) + "</p>"; return; }
+      wr(K_WA, { nonce: j.nonce, at: Date.now() }); wr(K_PEND, { m: "whatsapp", at: Date.now() });
+      track("otp_sent", "travel:" + country() + ":whatsapp");
+      var href = "https://wa.me/" + (j.wa || WA_NUMBER) + "?text=" + encodeURIComponent("LOGIN " + j.code + " NBN");
+      box.innerHTML = '<p class="small">' + esc(t("waStep")) + '</p><p class="nbn-wa-code">' + esc(j.code.slice(0, 3) + " " + j.code.slice(3)) + "</p>" +
+        '<a class="btn nbn-wa-go" target="_blank" rel="noopener" href="' + esc(href) + '">' + WA_ICON + "<span>" + esc(t("waOpen")) + "</span></a>" +
+        '<p class="small muted nbn-wa-wait">⏳ ' + esc(t("waWait")) + "</p>";
+      waPoll(finish, function (st) { box.innerHTML = '<p class="small nbn-why">' + esc(st === "expired" ? t("waExp") : t("waErr")) + "</p>"; });
+    }, function () { box.innerHTML = '<p class="small nbn-why">' + esc(t("waErr")) + "</p>"; });
+  }
+  // a member who went to WhatsApp and the page reloaded: finish the sign-in when they come back
+  function waResume() { if (rd(K_WA, null)) waPoll(function () { wr("nbn-has-account", 1); toastMsg(t("welcome")); setTimeout(function () { location.reload(); }, 600); }); }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && rd(K_WA, null) && !document.querySelector(".nbn-wa-wait")) waResume(); });
+  setTimeout(waResume, 1500);
+
   // ---------- the login / sign-up sheet ----------
   // o: { modal, closeModal, toast, done (async, after login), after, why }
   function login(o) {
@@ -134,6 +177,7 @@
     o.modal('<h2 class="login-h">' + esc(signup ? t("signupH") : t("loginH")) + "</h2>" +
       (why ? '<p class="small nbn-why">' + esc(why) + "</p>" : "") +
       '<p class="small muted nbn-perks">✓ ' + esc(t("perks")) + "</p>" +
+      '<button type="button" class="btn nbn-wa-login" id="waLogin">' + WA_ICON + "<span>" + esc(t("waLogin")) + '</span></button><div id="waBox"></div>' +
       (GOOGLE_ON && !INAPP ? googleBtnHtml("gLogin") : "") +
       (INAPP ? '<p class="small nbn-why">' + esc(t("inapp")) + "</p>" : "") +
       '<p class="small muted" id="orMail" style="text-align:center;margin:10px 0 6px">' + esc(GOOGLE_ON && !INAPP ? t("orMail") : t("orMail").replace(/^(atau|or|或|அல்லது)\s*/, "")) + "</p>" +
@@ -146,6 +190,13 @@
       var close = function () { o.closeModal && o.closeModal(); };
       q(".login-later").onclick = close; q(".nbn-legal").onclick = close;
       if (q("#gLogin")) q("#gLogin").onclick = startGoogle;
+      q("#waLogin").onclick = function () {
+        q("#waLogin").hidden = true;
+        waStart(q("#waBox"), o, function () {
+          wr("nbn-has-account", 1); close();
+          Promise.resolve(o.done && o.done()).then(function () { o.toast(t("welcome")); if (o.after) o.after(); else if (o.route) o.route(); });
+        });
+      };
       var mail = "";
       q("#lmailGo").onclick = function () {
         mail = (q("#lmail").value || "").trim().toLowerCase();
