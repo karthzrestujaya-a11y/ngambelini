@@ -40,8 +40,11 @@ label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 14px;text-align:center;cursor:pointer;background:var(--card2)}
 .drop b{display:block;font-size:17px;margin-bottom:4px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.feat div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px}
-.feat div b{display:block;font-size:14px;margin-bottom:2px}
+.feat .ft{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;cursor:pointer;color:var(--ink)}
+.feat .ft:active{transform:scale(.97);border-color:var(--pink)}
+.feat .ft b{display:block;font-size:14px;margin-bottom:2px}
+.feat .ft .go{display:block;margin-top:6px;color:var(--pink);font-weight:800;font-size:12px}
+.card.flash{animation:fl 1.2s ease 2}@keyframes fl{50%{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,61,110,.35)}}
 .score{display:flex;align-items:center;gap:14px}
 .ring{--v:0;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--cyan)) calc(var(--v)*1%),var(--card2) 0);flex:none}
 .ring span{width:66px;height:66px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:24px}
@@ -81,16 +84,16 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
   <h1>Your TikTok video,<br><em>in local slang.</em></h1>
   <p class="mute">Upload a video. In about a minute you get an honest AI check, subtitles in real street slang, a tighter edited copy and a slang AI voice. Or snap a product photo and get a talking selling video.</p>
   <div class="feat">
-    <div><b>🎯 AI check</b>Score, hook, what to fix</div>
-    <div><b>🛡️ Ban check</b>Words that get TikTok Shop videos flagged</div>
-    <div><b>💬 Slang subtitles</b>KL · Jakarta · Taglish</div>
-    <div><b>✂️ Edited copy</b>Cuts dead air, adds hook &amp; CTA</div>
-    <div><b>🎙️ Slang voice</b>Dub into another country</div>
-    <div><b>📸 Photo → video</b>A presenter sells your product</div>
-    <div><b>📝 Link → script</b>Paste a product link</div>
-    <div><b>🔥 Trends</b>This week's sounds &amp; hashtags</div>
+    <button type="button" class="ft" data-go="video"><b>🎯 AI check</b>Score, hook, what to fix<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>🛡️ Ban check</b>Words that get TikTok Shop videos flagged<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>💬 Slang subtitles</b>KL · Jakarta · Taglish<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>✂️ Edited copy</b>Cuts dead air, adds hook &amp; CTA<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>🎙️ Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="photo"><b>📸 Photo → video</b>A presenter sells your product<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="script"><b>📝 Link → script</b>Paste a product link<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="trends"><b>🔥 Trends</b>This week's sounds &amp; hashtags<span class="go">Try free ›</span></button>
   </div>
-  <div class="card">
+  <div class="card" id="startBox">
     <h2>Start free</h2>
     <p class="small mute">Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs and 1 AI photo-video free.</p>
     <button class="btn wa" id="waBtn">💬 Continue with WhatsApp</button>
@@ -279,7 +282,7 @@ function waPoll(){
   },function(){waT=setTimeout(waPoll,4000)})
 }
 $("waBtn").onclick=function(){
-  $("waBox").innerHTML='<p class="small mute"><span class="spin"></span></p>';track("kk_wa_start");
+  $("waBox").innerHTML='<p class="small mute"><span class="spin"></span> Getting your code… (up to 10 seconds)</p>';track("kk_wa_start");
   waFn({action:"start"}).then(function(j){
     if(!j||!j.code){$("waBox").innerHTML='<p class="small mute">Busy. Try again in a minute.</p>';return}
     localStorage.setItem("kk-wa",JSON.stringify({nonce:j.nonce,at:Date.now()}));
@@ -291,11 +294,13 @@ $("waBtn").onclick=function(){
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&localStorage.getItem("kk-wa"))waPoll()});
 if(localStorage.getItem("kk-wa"))waPoll();
 
+document.querySelectorAll(".ft").forEach(function(b){b.onclick=function(){try{sessionStorage.setItem("kk-go",b.dataset.go)}catch(e){}if(S.session){openTab(b.dataset.go);return}var x=$("startBox");x.scrollIntoView({behavior:"smooth",block:"center"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash");toast("Log in free first (WhatsApp or Google), then it opens.")}});
 function showLanding(){$("landing").classList.remove("hide");$("app").classList.add("hide");$("tabs").classList.add("hide");$("who").classList.add("hide")}
 function showApp(s){
   $("landing").classList.add("hide");$("app").classList.remove("hide");$("tabs").classList.remove("hide");
   var u=s.user||{},m=u.user_metadata||{};var nm=m.full_name||m.name||(m.phone)||(u.email||"").split("@")[0];
   $("who").textContent="👤 "+String(nm).slice(0,18);$("who").classList.remove("hide");loadMe();
+  var go=null;try{go=sessionStorage.getItem("kk-go");sessionStorage.removeItem("kk-go")}catch(e){}if(go)openTab(go);
 }
 sb.auth.onAuthStateChange(function(ev,s){S.session=s;if(s)showApp(s);else showLanding();if(ev==="SIGNED_IN"&&location.hash)history.replaceState(null,"",location.pathname)});
 sb.auth.getSession().then(function(r){S.session=r.data.session;if(r.data.session)showApp(r.data.session);else{showLanding();track("kk_view")}});
@@ -309,9 +314,8 @@ function loadMe(){api("me").then(function(j){ME=j;var c=j.credits,a=j.admin;
 }).catch(function(){})}
 
 /* ---------- tabs & country ---------- */
-document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){
-  document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
-  document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==b.dataset.t)});window.scrollTo(0,0)}});
+function openTab(t){document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===t)});document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==t)});window.scrollTo(0,0)}
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){openTab(b.dataset.t)}});
 function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});if(S.res){fillCountry();drawStill()}}
 document.querySelectorAll("#cPills .pill").forEach(function(p){p.onclick=function(){setCountry(p.dataset.c)}});setCountry(S.country);
 function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(function(p){p.onclick=function(){document.querySelectorAll("#"+id+" .pill").forEach(function(x){x.classList.toggle("on",x===p)});cb(p)}})}
