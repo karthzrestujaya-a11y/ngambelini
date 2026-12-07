@@ -271,9 +271,11 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3500)}
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
 function copyBox(text){return '<div class="copy">'+esc(text)+'<button type="button" onclick="navigator.clipboard.writeText(this.parentNode.firstChild.textContent).then(function(){})">Copy</button></div>'}
-function track(ev){try{sb.from("events").insert({ev:ev,src:"kolabku",sid:sid(),detail:S.country}).then(function(){},function(){})}catch(e){}}
+function track(ev){try{sb.from("events").insert({ev:"visit",src:"kolabku",sid:sid(),detail:(ev+":"+S.country).slice(0,60)}).then(function(){},function(){})}catch(e){}}
 function sid(){var k="kk-sid",v=localStorage.getItem(k);if(!v){v="kk"+Math.random().toString(36).slice(2,12);localStorage.setItem(k,v)}return v}
 
+function clog(m){try{if(S.session)api("client_log",{msg:String(m).slice(0,580)}).catch(function(){})}catch(e){}}
+window.addEventListener("error",function(e){clog("err: "+(e.message||"")+" @"+(e.lineno||""))});
 async function api(action,body,opt){
   var s=(await sb.auth.getSession()).data.session; if(!s){showLanding();throw new Error("Please log in first.")}
   var r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:SB_KEY},body:JSON.stringify(Object.assign({action:action},body||{}))});
@@ -516,18 +518,35 @@ async function run(record){
       if(rec)rec.resume();var t0=performance.now();
       await new Promise(function(res){(function loop(){var e=(performance.now()-t0)/1000;if(RUN.stop||e>2.2){res();return}drawFrame({dim:.45,cta:P.cta,ctaT:e});if(record)$("rBar").style.width=Math.min(99,(done+e)/total*100)+"%";requestAnimationFrame(loop)})()});
     }
-  }finally{
+  }catch(err){clog('render fail: '+(err&&(err.name+' '+err.message)));toast('Video making stopped: '+((err&&err.message)||'error')+'. Try again in Chrome or Safari.')}finally{
     srcs.forEach(function(n){try{n.stop()}catch(e){}});vid.pause();
     var stopped=RUN.stop;RUN=null;btn.innerHTML=record?"⬇️ Make video":"▶️ Preview";
     try{vid._gain.disconnect();mon.disconnect();dubOut.disconnect()}catch(e){}
     if(rec){
       if(rec.state!=="inactive"){await new Promise(function(r){rec.onstop=r;rec.stop()})}
       $("rProg").classList.add("hide");$("rBar").style.width="0";
+      if(!stopped&&!chunks.length){clog('render empty mime='+mime);toast('Could not make the video on this browser. Try Chrome or Safari.')}
       if(!stopped&&chunks.length){
         var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]}),url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+S.plat+"_"+Date.now()+"."+ext;
-        var can=navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type:blob.type})]});
-        $("rOut").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;margin-top:12px;max-height:70vh;background:#000"></video><a class="btn cy" href="'+url+'" download="'+name+'">⬇️ Download video</a>'+(can?'<button class="btn alt" id="shareV">📤 Share to TikTok / WhatsApp</button>':"")+(ext==="webm"?'<p class="small mute">Saved as WebM. For MP4, open KolabKu in Chrome on Android or Safari on iPhone.</p>':'')+'<p class="small mute">Posting AI voice or AI edits? Turn on TikTok\'s "AI-generated content" label.</p>';
-        if(can)$("shareV").onclick=function(){navigator.share({files:[new File([blob],name,{type:blob.type})],title:"KolabKu video"}).catch(function(){})};
+        var file=new File([blob],name,{type:blob.type});
+        var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+        var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+        $("rOut").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;margin-top:12px;max-height:70vh;background:#000"></video>'+
+          (can?'<button class="btn cy" id="shareV">💾 Save to phone / share</button>':'')+
+          '<a class="btn '+(can?'alt':'cy')+'" id="dlV" href="'+url+'" download="'+name+'">⬇️ Download video</a>'+
+          '<div id="srvLink"><p class="small mute"><span class="spin"></span> Making a backup download link…</p></div>'+
+          (ios?'<p class="small mute">iPhone: tap <b>Save to phone</b>, then <b>Save Video</b> to put it in Photos.</p>':'')+
+          (ext==="webm"?'<p class="small mute">Saved as WebM. For MP4, use Chrome on Android or Safari on iPhone.</p>':'')+
+          '<p class="small mute">Posting AI voice or AI edits? Turn on the "AI-generated" label.</p>';
+        if(can)$("shareV").onclick=function(){navigator.share({files:[file]}).catch(function(e){if(e&&e.name!=="AbortError"){clog("share: "+e.name+" "+e.message);toast("Use the Download button instead.")}})};
+        clog("render ok "+ext+" "+Math.round(blob.size/1024)+"KB "+(can?"share":"noshare"));
+        (async function(){try{
+          var u=await api("upload_url",{mime:ext==="mp4"?"video/mp4":"video/webm",kind:"out"});
+          var up=await sb.storage.from("kolabku").uploadToSignedUrl(u.path,u.token,file,{contentType:file.type});
+          if(up.error)throw up.error;
+          var sg=await api("sign",{path:u.path,name:name});
+          $("srvLink").innerHTML='<a class="btn alt" href="'+sg.url+'" target="_blank" rel="noopener">🔗 Download link (works on any phone, 7 days)</a>';
+        }catch(e){clog("backup link: "+(e&&e.message));$("srvLink").innerHTML=""}})();
         track("kk_render");
       }
     }
