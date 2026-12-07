@@ -64,7 +64,9 @@
     await new Promise(function (ok) { rec.onstop = ok; rec.stop(); });
     try { ac.close(); } catch (e) {}
     var type = (mime || "video/webm").split(";")[0];
-    return new File([new Blob(chunks, { type: type })], "KolabKu_" + Date.now() + (type.indexOf("mp4") >= 0 ? ".mp4" : ".webm"), { type: type });
+    var blob = new Blob(chunks, { type: type });
+    if (window.kkFixMp4Blob) blob = await window.kkFixMp4Blob(blob, v.duration);
+    return new File([blob], "KolabKu_" + Date.now() + (type.indexOf("mp4") >= 0 ? ".mp4" : ".webm"), { type: type });
   }
 
   // When an AI photo->video result appears, swap in a tagged copy (unless tag is off).
