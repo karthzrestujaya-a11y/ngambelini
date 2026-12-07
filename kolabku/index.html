@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam, Brazil &amp; Saudi Arabia</title>
-<meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia, the Philippines, Thailand, Vietnam, Brazil and Saudi Arabia. Turn a product photo into a selling video.">
+<title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam &amp; Brazil</title>
+<meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia, the Philippines, Thailand, Vietnam and Brazil. Turn a product photo into a selling video.">
 <meta property="og:title" content="KolabKu — your TikTok video, in local slang">
 <meta property="og:description" content="AI check, slang subtitles, edited copy, slang voice dub and photo-to-video for TikTok sellers and affiliates.">
 <meta property="og:image" content="https://ngambelini.com/kolabku/og.png">
@@ -89,7 +89,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
   <div class="feat">
     <button type="button" class="ft" data-go="video"><b>🎯 AI check</b>Score, hook, what to fix<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>🛡️ Ban check</b>Words that get TikTok Shop videos flagged<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="video"><b>💬 Slang subtitles</b>KL · Jakarta · Taglish · Thai · Viet · Brasil · Saudi<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>💬 Slang subtitles</b>KL · Jakarta · Taglish · Thai · Viet · Brasil<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>✂️ Edited copy</b>Cuts dead air, adds hook &amp; CTA<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>🎙️ Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="photo"><b>📸 Photo → video</b>A presenter sells your product<span class="go">Try free ›</span></button>
@@ -116,7 +116,6 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
     <div class="pills" id="cPills">
       <div class="pill" data-c="MY">🇲🇾 Malaysia</div><div class="pill" data-c="ID">🇮🇩 Indonesia</div><div class="pill" data-c="PH">🇵🇭 Philippines</div>
       <div class="pill" data-c="TH">🇹🇭 Thailand</div><div class="pill" data-c="VN">🇻🇳 Vietnam</div><div class="pill" data-c="BR">🇧🇷 Brazil</div>
-      <div class="pill" data-c="SA">🇸🇦 Saudi Arabia</div>
     </div>
   </div>
 
@@ -200,7 +199,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
   <section data-tab="script" class="hide">
     <div class="card">
       <h2>📝 Product link → script</h2>
-      <p class="small mute">Paste a TikTok Shop, Shopee or Lazada link (or describe the product). Get 3 ready 15-second scripts with hooks.</p>
+      <p class="small mute">Paste a TikTok Shop, Shopee, Lazada or Mercado Livre link (or describe the product). Get 3 ready 15-second scripts with hooks.</p>
       <label>Product link</label><input type="url" id="sLink" placeholder="https://…">
       <label>Or describe it</label><input type="text" id="sInfo" placeholder="e.g. Portable blender 380ml, USB-C, RM39">
       <button class="btn" id="sGo">Write scripts</button>
@@ -271,7 +270,7 @@ var FN=SB_URL+"/functions/v1/kolabku";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var $=function(id){return document.getElementById(id)};
 var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic"};
-var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|SA)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
+var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3500)}
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
@@ -658,5 +657,6 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
   }catch(e){toast(e.message)}busy(b,false)};
 })();
 </script>
+<script src="/kolabku/i18n.js?v=1" defer></script>
 </body>
 </html>
