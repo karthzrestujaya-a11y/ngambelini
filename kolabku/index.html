@@ -543,7 +543,7 @@ async function run(record){
       await new Promise(function(res){
         (function loop(){
           if(RUN.stop||vid.currentTime>=seg.end-0.02||vid.ended){vid.pause();res();return}
-          var t=vid.currentTime,o=outT+(t-seg.start);startDubFor(t);
+          var t=vid.currentTime,o=outT+(t-seg.start);startDubFor(t);if(P.dub&&bufs){var inL=P.lines.some(function(L){return t>=L.start-0.15&&t<L.end+0.25});vid._gain.gain.setTargetAtTime(inL?0:1,ctx.currentTime,0.05)}
           drawFrame({zoom:zoom,title:P.title&&o<2.6?P.title:"",titleT:o,sub:subAt(P.subs,t)});
           var pr=(done+(t-seg.start))/total;if(record)$("rBar").style.width=Math.min(99,pr*100)+"%";
           requestAnimationFrame(loop);
