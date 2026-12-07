@@ -420,7 +420,7 @@ function showResult(){
 var PCTA={ig:{MY:"Link kat bio tau! 👆",ID:"Link ada di bio ya! 👆",PH:"Link nasa bio! 👆",TH:"ลิงก์อยู่ในไบโอนะคะ! 👆",VN:"Link ở bio nha mấy bà! 👆",BR:"Link na bio, gente! 👆",SA:"الرابط في البايو يا جماعة! 👆"},fb:{MY:"Link dalam komen! 👇",ID:"Link ada di komen! 👇",PH:"Link nasa comments! 👇",TH:"ลิงก์อยู่ในคอมเมนต์เลย! 👇",VN:"Link ở bình luận nha! 👇",BR:"Link nos comentários! 👇",SA:"الرابط في التعليقات! 👇"},yt:{MY:"Link kat description! 👇",ID:"Link di deskripsi! 👇",PH:"Link nasa description! 👇",TH:"ลิงก์อยู่ในคำอธิบายนะ! 👇",VN:"Link ở phần mô tả nha! 👇",BR:"Link na descrição! 👇",SA:"الرابط في الوصف تحت! 👇"}};
 var PTAGS={tt:[],ig:["#reels","#reelsinstagram"],fb:["#fbreels","#reels"],yt:["#shorts","#youtubeshorts"]};
 function ctaFor(c){return S.plat==="tt"?((S.res.cta||{})[c]||""):(PCTA[S.plat][c]||(S.res&&S.res.cta||{})[c]||"")}
-function subsFor(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x){return{start:+x.start||0,end:+x.end||0,text:String(x.text||"")}}).filter(function(x){return x.text&&x.end>x.start})}
+function subsFor(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x){return{start:+x.start||0,end:+x.end||0,text:String(x.text||""),g:x.g==="m"||x.g==="f"?x.g:""}}).filter(function(x){return x.text&&x.end>x.start})}
 function fillCountry(){
   var c=S.country,r=S.res;
   var hb=esc((r.hook&&r.hook.better&&r.hook.better[c])||"");$("hBetter").innerHTML="<b>Try this hook:</b> "+(c==="SA"?'<span dir="rtl" style="display:block">'+hb+"</span>":hb);
