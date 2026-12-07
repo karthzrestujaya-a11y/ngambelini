@@ -475,6 +475,7 @@ function drawFrame(o){
       cx.textAlign=ar?"right":"left";lw.forEach(function(wd){var ww=cx.measureText(wd).width;wd=wd.trim();cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(wd,x,y);cx.fillStyle=idx===act?"#ffd23f":"#fff";cx.fillText(wd,x,y);x+=ar?-ww:ww;idx++})});
     cx.restore();cx.textAlign="center";setDir("");
   }
+  if(window.kkTag)window.kkTag(cx,W,H);
   if(o.cta){
     var a2=Math.min(1,o.ctaT*3);cx.save();cx.globalAlpha=a2;
     cx.font=fnt(800,60,o.cta);setDir(o.cta);var cl=wrap(cx,o.cta,W-120);
@@ -660,5 +661,6 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 </script>
 <script src="/kolabku/i18n.js?v=2" defer></script>
 <script src="/kolabku/pay.js?v=1" defer></script>
+<script src="/kolabku/wm.js?v=1" defer></script>
 </body>
 </html>
