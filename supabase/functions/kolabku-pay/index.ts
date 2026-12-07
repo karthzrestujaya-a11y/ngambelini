@@ -19,6 +19,7 @@ const CURRENCY: Record<string, string> = { MY: "myr", ID: "idr", PH: "php", TH: 
 const PLANS: Record<string, { product: string; mode: "subscription" | "payment"; add: { video_credits: number; dub_credits: number; photo_credits: number } }> = {
   starter: { product: "KolabKu Starter", mode: "subscription", add: { video_credits: 2, dub_credits: 30, photo_credits: 5 } },
   pro: { product: "KolabKu Pro", mode: "subscription", add: { video_credits: 5, dub_credits: 100, photo_credits: 15 } },
+  lite: { product: "KolabKu Lite", mode: "subscription", add: { video_credits: 0, dub_credits: 20, photo_credits: 0 } },
   extra: { product: "KolabKu Extra AI Video", mode: "payment", add: { video_credits: 1, dub_credits: 0, photo_credits: 0 } },
 };
 
@@ -57,6 +58,10 @@ async function priceFor(plan: string): Promise<string> {
   if (!id) throw new Error("Price not found for " + plan);
   return id;
 }
+
+const ADMINS = ["kaarti@rjd7.com", "karthz.restujaya@gmail.com", "kaarthigeyen.ramachandren85@gmail.com", "kaarthigeyen.ramachandren.85@gmail.com"];
+// Lite: RM9.90 / Rp35.000 / ₱129 / ฿79 / 59.000₫ / R$12,90 a month (amounts in Stripe's smallest unit)
+const LITE = { myr: 990, idr: 3500000, php: 12900, thb: 7900, vnd: 59000, brl: 1290 };
 
 const admin = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -111,6 +116,18 @@ Deno.serve(async (req) => {
     const token = (req.headers.get("authorization") || "").replace(/^Bearer /i, "");
     const { data: ud } = await admin().auth.getUser(token);
     const user = ud?.user; if (!user) return json({ ok: false, error: "Please log in first." }, 401);
+
+    if (b.action === "setup_lite") {
+      if (!ADMINS.includes(String(user.email || "").toLowerCase())) return json({ ok: false, error: "Admins only." }, 403);
+      const prods = await stripe("products/search?query=" + encodeURIComponent("name:'KolabKu Lite' AND active:'true'"));
+      if (prods.data && prods.data.length) return json({ ok: true, already: true, product: prods.data[0].id });
+      const prod = await stripe("products", { name: "KolabKu Lite", description: "20 slang voice dubs a month" });
+      const co: Record<string, unknown> = {};
+      for (const [cur, amt] of Object.entries(LITE)) if (cur !== "myr") co[cur] = { unit_amount: amt };
+      const price = await stripe("prices", { product: prod.id, currency: "myr", unit_amount: LITE.myr, recurring: { interval: "month" }, currency_options: co, nickname: "Lite monthly" });
+      priceCache = null;
+      return json({ ok: true, product: prod.id, price: price.id });
+    }
 
     if (b.action === "checkout") {
       const plan = String(b.plan || ""); if (!PLANS[plan]) return json({ ok: false, error: "Unknown plan." }, 400);
