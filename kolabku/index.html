@@ -655,8 +655,10 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
   try{var r=await api("cover",{frame:S.coverFrame,title:$("cTitle").value,country:S.country});track("kk_cover");
     $("cOut").innerHTML='<img class="cover" src="'+r.image+'"><a class="btn cy" href="'+r.image+'" download="KolabKu_cover.png">⬇️ Download cover</a>';
   }catch(e){toast(e.message)}busy(b,false)};
+try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=1" defer></script>
+<script src="/kolabku/i18n.js?v=2" defer></script>
+<script src="/kolabku/pay.js?v=1" defer></script>
 </body>
 </html>
