@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia &amp; Philippines</title>
-<meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia and the Philippines. Turn a product photo into a selling video.">
+<title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam &amp; Brazil</title>
+<meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia, the Philippines, Thailand, Vietnam and Brazil. Turn a product photo into a selling video.">
 <meta property="og:title" content="KolabKu — your TikTok video, in local slang">
 <meta property="og:description" content="AI check, slang subtitles, edited copy, slang voice dub and photo-to-video for TikTok sellers and affiliates.">
 <meta property="og:image" content="https://ngambelini.com/kolabku/og.png">
 <meta name="theme-color" content="#0d0b14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff3d6e'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+Thai:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0b14;--card:#17141f;--card2:#201b2b;--line:#2d2639;--ink:#f6f3fb;--mute:#a79fb7;--pink:#ff3d6e;--cyan:#19d3c5;--yel:#ffd23f;--ok:#3ddc84;--bad:#ff6b6b;--r:18px}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans","Noto Sans Thai",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 a{color:var(--cyan)}button,input,textarea,select{font:inherit;color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:16px 16px 110px}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;max-width:560px;margin:0 auto}
@@ -37,6 +37,7 @@ label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
 .pills{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .pill{flex:1;min-width:0;white-space:nowrap;font-size:14px;text-align:center;padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer;font-weight:600}
 .pill.on{border-color:var(--pink);background:rgba(255,61,110,.14)}
+#cPills{display:grid;grid-template-columns:repeat(3,1fr)}#cPills .pill{padding:10px 4px}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 14px;text-align:center;cursor:pointer;background:var(--card2)}
 .drop b{display:block;font-size:17px;margin-bottom:4px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -80,14 +81,14 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
 
 <!-- ============ LANDING / LOGIN ============ -->
 <main class="wrap" id="landing">
-  <span class="chip">🇲🇾 Malaysia · 🇮🇩 Indonesia · 🇵🇭 Philippines</span>
+  <span class="chip">🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries</span>
   <h1>Your short video,<br><em>in local slang.</em></h1>
   <p class="small mute" style="margin-top:-4px">For TikTok · Instagram Reels · Facebook Reels · YouTube Shorts</p>
   <p class="mute">Upload a video. In about a minute you get an honest AI check, subtitles in real street slang, a tighter edited copy and a slang AI voice. Or snap a product photo and get a talking selling video.</p>
   <div class="feat">
     <button type="button" class="ft" data-go="video"><b>🎯 AI check</b>Score, hook, what to fix<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>🛡️ Ban check</b>Words that get TikTok Shop videos flagged<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="video"><b>💬 Slang subtitles</b>KL · Jakarta · Taglish<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>💬 Slang subtitles</b>KL · Jakarta · Taglish · Thai · Viet · Brasil<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>✂️ Edited copy</b>Cuts dead air, adds hook &amp; CTA<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>🎙️ Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="photo"><b>📸 Photo → video</b>A presenter sells your product<span class="go">Try free ›</span></button>
@@ -113,6 +114,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
     <div class="small mute">Target country</div>
     <div class="pills" id="cPills">
       <div class="pill" data-c="MY">🇲🇾 Malaysia</div><div class="pill" data-c="ID">🇮🇩 Indonesia</div><div class="pill" data-c="PH">🇵🇭 Philippines</div>
+      <div class="pill" data-c="TH">🇹🇭 Thailand</div><div class="pill" data-c="VN">🇻🇳 Vietnam</div><div class="pill" data-c="BR">🇧🇷 Brazil</div>
     </div>
   </div>
 
@@ -266,7 +268,8 @@ var SB_URL="https://okotkpoagvnrktpsftap.supabase.co", SB_KEY="sb_publishable_Ip
 var FN=SB_URL+"/functions/v1/kolabku";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var $=function(id){return document.getElementById(id)};
-var S={plat:"tt",eStyle:"studio",editPath:null,country:localStorage.getItem("kk-country")||"MY",session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
+var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian"};
+var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3500)}
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
@@ -339,7 +342,22 @@ function loadMe(){api("me").then(function(j){ME=j;var c=j.credits,a=j.admin;
 /* ---------- tabs & country ---------- */
 function openTab(t){document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===t)});document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==t)});window.scrollTo(0,0)}
 document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){openTab(b.dataset.t)}});
-function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});if(S.res){fillCountry();drawStill()}}
+function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
+function loadFonts(c){try{if(document.fonts&&c==="TH")document.fonts.load("800 52px 'Noto Sans Thai'","ไทยค่ะ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="VN")document.fonts.load("800 52px 'Plus Jakarta Sans'","ệ").then(function(){if(S.res)drawStill()})}catch(e){}}
+/* TH/VN/BR copy comes from a 2nd light AI call, cached in S.res */
+function ensureLoc(c){
+  var r=S.res;if(!r||!EXTRA[c])return Promise.resolve();
+  if(r.subs&&r.subs[c]&&r.subs[c].length)return Promise.resolve();
+  if(S.loc[c])return S.loc[c];
+  if(S.country===c)$("subList").innerHTML='<p class="small mute"><span class="spin"></span> Writing '+EXTRA[c]+' slang subtitles… (about 15 seconds)</p>';
+  var p=api("localise",{country:c,duration:S.duration||r.duration_s||0,transcript:r.transcript||[],lines:(r.subs&&r.subs.MY)||[],title:(r.title||{}).MY||"",hook:(r.hook&&r.hook.better&&r.hook.better.MY)||""}).then(function(j){
+    if(S.res!==r)return;var x=j.result||{};
+    ["subs","title","cta","caption","hashtags"].forEach(function(k){r[k]=r[k]||{};r[k][c]=x[k]});
+    r.hook=r.hook||{};r.hook.better=r.hook.better||{};r.hook.better[c]=x.hook_better||"";
+    delete S.loc[c];track("kk_localise");if(S.country===c){fillCountry();drawStill()}
+  },function(e){delete S.loc[c];if(S.res===r&&S.country===c)$("subList").innerHTML='<p class="small" style="color:var(--bad)">Could not write '+EXTRA[c]+' subtitles. Tap the country again to retry.</p>';throw e});
+  S.loc[c]=p;return p;
+}
 document.querySelectorAll("#cPills .pill").forEach(function(p){p.onclick=function(){setCountry(p.dataset.c)}});setCountry(S.country);
 function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(function(p){p.onclick=function(){document.querySelectorAll("#"+id+" .pill").forEach(function(x){x.classList.toggle("on",x===p)});cb(p)}})}
 pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;S.dubBufs=null});
@@ -363,7 +381,7 @@ function vStat(t,p){$("vStatus").innerHTML=t;$("vBar").style.width=(p||0)+"%"}
 async function startVideo(f){
   if(!/^video\//.test(f.type)&&!/\.(mp4|mov|webm)$/i.test(f.name)){toast("Please choose a video file.");return}
   if(f.size>100*1024*1024){toast("Video is over 100 MB. Please use a shorter one.");return}
-  if(S.url)URL.revokeObjectURL(S.url);S.file=f;S.url=URL.createObjectURL(f);S.dubBufs=null;
+  if(S.url)URL.revokeObjectURL(S.url);S.file=f;S.url=URL.createObjectURL(f);S.dubBufs=null;S.loc={};
   vid.src=S.url;await new Promise(function(res){vid.onloadedmetadata=res;vid.onerror=res});
   S.duration=vid.duration||0;
   if(S.duration>75){toast("Video is longer than 60 seconds. Please trim it first.");return}
@@ -392,32 +410,37 @@ function showResult(){
   var merged=[];k.forEach(function(x){var l=merged[merged.length-1];if(l&&x.start<=l.end+0.15)l.end=Math.max(l.end,x.end);else merged.push(x)});
   var tot=merged.reduce(function(a,x){return a+x.end-x.start},0);
   S.keep=(merged.length&&tot>=D*0.4)?merged:[{start:0,end:D}];
-  fillCountry();vid.currentTime=Math.min(1,D/3);vid.onseeked=function(){vid.onseeked=null;drawStill()};
+  fillCountry();if(EXTRA[S.country])ensureLoc(S.country).catch(function(e){toast(e.message)});vid.currentTime=Math.min(1,D/3);vid.onseeked=function(){vid.onseeked=null;drawStill()};
   window.scrollTo({top:$("vResult").offsetTop-10,behavior:"smooth"});
 }
-var PCTA={ig:{MY:"Link kat bio tau! 👆",ID:"Link ada di bio ya! 👆",PH:"Link nasa bio! 👆"},fb:{MY:"Link dalam komen! 👇",ID:"Link ada di komen! 👇",PH:"Link nasa comments! 👇"},yt:{MY:"Link kat description! 👇",ID:"Link di deskripsi! 👇",PH:"Link nasa description! 👇"}};
+var PCTA={ig:{MY:"Link kat bio tau! 👆",ID:"Link ada di bio ya! 👆",PH:"Link nasa bio! 👆",TH:"ลิงก์อยู่ในไบโอนะคะ! 👆",VN:"Link ở bio nha mấy bà! 👆",BR:"Link na bio, gente! 👆"},fb:{MY:"Link dalam komen! 👇",ID:"Link ada di komen! 👇",PH:"Link nasa comments! 👇",TH:"ลิงก์อยู่ในคอมเมนต์เลย! 👇",VN:"Link ở bình luận nha! 👇",BR:"Link nos comentários! 👇"},yt:{MY:"Link kat description! 👇",ID:"Link di deskripsi! 👇",PH:"Link nasa description! 👇",TH:"ลิงก์อยู่ในคำอธิบายนะ! 👇",VN:"Link ở phần mô tả nha! 👇",BR:"Link na descrição! 👇"}};
 var PTAGS={tt:[],ig:["#reels","#reelsinstagram"],fb:["#fbreels","#reels"],yt:["#shorts","#youtubeshorts"]};
 function ctaFor(c){return S.plat==="tt"?((S.res.cta||{})[c]||""):PCTA[S.plat][c]}
 function subsFor(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x){return{start:+x.start||0,end:+x.end||0,text:String(x.text||"")}}).filter(function(x){return x.text&&x.end>x.start})}
 function fillCountry(){
   var c=S.country,r=S.res;
   $("hBetter").innerHTML="<b>Try this hook:</b> "+esc((r.hook&&r.hook.better&&r.hook.better[c])||"");
-  var capTxt=((r.caption||{})[c]||"");if(S.plat!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link");
+  var capTxt=((r.caption||{})[c]||"");if(S.plat!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link").replace(/ตะกร้า(สี)?(เหลือง|ส้ม)?/g,"ลิงก์").replace(/giỏ\s*(hàng)?\s*(màu)?\s*(vàng|cam)?/gi,"link").replace(/(carrinho|cestinha|sacolinha)(\s+(laranja|amarel[oa]))?/gi,"link");
   var cap=capTxt+"\n\n"+((r.hashtags||{})[c]||[]).map(function(h){return h.charAt(0)==="#"?h:"#"+h}).concat(PTAGS[S.plat]).join(" ");
   $("capBox").innerHTML=esc(cap)+'<button type="button" id="capCopy">Copy</button>';$("capCopy").onclick=function(){navigator.clipboard.writeText(cap);toast("Copied")};
   $("subList").innerHTML=subsFor(c).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("");
   $("cTitle").value=(r.title||{})[c]||"";S.dubBufs=null;
 }
 function fmt(t){var m=Math.floor(t/60),s=(t%60).toFixed(1);return m+":"+(s<10?"0":"")+s}
-$("bNew").onclick=function(){S.res=null;$("vResult").classList.add("hide");$("vPick").classList.remove("hide");$("rOut").innerHTML="";window.scrollTo(0,0)};
+$("bNew").onclick=function(){S.res=null;S.loc={};$("vResult").classList.add("hide");$("vPick").classList.remove("hide");$("rOut").innerHTML="";window.scrollTo(0,0)};
 $("bSrt").onclick=function(){
   var p=function(n,w){return String(n).padStart(w,"0")},ts=function(t){var ms=Math.round(t*1000);return p(Math.floor(ms/3600000),2)+":"+p(Math.floor(ms/60000)%60,2)+":"+p(Math.floor(ms/1000)%60,2)+","+p(ms%1000,3)};
+  if(!subsFor(S.country).length){toast("Subtitles are still being written. Try again in a moment.");return}
   var srt=subsFor(S.country).map(function(x,i){return(i+1)+"\n"+ts(x.start)+" --> "+ts(x.end)+"\n"+x.text+"\n"}).join("\n");
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([srt],{type:"text/plain"}));a.download="KolabKu_"+S.country+".srt";a.click();
 };
 
 /* ---------- drawing ---------- */
-function wrap(ctx,text,maxW){var w=text.split(/\s+/),lines=[],cur="";w.forEach(function(x){var t=cur?cur+" "+x:x;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=x}else cur=t});if(cur)lines.push(cur);return lines}
+var SEG=null;try{if(window.Intl&&Intl.Segmenter)SEG=new Intl.Segmenter("th",{granularity:"word"})}catch(e){}
+/* words for wrapping/karaoke: Thai has no spaces, so split it with Intl.Segmenter */
+function toks(text){text=String(text||"").trim();if(!text)return[];var out=[];text.split(/\s+/).forEach(function(w,i,a){var sp=i<a.length-1?" ":"";
+  if(SEG&&/[\u0E00-\u0E7F]/.test(w)){var m=[];Array.from(SEG.segment(w)).forEach(function(s){var p=s.segment;if(m.length&&(/^[\u0E30-\u0E3A\u0E45-\u0E4E!?.,…~]+$/.test(p)||/^[\u0E00-\u0E7F]$/.test(p)))m[m.length-1]+=p;else m.push(p)});m[m.length-1]+=sp;out=out.concat(m)}else out.push(w+sp)});return out}
+function wrap(ctx,text,maxW){var w=toks(text),lines=[],cur="";w.forEach(function(x){var t=cur+x;if(ctx.measureText(t.trim()).width>maxW&&cur){lines.push(cur.trim());cur=x}else cur=t});if(cur.trim())lines.push(cur.trim());return lines}
 function drawFrame(o){
   var W=cv.width,H=cv.height,vw=vid.videoWidth||9,vh=vid.videoHeight||16;
   cx.fillStyle="#000";cx.fillRect(0,0,W,H);
@@ -430,26 +453,26 @@ function drawFrame(o){
   if(o.dim){cx.fillStyle="rgba(0,0,0,"+o.dim+")";cx.fillRect(0,0,W,H)}
   cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";
   if(o.title){ // hook title
-    cx.font="800 58px 'Plus Jakarta Sans',Arial";var tl=wrap(cx,o.title.toUpperCase(),W-120),ty=H*0.17,a=Math.min(1,o.titleT*4);
+    cx.font="800 58px 'Plus Jakarta Sans','Noto Sans Thai',Arial";var tl=wrap(cx,o.title.toUpperCase(),W-120),ty=H*0.17,a=Math.min(1,o.titleT*4);
     cx.save();cx.globalAlpha=a;cx.translate(W/2,ty);cx.scale(0.85+0.15*a,0.85+0.15*a);
     tl.forEach(function(l,i){var y=(i-(tl.length-1)/2)*70,w=cx.measureText(l).width+36;cx.fillStyle="#ff3d6e";roundRect(-w/2,y-36,w,72,14);cx.fillStyle="#fff";cx.fillText(l,0,y+2)});cx.restore();
   }
   if(o.sub){
-    cx.font="800 52px 'Plus Jakarta Sans',Arial";var sl=wrap(cx,o.sub.text,W-110),sy=H*0.7,pop=Math.min(1,o.sub.t*8);
-    var words=o.sub.text.split(/\s+/),act=Math.min(words.length-1,Math.floor(o.sub.p*words.length)),idx=0;
+    cx.font="800 52px 'Plus Jakarta Sans','Noto Sans Thai',Arial";var sl=wrap(cx,o.sub.text,W-110),sy=H*0.7,pop=Math.min(1,o.sub.t*8);
+    var words=toks(o.sub.text),act=Math.min(words.length-1,Math.floor(o.sub.p*words.length)),idx=0;
     cx.save();cx.translate(W/2,sy);cx.scale(0.9+0.1*pop,0.9+0.1*pop);
-    sl.forEach(function(l,i){var y=(i-(sl.length-1)/2)*64,lw=l.split(/\s+/),full=cx.measureText(l).width,x=-full/2;
-      cx.textAlign="left";lw.forEach(function(wd){var ww=cx.measureText(wd+" ").width;cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(wd,x,y);cx.fillStyle=idx===act?"#ffd23f":"#fff";cx.fillText(wd,x,y);x+=ww;idx++})});
+    sl.forEach(function(l,i){var y=(i-(sl.length-1)/2)*64,lw=toks(l),full=cx.measureText(l).width,x=-full/2;
+      cx.textAlign="left";lw.forEach(function(wd){var ww=cx.measureText(wd).width;wd=wd.trim();cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(wd,x,y);cx.fillStyle=idx===act?"#ffd23f":"#fff";cx.fillText(wd,x,y);x+=ww;idx++})});
     cx.restore();cx.textAlign="center";
   }
   if(o.cta){
     var a2=Math.min(1,o.ctaT*3);cx.save();cx.globalAlpha=a2;
-    cx.font="800 60px 'Plus Jakarta Sans',Arial";var cl=wrap(cx,o.cta,W-120);
+    cx.font="800 60px 'Plus Jakarta Sans','Noto Sans Thai',Arial";var cl=wrap(cx,o.cta,W-120);
     cl.forEach(function(l,i){var y=H*0.42+(i-(cl.length-1)/2)*72;cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(l,W/2,y);cx.fillStyle="#fff";cx.fillText(l,W/2,y)});
     if(S.plat==="tt"){var by=H*0.78+Math.sin(o.ctaT*8)*14;cx.font="120px Arial";cx.fillText("🛒",W*0.2,by);cx.font="90px Arial";cx.fillText("👇",W*0.2,by-130);}
     cx.restore();
   }
-  cx.font="600 22px 'Plus Jakarta Sans',Arial";cx.fillStyle="rgba(255,255,255,.55)";cx.textAlign="right";cx.fillText("KolabKu",W-24,40);cx.textAlign="center";
+  cx.font="600 22px 'Plus Jakarta Sans','Noto Sans Thai',Arial";cx.fillStyle="rgba(255,255,255,.55)";cx.textAlign="right";cx.fillText("KolabKu",W-24,40);cx.textAlign="center";
 }
 function roundRect(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();cx.fill()}
 function subAt(subs,t){for(var i=0;i<subs.length;i++){var s=subs[i];if(t>=s.start&&t<s.end)return{text:s.text,t:t-s.start,p:(t-s.start)/(s.end-s.start)}}return null}
@@ -473,7 +496,9 @@ function plan(){
 }
 async function run(record){
   if(RUN){RUN.stop=true;return}
-  var P=plan(),btn=record?$("bRender"):$("bPreview");
+  var btn=record?$("bRender"):$("bPreview");
+  if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);return}busy(btn,false)}
+  var P=plan();
   var bufs=null;
   if(P.dub){busy(btn,true,"Making slang voice…");try{bufs=await getDub()}catch(e){busy(btn,false);toast(e.message);return}busy(btn,false)}
   var ctx=ac();if(ctx.state==="suspended")await ctx.resume();
