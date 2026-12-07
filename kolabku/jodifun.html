@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KolabKu – Your feedback</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:#FFF6E9;color:#222;padding-bottom:40px}
+header{background:#5B2EFF;color:#fff;text-align:center;padding:26px 16px 22px}
+header h1{font-size:26px}
+header p{color:#FFE26A;margin-top:6px;font-size:15px}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h2{font-size:19px;margin:22px 4px 10px;color:#5B2EFF}
+.item{background:#fff;border-radius:18px;border:3px solid var(--c);padding:14px;margin-bottom:12px}
+.item b{font-size:17px;display:block}
+.item small{color:#666;font-size:14px;display:block;margin:4px 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:52px;border:2px solid #ddd;background:#fafafa;border-radius:12px;padding:11px 6px;font-size:16px;font-weight:700;cursor:pointer;color:#444}
+.btn.on.y{background:#18B26B;border-color:#18B26B;color:#fff}
+.btn.on.n{background:#F0465A;border-color:#F0465A;color:#fff}
+.btn.on.s{background:#F5A623;border-color:#F5A623;color:#fff}
+.btn.on.p{background:#5B2EFF;border-color:#5B2EFF;color:#fff}
+textarea{width:100%;border:2px solid #ddd;border-radius:12px;padding:10px;font-size:16px;min-height:80px}
+#send{display:block;width:100%;margin-top:22px;background:#25D366;color:#fff;border:none;border-radius:40px;padding:17px;font-size:19px;font-weight:800;cursor:pointer}
+#send:disabled{background:#bbb}
+.note{text-align:center;color:#777;font-size:13px;margin-top:10px}
+#err{color:#F0465A;text-align:center;font-weight:700;margin-top:10px;min-height:20px}
+</style>
+</head>
+<body>
+<header><h1>Your videos by KolabKu AI</h1><p>Tap your answers · takes 30 seconds</p></header>
+<div class="wrap">
+<h2>1. Pick what you want</h2>
+<div id="feat"></div>
+<h2>2. Your rating</h2>
+<div id="rate"></div>
+<h2>3. Would you pay for this?</h2>
+<div class="item" style="--c:#5B2EFF"><div class="row" id="pay"></div></div>
+<h2>4. Questions or changes? (optional)</h2>
+<div class="item" style="--c:#F5A623"><textarea id="cmt" placeholder="Type here – Tamil, Malay or English OK"></textarea></div>
+<div id="err"></div>
+<button id="send">Send on WhatsApp ✅</button>
+<p class="note">Your answers open in WhatsApp – just press send.</p>
+</div>
+<script>
+var WA="60124703310";
+var F=[["Slang voice","Your video re-spoken in KL Malay slang, man + woman voices","#18B26B"],
+["Lip-sync","Mouths move with the new Malay words","#F0465A"],
+["Speech bubbles","Malay comic bubbles beside whoever is talking","#5B2EFF"],
+["AI auto-cut","Removes dead air & boring endings (\"Edited by AI\")","#F5A623"],
+["1980s style","Same actors & acting, retro 80s room and look","#E83E8C"],
+["Keep your music","Original background music stays after the talk","#1FA2D6"]];
+var R=[["Malay slang videos","#18B26B"],["1980s Teh Halia video","#F0465A"]];
+var P=[["A","RM5 per video"],["B","Monthly plan"],["C","Only if free"],["D","Not yet"]];
+var ans={f:{},r:{},p:""};
+function grp(el,opts,cls,set){opts.forEach(function(o){var b=document.createElement("button");b.className="btn "+cls;b.textContent=o[1];b.onclick=function(){[].forEach.call(el.children,function(x){x.classList.remove("on")});b.classList.add("on");set(o[0])};el.appendChild(b)})}
+F.forEach(function(f,i){var d=document.createElement("div");d.className="item";d.style.setProperty("--c",f[2]);d.innerHTML="<b>"+(i+1)+". "+f[0]+"</b><small>"+f[1]+"</small>";var r=document.createElement("div");r.className="row";d.appendChild(r);
+ [["Y","YES"],["N","NO"]].forEach(function(o){var b=document.createElement("button");b.className="btn "+(o[0]=="Y"?"y":"n");b.textContent=o[1];b.onclick=function(){[].forEach.call(r.children,function(x){x.classList.remove("on")});b.classList.add("on");ans.f[i]=o[0]};r.appendChild(b)});
+ document.getElementById("feat").appendChild(d)});
+R.forEach(function(x,i){var d=document.createElement("div");d.className="item";d.style.setProperty("--c",x[1]);d.innerHTML="<b>"+x[0]+"</b><small>Tap the stars</small>";var r=document.createElement("div");r.className="row";d.appendChild(r);
+ grp(r,[[1,"1★"],[2,"2★"],[3,"3★"],[4,"4★"],[5,"5★"]],"s",function(v){ans.r[i]=v});document.getElementById("rate").appendChild(d)});
+grp(document.getElementById("pay"),P.map(function(p){return [p[0],p[0]+") "+p[1]]}),"p",function(v){ans.p=v});
+document.getElementById("send").onclick=function(){
+ var miss=[];for(var i=0;i<F.length;i++)if(!ans.f[i])miss.push("feature "+(i+1));
+ for(var j=0;j<R.length;j++)if(!ans.r[j])miss.push("rating "+(j+1));
+ if(!ans.p)miss.push("pay");
+ if(miss.length){document.getElementById("err").textContent="Please answer: "+miss.join(", ");return}
+ document.getElementById("err").textContent="";
+ var t="KolabKu feedback – Jodifun\n\nOptions: "+F.map(function(f,i){return (i+1)+ans.f[i]}).join(" ")+"\n"+F.map(function(f,i){return (i+1)+". "+f[0]+": "+(ans.f[i]=="Y"?"YES":"NO")}).join("\n")+
+ "\n\nRating: Malay videos "+ans.r[0]+"★, 1980s video "+ans.r[1]+"★\nPay: "+ans.p+") "+P.filter(function(p){return p[0]==ans.p})[0][1];
+ var c=document.getElementById("cmt").value.trim(); if(c)t+="\n\nComments: "+c;
+ location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)};
+</script>
+</body>
+</html>
