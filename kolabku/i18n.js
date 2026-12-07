@@ -8,6 +8,13 @@
 
   // [en, ms, id, fil, th, vi, pt]
   var T = [
+    ["1 video → 6 countries.", "1 video → 6 negara.", "1 video → 6 negara.", "1 video → 6 bansa.", "1 วิดีโอ → 6 ประเทศ", "1 video → 6 quốc gia.", "1 vídeo → 6 países."],
+    ["Record once, sell everywhere.", "Rakam sekali, jual di mana-mana.", "Rekam sekali, jualan di mana-mana.", "Isang record, benta kahit saan.", "ถ่ายครั้งเดียว ขายได้ทุกที่", "Quay một lần, bán khắp nơi.", "Grave uma vez, venda em todo lugar."],
+    ["Made from 1 product photo with KolabKu", "Dibuat daripada 1 gambar produk dengan KolabKu", "Dibuat dari 1 foto produk pakai KolabKu", "Gawa mula sa 1 litrato ng produkto gamit ang KolabKu", "สร้างจากรูปสินค้า 1 รูปด้วย KolabKu", "Làm từ 1 ảnh sản phẩm với KolabKu", "Feito com 1 foto do produto no KolabKu"],
+    ["🔊 Tap for sound", "🔊 Tekan untuk bunyi", "🔊 Ketuk untuk suara", "🔊 I-tap para sa tunog", "🔊 แตะเพื่อเปิดเสียง", "🔊 Chạm để bật tiếng", "🔊 Toque para ouvir"],
+    ["From", "Dari", "Mulai", "Mula", "เริ่ม", "Chỉ từ", "A partir de"],
+    ["/month · start free", "/bulan · mula percuma", "/bulan · mulai gratis", "/buwan · simulan nang libre", "/เดือน · เริ่มใช้ฟรี", "/tháng · bắt đầu miễn phí", "/mês · comece grátis"],
+    ["More tools", "Alat lain", "Fitur lain", "Iba pang tools", "เครื่องมืออื่นๆ", "Công cụ khác", "Mais ferramentas"],
     ["Your short video,", "Video pendek anda,", "Video pendekmu,", "Ang short video mo,", "วิดีโอสั้นของคุณ", "Video ngắn của bạn,", "Seu vídeo curto,"],
     ["in local slang.", "dalam slanga tempatan.", "pakai bahasa gaul lokal.", "sa lokal na salitang kalye.", "ในภาษาบ้านๆ ท้องถิ่น", "bằng tiếng lóng địa phương.", "na gíria local."],
     ["For TikTok · Instagram Reels · Facebook Reels · YouTube Shorts", "Untuk TikTok · Instagram Reels · Facebook Reels · YouTube Shorts", "Untuk TikTok · Instagram Reels · Facebook Reels · YouTube Shorts", "Para sa TikTok · Instagram Reels · Facebook Reels · YouTube Shorts", "สำหรับ TikTok · Instagram Reels · Facebook Reels · YouTube Shorts", "Cho TikTok · Instagram Reels · Facebook Reels · YouTube Shorts", "Para TikTok · Instagram Reels · Facebook Reels · YouTube Shorts"],
@@ -191,10 +198,25 @@
     var el = document.getElementById("sInfo"); if (el) el.setAttribute("placeholder", (w[LANG] || w.en) + pr);
   }
 
+  // landing: price + demo video follow the visitor's country
+  var LITE = { MY: "RM9.90", ID: "Rp35.000", PH: "₱129", TH: "฿79", VN: "59.000₫", BR: "R$12,90" };
+  var C_OF = { ms: "MY", id: "ID", fil: "PH", th: "TH", vi: "VN", pt: "BR", en: "MY" };
+  function landing() {
+    var c = country() || C_OF[LANG] || "MY";
+    var p = document.getElementById("lpPrice"); if (p) p.textContent = LITE[c] || LITE.MY;
+    var v = document.getElementById("lpVid");
+    if (v) {
+      var want = "/kolabku/demo/" + c + ".mp4";
+      if (v.getAttribute("src") !== want) { v.setAttribute("src", want); try { v.load(); v.play().catch(function () {}); } catch (e) {} }
+      if (!v._kk) { v._kk = 1; var tog = function () { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(function () {}); } };
+        v.addEventListener("click", tog); var s = document.getElementById("lpSnd"); if (s) { s.style.cursor = "pointer"; s.addEventListener("click", tog); } }
+    }
+  }
+
   function apply(lang) {
     LANG = lang; build(lang); busy = true;
     document.documentElement.lang = lang === "fil" ? "fil" : lang;
-    doNode(document.body); priceEg(); busy = false;
+    doNode(document.body); priceEg(); landing(); busy = false;
     var b = document.getElementById("kkLang");
     if (b) { var c = country() || "MY", local = LANG_OF[c]; b.textContent = LANG === "en" ? "🌐 " + NAME[local] : "🌐 EN"; }
   }

@@ -42,6 +42,14 @@ label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 14px;text-align:center;cursor:pointer;background:var(--card2)}
 .drop b{display:block;font-size:17px;margin-bottom:4px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.demo{margin:14px auto 4px;max-width:300px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative}
+.demo video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;cursor:pointer}
+.demoCap{font-size:12px;color:var(--mute,#aaa);text-align:center;padding:7px 6px;background:var(--card2)}
+.price1{text-align:center;font-size:16px;margin:10px 0 2px}
+.price1 b{color:var(--pink);font-size:20px}
+.feat .ft:first-child{grid-column:1/-1}
+.more{margin-top:10px}
+.more summary{cursor:pointer;color:var(--pink);font-weight:800;font-size:14px;padding:6px 2px}
 .feat .ft{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;cursor:pointer;color:var(--ink)}
 .feat .ft:active{transform:scale(.97);border-color:var(--pink)}
 .feat .ft b{display:block;font-size:14px;margin-bottom:2px}
@@ -83,19 +91,28 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
 <!-- ============ LANDING / LOGIN ============ -->
 <main class="wrap" id="landing">
   <span class="chip">🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries</span>
-  <h1>Your short video,<br><em>in local slang.</em></h1>
+  <h1>1 video → 6 countries.<br><em>Record once, sell everywhere.</em></h1>
   <p class="small mute" style="margin-top:-4px">For TikTok · Instagram Reels · Facebook Reels · YouTube Shorts</p>
   <p class="mute">Upload a video. In about a minute you get an honest AI check, subtitles in real street slang, a tighter edited copy and a slang AI voice. Or snap a product photo and get a talking selling video.</p>
+  <div class="demo" id="lpDemo">
+    <video id="lpVid" src="/kolabku/demo/MY.mp4" poster="/kolabku/demo/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="demoCap"><span>Made from 1 product photo with KolabKu</span> · <span id="lpSnd">🔊 Tap for sound</span></div>
+  </div>
+  <p class="price1"><span>From</span> <b id="lpPrice">RM9.90</b><span>/month · start free</span></p>
   <div class="feat">
+    <button type="button" class="ft" data-go="video"><b>🎙️ Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="photo"><b>📸 Photo → video</b>A presenter sells your product<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>🎯 AI check</b>Score, hook, what to fix<span class="go">Try free ›</span></button>
+  </div>
+  <details class="more"><summary>More tools</summary>
+  <div class="feat">
     <button type="button" class="ft" data-go="video"><b>🛡️ Ban check</b>Words that get TikTok Shop videos flagged<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>💬 Slang subtitles</b>KL · Jakarta · Taglish · Thai · Viet · Brasil<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>✂️ Edited copy</b>Cuts dead air, adds hook &amp; CTA<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="video"><b>🎙️ Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="photo"><b>📸 Photo → video</b>A presenter sells your product<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="script"><b>📝 Link → script</b>Paste a product link<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="trends"><b>🔥 Trends</b>This week's sounds &amp; hashtags<span class="go">Try free ›</span></button>
   </div>
+  </details>
   <div class="card" id="startBox">
     <h2>Start free</h2>
     <p class="small mute">Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs and 1 AI photo-video free.</p>
@@ -660,7 +677,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=2" defer></script>
+<script src="/kolabku/i18n.js?v=3" defer></script>
 <script src="/kolabku/pay.js?v=2" defer></script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
