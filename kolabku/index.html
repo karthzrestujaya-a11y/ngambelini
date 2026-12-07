@@ -481,7 +481,7 @@ function drawFrame(o){
     var a2=Math.min(1,o.ctaT*3);cx.save();cx.globalAlpha=a2;
     cx.font=fnt(800,60,o.cta);setDir(o.cta);var cl=wrap(cx,o.cta,W-120);
     cl.forEach(function(l,i){var y=H*0.42+(i-(cl.length-1)/2)*72;cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(l,W/2,y);cx.fillStyle="#fff";cx.fillText(l,W/2,y)});
-    setDir("");if(S.plat==="tt"&&S.country!=="SA"){var by=H*0.78+Math.sin(o.ctaT*8)*14;cx.font="120px Arial";cx.fillText("🛒",W*0.2,by);cx.font="90px Arial";cx.fillText("👇",W*0.2,by-130);}
+    setDir("");
     cx.restore();
   }
   cx.font="600 22px 'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial";cx.fillStyle="rgba(255,255,255,.55)";cx.textAlign="right";cx.fillText("KolabKu",W-24,40);cx.textAlign="center";
