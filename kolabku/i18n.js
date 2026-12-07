@@ -165,6 +165,8 @@
     T.forEach(function (row) { rev[row[0]] = row[0]; for (var k = 1; k < row.length; k++) rev[row[k]] = row[0]; if (i) map[row[0]] = row[i]; });
   }
 
+  // ad links can carry the country: ?c=TH
+  (function () { try { var q = new URLSearchParams(location.search).get("c"); q = q && q.toUpperCase(); if (LANG_OF[q]) { localStorage.setItem("kk-country", q); localStorage.removeItem("kk-lang"); } } catch (e) {} })();
   function country() { var c = localStorage.getItem("kk-country"); return LANG_OF[c] ? c : null; }
   function pickLang() {
     var s = localStorage.getItem("kk-lang"); if (s && (s === "en" || IDX[s])) return s;
@@ -205,7 +207,7 @@
     var c = country() || C_OF[LANG] || "MY";
     var p = document.getElementById("lpPrice"); if (p) p.textContent = LITE[c] || LITE.MY;
     var v = document.getElementById("lpVid");
-    if (v) {
+    if (v && !v.closest(".hide")) {
       var want = "/kolabku/demo/" + c + ".mp4";
       if (v.getAttribute("src") !== want) { v.setAttribute("src", want); try { v.load(); v.play().catch(function () {}); } catch (e) {} }
       if (!v._kk) { v._kk = 1; var tog = function () { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(function () {}); } };

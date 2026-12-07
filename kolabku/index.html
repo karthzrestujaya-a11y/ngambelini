@@ -94,8 +94,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
   <h1>1 video → 6 countries.<br><em>Record once, sell everywhere.</em></h1>
   <p class="small mute" style="margin-top:-4px">For TikTok · Instagram Reels · Facebook Reels · YouTube Shorts</p>
   <p class="mute">Upload a video. In about a minute you get an honest AI check, subtitles in real street slang, a tighter edited copy and a slang AI voice. Or snap a product photo and get a talking selling video.</p>
-  <div class="demo" id="lpDemo">
-    <video id="lpVid" src="/kolabku/demo/MY.mp4" poster="/kolabku/demo/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="demo hide" id="lpDemo">
+    <video id="lpVid" muted loop playsinline preload="none"></video>
     <div class="demoCap"><span>Made from 1 product photo with KolabKu</span> · <span id="lpSnd">🔊 Tap for sound</span></div>
   </div>
   <p class="price1"><span>From</span> <b id="lpPrice">RM9.90</b><span>/month · start free</span></p>
@@ -288,6 +288,7 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var $=function(id){return document.getElementById(id)};
 var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic",LK:"Sri Lankan Tamil"};
 var LK_USERS=["wa601151280203@wa.ngambelini.com","kaarthigeyen.ramachandren.85@gmail.com"];
+try{var _qc=(new URLSearchParams(location.search).get("c")||"").toUpperCase();if(/^(MY|ID|PH|TH|VN|BR)$/.test(_qc)){localStorage.setItem("kk-country",_qc);localStorage.removeItem("kk-lang")}}catch(e){}
 var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3500)}
@@ -677,7 +678,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=3" defer></script>
+<script src="/kolabku/i18n.js?v=4" defer></script>
 <script src="/kolabku/pay.js?v=2" defer></script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
