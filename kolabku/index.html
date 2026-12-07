@@ -468,10 +468,10 @@ function drawFrame(o){
     tl.forEach(function(l,i){var y=(i-(tl.length-1)/2)*70,w=cx.measureText(l).width+36;cx.fillStyle="#ff3d6e";roundRect(-w/2,y-36,w,72,14);cx.fillStyle="#fff";cx.fillText(l,0,y+2)});cx.restore();setDir("");
   }
   if(o.sub){
-    var ar=isAr(o.sub.text);cx.font=fnt(800,52,o.sub.text);setDir(o.sub.text);var sl=wrap(cx,o.sub.text,W-110),sy=H*0.7,pop=Math.min(1,o.sub.t*8);
+    var ar=isAr(o.sub.text);cx.font=fnt(800,46,o.sub.text);setDir(o.sub.text);var sl=wrap(cx,o.sub.text,W-110),sy=H*0.79,pop=Math.min(1,o.sub.t*8);
     var words=toks(o.sub.text),act=Math.min(words.length-1,Math.floor(o.sub.p*words.length)),idx=0;
     cx.save();cx.translate(W/2,sy);cx.scale(0.9+0.1*pop,0.9+0.1*pop);
-    sl.forEach(function(l,i){var y=(i-(sl.length-1)/2)*64,lw=toks(l),full=cx.measureText(l).width,x=ar?full/2:-full/2;
+    sl.forEach(function(l,i){var y=(i-(sl.length-1)/2)*56,lw=toks(l),full=cx.measureText(l).width,x=ar?full/2:-full/2;
       /* RTL: words go right-to-left, so the karaoke highlight moves right-to-left too */
       cx.textAlign=ar?"right":"left";lw.forEach(function(wd){var ww=cx.measureText(wd).width;wd=wd.trim();cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(wd,x,y);cx.fillStyle=idx===act?"#ffd23f":"#fff";cx.fillText(wd,x,y);x+=ar?-ww:ww;idx++})});
     cx.restore();cx.textAlign="center";setDir("");
