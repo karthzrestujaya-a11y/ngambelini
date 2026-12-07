@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0d0b14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff3d6e'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+Thai:wght@600;800&family=Noto+Sans+Arabic:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+Thai:wght@600;800&family=Noto+Sans+Arabic:wght@600;800&family=Noto+Sans+Tamil:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0b14;--card:#17141f;--card2:#201b2b;--line:#2d2639;--ink:#f6f3fb;--mute:#a79fb7;--pink:#ff3d6e;--cyan:#19d3c5;--yel:#ffd23f;--ok:#3ddc84;--bad:#ff6b6b;--r:18px}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans","Noto Sans Thai","Noto Sans Arabic",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -115,7 +115,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
     <div class="small mute">Target country</div>
     <div class="pills" id="cPills">
       <div class="pill" data-c="MY">🇲🇾 Malaysia</div><div class="pill" data-c="ID">🇮🇩 Indonesia</div><div class="pill" data-c="PH">🇵🇭 Philippines</div>
-      <div class="pill" data-c="TH">🇹🇭 Thailand</div><div class="pill" data-c="VN">🇻🇳 Vietnam</div><div class="pill" data-c="BR">🇧🇷 Brazil</div>
+      <div class="pill" data-c="TH">🇹🇭 Thailand</div><div class="pill" data-c="VN">🇻🇳 Vietnam</div><div class="pill" data-c="BR">🇧🇷 Brazil</div><div class="pill hide" data-c="LK" id="lkPill" style="grid-column:1/-1">🇱🇰 Sri Lanka (Tamil)</div>
     </div>
   </div>
 
@@ -269,8 +269,9 @@ var SB_URL="https://okotkpoagvnrktpsftap.supabase.co", SB_KEY="sb_publishable_Ip
 var FN=SB_URL+"/functions/v1/kolabku";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var $=function(id){return document.getElementById(id)};
-var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic"};
-var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
+var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic",LK:"Sri Lankan Tamil"};
+var LK_USERS=["wa601151280203@wa.ngambelini.com","kaarthigeyen.ramachandren.85@gmail.com"];
+var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3500)}
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
@@ -327,7 +328,7 @@ function showApp(s){
   $("who").textContent="👤 "+String(nm).slice(0,18);$("who").classList.remove("hide");loadMe();redeemPilot();
   var go=null;try{go=sessionStorage.getItem("kk-go");sessionStorage.removeItem("kk-go")}catch(e){}if(go)openTab(go);
 }
-sb.auth.onAuthStateChange(function(ev,s){S.session=s;if(s)showApp(s);else showLanding();if(ev==="SIGNED_IN"&&location.hash)history.replaceState(null,"",location.pathname)});
+sb.auth.onAuthStateChange(function(ev,s){S.session=s;try{var lk=$("lkPill"),ok=!!(s&&s.user&&LK_USERS.indexOf(s.user.email)>=0);if(lk)lk.classList.toggle("hide",!ok);if(!ok&&S.country==="LK")setCountry("MY")}catch(e){}if(s)showApp(s);else showLanding();if(ev==="SIGNED_IN"&&location.hash)history.replaceState(null,"",location.pathname)});
 sb.auth.getSession().then(function(r){S.session=r.data.session;if(r.data.session)showApp(r.data.session);else{showLanding();track("kk_view")}});
 $("bOut").onclick=function(){sb.auth.signOut()};
 
@@ -418,7 +419,7 @@ function showResult(){
 }
 var PCTA={ig:{MY:"Link kat bio tau! 👆",ID:"Link ada di bio ya! 👆",PH:"Link nasa bio! 👆",TH:"ลิงก์อยู่ในไบโอนะคะ! 👆",VN:"Link ở bio nha mấy bà! 👆",BR:"Link na bio, gente! 👆",SA:"الرابط في البايو يا جماعة! 👆"},fb:{MY:"Link dalam komen! 👇",ID:"Link ada di komen! 👇",PH:"Link nasa comments! 👇",TH:"ลิงก์อยู่ในคอมเมนต์เลย! 👇",VN:"Link ở bình luận nha! 👇",BR:"Link nos comentários! 👇",SA:"الرابط في التعليقات! 👇"},yt:{MY:"Link kat description! 👇",ID:"Link di deskripsi! 👇",PH:"Link nasa description! 👇",TH:"ลิงก์อยู่ในคำอธิบายนะ! 👇",VN:"Link ở phần mô tả nha! 👇",BR:"Link na descrição! 👇",SA:"الرابط في الوصف تحت! 👇"}};
 var PTAGS={tt:[],ig:["#reels","#reelsinstagram"],fb:["#fbreels","#reels"],yt:["#shorts","#youtubeshorts"]};
-function ctaFor(c){return S.plat==="tt"?((S.res.cta||{})[c]||""):PCTA[S.plat][c]}
+function ctaFor(c){return S.plat==="tt"?((S.res.cta||{})[c]||""):(PCTA[S.plat][c]||(S.res&&S.res.cta||{})[c]||"")}
 function subsFor(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x){return{start:+x.start||0,end:+x.end||0,text:String(x.text||"")}}).filter(function(x){return x.text&&x.end>x.start})}
 function fillCountry(){
   var c=S.country,r=S.res;
@@ -447,7 +448,7 @@ function toks(text){text=String(text||"").trim();if(!text)return[];var out=[];te
 var AR_RE=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
 function isAr(s){return AR_RE.test(String(s||""))}
 /* Arabic: Noto Sans Arabic first so letters shape and join; direction rtl for bidi */
-function fnt(w,px,s){return w+" "+px+"px "+(isAr(s)?"'Noto Sans Arabic','Plus Jakarta Sans',Arial":"'Plus Jakarta Sans','Noto Sans Thai',Arial")}
+function fnt(w,px,s){return w+" "+px+"px "+(isAr(s)?"'Noto Sans Arabic','Plus Jakarta Sans',Arial":"'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial")}
 function setDir(s){try{cx.direction=isAr(s)?"rtl":"ltr"}catch(e){}}
 function wrap(ctx,text,maxW){var w=toks(text),lines=[],cur="";w.forEach(function(x){var t=cur+x;if(ctx.measureText(t.trim()).width>maxW&&cur){lines.push(cur.trim());cur=x}else cur=t});if(cur.trim())lines.push(cur.trim());return lines}
 function drawFrame(o){
@@ -483,7 +484,7 @@ function drawFrame(o){
     setDir("");if(S.plat==="tt"&&S.country!=="SA"){var by=H*0.78+Math.sin(o.ctaT*8)*14;cx.font="120px Arial";cx.fillText("🛒",W*0.2,by);cx.font="90px Arial";cx.fillText("👇",W*0.2,by-130);}
     cx.restore();
   }
-  cx.font="600 22px 'Plus Jakarta Sans','Noto Sans Thai',Arial";cx.fillStyle="rgba(255,255,255,.55)";cx.textAlign="right";cx.fillText("KolabKu",W-24,40);cx.textAlign="center";
+  cx.font="600 22px 'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial";cx.fillStyle="rgba(255,255,255,.55)";cx.textAlign="right";cx.fillText("KolabKu",W-24,40);cx.textAlign="center";
 }
 function roundRect(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();cx.fill()}
 function subAt(subs,t){for(var i=0;i<subs.length;i++){var s=subs[i];if(t>=s.start&&t<s.end)return{text:s.text,t:t-s.start,p:(t-s.start)/(s.end-s.start)}}return null}
