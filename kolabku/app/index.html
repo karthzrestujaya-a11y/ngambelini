@@ -600,10 +600,15 @@ async function run(record){
   var bufs=null;
   if(P.dub){busy(btn,true,"Making slang voice…");try{bufs=await getDub()}catch(e){busy(btn,false);if(e.code==="no_credits"&&$("oPrem").checked&&/premium/i.test(e.message||"")){$("oPrem").checked=false;loadMe()}toast(e.message);return}busy(btn,false)}
   var ctx=ac();if(ctx.state==="suspended")await ctx.resume();
-  if(!vid._src){vid._src=ctx.createMediaElementSource(vid);vid._gain=ctx.createGain();vid._src.connect(vid._gain)}
+  // iPhone Safari crackles/stops when the video's own sound is routed through Web Audio. When dubbing on iPhone,
+  // mute the video element and play only the dub through Web Audio (the original voice is replaced anyway).
+  var IOSD=(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&P.dub&&!vid._src;
+  var vg;
+  if(IOSD){vid.muted=true;vg=ctx.createGain();clog("ios dub path")}
+  else{vid.muted=false;if(!vid._src){vid._src=ctx.createMediaElementSource(vid);vid._gain=ctx.createGain();vid._src.connect(vid._gain)}vg=vid._gain}
   var dest=ctx.createMediaStreamDestination(),mon=ctx.createGain();mon.gain.value=record?0:1;
-  vid._gain.disconnect();vid._gain.connect(dest);vid._gain.connect(mon);mon.connect(ctx.destination);
-  vid._gain.gain.value=P.dub?0.0:1;
+  vg.disconnect();vg.connect(dest);vg.connect(mon);mon.connect(ctx.destination);
+  vg.gain.value=P.dub?0.0:1;
   var dubOut=ctx.createGain();dubOut.connect(dest);dubOut.connect(mon);
   var rec=null,chunks=[],mime="";
   if(record){
@@ -628,7 +633,7 @@ async function run(record){
       await new Promise(function(res){
         (function loop(){
           if(RUN.stop||vid.currentTime>=seg.end-0.02||vid.ended){vid.pause();res();return}
-          var t=vid.currentTime,o=outT+(t-seg.start);startDubFor(t);if(P.dub&&bufs){var inL=P.lines.some(function(L){return t>=L.start-0.15&&t<Math.max(L.end,L._dend||0)+0.15});vid._gain.gain.setTargetAtTime(inL?0:1,ctx.currentTime,0.05)}
+          var t=vid.currentTime,o=outT+(t-seg.start);startDubFor(t);if(P.dub&&bufs){var inL=P.lines.some(function(L){return t>=L.start-0.15&&t<Math.max(L.end,L._dend||0)+0.15});vg.gain.setTargetAtTime(inL?0:1,ctx.currentTime,0.05)}
           drawFrame({zoom:zoom,title:P.title&&o<2.6?P.title:"",titleT:o,sub:subAt(P.subs,t),bub:P.bub,ai:P.ai&&o<2.5});
           var pr=(done+(t-seg.start))/total;if(record)$("rBar").style.width=Math.min(99,pr*100)+"%";
           requestAnimationFrame(loop);
@@ -644,7 +649,7 @@ async function run(record){
   }catch(err){clog('render fail: '+(err&&(err.name+' '+err.message)));toast('Video making stopped: '+((err&&err.message)||'error')+'. Try again in Chrome or Safari.')}finally{
     srcs.forEach(function(n){try{n.stop()}catch(e){}});vid.pause();
     var stopped=RUN.stop;RUN=null;btn.innerHTML=record?"⬇️ Make video":"▶️ Preview";
-    try{vid._gain.disconnect();mon.disconnect();dubOut.disconnect()}catch(e){}
+    try{vg.disconnect();mon.disconnect();dubOut.disconnect()}catch(e){}
     if(rec){
       // iPhone Safari: a paused recorder may never fire onstop. Resume first, and never wait more than 4 s.
       clog("render stop state="+rec.state+" chunks="+chunks.length+" stopped="+stopped);
@@ -692,7 +697,7 @@ function kkStopRun(){if(RUN){RUN.stop=true;clog("run stopped by option change")}
 document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub"||e.target.id==="oPrem"))kkStopRun()});
 document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#cPills .pill"))kkStopRun()},true);
 // iPhone/Safari only lets video+audio start inside the tap itself. run() waits for dubbing first, so unlock both here, synchronously.
-function kkUnlock(){try{var c=ac();if(c.state==="suspended")c.resume()}catch(e){}try{if(!vid._unl){var m=vid.muted;vid.muted=true;var pp=vid.play();if(pp&&pp.then)pp.then(function(){vid.pause();vid.muted=m;vid._unl=1}).catch(function(e){vid.muted=m;clog("unlock: "+(e&&e.name))});else{vid.pause();vid.muted=m}}}catch(e){}}
+function kkUnlock(){try{var c=ac();if(c.state==="suspended")c.resume()}catch(e){}try{if(!vid._unl&&vid.src){var m=vid.muted;vid.muted=true;var pp=vid.play();vid.pause();vid.muted=m;vid._unl=1;if(pp&&pp.catch)pp.catch(function(){})}}catch(e){}}
 $("bPreview").onclick=function(){if(!RUN)kkUnlock();run(false)};if(location.hostname==="localhost")window.__kk={S:S,subsFor:subsFor,plan:plan,drawStill:drawStill,vid:vid};$("bRender").onclick=function(){if(!RUN)kkUnlock();run(true)};
 
 /* ---------- PHOTO -> VIDEO ---------- */
