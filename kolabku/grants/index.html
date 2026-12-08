@@ -59,6 +59,27 @@ ol{margin:4px 0 0;padding-left:20px;font-size:14px}ol li{margin:2px 0}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:18px;text-align:center;color:var(--mute)}
 .more{font-size:13px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 14px}
 footer{border-top:1px solid var(--line);margin-top:28px;padding:20px 16px 32px;text-align:center;font-size:13px;color:var(--mute)}
+body{padding-bottom:84px}
+.sub{background:#120f19;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:-2px}
+.sub p{margin:6px 0 6px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{cursor:pointer}.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:600;background:var(--card)}
+.chip input:checked+span{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral);background:#21182a}
+.chip input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.subhint{font-size:12px;color:var(--mango);margin:6px 0 0}
+.mo{border-top:1px solid var(--line);font-size:14px}.mo summary{cursor:pointer;padding:8px 0 4px;font-size:13px;font-weight:700;color:var(--teal);min-height:36px;display:flex;align-items:center}
+.asks{display:inline-block;margin-top:10px;font-size:13px;color:var(--teal);font-weight:600}
+.tip{background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.45);border-radius:18px;padding:14px 16px;font-size:14px}
+.tip b{display:block;font-size:15px;margin-bottom:4px}.tip p{margin:4px 0 0}
+.lm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px;font-size:14px}
+.lm summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center}
+.lm table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}.lm td,.lm th{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}.lm th{color:var(--mute);font-size:12px}
+.lm td:last-child{white-space:nowrap;font-weight:700}.lm .ok{color:var(--teal)}
+.lm .note{font-size:12px;color:var(--mute);margin:4px 0 10px}
+.dyk{border:1px dashed var(--mango);border-radius:18px;padding:14px 16px;font-size:14px}.dyk b{color:var(--mango)}.dyk ul{margin:6px 0 0;padding-left:18px}.dyk li{margin:4px 0}.dyk em{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--mute)}
+.askbar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(13,11,18,0),rgba(13,11,18,.96) 45%)}
+.askbar a{max-width:688px;margin:0 auto;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:99px;background:#25d366;color:#04210f;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -85,7 +106,9 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding:20px 16px 32px;t
   <div class="cards" id="cards" aria-live="polite"></div>
 </main>
 
-<footer><div id="t_foot"></div><div style="margin-top:6px">KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="https://ngambelini.com/kolabku/">KolabKu</a> · <a href="https://ngambelini.com/privacy.html">Privacy</a></div></footer>
+<div class="askbar"><a id="ask" href="https://wa.me/60164413310" target="_blank" rel="noopener noreferrer">💬 Ask Susila</a></div>
+
+<footer><div id="t_foot"></div><div id="t_foot2" style="margin-top:6px"></div><div style="margin-top:6px">KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="https://ngambelini.com/kolabku/">KolabKu</a> · <a href="https://ngambelini.com/privacy.html">Privacy</a></div></footer>
 
 <script>
 (function(){
@@ -109,6 +132,50 @@ th:{title:"ค้นหาทุนและสินเชื่อ",sub:"ท�
 vi:{title:"Tìm hỗ trợ vốn",sub:"Hỗ trợ, vay lãi thấp và đào tạo miễn phí cho người bán nhỏ. Chỉ 3 chạm.",safe:"🔒 Những gì bạn chọn không được gửi hay lưu lại",s1:"Quốc gia của bạn",s2:"Chọn những gì bạn có",s3:"Chương trình cho bạn",hint:"Không chọn gì = hiện tất cả chương trình.",get:"Nhận được",need:"Cần có",how:"Cách đăng ký",open:"Đang mở",check:"Cần kiểm tra",closed:"Đã đóng",showC:"Hiện chương trình đã đóng",hideC:"Ẩn chương trình đã đóng",found:"{n} chương trình",none:"Chưa có chương trình phù hợp. Chọn những gì bạn có ở trên, hoặc hiện chương trình đã đóng.",more:"+{n} chương trình khác cần đăng ký cao hơn. Chọn ở trên nếu bạn có.",go:"Trang chính thức ↗",nolink:"Chưa có link chính thức. Tìm tên chương trình trên trang của nhà nước trước khi đăng ký.",foot:"Thông tin từ nguồn công khai, 12/2026. Kiểm tra trang chính thức trước khi đăng ký.",opt:"Tuỳ chọn"},
 pt:{title:"Buscador de apoios",sub:"Apoios, crédito barato e cursos grátis para pequenos vendedores. Só 3 toques.",safe:"🔒 Nada do que você marca é enviado ou salvo",s1:"Seu país",s2:"Marque o que você tem",s3:"Programas para você",hint:"Sem marcar nada = mostra todos os programas.",get:"Você recebe",need:"Precisa",how:"Como pedir",open:"Aberto",check:"Confirmar",closed:"Encerrado",showC:"Mostrar encerrados",hideC:"Esconder encerrados",found:"{n} programas",none:"Nada combina ainda. Marque o que você tem acima, ou mostre os encerrados.",more:"+{n} programas pedem um cadastro maior. Marque acima se você tiver.",go:"Site oficial ↗",nolink:"Ainda sem link oficial. Procure o nome do programa no site do governo antes de pedir.",foot:"Informações de fontes públicas, dez 2026. Confira o site oficial antes de pedir.",opt:"Opcional"}};
 
+/* "Ask Susila" (WhatsApp) text per language. The message is typed into the user's own WhatsApp; we store nothing. */
+var A={
+en:{ask:"💬 Ask Susila",notSure:"Not sure? Ask Susila",waHi:"Hi Susila, I want to know which grants/loans I can get. Country: {c}",waHave:"I have: ",waProg:"About: ",moreS:"More"},
+ms:{ask:"💬 Tanya Susila",notSure:"Tak pasti? Tanya Susila",waHi:"Hai Susila, saya nak tahu geran/pinjaman apa yang saya boleh dapat. Negara: {c}",waHave:"Saya ada: ",waProg:"Pasal: ",moreS:"Lagi"},
+id:{ask:"💬 Tanya Susila",notSure:"Belum yakin? Tanya Susila",waHi:"Halo Susila, saya mau tahu bantuan/pinjaman apa yang bisa saya dapat. Negara: {c}",waHave:"Saya punya: ",waProg:"Tentang: ",moreS:"Lainnya"},
+tl:{ask:"💬 Tanungin si Susila",notSure:"Hindi sigurado? Tanungin si Susila",waHi:"Hi Susila, gusto kong malaman kung anong grants/loans ang puwede sa akin. Bansa: {c}",waHave:"Meron ako: ",waProg:"Tungkol sa: ",moreS:"Iba pa"},
+th:{ask:"💬 ถาม Susila",notSure:"ไม่แน่ใจ? ถาม Susila",waHi:"สวัสดี Susila อยากรู้ว่าฉันขอทุน/สินเชื่ออะไรได้บ้าง ประเทศ: {c}",waHave:"ฉันมี: ",waProg:"เรื่อง: ",moreS:"เพิ่มเติม"},
+vi:{ask:"💬 Hỏi Susila",notSure:"Chưa chắc? Hỏi Susila",waHi:"Chào Susila, tôi muốn biết mình nhận được hỗ trợ/khoản vay nào. Quốc gia: {c}",waHave:"Tôi có: ",waProg:"Về: ",moreS:"Thêm"},
+pt:{ask:"💬 Pergunte à Susila",notSure:"Na dúvida? Pergunte à Susila",waHi:"Oi Susila, quero saber quais apoios/créditos posso conseguir. País: {c}",waHave:"Eu tenho: ",waProg:"Sobre: ",moreS:"Mais"}};
+var WA="https://wa.me/60164413310?text=";
+
+/* Malaysia-only extras (EN / BM) */
+var MX={
+en:{gig:"I ride for Grab / Lalamove / foodpanda",gigS:"Gig worker",skill:"I want to learn a skill",skillS:"Free courses",
+ salL:"Yearly sales",capL:"Paid-up capital",sal:["Under RM300k","RM300k–3m","RM3m–20m","Above RM20m"],cap:["Under RM2,500","RM2,500–49,999","RM50k–149,999","RM150k+"],
+ sal3:"Above RM20m sales: you may not count as an SME (services) — check with SME Corp.",chipL:"Pick a skill (or none for all)",
+ ch:{baking:"Baking",sewing:"Sewing",beauty:"Beauty",digital:"Digital / TikTok",tech:"Tech / AI",trades:"Trades",farming:"Farming",driving:"Driving"},
+ needCap:"Needs paid-up RM{v}+",needSal:"Needs sales RM{v}+ a year",
+ tipT:"💡 Get ready",tip1:"Open a business bank account and keep 2–3 months of statements — it unlocks the RM5,000 MADANI grant and TEKUN/BSN loans.",tip2:"File your personal tax (Borang B/BE) — banks lend more easily.",
+ lmT:"📘 Learn more: raise paid-up capital",lm:["Decide the amount — RM50,000 opens CIDB G3 and MOF special codes; RM150,000 opens CIDB G4.","Directors pass a resolution (plus shareholder approval).","Pay cash into the company account, or convert a director's loan into shares.","Your company secretary lodges the Return for Allotment of Shares (Companies Act 2016 s.78) with SSM within 14 days.","Update the register of members and share certificates.","Update MOF, CIDB and your bank with the new paid-up."],
+ lmN:"Ask your company secretary; confirm with SSM.",thF:"For",thA:"Paid-up",
+ cr:[["MOF general codes","RM2,500"],["MOF special codes","RM50,000"],["CIDB G1","RM5,000"],["CIDB G2","RM25,000"],["CIDB G3","RM50,000"],["CIDB G4","RM150,000"],["CIDB G5","RM250,000"],["MDEC DCG (issued capital)","RM20,000 min"],["TEKUN","RM300,000 max"],["SME Corp / BNM / SJPP / MATRADE","No minimum"]],
+ crN:"CIDB and MOF figures: confirm on cidb.gov.my / eperolehan.gov.my. ✓ = your capital band meets it.",
+ dykT:"Did you know?",dyk1:"About RM5.5 billion of the BNM SME relief facility was still not approved as at 13 Nov 2026 — open until 31 Dec 2026.",dykS:"The Star, 3 Dec 2026",
+ dyk2:"Fewer than 1 in 100 small businesses has used the RM5,000 MADANI digital grant.",est:"estimate",
+ foot2:"KolabKu is not a government agency and cannot promise approval. Last checked 8 Dec 2026."},
+ms:{gig:"Saya rider / driver Grab / Lalamove / foodpanda",gigS:"Pekerja gig",skill:"Saya nak belajar kemahiran",skillS:"Kursus percuma",
+ salL:"Jualan setahun",capL:"Modal berbayar",sal:["Bawah RM300k","RM300k–3j","RM3j–20j","Atas RM20j"],cap:["Bawah RM2,500","RM2,500–49,999","RM50k–149,999","RM150k+"],
+ sal3:"Jualan atas RM20j: mungkin bukan PKS (perkhidmatan) — semak dengan SME Corp.",chipL:"Pilih kemahiran (atau kosong untuk semua)",
+ ch:{baking:"Bakeri",sewing:"Jahitan",beauty:"Kecantikan",digital:"Digital / TikTok",tech:"Teknologi / AI",trades:"Teknikal",farming:"Pertanian",driving:"Memandu"},
+ needCap:"Perlu modal berbayar RM{v}+",needSal:"Perlu jualan RM{v}+ setahun",
+ tipT:"💡 Bersedia dulu",tip1:"Buka akaun bank perniagaan dan simpan penyata 2–3 bulan — ini buka peluang geran MADANI RM5,000 dan pinjaman TEKUN/BSN.",tip2:"Failkan cukai peribadi (Borang B/BE) — bank lebih senang beri pinjaman.",
+ lmT:"📘 Tahu lagi: naikkan modal berbayar",lm:["Tentukan jumlah — RM50,000 buka CIDB G3 dan kod khas MOF; RM150,000 buka CIDB G4.","Pengarah luluskan resolusi (serta kelulusan pemegang saham).","Masukkan tunai ke akaun syarikat, atau tukar pinjaman pengarah kepada saham.","Setiausaha syarikat serah Return for Allotment of Shares (Akta Syarikat 2016 s.78) kepada SSM dalam 14 hari.","Kemas kini daftar ahli dan sijil saham.","Kemas kini MOF, CIDB dan bank dengan modal berbayar baru."],
+ lmN:"Tanya setiausaha syarikat korang; sahkan dengan SSM.",thF:"Untuk",thA:"Modal",
+ cr:[["Kod am MOF","RM2,500"],["Kod khas MOF","RM50,000"],["CIDB G1","RM5,000"],["CIDB G2","RM25,000"],["CIDB G3","RM50,000"],["CIDB G4","RM150,000"],["CIDB G5","RM250,000"],["MDEC DCG (modal diterbitkan)","Min RM20,000"],["TEKUN","Maks RM300,000"],["SME Corp / BNM / SJPP / MATRADE","Tiada minimum"]],
+ crN:"Angka CIDB dan MOF: sahkan di cidb.gov.my / eperolehan.gov.my. ✓ = modal korang cukup.",
+ dykT:"Tahukah korang?",dyk1:"Kira-kira RM5.5 bilion kemudahan BNM SME Relief masih belum diluluskan setakat 13 Nov 2026 — dibuka sehingga 31 Dis 2026.",dykS:"The Star, 3 Dis 2026",
+ dyk2:"Kurang 1 dalam 100 perniagaan kecil pernah guna geran digital MADANI RM5,000.",est:"anggaran",
+ foot2:"KolabKu bukan agensi kerajaan dan tak boleh janji kelulusan. Disemak terakhir 8 Dis 2026."}};
+/* capital table: requirement (min) or -max; 0 = no minimum */
+var CRQ=[2500,50000,5000,25000,50000,150000,250000,20000,-300000,0];
+var CAPB=[[0,2499],[2500,49999],[50000,149999],[150000,1e12]], SALB=[[0,299999],[300000,2999999],[3000000,19999999],[20000000,1e12]];
+var CHIPS=["baking","sewing","beauty","digital","tech","trades","farming","driving"];
+
 /* Level ticks per country: [en, local, en-sub, local-sub] for 0 = ID only, 1 = basic registration, 2 = company + tax */
 var TK={
 MY:[["MyKad (IC) only","MyKad (IC) sahaja","No business registration yet","Belum daftar perniagaan"],["SSM registration (or council trading licence)","Daftar SSM (atau lesen niaga PBT)","Sole prop / partnership","Enterprise / perkongsian"],["Sdn Bhd + tax filed (LHDN)","Sdn Bhd + cukai difailkan (LHDN)","Company with accounts","Syarikat dengan akaun"]],
@@ -128,9 +195,9 @@ MY:[
 {n:"Geran Digital Penjaja MADANI",b:"BSN",l:0,s:"c",u:"https://www.bsn.com.my/page/GDPjMMadani",
  e:["RM1,000 one-off for an e-POS system","Hawker or small trader, MyKad","Check on the BSN page if it is open","Choose an approved e-POS vendor","Apply at BSN with MyKad and trading details"],
  L:["RM1,000 sekali untuk sistem e-POS","Penjaja atau peniaga kecil, MyKad","Semak di laman BSN sama ada dibuka","Pilih vendor e-POS yang diluluskan","Mohon di BSN dengan MyKad dan butiran niaga"]},
-{n:"TEKUN Niaga",b:"TEKUN Nasional",l:1,g:"b",s:"o",u:"https://tekunonline.tekun.gov.my",
- e:["Loan RM1,000–10,000 (micro), up to RM100,000","SSM or council licence + MyKad, Bumiputera","Register on TEKUN online","Upload MyKad and SSM / licence","Attend the interview and briefing"],
- L:["Pinjaman RM1,000–10,000 (mikro), sehingga RM100,000","SSM atau lesen PBT + MyKad, Bumiputera","Daftar di TEKUN online","Muat naik MyKad dan SSM / lesen","Hadir temuduga dan taklimat"]},
+{n:"TEKUN Niaga",b:"TEKUN Nasional",l:1,g:"b",s:"o",u:"https://www.tekun.gov.my/en/tekun-niaga-financing-scheme-conditions/",
+ e:["Loan RM1,000–100,000, 4% a year","Bumiputera, SSM or council licence, 3 months bank statements (Sdn Bhd: paid-up up to RM300k)","Read the conditions on tekun.gov.my","Register on TEKUN online and upload MyKad, SSM and statements","Attend the interview and briefing"],
+ L:["Pinjaman RM1,000–100,000, 4% setahun","Bumiputera, SSM atau lesen PBT, penyata bank 3 bulan (Sdn Bhd: modal berbayar sehingga RM300k)","Baca syarat di tekun.gov.my","Daftar di TEKUN online dan muat naik MyKad, SSM dan penyata","Hadir temuduga dan taklimat"]},
 {n:"SPUMI (TEKUN)",b:"TEKUN Nasional",l:1,g:"i",s:"c",u:"https://tekunonline.tekun.gov.my",
  e:["Business loan for Indian entrepreneurs (2026 pool RM50 million; check amount per person)","SSM + Indian community","Check the SPUMI amount and dates with TEKUN","Register on TEKUN online","Upload MyKad and SSM, then attend the interview"],
  L:["Pinjaman niaga untuk usahawan India (dana 2026 RM50 juta; semak jumlah seorang)","SSM + komuniti India","Semak jumlah dan tarikh SPUMI dengan TEKUN","Daftar di TEKUN online","Muat naik MyKad dan SSM, kemudian hadir temuduga"]},
@@ -143,9 +210,9 @@ MY:[
 {n:"MDEC Creators Inc",b:"MDEC",l:2,s:"x",u:"https://www.mdec.my/creators-inc",
  e:["Up to RM150,000","Company 5 years old or less","Closed 17 Aug 2026: watch for the next round","Prepare company documents and content plan","Apply when the next call opens"],
  L:["Sehingga RM150,000","Syarikat berumur 5 tahun atau kurang","Ditutup 17 Ogos 2026: tunggu pusingan seterusnya","Sediakan dokumen syarikat dan pelan kandungan","Mohon bila panggilan baru dibuka"]},
-{n:"MDEC Digital Content Grant — Marketing & Commercialisation",b:"MDEC",l:2,s:"c",u:"https://mdec.my/grants/dcg/marketing-and-commercialisation-grant",
- e:["Up to RM300,000","Company with animation / games IP","Check the 2027 cycle on MDEC","Prepare your IP and marketing plan","Apply online when it opens"],
- L:["Sehingga RM300,000","Syarikat dengan IP animasi / permainan","Semak kitaran 2027 di MDEC","Sediakan IP dan pelan pemasaran","Mohon online bila dibuka"]},
+{n:"MDEC Digital Content Grant — Marketing & Commercialisation",b:"MDEC",l:2,s:"c",cap:20000,u:"https://mdec.my/grants/dcg/marketing-and-commercialisation-grant",
+ e:["Up to RM300,000","Company with animation / games IP, issued capital RM20k+, 1 year operating, audited accounts","Check the 2027 cycle on MDEC","Prepare your IP and marketing plan","Apply online when it opens"],
+ L:["Sehingga RM300,000","Syarikat dengan IP animasi / permainan, modal diterbitkan RM20k+, beroperasi 1 tahun, akaun diaudit","Semak kitaran 2027 di MDEC","Sediakan IP dan pelan pemasaran","Mohon online bila dibuka"]},
 {n:"TikTok Shop × KPDN cost-of-living relief",b:"TikTok Shop / KPDN",l:0,s:"o",u:"https://newsroom.tiktok.com/tiktok-shop-and-kpdn-launch-cost-of-living-relief-with-reduced-commission-fees-on-essentials-and-discounted-shipping-in-malaysia?lang=en-MY",
  e:["0% commission on 56 essentials sub-categories + RM2 shipping rebate per order","TikTok Shop seller account (MyKad is enough)","Open a TikTok Shop seller account","List essential items in the eligible categories","The fee cut and rebate apply automatically"],
  L:["0% komisen untuk 56 sub-kategori barang keperluan + rebat penghantaran RM2 setiap pesanan","Akaun penjual TikTok Shop (MyKad pun boleh)","Buka akaun penjual TikTok Shop","Senaraikan barang keperluan dalam kategori layak","Potongan dan rebat masuk automatik"]},
@@ -154,7 +221,91 @@ MY:[
  L:["Studio LIVE percuma, 2 jam satu sesi + latihan","Penjual TikTok Shop","Semak dengan TEKUN cara tempah","Tempah slot studio","Bawa produk dan terus LIVE"]},
 {n:"Selangor Digitalisation Matching Grant",b:"Selangor state",l:1,s:"c",u:"",
  e:["Up to RM5,000 matching grant","Selangor SME (registered)","Check with the Selangor state agency","Get a quote for your digital tool","Apply with SSM and quote"],
- L:["Geran padanan sehingga RM5,000","PKS Selangor (berdaftar)","Semak dengan agensi negeri Selangor","Dapatkan sebut harga alat digital","Mohon dengan SSM dan sebut harga"]}],
+ L:["Geran padanan sehingga RM5,000","PKS Selangor (berdaftar)","Semak dengan agensi negeri Selangor","Dapatkan sebut harga alat digital","Mohon dengan SSM dan sebut harga"]},
+/* ---- loans ---- */
+{n:"TEKUN SPIN (informal traders)",b:"TEKUN Nasional",l:0,s:"c",u:"https://www.tekun.gov.my",
+ e:["Loan up to RM5,000","MyKad only (no SSM yet), 1 month bank statement + utility bill","Check on tekun.gov.my if SPIN is open","Prepare MyKad, statement and utility bill","Apply at a TEKUN branch"],
+ L:["Pinjaman sehingga RM5,000","MyKad sahaja (belum SSM), penyata bank 1 bulan + bil utiliti","Semak di tekun.gov.my sama ada SPIN dibuka","Sediakan MyKad, penyata dan bil utiliti","Mohon di cawangan TEKUN"]},
+{n:"AIM PADURI MADANI",b:"Amanah Ikhtiar Malaysia (AIM)",l:0,s:"c",u:"https://www.aim.gov.my",
+ e:["Financing RM3,000–30,000, 10% a year","B40 woman, MyKad","Check with AIM if PADURI MADANI is open","Visit your nearest AIM branch","Join the briefing and apply"],
+ L:["Pembiayaan RM3,000–30,000, 10% setahun","Wanita B40, MyKad","Semak dengan AIM sama ada PADURI MADANI dibuka","Pergi ke cawangan AIM terdekat","Hadir taklimat dan mohon"]},
+{n:"TEKUN Ar-Rahnu (gold pawn)",b:"TEKUN Nasional",l:0,s:"o",u:"https://www.tekun.gov.my/?p=761",
+ e:["Quick cash against your gold (Islamic pawn)","MyKad + gold jewellery","Bring MyKad and gold to a TEKUN Ar-Rahnu counter","Your gold is checked and valued","Get the cash; take your gold back when you repay"],
+ L:["Tunai segera dengan cagaran emas (pajak gadai Islam)","MyKad + barang kemas emas","Bawa MyKad dan emas ke kaunter TEKUN Ar-Rahnu","Emas diperiksa dan dinilai","Dapat tunai; ambil semula emas bila bayar balik"]},
+{n:"BSN Micro MADANI",b:"BSN",l:1,s:"o",u:"https://bsn.com.my/page/Madani",
+ e:["Loan RM2,000–100,000, 3.5–4% flat","SSM, 6 months trading + 6 months bank statements","Prepare SSM and 6 months statements","Apply at a BSN branch","BSN checks your business and decides"],
+ L:["Pinjaman RM2,000–100,000, 3.5–4% rata","SSM, berniaga 6 bulan + penyata bank 6 bulan","Sediakan SSM dan penyata 6 bulan","Mohon di cawangan BSN","BSN semak perniagaan dan buat keputusan"]},
+{n:"MARA SPiM",b:"MARA",l:1,g:"b",s:"o",u:"https://www.mara.gov.my/en/index/ent-menu/support-facilities/ent-business-finance/spim/",
+ e:["Financing up to RM250,000 (sole prop) / RM500,000 (Sdn Bhd), 4%","Bumiputera, SSM-registered business","Read the SPiM conditions on mara.gov.my","Prepare SSM, accounts and a business plan","Apply at a MARA office"],
+ L:["Pembiayaan sehingga RM250,000 (enterprise) / RM500,000 (Sdn Bhd), 4%","Bumiputera, perniagaan berdaftar SSM","Baca syarat SPiM di mara.gov.my","Sediakan SSM, akaun dan pelan perniagaan","Mohon di pejabat MARA"]},
+{n:"PUNB PROSPER Grow",b:"PUNB",l:1,g:"b",s:"o",sal:300000,u:"https://www.punb.com.my/prosper-grow/",
+ e:["Financing up to RM1 million, 3.5%","Bumiputera, sales RM300k+ a year, running 18+ months","Check PROSPER Grow on punb.com.my","Prepare accounts and bank statements","Apply online or at a PUNB office"],
+ L:["Pembiayaan sehingga RM1 juta, 3.5%","Bumiputera, jualan RM300k+ setahun, beroperasi 18 bulan+","Semak PROSPER Grow di punb.com.my","Sediakan akaun dan penyata bank","Mohon online atau di pejabat PUNB"]},
+{n:"CGC BizMula-i / BizWanita-i",b:"CGC",l:1,s:"c",u:"https://www.cgc.com.my/bizwanita-i",
+ e:["Financing RM30,000–300,000 (check the rate)","SME under 4 years old (BizWanita-i for women)","Check the rate and terms on cgc.com.my","Prepare SSM, MyKad and bank statements","Apply through CGC"],
+ L:["Pembiayaan RM30,000–300,000 (semak kadar)","PKS bawah 4 tahun (BizWanita-i untuk wanita)","Semak kadar dan syarat di cgc.com.my","Sediakan SSM, MyKad dan penyata bank","Mohon melalui CGC"]},
+{n:"Bank micro-financing (Skim Pembiayaan Mikro)",b:"Banks listed by BNM",l:1,s:"o",u:"https://www.bnm.gov.my/microfinance",
+ e:["Up to RM100,000, no collateral","SSM, usually 6 months bank statements","Find a participating bank on the BNM page","Bring SSM, MyKad and statements","The bank decides"],
+ L:["Sehingga RM100,000, tanpa cagaran","SSM, biasanya penyata bank 6 bulan","Cari bank yang menyertai di laman BNM","Bawa SSM, MyKad dan penyata","Bank buat keputusan"]},
+{n:"BNM SME Relief Facility (SRF)",b:"Bank Negara Malaysia / banks",l:1,s:"o",u:"https://www.bnm.gov.my/sme-financing",
+ e:["Up to RM750,000, max 3.75% a year — ends 31 Dec 2026","SME (Sdn Bhd or registered business)","Apply before 31 Dec 2026","Go to a participating bank","Bring SSM, accounts and statements"],
+ L:["Sehingga RM750,000, maks 3.75% setahun — tamat 31 Dis 2026","PKS (Sdn Bhd atau perniagaan berdaftar)","Mohon sebelum 31 Dis 2026","Pergi ke bank yang menyertai","Bawa SSM, akaun dan penyata"]},
+{n:"SJPP GGSM 4 guarantee",b:"SJPP",l:1,s:"o",u:"https://sjpp.com.my/schemes/government-guarantee-scheme-madani-2026-ggsm-4",
+ e:["Government guarantees 70–80% of your bank loan, up to RM20 million","SME borrowing from a bank; open to 30 Jun 2027","Read the GGSM 4 terms on sjpp.com.my","Ask your bank to apply under GGSM 4","The bank and SJPP decide"],
+ L:["Kerajaan jamin 70–80% pinjaman bank, sehingga RM20 juta","PKS yang meminjam dari bank; dibuka hingga 30 Jun 2027","Baca syarat GGSM 4 di sjpp.com.my","Minta bank mohon di bawah GGSM 4","Bank dan SJPP buat keputusan"]},
+{n:"Funding Societies SME micro-financing",b:"Funding Societies",l:1,s:"o",u:"https://fundingsocieties.com.my/sme-micro-financing",
+ e:["Financing RM3,000–200,000","Sales RM60k+ a year, 6 months bank statements","Apply online","Upload SSM and 6 months statements","Wait for the decision"],
+ L:["Pembiayaan RM3,000–200,000","Jualan RM60k+ setahun, penyata bank 6 bulan","Mohon online","Muat naik SSM dan penyata 6 bulan","Tunggu keputusan"]},
+{n:"MSME status certificate",b:"SME Corp Malaysia",l:1,s:"o",u:"https://www.smecorp.gov.my",
+ e:["Official MSME status — 50% off the fee until 31 Dec 2026","SSM-registered business","Apply on the SME Corp portal","Fill in your sales and staff numbers","Download the certificate; many schemes ask for it"],
+ L:["Status PMKS rasmi — diskaun 50% yuran hingga 31 Dis 2026","Perniagaan berdaftar SSM","Mohon di portal SME Corp","Isi jualan dan bilangan pekerja","Muat turun sijil; banyak skim minta sijil ini"]},
+{n:"MATRADE Market Development Grant (MDG)",b:"MATRADE",l:1,s:"o",u:"https://www.matrade.gov.my",
+ e:["Refunds for export costs like trade fairs, up to RM300,000 lifetime","Malaysian business that exports","Register with MATRADE","Apply before the activity","Claim with receipts after"],
+ L:["Bayaran balik kos eksport seperti pameran, sehingga RM300,000 seumur hidup","Perniagaan Malaysia yang eksport","Daftar dengan MATRADE","Mohon sebelum aktiviti","Tuntut dengan resit selepas itu"]},
+{n:"SME tax rate (Budget 2027)",b:"LHDN",l:2,s:"c",u:"https://www.hasil.gov.my",
+ e:["Lower tax: 14% on first RM150k profit, 16% up to RM600k","Sdn Bhd, paid-up up to RM2.5m, sales up to RM50m","Check which year it starts with your tax agent","Keep paid-up and sales within the limits","Your tax agent applies it when filing"],
+ L:["Cukai rendah: 14% untuk RM150k untung pertama, 16% hingga RM600k","Sdn Bhd, modal berbayar hingga RM2.5j, jualan hingga RM50j","Semak tahun mula berkuat kuasa dengan ejen cukai","Pastikan modal dan jualan dalam had","Ejen cukai guna kadar ini semasa failkan"]},
+/* ---- gig workers (tr g) ---- */
+{n:"Gig Workers Act 2025 — social security",b:"PERKESO",tr:["g"],l:0,s:"o",u:"https://www.perkeso.gov.my",
+ e:["Injury cover — 1.25% taken automatically per job","Gig worker on a platform (Grab, Lalamove, foodpanda…)","Nothing to apply: the platform deducts it","Check your earnings slip shows it","Claim through PERKESO if you get hurt"],
+ L:["Perlindungan kecederaan — 1.25% dipotong automatik setiap job","Pekerja gig di platform (Grab, Lalamove, foodpanda…)","Tak perlu mohon: platform yang potong","Semak slip pendapatan ada potongan ini","Tuntut melalui PERKESO kalau cedera"]},
+{n:"PERKESO Lindung Kendiri",b:"PERKESO",tr:["g"],l:0,s:"c",u:"https://www.perkeso.gov.my",
+ e:["Social security for the self-employed (check Budget 2027 35% match)","Self-employed, MyKad","Register on perkeso.gov.my","Pick a plan and pay","Check if the 35% government match applies"],
+ L:["Keselamatan sosial untuk bekerja sendiri (semak padanan 35% Bajet 2027)","Bekerja sendiri, MyKad","Daftar di perkeso.gov.my","Pilih pelan dan bayar","Semak sama ada padanan kerajaan 35% terpakai"]},
+{n:"KWSP i-Saraan Plus",b:"KWSP",tr:["g"],l:0,s:"o",u:"https://www.kwsp.gov.my",
+ e:["Government adds 20% of what you save, up to RM600 a year","Gig worker or self-employed, KWSP member","Open a KWSP account if you don't have one","Save under i-Saraan (app or counter)","The government top-up comes in"],
+ L:["Kerajaan tambah 20% simpanan korang, sehingga RM600 setahun","Pekerja gig atau bekerja sendiri, ahli KWSP","Buka akaun KWSP kalau belum ada","Simpan di bawah i-Saraan (app atau kaunter)","Caruman kerajaan masuk"]},
+{n:"Agrobank Agro GIG",b:"Agrobank",tr:["g"],l:0,s:"o",u:"https://www.agrobank.com.my",
+ e:["Financing RM5,000–50,000 from 4.75%","Gig worker, 12+ months on a platform","Check Agro GIG on agrobank.com.my","Prepare MyKad and platform earnings record","Apply at an Agrobank branch"],
+ L:["Pembiayaan RM5,000–50,000 dari 4.75%","Pekerja gig, 12 bulan+ di platform","Semak Agro GIG di agrobank.com.my","Sediakan MyKad dan rekod pendapatan platform","Mohon di cawangan Agrobank"]},
+{n:"MDEC eUsahawan",b:"MDEC",tr:["g","k"],k:["digital"],l:0,s:"o",u:"https://mdec.my/eusahawan",
+ e:["Free online-selling classes","Anyone, MyKad","Open the eUsahawan page","Pick a class","Learn online"],
+ L:["Kelas jualan online percuma","Sesiapa sahaja, MyKad","Buka laman eUsahawan","Pilih kelas","Belajar online"]},
+{n:"GrabBenefits insurance & takaful",b:"Grab",tr:["g"],l:0,s:"o",u:"https://www.grab.com/my/grab-benefits/insurance-takaful-social-protection",
+ e:["Insurance and takaful cover for drivers and riders","Grab driver or rider","Open the Grab driver app","Go to GrabBenefits","See your cover and claim if needed"],
+ L:["Perlindungan insurans dan takaful untuk driver dan rider","Driver atau rider Grab","Buka app driver Grab","Pergi ke GrabBenefits","Lihat perlindungan dan tuntut jika perlu"]},
+/* ---- free skills (tr k, k = skill chips) ---- */
+{n:"HRD Corp e-LATiH",b:"HRD Corp",tr:["k"],k:["digital","tech"],l:0,s:"o",u:"https://elatih.hrdcorp.gov.my",
+ e:["Free online courses with certificate","Anyone","Create an e-LATiH account","Pick a course","Learn at your own pace"],
+ L:["Kursus online percuma dengan sijil","Sesiapa sahaja","Buka akaun e-LATiH","Pilih kursus","Belajar ikut masa sendiri"]},
+{n:"Rakyat Digital — AI Untuk Rakyat",b:"Government of Malaysia",tr:["k"],k:["tech","digital"],l:0,s:"o",u:"https://rakyatdigital.gov.my",
+ e:["Free AI course + free Coursera pass","Age 18–30, MyDigital ID","Sign in with MyDigital ID","Join AI Untuk Rakyat","Claim your Coursera pass"],
+ L:["Kursus AI percuma + pas Coursera percuma","Umur 18–30, MyDigital ID","Log masuk dengan MyDigital ID","Sertai AI Untuk Rakyat","Tuntut pas Coursera"]},
+{n:"GiatMARA short courses (UP_TVET)",b:"GiatMARA",tr:["k"],k:["baking","sewing","beauty","trades"],g:"b",l:0,s:"o",u:"https://mohon.tvet.gov.my",
+ e:["Free short courses + allowance: baking, sewing, beauty, wiring, aircond, auto","Bumiputera, MyKad","Apply on the UP_TVET portal","Pick a GiatMARA course","Attend at your nearest GiatMARA"],
+ L:["Kursus pendek percuma + elaun: bakeri, jahitan, kecantikan, pendawaian, aircond, automotif","Bumiputera, MyKad","Mohon di portal UP_TVET","Pilih kursus GiatMARA","Hadir di GiatMARA terdekat"]},
+{n:"IKBN / ADTEC certificates (UP_TVET)",b:"KBS / KESUMA",tr:["k"],k:["trades","tech"],l:0,s:"o",u:"https://mohon.tvet.gov.my",
+ e:["Free skills certificate + allowance","Age about 17–35","Apply on the UP_TVET portal","Pick an IKBN or ADTEC course","Attend the full course"],
+ L:["Sijil kemahiran percuma + elaun","Umur sekitar 17–35","Mohon di portal UP_TVET","Pilih kursus IKBN atau ADTEC","Hadir kursus sepenuhnya"]},
+{n:"KEMAS sewing classes",b:"KEMAS",tr:["k"],k:["sewing"],l:0,s:"o",u:"https://www.kemas.gov.my",
+ e:["Sewing classes (small fee)","Housewives, single mothers, youth","Ask your nearest KEMAS office","Register for a class","Attend and practise"],
+ L:["Kelas jahitan (yuran kecil)","Suri rumah, ibu tunggal, belia","Tanya pejabat KEMAS terdekat","Daftar kelas","Hadir dan berlatih"]},
+{n:"Kolej Pertanian / Akademi Perikanan",b:"TVET Malaysia",tr:["k"],k:["farming"],l:0,s:"c",u:"https://www.tvet.gov.my",
+ e:["Farming and aquaculture courses","Age 17–30; 2026 intake closed","Watch for the 2027 intake on tvet.gov.my","Prepare MyKad and school results","Apply when it opens"],
+ L:["Kursus pertanian dan akuakultur","Umur 17–30; pengambilan 2026 ditutup","Tunggu pengambilan 2027 di tvet.gov.my","Sediakan MyKad dan keputusan sekolah","Mohon bila dibuka"]},
+{n:"MyLesen B2 (free motorbike licence)",b:"Government of Malaysia",tr:["k"],k:["driving"],l:0,s:"x",u:"",
+ e:["Free B2 motorbike licence","B40","Closed 31 Oct 2026","Watch for the 2027 round","—"],
+ L:["Lesen motosikal B2 percuma","B40","Ditutup 31 Okt 2026","Tunggu pusingan 2027","—"]}],
 ID:[
 {n:"NIB via OSS",b:"Kementerian Investasi / BKPM",l:0,s:"o",u:"https://oss.go.id",
  e:["Free business ID (NIB) — unlocks KUR, halal and more","KTP","Create an OSS account with your KTP","Fill in your business type (KBLI)","Download your NIB the same day"],
@@ -311,63 +462,129 @@ var K=(q("c")||"").toUpperCase();
 if(codes.indexOf(K)<0)K=(lsGet("kk-country")||lsGet("kkc")||"").toUpperCase();
 if(codes.indexOf(K)<0)K="MY";
 var EN=q("lang")==="en", lv=[false,false,false], bumi=false, ind=false, showClosed=false;
+var gig=false, skill=false, sal=-1, cap=-1, chips=[];
+function resetMY(){gig=skill=false;sal=cap=-1;chips=[]}
 
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})};
 function cty(){return C.filter(function(x){return x.c===K})[0]}
-function tx(){return EN?U.en:Object.assign({},U.en,U[cty().lo]||{})}
+function tx(){var lo=cty().lo;return EN?Object.assign({},U.en,A.en):Object.assign({},U.en,A.en,U[lo]||{},A[lo]||{})}
+function mx(){return EN?MX.en:MX.ms}
 
 function level(){return lv[2]?2:lv[1]?1:lv[0]?0:-1}
+function tickH(attr,on,label,small,cls){return '<label class="tick'+(cls?" "+cls:"")+'"><input type="checkbox" '+attr+(on?" checked":"")+'><span class="box"></span><span>'+esc(label)+'<small>'+esc(small)+'</small></span></label>'}
+function chipsH(name,list,sel,type){return '<div class="chips">'+list.map(function(t,i){var v=type==="checkbox"?CHIPS[i]:i;var on=type==="checkbox"?sel.indexOf(v)>=0:sel===i;return '<label class="chip"><input type="'+type+'" name="'+name+'" value="'+v+'"'+(on?" checked":"")+'><span>'+esc(t)+'</span></label>'}).join("")+'</div>'}
+
+/* Text the user's own WhatsApp message will start with (built in the browser; nothing sent to us) */
+function waUrl(prog){
+  var T=tx(),c=cty(),it=[];
+  TK[K].forEach(function(t,i){if(lv[i])it.push(EN?t[0]:t[1])});
+  if(K==="MY"){var X=mx();
+    if(lv[2]&&sal>=0)it.push(X.salL+" "+X.sal[sal]);
+    if(lv[2]&&cap>=0)it.push(X.capL+" "+X.cap[cap]);
+    if(gig)it.push(X.gigS);
+    if(skill)it.push(X.skill+(chips.length?" ("+chips.map(function(k){return X.ch[k]}).join(", ")+")":""));
+    if(bumi)it.push(T.bumi);if(ind)it.push(T.ind);}
+  var m=T.waHi.replace("{c}",c.n);
+  if(it.length)m+=". "+T.waHave+it.join(", ");
+  if(prog)m+=". "+T.waProg+prog;
+  return WA+encodeURIComponent(m+".");
+}
 function render(){
   var c=cty(),T=tx(),lo=c.lo;
   document.documentElement.lang=EN?"en":lo==="tl"?"fil":lo==="pt"?"pt-BR":lo;
   $("lang").textContent=EN?c.ln:"EN";
   $("lang").setAttribute("aria-label",EN?"Show in "+c.ln:"Show in English");
   ["title","sub","safe","s1","s2","s3","hint","foot"].forEach(function(k){$("t_"+k).textContent=T[k]});
+  $("t_foot2").textContent=K==="MY"?mx().foot2:"";$("t_foot2").hidden=K!=="MY";
   document.title="KolabKu — "+T.title;
   $("flags").setAttribute("aria-label",T.s1);
   $("flags").innerHTML=C.map(function(x){return '<button type="button" data-c="'+x.c+'" aria-pressed="'+(x.c===K)+'"><span aria-hidden="true">'+x.f+'</span>'+esc(x.n)+'</button>'}).join("");
-  var tk=TK[K].map(function(t,i){return '<label class="tick"><input type="checkbox" data-l="'+i+'"'+(lv[i]?" checked":"")+'><span class="box"></span><span>'+esc(EN?t[0]:t[1])+'<small>'+esc(EN?t[2]:t[3])+'</small></span></label>'});
-  if(K==="MY"){
-    tk.push('<label class="tick opt"><input type="checkbox" data-x="b"'+(bumi?" checked":"")+'><span class="box"></span><span>'+esc(T.bumi)+'<small>'+esc(T.opt+" · "+T.bumiS)+'</small></span></label>');
-    tk.push('<label class="tick opt"><input type="checkbox" data-x="i"'+(ind?" checked":"")+'><span class="box"></span><span>'+esc(T.ind)+'<small>'+esc(T.opt+" · "+T.indS)+'</small></span></label>');
+  var tk=TK[K].map(function(t,i){return tickH('data-l="'+i+'"',lv[i],EN?t[0]:t[1],EN?t[2]:t[3])});
+  if(K==="MY"){var X=mx();
+    tk.push('<div class="sub" id="subCo"><p>'+esc(X.salL)+'</p>'+chipsH("sal",X.sal,sal,"radio")+'<p class="subhint" id="sal3">'+esc(X.sal3)+'</p><p>'+esc(X.capL)+'</p>'+chipsH("cap",X.cap,cap,"radio")+'</div>');
+    tk.push(tickH('data-x="g"',gig,X.gig,X.gigS));
+    tk.push(tickH('data-x="k"',skill,X.skill,X.skillS));
+    tk.push('<div class="sub" id="subSk"><p>'+esc(X.chipL)+'</p>'+chipsH("chip",CHIPS.map(function(k){return X.ch[k]}),chips,"checkbox")+'</div>');
+    tk.push(tickH('data-x="b"',bumi,T.bumi,T.opt+" · "+T.bumiS,"opt"));
+    tk.push(tickH('data-x="i"',ind,T.ind,T.opt+" · "+T.indS,"opt"));
   }
   $("ticks").innerHTML=tk.join("");
   cards();
 }
+function sync(){
+  if(K!=="MY")return;
+  $("subCo").hidden=!lv[2];$("subSk").hidden=!skill;$("sal3").hidden=sal!==3;
+}
+function rm(v){return v>=1e6?(v/1e6)+"m":(v/1000)+"k"}
+function extrasTop(){
+  if(K!=="MY")return"";
+  var X=mx(),h="";
+  if(lv[1]||lv[2])h+='<div class="tip"><b>'+esc(X.tipT)+'</b><p>'+esc(X.tip1)+'</p><p>'+esc(X.tip2)+'</p></div>';
+  if(lv[2]){
+    var b=cap>=0?CAPB[cap]:null;
+    h+='<details class="lm"><summary>'+esc(X.lmT)+'</summary><ol>'+X.lm.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ol><p class="note">'+esc(X.lmN)+'</p>'+
+      '<table><thead><tr><th>'+esc(X.thF)+'</th><th>'+esc(X.thA)+'</th></tr></thead><tbody>'+X.cr.map(function(r,i){
+        var q=CRQ[i],ok=b&&(q===0||(q>0&&b[0]>=q)||(q<0&&b[1]<=-q));
+        return '<tr><td>'+(ok?'<span class="ok" aria-hidden="true">✓ </span>':"")+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join("")+'</tbody></table><p class="note">'+esc(X.crN)+'</p></details>';
+  }
+  return h;
+}
+function extrasBottom(){
+  if(K!=="MY")return"";
+  var X=mx();
+  return '<div class="dyk"><b>'+esc(X.dykT)+'</b><ul><li>'+esc(X.dyk1)+' (<a href="https://www.thestar.com.my/news/nation/2026/12/03/rm1215bil-disbursed-to-business-owners-cooperatives" target="_blank" rel="noopener noreferrer">'+esc(X.dykS)+'</a>)</li><li>'+esc(X.dyk2)+' <em>'+esc(X.est)+'</em></li></ul></div>';
+}
 function cards(){
-  var T=tx(),L=level(),all=P[K],shown=[],hiddenLvl=0,closedN=0;
+  sync();
+  var T=tx(),X=K==="MY"?mx():null,L=level(),any=L>=0||gig||skill,all=P[K],shown=[],hiddenLvl=0,closedN=0;
+  if(gig&&L<0)L=0;
   all.forEach(function(p){
-    if(p.g==="b"&&!bumi&&L>=0)return;
-    if(p.g==="i"&&!ind&&L>=0)return;
-    if(L>=0&&p.l>L){hiddenLvl++;return}
+    if(p.g==="b"&&!bumi&&any)return;
+    if(p.g==="i"&&!ind&&any)return;
+    if(p.tr){
+      if(any&&!((gig&&p.tr.indexOf("g")>=0)||(skill&&p.tr.indexOf("k")>=0&&(!chips.length||(p.k||[]).some(function(k){return chips.indexOf(k)>=0})))))return;
+    }else if(any){if(L<0)return;if(p.l>L){hiddenLvl++;return}}
     if(p.s==="x"){closedN++;if(!showClosed)return}
     shown.push(p);
   });
   var order={o:0,c:1,x:2};shown.sort(function(a,b){return order[a.s]-order[b.s]});
   var h="";
   if(W[K]){var w=EN?W[K].e:W[K].L;h+='<div class="warn" role="alert">'+esc(w[0])+'<small>'+esc(w[1])+'</small></div>'}
+  h+=extrasTop();
   h+=shown.map(function(p){
     var d=EN?p.e:p.L,stc={o:"open",c:"check",x:"closed"}[p.s],stl=T[stc];
     var steps=d.slice(2).filter(function(s){return s&&s!=="—"});
     var tags=[];if(p.g==="b")tags.push(T.onlyB||U.en.onlyB);if(p.g==="i")tags.push(T.onlyI||U.en.onlyI);
+    if(X&&lv[2]&&p.cap&&cap>=0&&CAPB[cap][0]<p.cap)tags.push(X.needCap.replace("{v}",rm(p.cap)));
+    if(X&&lv[2]&&p.sal&&sal>=0&&SALB[sal][0]<p.sal)tags.push(X.needSal.replace("{v}",rm(p.sal)));
+    var how='<div class="row"><b>'+esc(T.how)+'</b><ol>'+steps.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ol></div>';
+    if(K==="MY")how='<details class="mo"><summary>'+esc(T.moreS)+' ▾</summary>'+how+'</details>';
     return '<article class="card'+(p.s==="x"?" closed":"")+'"><div class="hd"><h3>'+esc(p.n)+'</h3><span class="st '+stc+'">'+esc(stl)+'</span></div>'+
       '<div class="by">'+esc(p.b)+'</div>'+(tags.length?'<div class="tags">'+tags.map(function(t){return"<span>"+esc(t)+"</span>"}).join("")+'</div>':"")+
       '<div class="row"><b>'+esc(T.get)+'</b><span class="amt">'+esc(d[0])+'</span></div>'+
-      '<div class="row"><b>'+esc(T.need)+'</b><span>'+esc(d[1])+'</span></div>'+
-      '<div class="row"><b>'+esc(T.how)+'</b><ol>'+steps.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ol></div>'+
-      (p.u?'<a class="btn" href="'+esc(p.u)+'" target="_blank" rel="noopener noreferrer">'+esc(T.go)+'</a>':'<div class="nolink">'+esc(T.nolink)+'</div>')+'</article>';
+      '<div class="row"><b>'+esc(T.need)+'</b><span>'+esc(d[1])+'</span></div>'+how+
+      (p.u?'<a class="btn" href="'+esc(p.u)+'" target="_blank" rel="noopener noreferrer">'+esc(T.go)+'</a>':'<div class="nolink">'+esc(T.nolink)+'</div>')+
+      '<a class="asks" href="'+esc(waUrl(p.n))+'" target="_blank" rel="noopener noreferrer">💬 '+esc(T.notSure)+'</a></article>';
   }).join("");
   if(!shown.length)h+='<div class="empty">'+esc(T.none)+'</div>';
   if(hiddenLvl)h+='<div class="more">'+esc(T.more.replace("{n}",hiddenLvl))+'</div>';
+  h+=extrasBottom();
   $("cards").innerHTML=h;
   $("count").textContent=T.found.replace("{n}",shown.length);
   $("tog").textContent=(showClosed?T.hideC:T.showC)+" ("+closedN+")";
   $("tog").setAttribute("aria-pressed",String(showClosed));
   $("tog").hidden=!closedN;
+  $("ask").textContent=T.ask;$("ask").href=waUrl("");
 }
-$("flags").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;K=b.dataset.c;lv=[false,false,false];bumi=ind=false;render()});
-$("ticks").addEventListener("change",function(e){var i=e.target;if(i.dataset.l!=null)lv[+i.dataset.l]=i.checked;if(i.dataset.x==="b")bumi=i.checked;if(i.dataset.x==="i")ind=i.checked;cards()});
+$("flags").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;K=b.dataset.c;lv=[false,false,false];bumi=ind=false;resetMY();render()});
+$("ticks").addEventListener("change",function(e){var i=e.target;
+  if(i.dataset.l!=null)lv[+i.dataset.l]=i.checked;
+  if(i.dataset.x==="b")bumi=i.checked;if(i.dataset.x==="i")ind=i.checked;
+  if(i.dataset.x==="g")gig=i.checked;if(i.dataset.x==="k")skill=i.checked;
+  if(i.name==="sal")sal=+i.value;if(i.name==="cap")cap=+i.value;
+  if(i.name==="chip"){chips=chips.filter(function(k){return k!==i.value});if(i.checked)chips.push(i.value)}
+  cards()});
 $("tog").addEventListener("click",function(){showClosed=!showClosed;cards()});
 $("lang").addEventListener("click",function(){EN=!EN;render()});
 render();
