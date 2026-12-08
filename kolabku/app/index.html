@@ -159,7 +159,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
         <h2>Make your new video</h2>
         <div class="small mute">Post to</div>
         <div class="pills" id="plat"><div class="pill on" data-p="tt">TikTok</div><div class="pill" data-p="ig">IG Reels</div><div class="pill" data-p="fb">FB Reels</div><div class="pill" data-p="yt">YT Shorts</div></div>
-        <div class="stage"><canvas id="cv" width="720" height="1280"></canvas></div>
+        <div class="stage" style="position:relative"><canvas id="cv" width="720" height="1280" style="cursor:pointer"></canvas><div id="cvPlay" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;pointer-events:none">▶</div></div>
         <div class="opts">
           <label class="ck"><input type="checkbox" id="oSubs"> 💬 Slang subtitles</label>
           <label class="ck"><input type="checkbox" id="oBub" checked> 🗯️ Show them as speech bubbles beside the speaker</label>
@@ -713,7 +713,7 @@ document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub
 document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#cPills .pill"))kkStopRun()},true);
 // iPhone/Safari only lets video+audio start inside the tap itself. run() waits for dubbing first, so unlock both here, synchronously.
 function kkUnlock(){try{var c=ac();if(c.state==="suspended")c.resume()}catch(e){}try{if(!vid._unl&&vid.src){var m=vid.muted;vid.muted=true;var pp=vid.play();vid.pause();vid.muted=m;vid._unl=1;if(pp&&pp.catch)pp.catch(function(){})}}catch(e){}}
-$("bPreview").onclick=function(){if(!RUN)kkUnlock();run(false)};if(location.hostname==="localhost")window.__kk={S:S,subsFor:subsFor,plan:plan,drawStill:drawStill,vid:vid};$("bRender").onclick=function(){if(!RUN)kkUnlock();run(true)};
+$("bPreview").onclick=function(){if(!RUN)kkUnlock();run(false)};if(location.hostname==="localhost")window.__kk={S:S,subsFor:subsFor,plan:plan,drawStill:drawStill,vid:vid};$("bRender").onclick=function(){if(!RUN)kkUnlock();run(true)};cv.addEventListener("click",function(){if(!S.res)return;if(RUN&&RUN.rec)return;if(!RUN)kkUnlock();clog("tap preview");run(false)});setInterval(function(){var b=$("cvPlay");if(b){var on=!!RUN;b.style.display=(RUN&&RUN.rec)?"none":"flex";b.textContent=on?"⏸":"▶";b.style.opacity=on?"0.35":"1"}},300);
 
 /* ---------- PHOTO -> VIDEO ---------- */
 $("pFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;
