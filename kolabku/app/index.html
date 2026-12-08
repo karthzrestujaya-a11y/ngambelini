@@ -173,6 +173,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
         <p class="small" id="syncNote"></p>
         <p class="small hide" id="wmTip" style="background:#fff7e0;border-radius:10px;padding:8px 10px">💡 This video has a TikTok/app logo on it. For a clean result, upload the original video from your phone gallery (not one downloaded from TikTok).</p>
         <button class="btn alt" id="bPreview">▶️ Preview</button>
+        <button type="button" class="small" id="bOrig" style="background:none;border:0;color:#9ad;text-decoration:underline;margin:6px auto 0;display:block;cursor:pointer">🎞️ <span id="bOrigT">Watch my original video</span></button>
         <button class="btn" id="bRender">⬇️ Make video</button>
         <p class="small mute">Keep this screen open while it makes the video (about as long as the video).</p>
         <div class="prog hide" id="rProg"><i id="rBar"></i></div><p class="small hide" id="rNote" style="color:#ffcf5a;margin:6px 0 0">⏳ <span id="rNoteT"></span></p>
@@ -591,7 +592,7 @@ function plan(){
 }
 async function run(record){
   if(!RUN)clog("run "+(record?"render":"preview")+" dub="+$("oDub").checked);
-  if(RUN){if(RUN.rec)return;RUN.stop=true;return}
+  if(RUN){if(RUN.rec)return;if(record){RUN.then=1;RUN.stop=true;return}RUN.stop=true;return}
   var btn=record?$("bRender"):$("bPreview");
   if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);return}busy(btn,false)}
   if(S.country==="SA")await arFont();
@@ -602,9 +603,9 @@ async function run(record){
   var ctx=ac();if(ctx.state==="suspended")await ctx.resume();
   // iPhone Safari crackles/stops when the video's own sound is routed through Web Audio. When dubbing on iPhone,
   // mute the video element and play only the dub through Web Audio (the original voice is replaced anyway).
-  var IOSD=(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&P.dub&&!vid._src;
+  var IOSD=(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&P.dub;
   var vg;
-  if(IOSD){vid.muted=true;vg=ctx.createGain();clog("ios dub path")}
+  if(IOSD){vid.muted=true;if(vid._gain){try{vid._gain.disconnect()}catch(e){}}vg=ctx.createGain();clog("ios dub path")}
   else{vid.muted=false;if(!vid._src){vid._src=ctx.createMediaElementSource(vid);vid._gain=ctx.createGain();vid._src.connect(vid._gain)}vg=vid._gain}
   var dest=ctx.createMediaStreamDestination(),mon=ctx.createGain();mon.gain.value=record?0:1;
   vg.disconnect();vg.connect(dest);vg.connect(mon);mon.connect(ctx.destination);
@@ -648,7 +649,7 @@ async function run(record){
     }
   }catch(err){clog('render fail: '+(err&&(err.name+' '+err.message)));toast('Video making stopped: '+((err&&err.message)||'error')+'. Try again in Chrome or Safari.')}finally{
     srcs.forEach(function(n){try{n.stop()}catch(e){}});vid.pause();
-    var stopped=RUN.stop;RUN=null;btn.innerHTML=record?"⬇️ Make video":"▶️ Preview";
+    var stopped=RUN.stop,thenRec=RUN.then;RUN=null;if(thenRec)setTimeout(function(){run(true)},250);btn.innerHTML=record?"⬇️ Make video":"▶️ Preview";
     try{vg.disconnect();mon.disconnect();dubOut.disconnect()}catch(e){}
     if(rec){
       // iPhone Safari: a paused recorder may never fire onstop. Resume first, and never wait more than 4 s.
@@ -702,7 +703,12 @@ function kkTxt(k,n){var L=(document.documentElement.lang||"en").slice(0,3);var T
  vi:{making:"⏳ Đang tạo video… {n}%",again:"Chạm lần nữa để dừng",note:"Vui lòng chờ. Giữ màn hình này mở, đừng chạm nút."},
  pt:{making:"⏳ Criando vídeo… {n}%",again:"Toque de novo para parar",note:"Aguarde. Mantenha esta tela aberta e não toque no botão."}};
  var d=T[L]||T[L.slice(0,2)]||T.en;if(k==="making"){var e=$("rNoteT");if(e)e.textContent=d.note}return (d[k]||"").replace("{n}",n==null?0:n)}
+function kkOrig(){if(!S.url)return;kkStopRun();var L=(document.documentElement.lang||"en").slice(0,2),cl={ms:"Tutup",id:"Tutup",fi:"Isara",th:"ปิด",vi:"Đóng",pt:"Fechar"}[L]||"Close";
+ var m=document.createElement("div");m.id="origM";m.setAttribute("style","position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px");
+ m.innerHTML='<video src="'+S.url+'" controls playsinline autoplay style="max-width:100%;max-height:80vh;border-radius:12px;background:#000"></video><button class="btn alt" style="margin-top:14px;max-width:240px">✖ '+cl+'</button>';
+ m.querySelector("button").onclick=function(){var v=m.querySelector("video");try{v.pause()}catch(e){}m.remove()};document.body.appendChild(m);clog("watch original")}
 function kkStopRun(){if(RUN&&!RUN.rec){RUN.stop=true;clog("run stopped by option change")}}
+$("bOrig").onclick=kkOrig;function kkOrigLbl(){var _L=(document.documentElement.lang||"en").slice(0,2);$("bOrigT").textContent={ms:"Tonton video asal saya",id:"Tonton video asli saya",fi:"Panoorin ang orihinal kong video",th:"ดูวิดีโอต้นฉบับของฉัน",vi:"Xem video gốc của tôi",pt:"Ver meu vídeo original"}[_L]||"Watch my original video"}kkOrigLbl();try{new MutationObserver(kkOrigLbl).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
 document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub"||e.target.id==="oPrem"))kkStopRun()});
 document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#cPills .pill"))kkStopRun()},true);
 // iPhone/Safari only lets video+audio start inside the tap itself. run() waits for dubbing first, so unlock both here, synchronously.
