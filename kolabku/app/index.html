@@ -590,6 +590,7 @@ function plan(){
   return{keep:keep,subs:$("oSubs").checked?subsFor(c):[],lines:subsFor(c),title:((edit||S.cutN)&&!S.res.has_top_text)?((S.res.title||{})[c]||""):"",cta:cta,dub:$("oDub").checked,bub:$("oBub").checked,ai:kt<(S.duration||0)-0.5};
 }
 async function run(record){
+  if(!RUN)clog("run "+(record?"render":"preview")+" dub="+$("oDub").checked);
   if(RUN){RUN.stop=true;return}
   var btn=record?$("bRender"):$("bPreview");
   if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);return}busy(btn,false)}
@@ -622,7 +623,7 @@ async function run(record){
       vid.currentTime=seg.start;await new Promise(function(r){var f=function(){vid.removeEventListener("seeked",f);r()};vid.addEventListener("seeked",f);setTimeout(r,1500)});
       P.lines.forEach(function(s,i){if(s.start>=seg.start-0.05)delete started[i]});
       if(rec){if(rec.state==="inactive"){rec.start(250);var w0=performance.now();await new Promise(function(r){(function wl(){if(performance.now()-w0>600){r();return}drawFrame({zoom:1,title:"",titleT:0,sub:""});requestAnimationFrame(wl)})()})}else rec.resume()}
-      await vid.play();
+      await Promise.race([vid.play(),new Promise(function(_,rj){setTimeout(function(){rj(new Error("This phone did not start the video. Tap the button again."))},4000)})]);
       var zoom=(si%2)?1.06:1.0;
       await new Promise(function(res){
         (function loop(){
@@ -682,7 +683,9 @@ async function run(record){
     drawStill();
   }
 }
-$("bPreview").onclick=function(){run(false)};if(location.hostname==="localhost")window.__kk={S:S,subsFor:subsFor,plan:plan,drawStill:drawStill,vid:vid};$("bRender").onclick=function(){run(true)};
+// iPhone/Safari only lets video+audio start inside the tap itself. run() waits for dubbing first, so unlock both here, synchronously.
+function kkUnlock(){try{var c=ac();if(c.state==="suspended")c.resume()}catch(e){}try{if(!vid._unl){var m=vid.muted;vid.muted=true;var pp=vid.play();if(pp&&pp.then)pp.then(function(){vid.pause();vid.muted=m;vid._unl=1}).catch(function(e){vid.muted=m;clog("unlock: "+(e&&e.name))});else{vid.pause();vid.muted=m}}}catch(e){}}
+$("bPreview").onclick=function(){if(!RUN)kkUnlock();run(false)};if(location.hostname==="localhost")window.__kk={S:S,subsFor:subsFor,plan:plan,drawStill:drawStill,vid:vid};$("bRender").onclick=function(){if(!RUN)kkUnlock();run(true)};
 
 /* ---------- PHOTO -> VIDEO ---------- */
 $("pFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;
