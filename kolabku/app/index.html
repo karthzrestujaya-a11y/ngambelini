@@ -395,7 +395,7 @@ function ensureLoc(c){
 }
 document.querySelectorAll("#cPills .pill").forEach(function(p){p.onclick=function(){setCountry(p.dataset.c)}});setCountry(S.country);
 function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(function(p){p.onclick=function(){document.querySelectorAll("#"+id+" .pill").forEach(function(x){x.classList.toggle("on",x===p)});cb(p)}})}
-pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;S.dubBufs=null});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
+pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;S.dubBufs=null;kkStopRun()});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
 $("oDub").onchange=function(){$("dubVoice").classList.toggle("hide",!this.checked);premUI()};
 function premOK(){if(!S.session)return false;if(!ME||!ME.credits)return true;if(ME.admin)return true;var n=ME.credits.lipsync_credits;return n===undefined||n===null||n>0}
 function premUI(){var ok=premOK();if(!ok)$("oPrem").checked=false;$("premBox").classList.toggle("hide",!ok||!$("oDub").checked);var n=ME&&ME.credits&&ME.credits.lipsync_credits;$("premLeft").textContent=(ME&&!ME.admin&&typeof n==="number")?"("+n+" left)":""}
@@ -683,6 +683,10 @@ async function run(record){
     drawStill();
   }
 }
+// Changing voice/country/premium while a preview plays: stop it cleanly so the next tap starts fresh with the new voice.
+function kkStopRun(){if(RUN){RUN.stop=true;clog("run stopped by option change")}}
+document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub"||e.target.id==="oPrem"))kkStopRun()});
+document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#cPills .pill"))kkStopRun()},true);
 // iPhone/Safari only lets video+audio start inside the tap itself. run() waits for dubbing first, so unlock both here, synchronously.
 function kkUnlock(){try{var c=ac();if(c.state==="suspended")c.resume()}catch(e){}try{if(!vid._unl){var m=vid.muted;vid.muted=true;var pp=vid.play();if(pp&&pp.then)pp.then(function(){vid.pause();vid.muted=m;vid._unl=1}).catch(function(e){vid.muted=m;clog("unlock: "+(e&&e.name))});else{vid.pause();vid.muted=m}}}catch(e){}}
 $("bPreview").onclick=function(){if(!RUN)kkUnlock();run(false)};if(location.hostname==="localhost")window.__kk={S:S,subsFor:subsFor,plan:plan,drawStill:drawStill,vid:vid};$("bRender").onclick=function(){if(!RUN)kkUnlock();run(true)};
