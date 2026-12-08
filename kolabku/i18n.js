@@ -283,7 +283,7 @@
     document.documentElement.lang = lang === "fil" ? "fil" : lang;
     doNode(document.body); priceEg(); landing(); busy = false;
     var b = document.getElementById("kkLang");
-    if (b) { var c = country() || "MY", local = LANG_OF[c]; b.textContent = LANG === "en" ? "🌐 " + NAME[local] : "🌐 EN"; }
+    if (b) { var c = country() || "MY", local = LANG_OF[c]; b.textContent = LANG === "en" ? "🌐 EN ⇄ " + NAME[local] : "🌐 " + (NAME[LANG] || "BM") + " ⇄ EN"; }
   }
 
   function addToggle() {
