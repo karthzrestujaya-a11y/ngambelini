@@ -175,7 +175,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
         <button class="btn alt" id="bPreview">▶️ Preview</button>
         <button class="btn" id="bRender">⬇️ Make video</button>
         <p class="small mute">Keep this screen open while it makes the video (about as long as the video).</p>
-        <div class="prog hide" id="rProg"><i id="rBar"></i></div>
+        <div class="prog hide" id="rProg"><i id="rBar"></i></div><p class="small hide" id="rNote" style="color:#ffcf5a;margin:6px 0 0">⏳ <span id="rNoteT"></span></p>
         <div id="rOut"></div>
       </div>
       <div class="card">
@@ -591,7 +591,7 @@ function plan(){
 }
 async function run(record){
   if(!RUN)clog("run "+(record?"render":"preview")+" dub="+$("oDub").checked);
-  if(RUN){RUN.stop=true;return}
+  if(RUN){if(RUN.rec)return;RUN.stop=true;return}
   var btn=record?$("bRender"):$("bPreview");
   if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);return}busy(btn,false)}
   if(S.country==="SA")await arFont();
@@ -618,7 +618,7 @@ async function run(record){
     rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:8e6,audioBitsPerSecond:160000});rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
     $("rProg").classList.remove("hide");
   }
-  RUN={stop:false};btn.innerHTML=record?"⏹ Stop":"⏹ Stop preview";
+  RUN={stop:false,rec:!!record};btn.innerHTML=record?kkTxt("making",0):"⏹ Stop preview";if(record){$("rNote").classList.remove("hide")}
   var total=P.keep.reduce(function(a,x){return a+x.end-x.start},0)+(P.cta?2.2:0),done=0,outT=0,started={};
   var srcs=[];
   function startDubFor(t){if(!bufs)return;P.lines.forEach(function(s,i){if(started[i]||!bufs[i])return;if(t>=s.start-0.03&&t<s.end){started[i]=1;srcs.forEach(function(q){try{q.stop(ctx.currentTime+0.04)}catch(e){}});var n=ctx.createBufferSource();n.buffer=bufs[i];var slot=s.win||Math.max(0.6,s.end-s.start+0.35),rate=Math.min(1.03,Math.max(1,bufs[i].duration/slot));n.playbackRate.value=rate;s._dend=s.start+bufs[i].duration/rate;n.connect(dubOut);var off=Math.max(0,(t-s.start))*rate;if(off<bufs[i].duration-0.1){n.start(0,off);srcs.push(n)}}})}
@@ -635,7 +635,7 @@ async function run(record){
           if(RUN.stop||vid.currentTime>=seg.end-0.02||vid.ended){vid.pause();res();return}
           var t=vid.currentTime,o=outT+(t-seg.start);startDubFor(t);if(P.dub&&bufs){var inL=P.lines.some(function(L){return t>=L.start-0.15&&t<Math.max(L.end,L._dend||0)+0.15});vg.gain.setTargetAtTime(inL?0:1,ctx.currentTime,0.05)}
           drawFrame({zoom:zoom,title:P.title&&o<2.6?P.title:"",titleT:o,sub:subAt(P.subs,t),bub:P.bub,ai:P.ai&&o<2.5});
-          var pr=(done+(t-seg.start))/total;if(record)$("rBar").style.width=Math.min(99,pr*100)+"%";
+          var pr=(done+(t-seg.start))/total;if(record){$("rBar").style.width=Math.min(99,pr*100)+"%";if(!RUN.ask)btn.innerHTML=kkTxt("making",Math.min(99,Math.round(pr*100)))}
           requestAnimationFrame(loop);
         })();
       });
@@ -656,7 +656,7 @@ async function run(record){
       if(rec.state==="paused"){try{rec.resume()}catch(e){}}
       if(rec.state!=="inactive"){await Promise.race([new Promise(function(r){rec.onstop=r;try{rec.requestData()}catch(e){}rec.stop()}),new Promise(function(r){setTimeout(r,4000)})]);await new Promise(function(r){setTimeout(r,300)})}
       clog("render stopped chunks="+chunks.length);
-      $("rProg").classList.add("hide");$("rBar").style.width="0";
+      $("rProg").classList.add("hide");$("rNote").classList.add("hide");$("rBar").style.width="0";
       if(!stopped&&!chunks.length){clog('render empty mime='+mime);toast('Could not make the video on this browser. Try Chrome or Safari.')}
       if(!stopped&&chunks.length){
         var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]});if(window.kkFixMp4Blob){var raw=blob;try{blob=await Promise.race([window.kkFixMp4Blob(blob),new Promise(function(r){setTimeout(function(){clog("mp4fix timeout");r(raw)},6000)})])}catch(e){clog("mp4fix fail "+(e&&e.message));blob=raw}}var url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+S.plat+"_"+Date.now()+"."+ext;
@@ -693,7 +693,16 @@ async function run(record){
   }
 }
 // Changing voice/country/premium while a preview plays: stop it cleanly so the next tap starts fresh with the new voice.
-function kkStopRun(){if(RUN){RUN.stop=true;clog("run stopped by option change")}}
+function kkTxt(k,n){var L=(document.documentElement.lang||"en").slice(0,3);var T={
+ en:{making:"⏳ Making video… {n}%",note:"Please wait. Keep this screen open, don't tap the button."},
+ ms:{making:"⏳ Sedang buat video… {n}%",note:"Sila tunggu. Biarkan skrin ini terbuka, jangan tekan butang."},
+ id:{making:"⏳ Membuat video… {n}%",again:"Ketuk lagi untuk berhenti",note:"Tunggu ya. Biarkan layar ini terbuka, jangan ketuk tombol."},
+ fil:{making:"⏳ Ginagawa ang video… {n}%",again:"I-tap ulit para huminto",note:"Maghintay. Huwag isara ang screen at huwag pindutin ang button."},
+ th:{making:"⏳ กำลังทำวิดีโอ… {n}%",again:"แตะอีกครั้งเพื่อหยุด",note:"กรุณารอ เปิดหน้าจอนี้ไว้ อย่าแตะปุ่ม"},
+ vi:{making:"⏳ Đang tạo video… {n}%",again:"Chạm lần nữa để dừng",note:"Vui lòng chờ. Giữ màn hình này mở, đừng chạm nút."},
+ pt:{making:"⏳ Criando vídeo… {n}%",again:"Toque de novo para parar",note:"Aguarde. Mantenha esta tela aberta e não toque no botão."}};
+ var d=T[L]||T[L.slice(0,2)]||T.en;if(k==="making"){var e=$("rNoteT");if(e)e.textContent=d.note}return (d[k]||"").replace("{n}",n==null?0:n)}
+function kkStopRun(){if(RUN&&!RUN.rec){RUN.stop=true;clog("run stopped by option change")}}
 document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub"||e.target.id==="oPrem"))kkStopRun()});
 document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#cPills .pill"))kkStopRun()},true);
 // iPhone/Safari only lets video+audio start inside the tap itself. run() waits for dubbing first, so unlock both here, synchronously.
