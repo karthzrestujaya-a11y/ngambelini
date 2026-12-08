@@ -377,19 +377,20 @@ function waPoll(){
   if(!p||Date.now()-p.at>600000){localStorage.removeItem("kk-wa");return}
   waFn({action:"check",nonce:p.nonce}).then(function(j){
     if(j&&j.status==="ok"&&j.token_hash){localStorage.removeItem("kk-wa");sb.auth.verifyOtp({token_hash:j.token_hash,type:"magiclink"}).then(function(r){if(r.error)toast("Login failed. Try again.");else{track("kk_login_wa")}});return}
-    if(j&&(j.status==="expired"||j.status==="gone")){localStorage.removeItem("kk-wa");$("waBox").innerHTML='<p class="small mute">Code expired. Tap WhatsApp again.</p>';return}
+    if(j&&(j.status==="expired"||j.status==="gone")){localStorage.removeItem("kk-wa");$("waBtn").style.display="";$("waBox").innerHTML='<p class="small mute">Code expired. Tap WhatsApp again.</p>';return}
     waT=setTimeout(waPoll,2500)
   },function(){waT=setTimeout(waPoll,4000)})
 }
 $("waBtn").onclick=function(){
   $("waBox").innerHTML='<p class="small mute"><span class="spin"></span> Getting your code… (up to 10 seconds)</p>';track("kk_wa_start");
   waFn({action:"start"}).then(function(j){
-    if(!j||!j.code){$("waBox").innerHTML='<p class="small mute">Busy. Try again in a minute.</p>';return}
+    if(!j||!j.code){$("waBtn").style.display="";$("waBox").innerHTML='<p class="small mute">Busy. Try again in a minute.</p>';return}
     localStorage.setItem("kk-wa",JSON.stringify({nonce:j.nonce,at:Date.now()}));
     var href="https://wa.me/"+(j.wa||"60164413310")+"?text="+encodeURIComponent("LOGIN "+j.code+" KolabKu");
+    $("waBtn").style.display="none";
     $("waBox").innerHTML='<p class="small">Send this code to us on WhatsApp. You\'ll be logged in here automatically.</p><div class="wa-code">'+j.code.slice(0,3)+" "+j.code.slice(3)+'</div><a class="btn wa" target="_blank" rel="noopener" href="'+href+'">Open WhatsApp &amp; send</a><p class="small mute">⏳ Waiting for your message…</p>';
     waPoll();
-  },function(){$("waBox").innerHTML='<p class="small mute">Busy. Try again.</p>'})
+  },function(){$("waBtn").style.display="";$("waBox").innerHTML='<p class="small mute">Busy. Try again.</p>'})
 };
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&localStorage.getItem("kk-wa"))waPoll()});
 if(localStorage.getItem("kk-wa"))waPoll();
