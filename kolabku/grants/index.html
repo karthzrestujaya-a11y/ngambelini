@@ -155,7 +155,7 @@ en:{gig:"I ride for Grab / Lalamove / foodpanda",gigS:"Gig worker",skill:"I want
  lmN:"Ask your company secretary; confirm with SSM.",thF:"For",thA:"Paid-up",
  cr:[["MOF general codes","RM2,500"],["MOF special codes","RM50,000"],["CIDB G1","RM5,000"],["CIDB G2","RM25,000"],["CIDB G3","RM50,000"],["CIDB G4","RM150,000"],["CIDB G5","RM250,000"],["MDEC DCG (issued capital)","RM20,000 min"],["TEKUN","RM300,000 max"],["SME Corp / BNM / SJPP / MATRADE","No minimum"]],
  crN:"CIDB and MOF figures: confirm on cidb.gov.my / eperolehan.gov.my. ✓ = your capital band meets it.",
- dykT:"Did you know?",dyk1:"About RM5.5 billion of the BNM SME relief facility was still not approved as at 13 Nov 2026 — open until 31 Dec 2026.",dykS:"The Star, 3 Dec 2026",
+ dykT:"Did you know?",dyk1:"Bank Negara added RM5 billion more to its SME relief facility in Budget 2027 (RM10 billion in total). Open until 30 Jun 2027 or until it runs out.",dykS:"Bank Negara Malaysia, 9 Oct 2026",
  dyk2:"Fewer than 1 in 100 small businesses has used the RM5,000 MADANI digital grant.",est:"estimate",
  foot2:"KolabKu is not a government agency and cannot promise approval. Last checked 8 Dec 2026."},
 ms:{gig:"Saya rider / driver Grab / Lalamove / foodpanda",gigS:"Pekerja gig",skill:"Saya nak belajar kemahiran",skillS:"Kursus percuma",
@@ -168,7 +168,7 @@ ms:{gig:"Saya rider / driver Grab / Lalamove / foodpanda",gigS:"Pekerja gig",ski
  lmN:"Tanya setiausaha syarikat korang; sahkan dengan SSM.",thF:"Untuk",thA:"Modal",
  cr:[["Kod am MOF","RM2,500"],["Kod khas MOF","RM50,000"],["CIDB G1","RM5,000"],["CIDB G2","RM25,000"],["CIDB G3","RM50,000"],["CIDB G4","RM150,000"],["CIDB G5","RM250,000"],["MDEC DCG (modal diterbitkan)","Min RM20,000"],["TEKUN","Maks RM300,000"],["SME Corp / BNM / SJPP / MATRADE","Tiada minimum"]],
  crN:"Angka CIDB dan MOF: sahkan di cidb.gov.my / eperolehan.gov.my. ✓ = modal korang cukup.",
- dykT:"Tahukah korang?",dyk1:"Kira-kira RM5.5 bilion kemudahan BNM SME Relief masih belum diluluskan setakat 13 Nov 2026 — dibuka sehingga 31 Dis 2026.",dykS:"The Star, 3 Dis 2026",
+ dykT:"Tahukah korang?",dyk1:"Bank Negara tambah RM5 bilion lagi untuk kemudahan bantuan PKS dalam Belanjawan 2027 (jumlah RM10 bilion). Dibuka sehingga 30 Jun 2027 atau sehingga habis.",dykS:"Bank Negara Malaysia, 9 Okt 2026",
  dyk2:"Kurang 1 dalam 100 perniagaan kecil pernah guna geran digital MADANI RM5,000.",est:"anggaran",
  foot2:"KolabKu bukan agensi kerajaan dan tak boleh janji kelulusan. Disemak terakhir 8 Dis 2026."}};
 /* capital table: requirement (min) or -max; 0 = no minimum */
@@ -248,8 +248,8 @@ MY:[
  e:["Up to RM100,000, no collateral","SSM, usually 6 months bank statements","Find a participating bank on the BNM page","Bring SSM, MyKad and statements","The bank decides"],
  L:["Sehingga RM100,000, tanpa cagaran","SSM, biasanya penyata bank 6 bulan","Cari bank yang menyertai di laman BNM","Bawa SSM, MyKad dan penyata","Bank buat keputusan"]},
 {n:"BNM SME Relief Facility (SRF)",b:"Bank Negara Malaysia / banks",l:1,s:"o",u:"https://www.bnm.gov.my/sme-financing",
- e:["Up to RM750,000, max 3.75% a year — ends 31 Dec 2026","SME (Sdn Bhd or registered business)","Apply before 31 Dec 2026","Go to a participating bank","Bring SSM, accounts and statements"],
- L:["Sehingga RM750,000, maks 3.75% setahun — tamat 31 Dis 2026","PKS (Sdn Bhd atau perniagaan berdaftar)","Mohon sebelum 31 Dis 2026","Pergi ke bank yang menyertai","Bawa SSM, akaun dan penyata"]},
+ e:["Up to RM750,000, max 3.75% a year — open to 30 Jun 2027 (or until used up)","SME (Sdn Bhd or registered business)","Apply before 30 Jun 2027 — funds can run out earlier","Go to a participating bank","Bring SSM, accounts and statements"],
+ L:["Sehingga RM750,000, maks 3.75% setahun — dibuka hingga 30 Jun 2027 (atau sehingga habis)","PKS (Sdn Bhd atau perniagaan berdaftar)","Mohon sebelum 30 Jun 2027 — dana boleh habis lebih awal","Pergi ke bank yang menyertai","Bawa SSM, akaun dan penyata"]},
 {n:"SJPP GGSM 4 guarantee",b:"SJPP",l:1,s:"o",u:"https://sjpp.com.my/schemes/government-guarantee-scheme-madani-2026-ggsm-4",
  e:["Government guarantees 70–80% of your bank loan, up to RM20 million","SME borrowing from a bank; open to 30 Jun 2027","Read the GGSM 4 terms on sjpp.com.my","Ask your bank to apply under GGSM 4","The bank and SJPP decide"],
  L:["Kerajaan jamin 70–80% pinjaman bank, sehingga RM20 juta","PKS yang meminjam dari bank; dibuka hingga 30 Jun 2027","Baca syarat GGSM 4 di sjpp.com.my","Minta bank mohon di bawah GGSM 4","Bank dan SJPP buat keputusan"]},
@@ -533,7 +533,7 @@ function extrasTop(){
 function extrasBottom(){
   if(K!=="MY")return"";
   var X=mx();
-  return '<div class="dyk"><b>'+esc(X.dykT)+'</b><ul><li>'+esc(X.dyk1)+' (<a href="https://www.thestar.com.my/news/nation/2026/12/03/rm1215bil-disbursed-to-business-owners-cooperatives" target="_blank" rel="noopener noreferrer">'+esc(X.dykS)+'</a>)</li><li>'+esc(X.dyk2)+' <em>'+esc(X.est)+'</em></li></ul></div>';
+  return '<div class="dyk"><b>'+esc(X.dykT)+'</b><ul><li>'+esc(X.dyk1)+' (<a href="https://www.bnm.gov.my/-/belanjawan2027" target="_blank" rel="noopener noreferrer">'+esc(X.dykS)+'</a>)</li><li>'+esc(X.dyk2)+' <em>'+esc(X.est)+'</em></li></ul></div>';
 }
 function cards(){
   sync();
