@@ -8,6 +8,10 @@
 
   // [en, ms, id, fil, th, vi, pt]
   var T = [
+    ["🎉 Welcome, Jodifun!", "🎉 Selamat datang, Jodifun!", "🎉 Selamat datang, Jodifun!", "🎉 Maligayang pagdating, Jodifun!", "🎉 ยินดีต้อนรับ Jodifun!", "🎉 Chào mừng Jodifun!", "🎉 Bem-vindo, Jodifun!"],
+    ["Send this code to us on WhatsApp. You'll be logged in here automatically.", "Hantar kod ini kepada kami di WhatsApp. Anda akan log masuk di sini secara automatik.", "Kirim kode ini ke kami lewat WhatsApp. Kamu akan otomatis masuk di sini.", "Ipadala ang code na ito sa amin sa WhatsApp. Awtomatiko kang mala-log in dito.", "ส่งรหัสนี้ให้เราทาง WhatsApp แล้วคุณจะเข้าสู่ระบบที่นี่อัตโนมัติ", "Gửi mã này cho chúng tôi qua WhatsApp. Bạn sẽ tự động đăng nhập tại đây.", "Envie este código para nós no WhatsApp. Você entra aqui automaticamente."],
+    ["Open WhatsApp & send", "Buka WhatsApp & hantar", "Buka WhatsApp & kirim", "Buksan ang WhatsApp at ipadala", "เปิด WhatsApp แล้วส่ง", "Mở WhatsApp & gửi", "Abrir WhatsApp e enviar"],
+    ["⏳ Waiting for your message…", "⏳ Menunggu mesej anda…", "⏳ Menunggu pesanmu…", "⏳ Hinihintay ang mensahe mo…", "⏳ กำลังรอข้อความของคุณ…", "⏳ Đang chờ tin nhắn của bạn…", "⏳ Aguardando sua mensagem…"],
     ["1 video → 6 countries.", "1 video → 6 negara.", "1 video → 6 negara.", "1 video → 6 bansa.", "1 วิดีโอ → 6 ประเทศ", "1 video → 6 quốc gia.", "1 vídeo → 6 países."],
     ["Record once, sell everywhere.", "Rakam sekali, jual di mana-mana.", "Rekam sekali, jualan di mana-mana.", "Isang record, benta kahit saan.", "ถ่ายครั้งเดียว ขายได้ทุกที่", "Quay một lần, bán khắp nơi.", "Grave uma vez, venda em todo lugar."],
     ["Made from 1 product photo with KolabKu", "Dibuat daripada 1 gambar produk dengan KolabKu", "Dibuat dari 1 foto produk pakai KolabKu", "Gawa mula sa 1 litrato ng produkto gamit ang KolabKu", "สร้างจากรูปสินค้า 1 รูปด้วย KolabKu", "Làm từ 1 ảnh sản phẩm với KolabKu", "Feito com 1 foto do produto no KolabKu"],
