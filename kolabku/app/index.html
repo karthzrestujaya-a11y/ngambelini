@@ -663,6 +663,8 @@ async function run(record){
   }catch(e){RUN=null;throw e}
   if(RUN&&RUN.upg&&!record){RUN=null;return run(true)}
   var ctx=ac();if(ctx.state==="suspended")await ctx.resume();
+  if(!ctx._lg){ctx._lg=1;ctx.addEventListener("statechange",function(){if(RUN)clog("audio state "+ctx.state)})}
+  if(!vid._lg){vid._lg=1;["waiting","stalled","pause","seeking"].forEach(function(ev){vid.addEventListener(ev,function(){if(RUN&&ev!=="seeking"&&ev!=="pause")clog("video "+ev+" t="+vid.currentTime.toFixed(2))})})}
   // iPhone Safari crackles/stops when the video's own sound is routed through Web Audio. When dubbing on iPhone,
   // mute the video element and play only the dub through Web Audio (the original voice is replaced anyway).
   var IOSD=(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&P.dub;
@@ -684,7 +686,7 @@ async function run(record){
   RUN.prep=false;btn.innerHTML=record?kkTxt("making",0):"⏹ Stop preview";if(record){$("rNote").classList.remove("hide")}
   var total=P.keep.reduce(function(a,x){return a+x.end-x.start},0)+(P.cta?2.2:0),done=0,outT=0,started={};
   var srcs=[];
-  function startDubFor(t){if(!bufs)return;P.lines.forEach(function(s,i){if(started[i]||!bufs[i])return;if(t>=s.start-0.03&&t<s.end){started[i]=1;srcs.forEach(function(q){try{q.stop(ctx.currentTime+0.04)}catch(e){}});var n=ctx.createBufferSource();n.buffer=bufs[i];var slot=s.win||Math.max(0.6,s.end-s.start+0.35),rate=Math.min(1.03,Math.max(1,bufs[i].duration/slot));n.playbackRate.value=rate;s._dend=s.start+bufs[i].duration/rate;n.connect(dubOut);var off=Math.max(0,(t-s.start))*rate;if(off<bufs[i].duration-0.1){n.start(0,off);srcs.push(n)}}})}
+  function startDubFor(t){if(!bufs)return;P.lines.forEach(function(s,i){if(started[i]||!bufs[i])return;if(t>=s.start-0.03&&t<s.end){started[i]=1;P.lines.forEach(function(L,j){if(j<i&&L._dend&&L._dend>t+0.15)clog("voice line "+j+" cut by line "+i+" ("+(L._dend-t).toFixed(2)+"s left)")});srcs.forEach(function(q){try{q.stop(ctx.currentTime+0.04)}catch(e){}});var n=ctx.createBufferSource();n.buffer=bufs[i];var slot=s.win||Math.max(0.6,s.end-s.start+0.35),rate=Math.min(1.03,Math.max(1,bufs[i].duration/slot));n.playbackRate.value=rate;s._dend=s.start+bufs[i].duration/rate;n.connect(dubOut);var off=Math.max(0,(t-s.start))*rate;if(off<bufs[i].duration-0.1){n.start(0,off);srcs.push(n)}}})}
   try{
     for(var si=0;si<P.keep.length&&!RUN.stop;si++){
       var seg=P.keep[si];
