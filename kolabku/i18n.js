@@ -236,7 +236,13 @@
     var b = document.createElement("button"); b.id = "kkLang"; b.type = "button";
     b.setAttribute("style", "position:fixed;top:10px;right:10px;z-index:50;background:#1d1a26;color:#fff;border:1px solid #3a3547;border-radius:999px;padding:6px 12px;font:600 13px system-ui;cursor:pointer");
     b.onclick = function () { var c = country() || "MY", home = null; try { home = localStorage.getItem("kk-mylang"); } catch (e) {} var next = LANG === "en" ? (home && IDX[home] ? home : LANG_OF[c]) : "en"; localStorage.setItem("kk-lang", next); apply(next); };
-    document.body.appendChild(b);
+    var hd = document.querySelector("header.top");
+    if (hd) { b.style.position = "static"; b.style.marginLeft = "8px"; b.style.flexShrink = "0";
+      var w = document.getElementById("who"), box = document.createElement("div");
+      box.setAttribute("style", "display:flex;align-items:center;gap:6px;min-width:0;margin-left:auto");
+      if (w) { w.style.minWidth = "0"; w.style.overflow = "hidden"; w.style.textOverflow = "ellipsis"; w.style.whiteSpace = "nowrap"; w.style.maxWidth = "45vw"; hd.insertBefore(box, w); box.appendChild(w); } else hd.appendChild(box);
+      box.appendChild(b);
+    } else document.body.appendChild(b);
   }
 
   function start() {
