@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KolabKu Grant finder — grants, cheap loans and free training for small sellers</title>
+<meta name="description" content="Find grants, cheap loans and free training for small online sellers in Malaysia, Indonesia, Philippines, Thailand, Vietnam and Brazil. Nothing you tick is sent or saved.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Same look as /kolabku/: night #0d0b12, coral→mango, teal accent, Plus Jakarta Sans */
+:root{color-scheme:dark;--bg:#0d0b12;--card:#17141f;--line:#2a2535;--ink:#f4f2f7;--mute:#a39cb3;--coral:#ff4d6d;--mango:#ffb020;--teal:#2dd4bf;--red:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;background:rgba(13,11,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;text-decoration:none}.logo i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--coral),var(--mango));color:#fff}
+.logo b{color:var(--teal)}.sp{flex:1}
+.lang{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;cursor:pointer;font-size:14px}
+button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+h1{font-size:30px;line-height:1.1;margin:22px 0 6px}h1 span{background:linear-gradient(90deg,var(--coral),var(--mango));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);margin:0 0 6px}
+.safe{display:inline-block;font-size:13px;color:var(--teal);border:1px solid rgba(45,212,191,.4);border-radius:99px;padding:4px 12px;margin:6px 0 4px}
+h2{font-size:18px;margin:24px 0 10px;display:flex;align-items:center;gap:8px}h2 b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#062320;font-size:15px;flex:none}
+.flags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.flags button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;min-height:64px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;gap:2px;padding:6px}
+.flags button span{font-size:26px;line-height:1}
+.flags button[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral);background:#21182a}
+.ticks{display:grid;gap:8px}
+.tick{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:54px}
+.tick input{position:absolute;opacity:0;width:1px;height:1px}
+.tick .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--mute);display:grid;place-items:center;font-weight:800;color:#1a0b10}
+.tick input:checked+.box{background:linear-gradient(135deg,var(--coral),var(--mango));border-color:transparent}
+.tick input:checked+.box::after{content:"✓"}
+.tick small{display:block;color:var(--mute);font-size:12px}
+.tick.opt{border-style:dashed}
+.hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.count{font-weight:700}
+.tog{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer;font-size:13px;font-weight:600}
+.cards{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card.closed{opacity:.7}
+.card .hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.card h3{margin:0;font-size:17px;line-height:1.25}
+.by{color:var(--mute);font-size:13px;margin:2px 0 10px}
+.st{flex:none;font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.st.open{background:var(--teal);color:#062320}.st.check{background:var(--mango);color:#2a1a00}.st.closed{background:#3a3445;color:var(--ink)}
+.row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.row b{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
+.amt{font-weight:800;font-size:15px}
+ol{margin:4px 0 0;padding-left:20px;font-size:14px}ol li{margin:2px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.tags span{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:12px;border-radius:14px;font-weight:800;text-decoration:none;background:linear-gradient(90deg,var(--coral),var(--mango));color:#1a0b10;font-size:15px}
+.nolink{margin-top:12px;font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.warn{background:rgba(255,90,90,.12);border:2px solid var(--red);border-radius:18px;padding:14px 16px;font-weight:700}
+.warn small{display:block;font-weight:400;color:var(--ink);margin-top:4px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:18px;text-align:center;color:var(--mute)}
+.more{font-size:13px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 14px}
+footer{border-top:1px solid var(--line);margin-top:28px;padding:20px 16px 32px;text-align:center;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="https://ngambelini.com/kolabku/?home=1"><i>K</i>Kolab<b>Ku</b></a><div class="sp"></div>
+  <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+</div></header>
+
+<main class="wrap">
+  <h1><span id="t_title">Grant finder</span></h1>
+  <p class="lead" id="t_sub"></p>
+  <div class="safe" id="t_safe"></div>
+
+  <h2><b>1</b><span id="t_s1"></span></h2>
+  <div class="flags" id="flags" role="group"></div>
+
+  <h2><b>2</b><span id="t_s2"></span></h2>
+  <div class="ticks" id="ticks"></div>
+  <p class="hint" id="t_hint"></p>
+
+  <h2><b>3</b><span id="t_s3"></span></h2>
+  <div class="bar"><span class="count" id="count"></span><span class="sp"></span><button class="tog" id="tog" type="button" aria-pressed="false"></button></div>
+  <div class="cards" id="cards" aria-live="polite"></div>
+</main>
+
+<footer><div id="t_foot"></div><div style="margin-top:6px">KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="https://ngambelini.com/kolabku/">KolabKu</a> · <a href="https://ngambelini.com/privacy.html">Privacy</a></div></footer>
+
+<script>
+(function(){
+"use strict";
+/* Nothing the user ticks is sent or saved. No forms, no storage writes, no analytics. */
+var C=[
+ {c:"MY",f:"🇲🇾",n:"Malaysia",lo:"ms",ln:"BM"},
+ {c:"ID",f:"🇮🇩",n:"Indonesia",lo:"id",ln:"ID"},
+ {c:"PH",f:"🇵🇭",n:"Philippines",lo:"tl",ln:"FIL"},
+ {c:"TH",f:"🇹🇭",n:"Thailand",lo:"th",ln:"ไทย"},
+ {c:"VN",f:"🇻🇳",n:"Việt Nam",lo:"vi",ln:"VI"},
+ {c:"BR",f:"🇧🇷",n:"Brasil",lo:"pt",ln:"PT"}];
+
+/* UI text */
+var U={
+en:{title:"Grant finder",sub:"Grants, cheap loans and free training for small sellers. 3 taps.",safe:"🔒 Nothing you tick is sent or saved",s1:"Your country",s2:"Tick what you have",s3:"Programs for you",hint:"Tick nothing to see every program.",get:"You get",need:"You need",how:"How to apply",open:"Open",check:"Check",closed:"Closed",showC:"Show closed",hideC:"Hide closed",found:"{n} programs",none:"Nothing matches yet. Tick what you have above, or show closed programs.",more:"+{n} more programs need a higher registration. Tick it above if you have it.",go:"Official site ↗",nolink:"No official link yet. Search the program name on the government site before applying.",foot:"Information from public sources, Dec 2026. Check the official site before applying.",opt:"Optional",bumi:"Bumiputera",bumiS:"Some MY schemes are for Bumiputera only",ind:"Indian community",indS:"Some MY schemes are for the Indian community",onlyB:"Bumiputera only",onlyI:"Indian community"},
+ms:{title:"Cari geran",sub:"Geran, pinjaman murah dan latihan percuma untuk peniaga kecil. 3 tekan je.",safe:"🔒 Apa yang korang tanda tak dihantar atau disimpan",s1:"Negara korang",s2:"Tanda apa yang korang ada",s3:"Program untuk korang",hint:"Tak tanda apa-apa = tunjuk semua program.",get:"Dapat",need:"Perlu",how:"Cara mohon",open:"Dibuka",check:"Semak",closed:"Ditutup",showC:"Tunjuk yang ditutup",hideC:"Sorok yang ditutup",found:"{n} program",none:"Belum ada yang padan. Tanda apa yang korang ada di atas, atau tunjuk program yang ditutup.",more:"+{n} lagi program perlu pendaftaran lebih tinggi. Tanda di atas kalau ada.",go:"Laman rasmi ↗",nolink:"Belum ada pautan rasmi. Cari nama program di laman kerajaan sebelum mohon.",foot:"Maklumat dari sumber awam, Dis 2026. Semak laman rasmi sebelum memohon.",opt:"Pilihan",bumi:"Bumiputera",bumiS:"Sesetengah skim untuk Bumiputera sahaja",ind:"Komuniti India",indS:"Sesetengah skim untuk komuniti India",onlyB:"Bumiputera sahaja",onlyI:"Komuniti India"},
+id:{title:"Cari bantuan usaha",sub:"Hibah, pinjaman murah dan pelatihan gratis buat penjual kecil. Cuma 3 ketuk.",safe:"🔒 Yang kamu centang tidak dikirim atau disimpan",s1:"Negara kamu",s2:"Centang yang kamu punya",s3:"Program buat kamu",hint:"Tidak centang apa-apa = tampilkan semua program.",get:"Dapat",need:"Syarat",how:"Cara daftar",open:"Buka",check:"Cek dulu",closed:"Tutup",showC:"Tampilkan yang tutup",hideC:"Sembunyikan yang tutup",found:"{n} program",none:"Belum ada yang cocok. Centang yang kamu punya di atas, atau tampilkan program yang tutup.",more:"+{n} program lain butuh izin usaha lebih tinggi. Centang di atas kalau punya.",go:"Situs resmi ↗",nolink:"Belum ada link resmi. Cari nama programnya di situs pemerintah sebelum daftar.",foot:"Informasi dari sumber publik, Des 2026. Cek situs resmi sebelum mendaftar.",opt:"Opsional"},
+tl:{title:"Grant finder",sub:"Grants, murang loan at libreng training para sa maliliit na seller. 3 tap lang.",safe:"🔒 Walang ipinapadala o sine-save sa mga tinick mo",s1:"Bansa mo",s2:"I-tick kung ano ang meron ka",s3:"Mga programa para sa'yo",hint:"Walang tick = ipakita lahat ng programa.",get:"Makukuha",need:"Kailangan",how:"Paano mag-apply",open:"Bukas",check:"I-check",closed:"Sarado",showC:"Ipakita ang sarado",hideC:"Itago ang sarado",found:"{n} programa",none:"Wala pang tugma. I-tick ang meron ka sa itaas, o ipakita ang mga sarado.",more:"+{n} pang programa ang kailangan ng mas mataas na registration. I-tick sa itaas kung meron ka.",go:"Official site ↗",nolink:"Wala pang official link. Hanapin ang pangalan ng programa sa government site bago mag-apply.",foot:"Impormasyon mula sa public sources, Dis 2026. I-check ang official site bago mag-apply.",opt:"Optional"},
+th:{title:"ค้นหาทุนและสินเชื่อ",sub:"ทุน สินเชื่อดอกต่ำ และอบรมฟรีสำหรับพ่อค้าแม่ค้ารายย่อย แตะแค่ 3 ครั้ง",safe:"🔒 สิ่งที่คุณเลือกจะไม่ถูกส่งหรือบันทึก",s1:"ประเทศของคุณ",s2:"เลือกสิ่งที่คุณมี",s3:"โครงการสำหรับคุณ",hint:"ไม่เลือกอะไร = แสดงทุกโครงการ",get:"ได้รับ",need:"ต้องมี",how:"วิธีสมัคร",open:"เปิดรับ",check:"ตรวจสอบ",closed:"ปิดแล้ว",showC:"แสดงที่ปิดแล้ว",hideC:"ซ่อนที่ปิดแล้ว",found:"{n} โครงการ",none:"ยังไม่มีที่ตรง เลือกสิ่งที่คุณมีด้านบน หรือแสดงโครงการที่ปิดแล้ว",more:"+อีก {n} โครงการต้องจดทะเบียนสูงกว่านี้ เลือกด้านบนถ้าคุณมี",go:"เว็บไซต์ทางการ ↗",nolink:"ยังไม่มีลิงก์ทางการ ค้นหาชื่อโครงการบนเว็บไซต์รัฐก่อนสมัคร",foot:"ข้อมูลจากแหล่งสาธารณะ ธ.ค. 2026 ตรวจสอบเว็บไซต์ทางการก่อนสมัคร",opt:"ไม่บังคับ"},
+vi:{title:"Tìm hỗ trợ vốn",sub:"Hỗ trợ, vay lãi thấp và đào tạo miễn phí cho người bán nhỏ. Chỉ 3 chạm.",safe:"🔒 Những gì bạn chọn không được gửi hay lưu lại",s1:"Quốc gia của bạn",s2:"Chọn những gì bạn có",s3:"Chương trình cho bạn",hint:"Không chọn gì = hiện tất cả chương trình.",get:"Nhận được",need:"Cần có",how:"Cách đăng ký",open:"Đang mở",check:"Cần kiểm tra",closed:"Đã đóng",showC:"Hiện chương trình đã đóng",hideC:"Ẩn chương trình đã đóng",found:"{n} chương trình",none:"Chưa có chương trình phù hợp. Chọn những gì bạn có ở trên, hoặc hiện chương trình đã đóng.",more:"+{n} chương trình khác cần đăng ký cao hơn. Chọn ở trên nếu bạn có.",go:"Trang chính thức ↗",nolink:"Chưa có link chính thức. Tìm tên chương trình trên trang của nhà nước trước khi đăng ký.",foot:"Thông tin từ nguồn công khai, 12/2026. Kiểm tra trang chính thức trước khi đăng ký.",opt:"Tuỳ chọn"},
+pt:{title:"Buscador de apoios",sub:"Apoios, crédito barato e cursos grátis para pequenos vendedores. Só 3 toques.",safe:"🔒 Nada do que você marca é enviado ou salvo",s1:"Seu país",s2:"Marque o que você tem",s3:"Programas para você",hint:"Sem marcar nada = mostra todos os programas.",get:"Você recebe",need:"Precisa",how:"Como pedir",open:"Aberto",check:"Confirmar",closed:"Encerrado",showC:"Mostrar encerrados",hideC:"Esconder encerrados",found:"{n} programas",none:"Nada combina ainda. Marque o que você tem acima, ou mostre os encerrados.",more:"+{n} programas pedem um cadastro maior. Marque acima se você tiver.",go:"Site oficial ↗",nolink:"Ainda sem link oficial. Procure o nome do programa no site do governo antes de pedir.",foot:"Informações de fontes públicas, dez 2026. Confira o site oficial antes de pedir.",opt:"Opcional"}};
+
+/* Level ticks per country: [en, local, en-sub, local-sub] for 0 = ID only, 1 = basic registration, 2 = company + tax */
+var TK={
+MY:[["MyKad (IC) only","MyKad (IC) sahaja","No business registration yet","Belum daftar perniagaan"],["SSM registration (or council trading licence)","Daftar SSM (atau lesen niaga PBT)","Sole prop / partnership","Enterprise / perkongsian"],["Sdn Bhd + tax filed (LHDN)","Sdn Bhd + cukai difailkan (LHDN)","Company with accounts","Syarikat dengan akaun"]],
+ID:[["KTP only","Hanya KTP","No business permit yet","Belum punya izin usaha"],["NIB (via OSS)","NIB (lewat OSS)","Basic business ID, free","Izin usaha dasar, gratis"],["PT / CV + tax reported","PT / CV + pajak dilaporkan","Company with NPWP","Badan usaha ber-NPWP"]],
+PH:[["Valid ID only","Valid ID lang","No business registration yet","Wala pang business registration"],["DTI name / BMBE / barangay permit","DTI name / BMBE / barangay permit","Small sole proprietor","Maliit na sole proprietor"],["SEC company + BIR filed","SEC company + BIR filed","Corporation with tax returns","Corporation na may tax returns"]],
+TH:[["Thai ID card only","บัตรประชาชนอย่างเดียว","No business registration yet","ยังไม่จดทะเบียนธุรกิจ"],["Commercial registration","จดทะเบียนพาณิชย์","Individual shop / e-commerce","ร้านบุคคลธรรมดา / ขายออนไลน์"],["Company + tax filed","นิติบุคคล + ยื่นภาษีแล้ว","Registered SME with tax returns","SME ที่ยื่นภาษีแล้ว"]],
+VN:[["CCCD (ID card) only","Chỉ có CCCD","No business registration yet","Chưa đăng ký kinh doanh"],["Household business","Hộ kinh doanh","Registered household business","Hộ kinh doanh đã đăng ký"],["Company + tax filed","Doanh nghiệp + đã nộp thuế","Registered company","Doanh nghiệp đã đăng ký"]],
+BR:[["CPF only","Só CPF","No CNPJ yet","Ainda sem CNPJ"],["MEI","MEI","Micro-entrepreneur CNPJ","CNPJ de microempreendedor"],["Company (ME / LTDA) + taxes filed","Empresa (ME / LTDA) + impostos em dia","Simples Nacional or other","Simples Nacional ou outro"]]};
+
+/* Programs. l = minimum level (0 ID, 1 basic registration, 2 company+tax); s = o/c/x (Open/Check/Closed); g = "b" Bumiputera / "i" Indian (MY);
+   e / L = [you get, you need, step1, step2, step3] in English / local language; u = official https link or "" */
+var P={
+MY:[
+{n:"Geran Digital PMKS MADANI (GDPM)",b:"BSN / MDEC",l:1,s:"c",u:"https://www.bsn.com.my/page/GeranDigitalPMKSMadani",
+ e:["50% of digital tools cost, up to RM5,000","SSM-registered business","Check on the BSN page if the grant is open","Pick an approved digital vendor and get a quote","Apply online with SSM and quote; pay your 50%"],
+ L:["50% kos alat digital, sehingga RM5,000","Perniagaan berdaftar SSM","Semak di laman BSN sama ada geran dibuka","Pilih vendor digital yang diluluskan dan dapatkan sebut harga","Mohon online dengan SSM dan sebut harga; bayar 50% korang"]},
+{n:"Geran Digital Penjaja MADANI",b:"BSN",l:0,s:"c",u:"https://www.bsn.com.my/page/GDPjMMadani",
+ e:["RM1,000 one-off for an e-POS system","Hawker or small trader, MyKad","Check on the BSN page if it is open","Choose an approved e-POS vendor","Apply at BSN with MyKad and trading details"],
+ L:["RM1,000 sekali untuk sistem e-POS","Penjaja atau peniaga kecil, MyKad","Semak di laman BSN sama ada dibuka","Pilih vendor e-POS yang diluluskan","Mohon di BSN dengan MyKad dan butiran niaga"]},
+{n:"TEKUN Niaga",b:"TEKUN Nasional",l:1,g:"b",s:"o",u:"https://tekunonline.tekun.gov.my",
+ e:["Loan RM1,000–10,000 (micro), up to RM100,000","SSM or council licence + MyKad, Bumiputera","Register on TEKUN online","Upload MyKad and SSM / licence","Attend the interview and briefing"],
+ L:["Pinjaman RM1,000–10,000 (mikro), sehingga RM100,000","SSM atau lesen PBT + MyKad, Bumiputera","Daftar di TEKUN online","Muat naik MyKad dan SSM / lesen","Hadir temuduga dan taklimat"]},
+{n:"SPUMI (TEKUN)",b:"TEKUN Nasional",l:1,g:"i",s:"c",u:"https://tekunonline.tekun.gov.my",
+ e:["Business loan for Indian entrepreneurs (2026 pool RM50 million; check amount per person)","SSM + Indian community","Check the SPUMI amount and dates with TEKUN","Register on TEKUN online","Upload MyKad and SSM, then attend the interview"],
+ L:["Pinjaman niaga untuk usahawan India (dana 2026 RM50 juta; semak jumlah seorang)","SSM + komuniti India","Semak jumlah dan tarikh SPUMI dengan TEKUN","Daftar di TEKUN online","Muat naik MyKad dan SSM, kemudian hadir temuduga"]},
+{n:"MITRA business grant",b:"MITRA",l:1,g:"i",s:"x",u:"",
+ e:["Grant up to RM20,000 / RM35,000 / RM50,000","SSM 1+ year, Indian B40/M40, age 21–55","Closed 13 Jul 2026: watch for the 2027 round","Keep SSM and accounts ready","Apply when the 2027 call opens"],
+ L:["Geran sehingga RM20,000 / RM35,000 / RM50,000","SSM 1 tahun+, India B40/M40, umur 21–55","Ditutup 13 Jul 2026: tunggu pusingan 2027","Sediakan SSM dan akaun","Mohon bila panggilan 2027 dibuka"]},
+{n:"Geran Sejahtera MADANI",b:"Government of Malaysia",l:0,s:"c",u:"https://www.thestar.com.my/news/nation/2026/08/30/rm200mil-geran-sejahtera-madani-to-assist-hawkers-small-traders-mums-running-businesses-from-home-says-pm-anwar",
+ e:["RM200 million pool from 1 Sep 2026 (check amount per person)","Hawker, small trader or home-based mum","Read the announcement","Check the amount and where to apply","Apply with MyKad and business details"],
+ L:["Dana RM200 juta mulai 1 Sep 2026 (semak jumlah seorang)","Penjaja, peniaga kecil atau ibu berniaga dari rumah","Baca pengumuman","Semak jumlah dan tempat mohon","Mohon dengan MyKad dan butiran niaga"]},
+{n:"MDEC Creators Inc",b:"MDEC",l:2,s:"x",u:"https://www.mdec.my/creators-inc",
+ e:["Up to RM150,000","Company 5 years old or less","Closed 17 Aug 2026: watch for the next round","Prepare company documents and content plan","Apply when the next call opens"],
+ L:["Sehingga RM150,000","Syarikat berumur 5 tahun atau kurang","Ditutup 17 Ogos 2026: tunggu pusingan seterusnya","Sediakan dokumen syarikat dan pelan kandungan","Mohon bila panggilan baru dibuka"]},
+{n:"MDEC Digital Content Grant — Marketing & Commercialisation",b:"MDEC",l:2,s:"c",u:"https://mdec.my/grants/dcg/marketing-and-commercialisation-grant",
+ e:["Up to RM300,000","Company with animation / games IP","Check the 2027 cycle on MDEC","Prepare your IP and marketing plan","Apply online when it opens"],
+ L:["Sehingga RM300,000","Syarikat dengan IP animasi / permainan","Semak kitaran 2027 di MDEC","Sediakan IP dan pelan pemasaran","Mohon online bila dibuka"]},
+{n:"TikTok Shop × KPDN cost-of-living relief",b:"TikTok Shop / KPDN",l:0,s:"o",u:"https://newsroom.tiktok.com/tiktok-shop-and-kpdn-launch-cost-of-living-relief-with-reduced-commission-fees-on-essentials-and-discounted-shipping-in-malaysia?lang=en-MY",
+ e:["0% commission on 56 essentials sub-categories + RM2 shipping rebate per order","TikTok Shop seller account (MyKad is enough)","Open a TikTok Shop seller account","List essential items in the eligible categories","The fee cut and rebate apply automatically"],
+ L:["0% komisen untuk 56 sub-kategori barang keperluan + rebat penghantaran RM2 setiap pesanan","Akaun penjual TikTok Shop (MyKad pun boleh)","Buka akaun penjual TikTok Shop","Senaraikan barang keperluan dalam kategori layak","Potongan dan rebat masuk automatik"]},
+{n:"TEKUN × TikTok Shop LIVE Hub",b:"TEKUN / TikTok Shop",l:0,s:"c",u:"https://tekunonline.tekun.gov.my",
+ e:["Free LIVE studio, 2 hours per session + training","TikTok Shop seller","Check with TEKUN how to book","Book a studio slot","Bring your products and go LIVE"],
+ L:["Studio LIVE percuma, 2 jam satu sesi + latihan","Penjual TikTok Shop","Semak dengan TEKUN cara tempah","Tempah slot studio","Bawa produk dan terus LIVE"]},
+{n:"Selangor Digitalisation Matching Grant",b:"Selangor state",l:1,s:"c",u:"",
+ e:["Up to RM5,000 matching grant","Selangor SME (registered)","Check with the Selangor state agency","Get a quote for your digital tool","Apply with SSM and quote"],
+ L:["Geran padanan sehingga RM5,000","PKS Selangor (berdaftar)","Semak dengan agensi negeri Selangor","Dapatkan sebut harga alat digital","Mohon dengan SSM dan sebut harga"]}],
+ID:[
+{n:"NIB via OSS",b:"Kementerian Investasi / BKPM",l:0,s:"o",u:"https://oss.go.id",
+ e:["Free business ID (NIB) — unlocks KUR, halal and more","KTP","Create an OSS account with your KTP","Fill in your business type (KBLI)","Download your NIB the same day"],
+ L:["Izin usaha NIB gratis — buka akses KUR, halal dan lainnya","KTP","Buat akun OSS pakai KTP","Isi jenis usaha (KBLI)","Unduh NIB di hari yang sama"]},
+{n:"KUR Super Mikro",b:"Pemerintah / bank penyalur KUR",l:1,s:"o",u:"https://kur.ekon.go.id",
+ e:["Loan up to Rp10 juta, 3%/year, no collateral","KTP + KK + NIB, business running 6+ months","Get your NIB first","Go to a KUR bank (BRI, BNI, Mandiri, etc.)","Bring KTP, KK and NIB"],
+ L:["Pinjaman sampai Rp10 juta, 3%/tahun, tanpa agunan","KTP + KK + NIB, usaha jalan 6+ bulan","Urus NIB dulu","Datang ke bank penyalur KUR (BRI, BNI, Mandiri, dll.)","Bawa KTP, KK dan NIB"]},
+{n:"KUR Mikro",b:"Pemerintah / bank penyalur KUR",l:1,s:"o",u:"https://kur.ekon.go.id",
+ e:["Loan Rp10–100 juta, 6%/year, no extra collateral","KTP + KK + NIB","Get your NIB first","Go to a KUR bank","Bring KTP, KK, NIB and sales notes"],
+ L:["Pinjaman Rp10–100 juta, 6%/tahun, tanpa agunan tambahan","KTP + KK + NIB","Urus NIB dulu","Datang ke bank penyalur KUR","Bawa KTP, KK, NIB dan catatan penjualan"]},
+{n:"KUR Kecil",b:"Pemerintah / bank penyalur KUR",l:1,s:"o",u:"https://kur.ekon.go.id",
+ e:["Loan Rp100–500 juta, 6%/year","KTP + KK + NIB + collateral","Prepare NIB and collateral documents","Go to a KUR bank","The bank surveys your business"],
+ L:["Pinjaman Rp100–500 juta, 6%/tahun","KTP + KK + NIB + agunan","Siapkan NIB dan dokumen agunan","Datang ke bank penyalur KUR","Bank survei usaha kamu"]},
+{n:"SEHATI — free halal certificate 2026",b:"BPJPH",l:1,s:"o",u:"https://ptsp.halal.go.id",
+ e:["Free halal certificate","Micro / small business with NIB","Create an account on PTSP Halal","Choose SEHATI (self-declare)","A halal companion (PPH) checks your process"],
+ L:["Sertifikat halal gratis","Usaha mikro / kecil ber-NIB","Buat akun di PTSP Halal","Pilih SEHATI (self-declare)","Pendamping PPH memverifikasi proses produksi"]},
+{n:"Waktunya STARt × GENMATIC",b:"Kemenekraf",l:0,s:"c",u:"https://ekraf.go.id",
+ e:["Free creative-business training","KTP","Check the program page on ekraf.go.id","Register online","Join the training sessions"],
+ L:["Pelatihan usaha kreatif gratis","KTP","Cek halaman program di ekraf.go.id","Daftar online","Ikuti sesi pelatihan"]},
+{n:"TikTok / Tokopedia Creators Lab",b:"TikTok / Tokopedia",l:0,s:"o",u:"https://newsroom.tiktok.com",
+ e:["Free workshops for sellers and creators","Seller account (KTP)","Open a seller account","Watch for Creators Lab dates","Register and attend"],
+ L:["Workshop gratis untuk seller dan kreator","Akun seller (KTP)","Buka akun seller","Pantau jadwal Creators Lab","Daftar dan ikut"]},
+{n:"Kampus UMKM Shopee",b:"Shopee",l:0,s:"o",u:"https://shopee.co.id/inspirasi-shopee/kampus-umkm-shopee-ekspor/",
+ e:["Free selling and export training","Shopee seller account","Open the Kampus UMKM page","Pick a class","Join online or offline"],
+ L:["Pelatihan jualan dan ekspor gratis","Akun seller Shopee","Buka halaman Kampus UMKM","Pilih kelas","Ikut online atau offline"]},
+{n:"Jakpreneur",b:"Pemprov DKI Jakarta",l:0,s:"o",u:"https://jakpreneur.jakarta.go.id",
+ e:["Training, mentoring, permits and market access","Jakarta KTP","Register on the Jakpreneur site","Complete your business profile","Join classes and events"],
+ L:["Pelatihan, pendampingan, perizinan dan akses pasar","KTP Jakarta","Daftar di situs Jakpreneur","Lengkapi profil usaha","Ikut kelas dan acara"]}],
+PH:[
+{n:"P3 microloan",b:"SB Corporation",l:1,s:"o",u:"https://sbcorp.gov.ph",
+ e:["Loan up to ₱300,000, max 2.5%/month","DTI registration or barangay permit + valid ID","Go to SB Corp or a P3 partner","Bring ID and DTI / barangay permit","Get approved and receive the loan"],
+ L:["Loan hanggang ₱300,000, max 2.5% kada buwan","DTI registration o barangay permit + valid ID","Pumunta sa SB Corp o P3 partner","Dalhin ang ID at DTI / barangay permit","Ma-approve at matanggap ang loan"]},
+{n:"RISE UP Micro",b:"SB Corporation",l:1,s:"c",u:"https://sbcorp.gov.ph",
+ e:["Loan up to ₱300,000, 12%/year","Registered micro business","Check on sbcorp.gov.ph if it is open","Apply online","Submit ID and business documents"],
+ L:["Loan hanggang ₱300,000, 12% kada taon","Registered na micro business","I-check sa sbcorp.gov.ph kung bukas","Mag-apply online","I-submit ang ID at business documents"]},
+{n:"BMBE certificate",b:"DTI",l:1,s:"o",u:"https://bmbe.dti.gov.ph",
+ e:["Free: no income tax on business income","DTI business name, assets ₱3M or less","Register your DTI business name","Apply for BMBE online","Download your certificate"],
+ L:["Libre: walang income tax sa kita ng negosyo","DTI business name, assets ₱3M pababa","I-register ang DTI business name","Mag-apply ng BMBE online","I-download ang certificate"]},
+{n:"DOLE DILP / Kabuhayan starter kit",b:"DOLE",l:0,s:"o",u:"https://www.dole.gov.ph",
+ e:["Starter kit up to ₱50,000","Valid ID, informal / vulnerable worker","Visit your DOLE field office or PESO","Bring ID and a simple business plan","Attend the orientation and get the kit"],
+ L:["Starter kit hanggang ₱50,000","Valid ID, informal / vulnerable worker","Pumunta sa DOLE field office o PESO","Dalhin ang ID at simpleng business plan","Umattend ng orientation at kunin ang kit"]},
+{n:"DSWD Sustainable Livelihood Program (SLP)",b:"DSWD",l:0,s:"c",u:"https://www.dswd.gov.ph",
+ e:["Seed capital (check amount)","Valid ID, low-income household","Ask your city / municipal social welfare office","Join an SLP group","Submit the livelihood proposal"],
+ L:["Seed capital (i-check ang halaga)","Valid ID, low-income household","Magtanong sa city / municipal social welfare office","Sumali sa SLP group","I-submit ang livelihood proposal"]},
+{n:"Kapatid Mentor ME (KMME)",b:"DTI",l:1,s:"o",u:"https://www.dti.gov.ph/programs-projects/kmme",
+ e:["Free business mentorship","Registered business, 1+ year","Check the KMME page","Apply at your DTI Negosyo Center","Attend the mentoring modules"],
+ L:["Libreng business mentorship","Registered na negosyo, 1 taon pataas","I-check ang KMME page","Mag-apply sa DTI Negosyo Center","Umattend ng mentoring modules"]},
+{n:"TESDA free online courses",b:"TESDA",l:0,s:"o",u:"https://e-tesda.gov.ph",
+ e:["Free online courses with certificate","Valid ID","Create an e-TESDA account","Pick a course","Finish and download your certificate"],
+ L:["Libreng online courses na may certificate","Valid ID","Gumawa ng e-TESDA account","Pumili ng course","Tapusin at i-download ang certificate"]},
+{n:"TikTok Shop Unlad Lokal",b:"TikTok Shop",l:0,s:"o",u:"https://newsroom.tiktok.com/unlad-lokal-launch?lang=en-PH",
+ e:["Free selling and LIVE training","TikTok Shop seller account","Open a TikTok Shop seller account","Sign up for Unlad Lokal","Join the sessions"],
+ L:["Libreng training sa pagbebenta at LIVE","TikTok Shop seller account","Gumawa ng TikTok Shop seller account","Mag-sign up sa Unlad Lokal","Sumali sa sessions"]},
+{n:"Shopee University",b:"Shopee",l:0,s:"o",u:"https://seller.shopee.ph",
+ e:["Free seller classes","Shopee seller account","Log in to Seller Centre","Open Shopee University","Join a class"],
+ L:["Libreng seller classes","Shopee seller account","Mag-log in sa Seller Centre","Buksan ang Shopee University","Sumali sa class"]},
+{n:"LazGrow Together",b:"Lazada",l:0,s:"o",u:"https://sellercenter.lazada.com.ph",
+ e:["Free seller growth program","Lazada seller account","Log in to Lazada Seller Center","Find LazGrow Together","Join the program"],
+ L:["Libreng seller growth program","Lazada seller account","Mag-log in sa Lazada Seller Center","Hanapin ang LazGrow Together","Sumali sa program"]}],
+TH:[
+{n:"GSB career-building loan",b:"Government Savings Bank (ออมสิน)",l:0,s:"o",u:"https://www.gsb.or.th",
+ e:["Loan up to ฿50,000, no collateral, max 0.75%/month, up to 5 years","Thai ID card, age 20–65","Download the MyMo app","Choose the career-building loan","Fill in and submit in the app"],
+ L:["สินเชื่อสูงสุด ฿50,000 ไม่ต้องมีหลักประกัน ดอกเบี้ยไม่เกิน 0.75%/เดือน ผ่อนสูงสุด 5 ปี","บัตรประชาชน อายุ 20–65 ปี","ดาวน์โหลดแอป MyMo","เลือกสินเชื่อสร้างอาชีพ","กรอกข้อมูลและส่งในแอป"]},
+{n:"Marketplace fee cut (Shopee / Lazada / TikTok Shop)",b:"DBD (กรมพัฒนาธุรกิจการค้า)",l:1,s:"c",u:"https://www.dbd.go.th",
+ e:["Lower platform fees 1 Dec 2026 – 31 May 2027","Individual seller, sales ฿1.8M/year or less, e-commerce registration","Check details on dbd.go.th","Register your e-commerce business with DBD","Tell your platform you are eligible"],
+ L:["ลดค่าธรรมเนียมแพลตฟอร์ม 1 ธ.ค. 2026 – 31 พ.ค. 2027","ผู้ขายบุคคลธรรมดา ยอดขายไม่เกิน ฿1.8 ล้าน/ปี จดทะเบียนพาณิชย์อิเล็กทรอนิกส์","ตรวจสอบรายละเอียดที่ dbd.go.th","จดทะเบียนพาณิชย์อิเล็กทรอนิกส์กับ DBD","แจ้งแพลตฟอร์มว่าคุณมีสิทธิ์"]},
+{n:"OSMEP BDS co-payment",b:"OSMEP (สสว.)",l:2,s:"c",u:"https://bds.sme.go.th",
+ e:["Pays 80% up to ฿50k (micro) / ฿100k (small); 50% up to ฿200k (medium)","Commercial registration + SME ONE ID + 1 year of tax","Check the application window on bds.sme.go.th","Get an SME ONE ID","Pick a service provider and apply"],
+ L:["อุดหนุน 80% สูงสุด ฿50k (รายย่อย) / ฿100k (ขนาดเล็ก); 50% สูงสุด ฿200k (ขนาดกลาง)","จดทะเบียนพาณิชย์ + SME ONE ID + ยื่นภาษี 1 ปี","ตรวจสอบช่วงเปิดรับที่ bds.sme.go.th","สมัคร SME ONE ID","เลือกผู้ให้บริการและยื่นสมัคร"]},
+{n:"SME D Bank + TikTok Live Commerce",b:"SME D Bank / TikTok",l:1,s:"o",u:"https://www.smebank.co.th",
+ e:["Live-commerce training + loans up to ฿30M, 3% fixed for 3 years","Registered SME","Check the program on smebank.co.th","Join the live-commerce training","Apply for the loan at SME D Bank"],
+ L:["อบรมไลฟ์คอมเมิร์ซ + สินเชื่อสูงสุด ฿30 ล้าน ดอกเบี้ยคงที่ 3% 3 ปี","SME ที่จดทะเบียน","ตรวจสอบโครงการที่ smebank.co.th","เข้าอบรมไลฟ์คอมเมิร์ซ","ยื่นกู้ที่ SME D Bank"]},
+{n:"Pluk Phalang loan (ปลุกพลัง)",b:"Government bank",l:1,s:"c",u:"",
+ e:["Loan at 3% for 3 years","Registered business","Check which bank runs it","Prepare registration documents","Apply at the bank"],
+ L:["สินเชื่อดอกเบี้ย 3% 3 ปี","ธุรกิจที่จดทะเบียน","ตรวจสอบว่าธนาคารใดดูแล","เตรียมเอกสารจดทะเบียน","ยื่นกู้ที่ธนาคาร"]},
+{n:"THACCA OFOS skills training",b:"THACCA",l:0,s:"o",u:"https://www.thacca.go.th",
+ e:["Free skills training (One Family One Soft Power)","Thai citizen, Tang Rath app","Open the Tang Rath (ทางรัฐ) app","Find OFOS and pick a course","Register and attend"],
+ L:["อบรมทักษะฟรี (หนึ่งครอบครัว หนึ่งซอฟต์พาวเวอร์)","คนไทย ใช้แอปทางรัฐ","เปิดแอปทางรัฐ","ค้นหา OFOS แล้วเลือกหลักสูตร","ลงทะเบียนและเข้าอบรม"]},
+{n:"QR Maha Heng loan",b:"Government bank",l:1,s:"x",u:"",
+ e:["Small-merchant loan","Merchant with QR payment","Closed 31 Oct 2026","Watch for a new round","—"],
+ L:["สินเชื่อร้านค้ารายย่อย","ร้านค้าที่รับชำระผ่าน QR","ปิดรับแล้ว 31 ต.ค. 2026","รอรอบใหม่","—"]},
+{n:"SME Spring Board",b:"Government",l:2,s:"x",u:"",
+ e:["SME support program","Registered SME","Closed 30 Sep 2026","Watch for a new round","—"],
+ L:["โครงการสนับสนุน SME","SME ที่จดทะเบียน","ปิดรับแล้ว 30 ก.ย. 2026","รอรอบใหม่","—"]},
+{n:"depa d-voucher",b:"depa",l:1,s:"x",u:"",
+ e:["Digital-tool voucher","Registered business","Closed 16 Jan 2026","Watch for a new round","—"],
+ L:["คูปองเครื่องมือดิจิทัล","ธุรกิจที่จดทะเบียน","ปิดรับแล้ว 16 ม.ค. 2026","รอรอบใหม่","—"]}],
+VN:[
+{n:"VBSP job-creation loan (Decree 338/2025)",b:"Ngân hàng Chính sách xã hội (VBSP)",l:0,s:"o",u:"https://vbsp.org.vn",
+ e:["Individual up to 200 million ₫; household business up to 10 billion ₫ (max 200m per worker)","CCCD; household business for the bigger loan","Contact your commune VBSP office","Fill in the loan form with a job-creation plan","Commune confirms, bank approves"],
+ L:["Cá nhân đến 200 triệu ₫; hộ kinh doanh đến 10 tỷ ₫ (tối đa 200 triệu/lao động)","CCCD; hộ kinh doanh cho khoản vay lớn hơn","Liên hệ điểm giao dịch VBSP ở xã/phường","Điền đơn vay kèm phương án tạo việc làm","Xã/phường xác nhận, ngân hàng duyệt"]},
+{n:"Free business training (Decree 20/2026)",b:"Nhà nước",l:0,s:"o",u:"",
+ e:["100% free business training","Household business or individual","Ask your district / commune economic office","Register for a course","Attend and get a certificate"],
+ L:["Đào tạo kinh doanh miễn phí 100%","Hộ kinh doanh hoặc cá nhân","Hỏi phòng kinh tế quận/huyện hoặc xã/phường","Đăng ký khoá học","Tham gia và nhận chứng nhận"]},
+{n:"Free accounting software (Decree 20/2026)",b:"Nhà nước",l:1,s:"c",u:"",
+ e:["Free accounting software","Household business","Check when it starts","Ask your local tax office","Register to use the software"],
+ L:["Phần mềm kế toán miễn phí","Hộ kinh doanh","Kiểm tra thời gian bắt đầu","Hỏi chi cục thuế địa phương","Đăng ký sử dụng phần mềm"]},
+{n:"SMEDF loans",b:"Quỹ Phát triển DNNVV (SMEDF)",l:2,s:"o",u:"https://smedf.gov.vn",
+ e:["Loans 1.2%/year (short term), 4.4%/year (medium-long)","Company only","Read the conditions on smedf.gov.vn","Prepare a business plan and company papers","Apply at SMEDF or a partner bank"],
+ L:["Vay 1,2%/năm (ngắn hạn), 4,4%/năm (trung dài hạn)","Chỉ doanh nghiệp","Đọc điều kiện trên smedf.gov.vn","Chuẩn bị phương án kinh doanh và giấy tờ doanh nghiệp","Nộp hồ sơ tại SMEDF hoặc ngân hàng đối tác"]},
+{n:"MOIT small-trader e-commerce support",b:"Bộ Công Thương (MOIT)",l:0,s:"o",u:"https://moit.gov.vn",
+ e:["Training, livestream help and listing support","Small trader","Check programs on moit.gov.vn","Register for a session","Join training and livestreams"],
+ L:["Đào tạo, hỗ trợ livestream và đưa sản phẩm lên sàn","Tiểu thương","Xem chương trình trên moit.gov.vn","Đăng ký tham gia","Tham gia đào tạo và livestream"]},
+{n:"TikTok Shop \"Hà Nội Vươn Mình\"",b:"TikTok Shop",l:0,s:"c",u:"",
+ e:["Support up to 200 million ₫","Seller in Hanoi only; Q4 2026, closing soon","Check if it is still open","Open a TikTok Shop seller account","Register in Seller Center"],
+ L:["Hỗ trợ đến 200 triệu ₫","Chỉ người bán tại Hà Nội; quý 4/2026, sắp đóng","Kiểm tra xem còn mở không","Mở tài khoản người bán TikTok Shop","Đăng ký trong Seller Center"]},
+{n:"Shopee — 30 days no fixed fee",b:"Shopee",l:0,s:"o",u:"",
+ e:["New sellers: no fixed fee for 30 days","New Shopee seller account","Open a Shopee seller account","List your products","Sell for 30 days without the fixed fee"],
+ L:["Người bán mới: miễn phí cố định 30 ngày","Tài khoản người bán Shopee mới","Mở tài khoản người bán Shopee","Đăng sản phẩm","Bán 30 ngày không mất phí cố định"]},
+{n:"YouTube Premium revenue share",b:"YouTube",l:0,s:"c",u:"",
+ e:["Share of Premium revenue from 1 Feb 2027","YouTube Partner Program channel","Grow your channel","Join the YouTube Partner Program","Earnings come in YouTube Studio"],
+ L:["Chia sẻ doanh thu Premium từ 1/2/2027","Kênh trong YouTube Partner Program","Phát triển kênh","Tham gia YouTube Partner Program","Thu nhập hiện trong YouTube Studio"]},
+{n:"Digital transformation vouchers (draft)",b:"Nhà nước",l:2,s:"c",u:"",
+ e:["Vouchers for digital tools (still a draft)","Company","Still a draft: wait for the final rule","Watch official news","Apply when it is approved"],
+ L:["Phiếu hỗ trợ chuyển đổi số (vẫn là dự thảo)","Doanh nghiệp","Còn là dự thảo: chờ văn bản chính thức","Theo dõi tin chính thức","Đăng ký khi được duyệt"]}],
+BR:[
+{n:"Sebrae free courses",b:"Sebrae",l:0,s:"o",u:"https://sebrae.com.br",
+ e:["Free online business courses","CPF","Create a Sebrae account with your CPF","Pick a course","Study and get your certificate"],
+ L:["Cursos online grátis de negócios","CPF","Crie sua conta no Sebrae com o CPF","Escolha um curso","Estude e pegue o certificado"]},
+{n:"Shopee + Sebrae training",b:"Shopee / Sebrae",l:0,s:"o",u:"https://sebrae.com.br/subsites/parceria-shopee",
+ e:["Free online-selling training","CPF","Open the partnership page","Sign up with your CPF","Join the classes"],
+ L:["Capacitação grátis para vender online","CPF","Abra a página da parceria","Cadastre-se com o CPF","Participe das aulas"]},
+{n:"TikTok Shop — no 6% commission for up to 60 days",b:"TikTok Shop",l:0,s:"c",u:"https://seller-br.tiktok.com",
+ e:["No 6% commission for up to 60 days","CPF + bank account","Check the current offer","Open a TikTok Shop seller account","List products and start selling"],
+ L:["Sem comissão de 6% por até 60 dias","CPF + conta bancária","Confira a oferta atual","Abra uma conta de vendedor no TikTok Shop","Cadastre produtos e comece a vender"]},
+{n:"Conquista+ CAIXA (Acredita no Primeiro Passo)",b:"CAIXA / MDS",l:0,s:"o",u:"https://www.gov.br/mds/pt-br/acoes-e-programas/programa-acredita-no-primeiro-passo",
+ e:["Credit R$500–21,000, Selic + up to 2%/year","CPF + CadÚnico; São Paulo, Rio or Belo Horizonte only","Check your CadÚnico is up to date","Go to CAIXA","Ask for Conquista+"],
+ L:["Crédito de R$500 a 21.000, Selic + até 2% ao ano","CPF + CadÚnico; só SP, RJ ou BH","Confira se o CadÚnico está atualizado","Vá à CAIXA","Peça o Conquista+"]},
+{n:"Crediamigo",b:"Banco do Nordeste",l:0,s:"o",u:"https://www.bnb.gov.br/crediamigo",
+ e:["Credit R$100–21,000, about 1.08–1.90%/month","CPF; Northeast region only","Find a Crediamigo agent","Bring CPF and proof of address","An agent visits your business"],
+ L:["Crédito de R$100 a 21.000, cerca de 1,08–1,90% ao mês","CPF; só região Nordeste","Procure um agente Crediamigo","Leve CPF e comprovante de endereço","O agente visita o seu negócio"]},
+{n:"Pronampe",b:"Governo Federal / bancos",l:1,s:"o",u:"https://www.gov.br/empresas-e-negocios/pt-br/pronampe",
+ e:["Up to 30% of yearly revenue, max R$250,000, Selic + 6%, 48 months","MEI or company, about 1 year running","Check Pronampe on gov.br","Talk to your bank","Send revenue proof and apply"],
+ L:["Até 30% do faturamento anual, máx. R$250 mil, Selic + 6%, 48 meses","MEI ou empresa com cerca de 1 ano","Veja o Pronampe no gov.br","Fale com o seu banco","Envie o comprovante de faturamento e peça"]},
+{n:"Desenrola MEI",b:"PGFN",l:1,s:"o",u:"https://www.regularize.pgfn.gov.br",
+ e:["Discount on MEI tax debts, until about 31 Jan 2027","MEI with debts","Log in to Regularize with gov.br","Pick your MEI debt","Choose the discount and pay"],
+ L:["Desconto em dívidas do MEI, até cerca de 31 jan 2027","MEI com dívidas","Entre no Regularize com a conta gov.br","Escolha a dívida do MEI","Escolha o desconto e pague"]},
+{n:"PNAB Aldir Blanc culture calls",b:"Ministério da Cultura",l:0,s:"c",u:"https://www.gov.br/cultura/pt-br/assuntos/editais",
+ e:["Culture funding calls (amount per call)","CPF, cultural worker","Check open calls on gov.br/cultura","Read the edital rules","Apply with your project"],
+ L:["Editais de cultura (valor por edital)","CPF, agente cultural","Veja os editais abertos no gov.br/cultura","Leia as regras do edital","Inscreva o seu projeto"]},
+{n:"Lei Paulo Gustavo",b:"Ministério da Cultura",l:0,s:"x",u:"",
+ e:["Culture funding","CPF, cultural worker","Closed","Look at PNAB Aldir Blanc instead","—"],
+ L:["Apoio à cultura","CPF, agente cultural","Encerrado","Veja o PNAB Aldir Blanc","—"]}]};
+
+/* Red warning cards (always shown) */
+var W={ID:{e:["⚠️ Scam alert: BLT UMKM / BPUM is closed","Links promising Rp5 juta BLT UMKM are scams (Kementerian UMKM). Never send your KTP or OTP."],
+ L:["⚠️ Awas penipuan: BLT UMKM / BPUM sudah ditutup","Link yang menjanjikan BLT UMKM Rp5 juta itu penipuan (Kementerian UMKM). Jangan kirim KTP atau OTP kamu."]}};
+
+/* ---------- state (memory only) ---------- */
+function q(k){try{return new URLSearchParams(location.search).get(k)}catch(e){return null}}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var codes=C.map(function(x){return x.c});
+var K=(q("c")||"").toUpperCase();
+if(codes.indexOf(K)<0)K=(lsGet("kk-country")||lsGet("kkc")||"").toUpperCase();
+if(codes.indexOf(K)<0)K="MY";
+var EN=q("lang")==="en", lv=[false,false,false], bumi=false, ind=false, showClosed=false;
+
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})};
+function cty(){return C.filter(function(x){return x.c===K})[0]}
+function tx(){return EN?U.en:Object.assign({},U.en,U[cty().lo]||{})}
+
+function level(){return lv[2]?2:lv[1]?1:lv[0]?0:-1}
+function render(){
+  var c=cty(),T=tx(),lo=c.lo;
+  document.documentElement.lang=EN?"en":lo==="tl"?"fil":lo==="pt"?"pt-BR":lo;
+  $("lang").textContent=EN?c.ln:"EN";
+  $("lang").setAttribute("aria-label",EN?"Show in "+c.ln:"Show in English");
+  ["title","sub","safe","s1","s2","s3","hint","foot"].forEach(function(k){$("t_"+k).textContent=T[k]});
+  document.title="KolabKu — "+T.title;
+  $("flags").setAttribute("aria-label",T.s1);
+  $("flags").innerHTML=C.map(function(x){return '<button type="button" data-c="'+x.c+'" aria-pressed="'+(x.c===K)+'"><span aria-hidden="true">'+x.f+'</span>'+esc(x.n)+'</button>'}).join("");
+  var tk=TK[K].map(function(t,i){return '<label class="tick"><input type="checkbox" data-l="'+i+'"'+(lv[i]?" checked":"")+'><span class="box"></span><span>'+esc(EN?t[0]:t[1])+'<small>'+esc(EN?t[2]:t[3])+'</small></span></label>'});
+  if(K==="MY"){
+    tk.push('<label class="tick opt"><input type="checkbox" data-x="b"'+(bumi?" checked":"")+'><span class="box"></span><span>'+esc(T.bumi)+'<small>'+esc(T.opt+" · "+T.bumiS)+'</small></span></label>');
+    tk.push('<label class="tick opt"><input type="checkbox" data-x="i"'+(ind?" checked":"")+'><span class="box"></span><span>'+esc(T.ind)+'<small>'+esc(T.opt+" · "+T.indS)+'</small></span></label>');
+  }
+  $("ticks").innerHTML=tk.join("");
+  cards();
+}
+function cards(){
+  var T=tx(),L=level(),all=P[K],shown=[],hiddenLvl=0,closedN=0;
+  all.forEach(function(p){
+    if(p.g==="b"&&!bumi&&L>=0)return;
+    if(p.g==="i"&&!ind&&L>=0)return;
+    if(L>=0&&p.l>L){hiddenLvl++;return}
+    if(p.s==="x"){closedN++;if(!showClosed)return}
+    shown.push(p);
+  });
+  var order={o:0,c:1,x:2};shown.sort(function(a,b){return order[a.s]-order[b.s]});
+  var h="";
+  if(W[K]){var w=EN?W[K].e:W[K].L;h+='<div class="warn" role="alert">'+esc(w[0])+'<small>'+esc(w[1])+'</small></div>'}
+  h+=shown.map(function(p){
+    var d=EN?p.e:p.L,stc={o:"open",c:"check",x:"closed"}[p.s],stl=T[stc];
+    var steps=d.slice(2).filter(function(s){return s&&s!=="—"});
+    var tags=[];if(p.g==="b")tags.push(T.onlyB||U.en.onlyB);if(p.g==="i")tags.push(T.onlyI||U.en.onlyI);
+    return '<article class="card'+(p.s==="x"?" closed":"")+'"><div class="hd"><h3>'+esc(p.n)+'</h3><span class="st '+stc+'">'+esc(stl)+'</span></div>'+
+      '<div class="by">'+esc(p.b)+'</div>'+(tags.length?'<div class="tags">'+tags.map(function(t){return"<span>"+esc(t)+"</span>"}).join("")+'</div>':"")+
+      '<div class="row"><b>'+esc(T.get)+'</b><span class="amt">'+esc(d[0])+'</span></div>'+
+      '<div class="row"><b>'+esc(T.need)+'</b><span>'+esc(d[1])+'</span></div>'+
+      '<div class="row"><b>'+esc(T.how)+'</b><ol>'+steps.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ol></div>'+
+      (p.u?'<a class="btn" href="'+esc(p.u)+'" target="_blank" rel="noopener noreferrer">'+esc(T.go)+'</a>':'<div class="nolink">'+esc(T.nolink)+'</div>')+'</article>';
+  }).join("");
+  if(!shown.length)h+='<div class="empty">'+esc(T.none)+'</div>';
+  if(hiddenLvl)h+='<div class="more">'+esc(T.more.replace("{n}",hiddenLvl))+'</div>';
+  $("cards").innerHTML=h;
+  $("count").textContent=T.found.replace("{n}",shown.length);
+  $("tog").textContent=(showClosed?T.hideC:T.showC)+" ("+closedN+")";
+  $("tog").setAttribute("aria-pressed",String(showClosed));
+  $("tog").hidden=!closedN;
+}
+$("flags").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;K=b.dataset.c;lv=[false,false,false];bumi=ind=false;render()});
+$("ticks").addEventListener("change",function(e){var i=e.target;if(i.dataset.l!=null)lv[+i.dataset.l]=i.checked;if(i.dataset.x==="b")bumi=i.checked;if(i.dataset.x==="i")ind=i.checked;cards()});
+$("tog").addEventListener("click",function(){showClosed=!showClosed;cards()});
+$("lang").addEventListener("click",function(){EN=!EN;render()});
+render();
+})();
+</script>
+</body>
+</html>
