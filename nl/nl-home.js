@@ -1,7 +1,8 @@
 /* NestLearn.One front page add-on (7 Dec 2026), injected by the nestlearn-tracking worker.
    1. "Try first" box under the hero: pick the child's year -> 2 quick sample questions -> free week (#prices).
       Hidden for parents who are already logged in.
-   2. Back to School 2027 banner -> NBN school list on Shopee (cash back to the NBN Tabung).
+   2. Back to School 2027 announcement: small bar at the bottom of the screen with a close (X) button (8 Dec 2026, Syafiqah: banner in the middle of the page looked out of place).
+      Closing hides it for 30 days on that device (localStorage nlx-bts-x). Not shown in child practice mode.
    Remove: take the <script> line out of the worker (or roll the worker back). Nothing else on the site changes. */
 (function () {
   if (window.__nlHome) return; window.__nlHome = 1;
@@ -32,21 +33,27 @@
     ".nlx-op button.ok{background:#DFF6E6;border-color:#2BB765}.nlx-op button.no{background:#FDE3E3;border-color:#E25555}" +
     ".nlx-go{display:block;text-align:center;margin-top:12px;padding:14px;border-radius:999px;background:#F28C28;color:#fff!important;font-weight:800;font-size:16px;text-decoration:none}" +
     ".nlx-s{font-size:12.5px;color:#6B7895;text-align:center;margin:8px 0 0}" +
-    ".nlx-bts{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:18px;background:linear-gradient(120deg,#FFF3D6,#FFE1C2);text-decoration:none;color:#1F3A68}" +
-    ".nlx-bts b{display:block;font-size:15.5px}.nlx-bts small{font-size:12.5px;color:#5B6680}.nlx-bts i{font-style:normal;font-size:30px}";
+    ".nlx-an{position:fixed;left:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:4px;max-width:440px;width:calc(100% - 32px);padding:6px 6px 6px 14px;border-radius:16px;background:linear-gradient(120deg,#FFF3D6,#FFE1C2);box-shadow:0 8px 24px rgba(30,50,90,.18);border:1px solid #F7C99A;font-family:inherit;transform:translateY(0);opacity:1;transition:transform .35s ease,opacity .35s ease}" +
+    ".nlx-an.off{transform:translateY(140%);opacity:0}" +
+    ".nlx-an a{flex:1;min-width:0;display:flex;gap:10px;align-items:center;text-decoration:none;color:#1F3A68;padding:6px 0}" +
+    ".nlx-an i{font-style:normal;font-size:24px;line-height:1}.nlx-an b{display:block;font-size:14px;line-height:1.25}.nlx-an small{display:block;font-size:12px;color:#5B6680;line-height:1.3}" +
+    ".nlx-an a:focus-visible,.nlx-an button:focus-visible{outline:2px solid #1F3A68;outline-offset:2px;border-radius:10px}" +
+    ".nlx-an button{flex:none;width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#5B6680;font-size:20px;line-height:1;cursor:pointer}.nlx-an button:hover{background:rgba(31,58,104,.08);color:#1F3A68}" +
+    "@media (max-width:600px){.nlx-an{left:10px;bottom:10px;width:calc(100% - 20px);max-width:none}}" +
+    "@media (prefers-reduced-motion:reduce){.nlx-an{transition:none}}";
   document.head.appendChild(css);
 
   function box(loggedIn) {
     var w = document.createElement("div"); w.className = "nlx"; w.id = "nlxBox";
-    var bts = '<a class="nlx-bts" href="https://ngambelini.com/balik-sekolah/?utm_source=nestlearn" target="_blank" rel="noopener"><i>🎒</i><span><b>Balik Sekolah 2027 / Back to School</b><small>Senarai barang sekolah di Shopee + duit balik ke Tabung NBN ›</small></span></a>';
-    w.innerHTML = loggedIn ? bts :
+    announce();
+    if (loggedIn) return;
+    w.innerHTML =
       '<div class="nlx-card" id="nlxCard"><p class="nlx-k">CUBA DULU · TRY FIRST</p>' +
       '<h3 class="nlx-h">Anak anda Tahun berapa? / Your child\'s Standard?</h3>' +
       '<p class="nlx-p">Jawab 2 soalan contoh, tak perlu daftar. / Answer 2 sample questions, no sign-up.</p>' +
-      '<div class="nlx-yr">' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" data-y="' + n + '">' + n + "</button>"; }).join("") + "</div></div>" + bts;
+      '<div class="nlx-yr">' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" data-y="' + n + '">' + n + "</button>"; }).join("") + "</div></div>";
     var hero = document.getElementById("home");
     if (hero && hero.parentNode) hero.parentNode.insertBefore(w, hero.nextSibling); else document.body.prepend(w);
-    if (loggedIn) return;
     var card = w.querySelector("#nlxCard");
     card.addEventListener("click", function (e) {
       var y = e.target.closest("[data-y]"); if (y) { log("nl_try_y" + y.dataset.y); ask(+y.dataset.y, 0, 0); }
@@ -72,10 +79,26 @@
       card.querySelector("#nlxGo").onclick = function () { log("nl_try_cta_y" + yr); };
     }
   }
+  function announce() {
+    var K = "nlx-bts-x";
+    try { var t = +localStorage.getItem(K); if (t && Date.now() - t < 30 * 864e5) return; } catch (e) {}
+    if (document.getElementById("nlxAn")) return;
+    var a = document.createElement("div"); a.className = "nlx-an off"; a.id = "nlxAn"; a.setAttribute("role", "region"); a.setAttribute("aria-label", "Pengumuman / Announcement");
+    a.innerHTML = '<a href="https://ngambelini.com/balik-sekolah/?utm_source=nestlearn" target="_blank" rel="noopener"><i aria-hidden="true">🎒</i><span><b>Balik Sekolah 2027 / Back to School</b><small>Senarai barang sekolah di Shopee + duit balik ke Tabung NBN ›</small></span></a>' +
+      '<button type="button" aria-label="Tutup / Close">✕</button>';
+    document.body.appendChild(a);
+    a.querySelector("a").onclick = function () { log("nl_bts_click"); };
+    a.querySelector("button").onclick = function () {
+      try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
+      log("nl_bts_close"); a.classList.add("off"); setTimeout(function () { a.remove(); }, 400);
+    };
+    setTimeout(function () { a.classList.remove("off"); }, 1500);
+  }
   function start() {
     if (location.pathname !== "/" || document.getElementById("nlxBox")) return;
+    if (/[?&](practice|child)=/.test(location.search) || (document.body && document.body.classList.contains("pmode"))) return;
     fetch("/api/me", { credentials: "same-origin" }).then(function (r) { return r.ok; }, function () { return false; })
-      .then(function (inn) { box(inn); log(inn ? "nl_home_member" : "nl_home"); });
+      .then(function (inn) { if (document.body.classList.contains("pmode")) return; box(inn); log(inn ? "nl_home_member" : "nl_home"); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
