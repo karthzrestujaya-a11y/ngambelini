@@ -592,14 +592,18 @@ function plan(){
 }
 async function run(record){
   if(!RUN)clog("run "+(record?"render":"preview")+" dub="+$("oDub").checked);
-  if(RUN){if(RUN.rec)return;if(record){RUN.then=1;RUN.stop=true;return}RUN.stop=true;return}
+  if(RUN){if(RUN.rec)return;if(RUN.prep){if(record){RUN.rec=true;RUN.upg=1;var bb=$("bRender");bb.innerHTML=kkTxt("making",0)}return}if(record){RUN.then=1;RUN.stop=true;return}RUN.stop=true;return}
+  RUN={stop:false,rec:!!record,prep:true};
+  try{
   var btn=record?$("bRender"):$("bPreview");
-  if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);return}busy(btn,false)}
+  if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);RUN=null;return}busy(btn,false)}
   if(S.country==="SA")await arFont();
   if(S.vadP){busy(btn,true,"Checking timing…");try{await S.vadP}catch(e){}busy(btn,false)}
   var P=plan();
   var bufs=null;
-  if(P.dub){busy(btn,true,"Making slang voice…");try{bufs=await getDub()}catch(e){busy(btn,false);if(e.code==="no_credits"&&$("oPrem").checked&&/premium/i.test(e.message||"")){$("oPrem").checked=false;loadMe()}toast(e.message);return}busy(btn,false)}
+  if(P.dub){busy(btn,true,"Making slang voice…");try{bufs=await getDub()}catch(e){busy(btn,false);if(e.code==="no_credits"&&$("oPrem").checked&&/premium/i.test(e.message||"")){$("oPrem").checked=false;loadMe()}toast(e.message);RUN=null;return}busy(btn,false)}
+  }catch(e){RUN=null;throw e}
+  if(RUN&&RUN.upg&&!record){RUN=null;return run(true)}
   var ctx=ac();if(ctx.state==="suspended")await ctx.resume();
   // iPhone Safari crackles/stops when the video's own sound is routed through Web Audio. When dubbing on iPhone,
   // mute the video element and play only the dub through Web Audio (the original voice is replaced anyway).
@@ -615,11 +619,11 @@ async function run(record){
   if(record){
     var st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(function(t){st.addTrack(t)});
     ["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].some(function(m){if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)){mime=m;return true}});
-    if(!mime){toast("This browser can't make videos. Please use Chrome.");return}
+    if(!mime){toast("This browser can't make videos. Please use Chrome.");RUN=null;return}
     rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:8e6,audioBitsPerSecond:160000});rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
     $("rProg").classList.remove("hide");
   }
-  RUN={stop:false,rec:!!record};btn.innerHTML=record?kkTxt("making",0):"⏹ Stop preview";if(record){$("rNote").classList.remove("hide")}
+  RUN.prep=false;btn.innerHTML=record?kkTxt("making",0):"⏹ Stop preview";if(record){$("rNote").classList.remove("hide")}
   var total=P.keep.reduce(function(a,x){return a+x.end-x.start},0)+(P.cta?2.2:0),done=0,outT=0,started={};
   var srcs=[];
   function startDubFor(t){if(!bufs)return;P.lines.forEach(function(s,i){if(started[i]||!bufs[i])return;if(t>=s.start-0.03&&t<s.end){started[i]=1;srcs.forEach(function(q){try{q.stop(ctx.currentTime+0.04)}catch(e){}});var n=ctx.createBufferSource();n.buffer=bufs[i];var slot=s.win||Math.max(0.6,s.end-s.start+0.35),rate=Math.min(1.03,Math.max(1,bufs[i].duration/slot));n.playbackRate.value=rate;s._dend=s.start+bufs[i].duration/rate;n.connect(dubOut);var off=Math.max(0,(t-s.start))*rate;if(off<bufs[i].duration-0.1){n.start(0,off);srcs.push(n)}}})}
