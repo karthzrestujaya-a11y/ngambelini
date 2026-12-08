@@ -79,6 +79,21 @@ table.plan{width:100%;border-collapse:collapse;font-size:13px}table.plan td{bord
 .credit{display:flex;gap:8px;flex-wrap:wrap}
 .sub-li{display:flex;gap:8px;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.sub-li span{color:var(--mute);min-width:70px;font-variant-numeric:tabular-nums}
 img.cover{width:100%;border-radius:14px;display:block;margin-top:10px}
+.stepH{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 10px}
+.stepH .num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-weight:900;font-size:18px}
+#vDone{display:none}#bLast{margin-top:12px}
+video.cmpV{display:block;width:100%;max-height:60vh;border-radius:14px;margin-top:6px;background:#000;cursor:pointer}
+#rOut h3{margin:12px 0 2px}#vPick.hide~#vWork.hide~#vDone{display:block}
+#vDone .done1{margin:0;font-weight:800;color:var(--ok)}
+#vResult:not(.hide)~#s3wait{display:none}#vResult.hide~#s3wait{margin:0}
+#step3:has(#vResult.hide) .stepH .num{background:var(--card2);color:var(--mute)}
+#step3 .stage{width:min(100%,calc(46vh*9/16));max-height:none}
+#step3 .btn.big{font-size:18px;padding:16px}
+#cSlot .card{margin:0;padding:0!important;border:0;background:none}#cSlot .cTitle{display:none}
+details.opt{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+details.opt summary{font-size:15px;padding:10px 2px}
+details.opt .sub{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px}
+details.opt .sub .ring span{background:var(--card2)}
 footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
 </style>
 </head>
@@ -127,65 +142,86 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
 <!-- ============ APP ============ -->
 <main class="wrap hide" id="app">
 
-  <!-- Country (shared) -->
-  <div class="card" style="padding:12px 14px">
-    <div class="small mute">Target country</div>
+  <!-- Country (shared). In the Video tab JS moves this card into step 2; other tabs show it here at the top. -->
+  <div class="card" id="cCard" style="padding:12px 14px">
+    <div class="small mute cTitle">Target country</div>
     <div class="pills" id="cPills">
       <div class="pill" data-c="MY">🇲🇾 Malaysia</div><div class="pill" data-c="ID">🇮🇩 Indonesia</div><div class="pill" data-c="PH">🇵🇭 Philippines</div>
       <div class="pill" data-c="TH">🇹🇭 Thailand</div><div class="pill" data-c="VN">🇻🇳 Vietnam</div><div class="pill" data-c="BR">🇧🇷 Brazil</div><div class="pill hide" data-c="LK" id="lkPill" style="grid-column:1/-1">🇱🇰 Sri Lanka (Tamil)</div>
     </div>
   </div>
 
-  <!-- VIDEO -->
+  <!-- VIDEO: 3 big steps. Extra settings live in one "More options" block. -->
   <section data-tab="video">
-    <div class="card" id="vPick">
-      <h2>🎬 Upload your short video</h2>
-      <p class="small mute">MP4 or MOV, up to 60 seconds. Your video stays private.</p>
-      <p class="small mute">We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</p>
-      <label class="drop" for="vFile"><b>Tap to choose a video</b><span class="small mute">or drop it here</span></label>
-      <input type="file" id="vFile" accept="video/mp4,video/quicktime,video/webm,video/*" class="hide">
-    </div>
-    <div class="card hide" id="vWork"><div id="vStatus"></div><div class="prog"><i id="vBar"></i></div></div>
-    <div id="vResult" class="hide">
-      <div class="card">
-        <div class="score"><div class="ring" id="sRing"><span id="sNum">0</span></div><div><h2 style="margin:0">AI check</h2><p id="sVerdict" class="mute"></p></div></div>
-        <h3>⚡ Hook (first 3 seconds): <span id="hScore"></span></h3><p id="hComment" class="small"></p>
-        <div class="copy" id="hBetter"></div>
-        <h3>✅ What works</h3><ul class="l" id="sGood"></ul>
-        <h3>🔧 Fix these</h3><ul class="l" id="sFix"></ul>
-        <div id="sRisks"></div>
+    <!-- STEP 1 -->
+    <div class="card step" id="step1">
+      <h2 class="stepH"><span class="num">1</span><span>Upload your video</span></h2>
+      <div id="vPick">
+        <label class="drop" for="vFile"><b>Tap to choose a video</b><span class="small mute">or drop it here</span></label>
+        <input type="file" id="vFile" accept="video/mp4,video/quicktime,video/webm,video/*" class="hide">
+        <button type="button" class="btn alt hide" id="bLast">↺ Use my last video</button>
+        <p class="small mute">MP4 or MOV, up to 60 seconds. Your video stays private.</p>
+        <p class="small mute">We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</p>
       </div>
-      <div class="card">
-        <h2>Make your new video</h2>
-        <div class="small mute">Post to</div>
-        <div class="pills" id="plat"><div class="pill on" data-p="tt">TikTok</div><div class="pill" data-p="ig">IG Reels</div><div class="pill" data-p="fb">FB Reels</div><div class="pill" data-p="yt">YT Shorts</div></div>
+      <div class="hide" id="vWork"><div id="vStatus"></div><div class="prog"><i id="vBar"></i></div></div>
+      <div id="vDone">
+        <p class="done1">✅ Video uploaded</p>
+        <button type="button" class="small" id="bOrig" style="background:none;border:0;color:#9ad;text-decoration:underline;margin:4px 0 0;padding:4px 0;cursor:pointer">🎞️ <span id="bOrigT">Watch my original video</span></button>
+        <button class="btn alt" id="bNew">➕ Check another video</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="card step" id="step2">
+      <h2 class="stepH"><span class="num">2</span><span>Pick the country</span></h2>
+      <p class="small mute" style="margin-top:0">The AI voice and subtitles will speak this country's slang.</p>
+      <div id="cSlot"></div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="card step" id="step3">
+      <h2 class="stepH"><span class="num">3</span><span>Make video</span></h2>
+      <div id="vResult" class="hide">
         <div class="stage" style="position:relative"><canvas id="cv" width="720" height="1280" style="cursor:pointer"></canvas><div id="cvPlay" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;pointer-events:none">▶</div></div>
-        <div class="opts">
-          <label class="ck"><input type="checkbox" id="oSubs"> 💬 Slang subtitles</label>
-          <label class="ck"><input type="checkbox" id="oBub" checked> 🗯️ Show them as speech bubbles beside the speaker</label>
-          <label class="ck"><input type="checkbox" id="oEdit" checked> ✂️ Edited copy (cut dead air, hook title, CTA end)</label>
-          <label class="ck"><input type="checkbox" id="oDub"> 🎙️ Replace voice with slang AI voice <span class="small mute" id="dubLeft"></span></label>
-          <div class="small mute">Video length (AI keeps the best parts)</div>
-          <div class="pills" id="cutLen"><div class="pill on" data-n="0">Full</div><div class="pill" data-n="60">60s</div><div class="pill" data-n="30">30s</div><div class="pill" data-n="15">15s</div></div>
-          <div class="row hide" id="dubVoice"><div class="pill on" data-v="female">Female voice</div><div class="pill" data-v="male">Male voice</div></div>
-          <label class="ck hide" id="premBox"><input type="checkbox" id="oPrem"> ⭐ Premium voice (ElevenLabs) — uses 1 premium credit <span class="small mute" id="premLeft"></span></label>
-        </div>
-        <p class="small" id="syncNote"></p>
-        <p class="small hide" id="wmTip" style="background:#fff7e0;border-radius:10px;padding:8px 10px">💡 This video has a TikTok/app logo on it. For a clean result, upload the original video from your phone gallery (not one downloaded from TikTok).</p>
+        <p class="small mute" style="text-align:center">Tap the picture to watch it first.</p>
+        <div class="row hide" id="dubVoice"><div class="pill on" data-v="female">Female voice</div><div class="pill" data-v="male">Male voice</div></div>
+        <p class="small hide" id="wmTip" style="background:#fff7e0;color:#3a2a00;border-radius:10px;padding:8px 10px">💡 This video has a TikTok/app logo on it. For a clean result, upload the original video from your phone gallery (not one downloaded from TikTok).</p>
         <button class="btn alt" id="bPreview">▶️ Preview</button>
-        <button type="button" class="small" id="bOrig" style="background:none;border:0;color:#9ad;text-decoration:underline;margin:6px auto 0;display:block;cursor:pointer">🎞️ <span id="bOrigT">Watch my original video</span></button>
-        <button class="btn" id="bRender">⬇️ Make video</button>
+        <button class="btn big" id="bRender">⬇️ Make video</button>
         <p class="small mute">Keep this screen open while it makes the video (about as long as the video).</p>
         <div class="prog hide" id="rProg"><i id="rBar"></i></div><p class="small hide" id="rNote" style="color:#ffcf5a;margin:6px 0 0">⏳ <span id="rNoteT"></span></p>
         <div id="rOut"></div>
+        <p class="small" id="syncNote"></p>
+
+        <details class="more opt" id="moreOpts"><summary>⚙️ More options</summary>
+          <div class="opts">
+            <label class="ck"><input type="checkbox" id="oDub"> 🎙️ Replace voice with slang AI voice <span class="small mute" id="dubLeft"></span></label>
+            <label class="ck hide" id="premBox"><input type="checkbox" id="oPrem"> ⭐ Premium voice (ElevenLabs) — uses 1 premium credit <span class="small mute" id="premLeft"></span></label>
+            <label class="ck"><input type="checkbox" id="oSubs"> 💬 Slang subtitles</label>
+            <label class="ck"><input type="checkbox" id="oBub" checked> 🗯️ Show them as speech bubbles beside the speaker</label>
+            <label class="ck"><input type="checkbox" id="oEdit" checked> ✂️ Edited copy (cut dead air, hook title, CTA end)</label>
+            <div class="small mute" style="margin-top:12px">Video length (AI keeps the best parts)</div>
+            <div class="pills" id="cutLen"><div class="pill on" data-n="0">Full</div><div class="pill" data-n="60">60s</div><div class="pill" data-n="30">30s</div><div class="pill" data-n="15">15s</div></div>
+          </div>
+          <div class="small mute" style="margin-top:12px">Post to</div>
+          <div class="pills" id="plat"><div class="pill on" data-p="tt">TikTok</div><div class="pill" data-p="ig">IG Reels</div><div class="pill" data-p="fb">FB Reels</div><div class="pill" data-p="yt">YT Shorts</div></div>
+          <div class="sub">
+            <div class="score"><div class="ring" id="sRing"><span id="sNum">0</span></div><div><h2 style="margin:0">AI check</h2><p id="sVerdict" class="mute"></p></div></div>
+            <h3>⚡ Hook (first 3 seconds): <span id="hScore"></span></h3><p id="hComment" class="small"></p>
+            <div class="copy" id="hBetter"></div>
+            <h3>✅ What works</h3><ul class="l" id="sGood"></ul>
+            <h3>🔧 Fix these</h3><ul class="l" id="sFix"></ul>
+            <div id="sRisks"></div>
+          </div>
+          <div class="sub">
+            <h2>Caption &amp; subtitles</h2>
+            <div class="copy" id="capBox"></div>
+            <button class="btn alt" id="bSrt">⬇️ Download subtitle file (.srt)</button>
+            <h3>Subtitle lines</h3><div id="subList"></div>
+          </div>
+        </details>
       </div>
-      <div class="card">
-        <h2>Caption &amp; subtitles</h2>
-        <div class="copy" id="capBox"></div>
-        <button class="btn alt" id="bSrt">⬇️ Download subtitle file (.srt)</button>
-        <h3>Subtitle lines</h3><div id="subList"></div>
-      </div>
-      <button class="btn alt" id="bNew">➕ Check another video</button>
+      <p class="small mute" id="s3wait">Upload your video first (step 1).</p>
     </div>
   </section>
 
@@ -357,7 +393,7 @@ function showApp(s){
   var uid=(s.user||{}).id;if(SHOWN===uid){return}SHOWN=uid;
   $("landing").classList.add("hide");$("app").classList.remove("hide");$("tabs").classList.remove("hide");
   var u=s.user||{},m=u.user_metadata||{};var nm=m.full_name||m.name||(m.phone)||(u.email||"").split("@")[0];
-  $("who").textContent="👤 "+String(nm).slice(0,18);$("who").classList.remove("hide");loadMe();redeemPilot();
+  $("who").textContent="👤 "+String(nm).slice(0,18);$("who").classList.remove("hide");loadMe();redeemPilot();try{kkCheckLast()}catch(e){}
   var go=null;try{go=sessionStorage.getItem("kk-go");sessionStorage.removeItem("kk-go")}catch(e){}if(go)openTab(go);
 }
 sb.auth.onAuthStateChange(function(ev,s){S.session=s;try{var lk=$("lkPill"),ok=!!(s&&s.user&&LK_USERS.indexOf(s.user.email)>=0);if(lk)lk.classList.toggle("hide",!ok);if(!ok&&S.country==="LK")setCountry("MY")}catch(e){}if(s)showApp(s);else showLanding();if(ev==="SIGNED_IN"&&location.hash)history.replaceState(null,"",location.pathname)});
@@ -375,7 +411,9 @@ function loadMe(){api("me").then(function(j){ME=j;var c=j.credits,a=j.admin;
 }).catch(function(){})}
 
 /* ---------- tabs & country ---------- */
-function openTab(t){document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===t)});document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==t)});window.scrollTo(0,0)}
+function placeCountry(t){var c=$("cCard");if(!c)return;if(t==="video"){if(c.parentNode!==$("cSlot"))$("cSlot").appendChild(c)}else if(c.parentNode!==$("app")){$("app").insertBefore(c,$("app").firstChild)}}
+placeCountry("video");
+function openTab(t){placeCountry(t);document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===t)});document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==t)});window.scrollTo(0,0)}
 document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){openTab(b.dataset.t)}});
 function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
 function loadFonts(c){try{if(document.fonts&&c==="TH")document.fonts.load("800 52px 'Noto Sans Thai'","ไทยค่ะ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="VN")document.fonts.load("800 52px 'Plus Jakarta Sans'","ệ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="SA")arFont().then(function(){if(S.res)drawStill()})}catch(e){}}
@@ -453,9 +491,26 @@ async function startVideo(f){
     vStat("🤖 AI is watching your video… (about 1 minute)",30);
     var j=await api("analyse",{path:path});
     S.res=j.result;clearInterval(tick);vStat("Done",100);
-    showResult();track("kk_analysed");
+    showResult();track("kk_analysed");kkSaveLast(f);
   }catch(e){clearInterval(tick);$("vWork").classList.add("hide");$("vPick").classList.remove("hide");toast(e.message)}
 }
+/* "Use my last video": keep the last analysed video + AI result on this phone (IndexedDB) for 5 hours, so it can be reopened with no upload and no credits */
+var LAST_MS=5*3600e3;function kkUid(){return (S.session&&S.session.user&&S.session.user.id)||""}
+function kkDB(){return new Promise(function(res,rej){try{var q=indexedDB.open("kolabku",1);q.onupgradeneeded=function(){q.result.createObjectStore("last")};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}})}
+function kkIdb(mode,fn){return kkDB().then(function(db){return new Promise(function(res,rej){var tx=db.transaction("last",mode),st=tx.objectStore("last"),r=fn(st);tx.oncomplete=function(){db.close();res(r&&r.result)};tx.onerror=tx.onabort=function(){db.close();rej(tx.error)}})})}
+function kkSaveLast(f){try{if(!f||f.size>200*1024*1024||!S.res)return;var rec={at:Date.now(),uid:kkUid(),file:f,name:f.name||"video.mp4",type:f.type||"video/mp4",res:JSON.parse(JSON.stringify(S.res)),duration:S.duration,srcPath:S.srcPath||""};
+  kkIdb("readwrite",function(st){return st.put(rec,"v")}).catch(function(e){clog("save last: "+(e&&e.message))})}catch(e){clog("save last: "+(e&&e.message))}}
+function kkGetLast(){try{return kkIdb("readonly",function(st){return st.get("v")}).then(function(r){if(r&&r.uid!==kkUid())return null;if(r&&Date.now()-r.at>LAST_MS){kkIdb("readwrite",function(st){return st.delete("v")}).catch(function(){});return null}return r||null}).catch(function(){return null})}catch(e){return Promise.resolve(null)}}
+function kkCheckLast(){kkGetLast().then(function(r){$("bLast").classList.toggle("hide",!r)})}
+async function kkRestoreLast(){var b=$("bLast");var r=await kkGetLast();if(!r){b.classList.add("hide");toast("Your last video has expired. Please upload it again.");return}
+  try{busy(b,true);var f=r.file instanceof File?r.file:new File([r.file],r.name,{type:r.type});S.dubBufs=null;S.loc={};
+    var ok=await kkLoad(f);if(!ok){toast("Could not open your last video. Please upload it again.");return}
+    S.duration=vid.duration||r.duration||0;S.vad=null;S.scans=null;S.syncC={};
+    S.vadP=window.KKS?KKS.voice(f).then(function(v){S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;
+    S.srcPath=r.srcPath||"";S.res=r.res;$("vPick").classList.add("hide");$("vWork").classList.add("hide");
+    clog("restore last video");track("kk_restore");showResult();
+  }catch(e){clog("restore fail: "+(e&&e.message));toast("Could not open your last video. Please upload it again.")}finally{busy(b,false)}}
+$("bLast").onclick=kkRestoreLast;
 function fillList(id,arr){$(id).innerHTML=(arr||[]).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")||"<li class='mute'>—</li>"}
 function showResult(){
   var r=S.res;$("vWork").classList.add("hide");$("vResult").classList.remove("hide");
@@ -474,7 +529,10 @@ function showResult(){
   if(window.KKS){var tms=[];(r.transcript||[]).concat((r.subs&&r.subs.MY)||[]).forEach(function(x){var a=+x.start||0,b=+x.end||a;[a+0.25,(a+b)/2].forEach(function(t){if(t<D&&!tms.some(function(u){return Math.abs(u-t)<0.45}))tms.push(t)})});tms.sort(function(a,b){return a-b});
     KKS.faces(S.url,tms.slice(0,40)).then(function(sc){S.scans=sc;clog("faces "+sc.filter(function(x){return x.faces.length}).length+"/"+sc.length);drawStill()}).catch(function(e){clog("faces: "+(e&&e.message))})}
   fillCountry();if(EXTRA[S.country])ensureLoc(S.country).catch(function(e){toast(e.message)});vid.currentTime=Math.min(1,D/3);vid.onseeked=function(){vid.onseeked=null;drawStill()};
-  window.scrollTo({top:$("vResult").offsetTop-10,behavior:"smooth"});
+  $("rOut").innerHTML="";
+  // voice replacement ON by default (unless the seller has no dub credits left)
+  var dc=ME&&ME.credits&&ME.credits.dub_credits;$("oDub").checked=!(ME&&!ME.admin&&typeof dc==="number"&&dc<=0);$("dubVoice").classList.toggle("hide",!$("oDub").checked);premUI();
+  window.scrollTo({top:$("step2").getBoundingClientRect().top+window.pageYOffset-10,behavior:"smooth"});
 }
 var PCTA={ig:{MY:"Link kat bio tau! 👆",ID:"Link ada di bio ya! 👆",PH:"Link nasa bio! 👆",TH:"ลิงก์อยู่ในไบโอนะคะ! 👆",VN:"Link ở bio nha mấy bà! 👆",BR:"Link na bio, gente! 👆",SA:"الرابط في البايو يا جماعة! 👆"},fb:{MY:"Link dalam komen! 👇",ID:"Link ada di komen! 👇",PH:"Link nasa comments! 👇",TH:"ลิงก์อยู่ในคอมเมนต์เลย! 👇",VN:"Link ở bình luận nha! 👇",BR:"Link nos comentários! 👇",SA:"الرابط في التعليقات! 👇"},yt:{MY:"Link kat description! 👇",ID:"Link di deskripsi! 👇",PH:"Link nasa description! 👇",TH:"ลิงก์อยู่ในคำอธิบายนะ! 👇",VN:"Link ở phần mô tả nha! 👇",BR:"Link na descrição! 👇",SA:"الرابط في الوصف تحت! 👇"}};
 var PTAGS={tt:[],ig:["#reels","#reelsinstagram"],fb:["#fbreels","#reels"],yt:["#shorts","#youtubeshorts"]};
@@ -668,7 +726,9 @@ async function run(record){
         var file=new File([blob],name,{type:blob.type});
         var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
         var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-        $("rOut").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;margin-top:12px;max-height:70vh;background:#000"></video>'+
+        $("rOut").innerHTML='<p class="small mute" style="margin-top:14px">Tap a video to watch it full screen.</p>'+
+          (S.url?'<h3>Original video</h3><video class="cmpV" src="'+S.url+'" controls playsinline preload="metadata"></video>':'')+
+          '<h3>New video</h3><video class="cmpV" id="newV" src="'+url+'" controls playsinline preload="metadata"></video>'+
           (can?'<button class="btn cy" id="shareV">💾 Save to phone / share</button>':'')+
           '<a class="btn '+(can?'alt':'cy')+'" id="dlV" href="'+url+'" download="'+name+'">⬇️ Download video</a>'+
           '<div id="srvLink"><p class="small mute"><span class="spin"></span> Making a backup download link…</p></div>'+DL5+
@@ -680,6 +740,7 @@ async function run(record){
         var savedOne=function(delay,keep){R.done=true;if(!R.out||R.sent)return;R.sent=true;kkDownloaded(R.out,R.src,delay);if(!keep&&$("srvLink"))$("srvLink").innerHTML='<p class="small mute">✅ Saved. We deleted the server copy for your privacy.</p>'};
         $("dlV").addEventListener("click",function(){if(!INAPP)savedOne(0)});
         if(can)$("shareV").onclick=function(){navigator.share({files:[file]}).then(function(){savedOne(0)}).catch(function(e){if(e&&e.name!=="AbortError"){clog("share: "+e.name+" "+e.message);toast("Use the Download button instead.")}})};
+        $("rOut").querySelectorAll("video.cmpV").forEach(function(v){v.addEventListener("click",function(){kkFull(v)})});
         clog("render ok "+ext+" "+Math.round(blob.size/1024)+"KB "+(can?"share":"noshare"));
         try{$("rOut").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
         (async function(){try{
@@ -711,6 +772,8 @@ function kkOrig(){if(!S.url)return;kkStopRun();var L=(document.documentElement.l
  var m=document.createElement("div");m.id="origM";m.setAttribute("style","position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px");
  m.innerHTML='<video src="'+S.url+'" controls playsinline autoplay style="max-width:100%;max-height:80vh;border-radius:12px;background:#000"></video><button class="btn alt" style="margin-top:14px;max-width:240px">✖ '+cl+'</button>';
  m.querySelector("button").onclick=function(){var v=m.querySelector("video");try{v.pause()}catch(e){}m.remove()};document.body.appendChild(m);clog("watch original")}
+/* tap a result video: full screen (iPhone Safari only has webkitEnterFullscreen on <video>) */
+function kkFull(v){try{if(document.fullscreenElement||document.webkitFullscreenElement)return;var f=v.requestFullscreen||v.webkitRequestFullscreen;if(f){var p=f.call(v);if(p&&p.catch)p.catch(function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()})}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();var q=v.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}
 function kkStopRun(){if(RUN&&!RUN.rec){RUN.stop=true;clog("run stopped by option change")}}
 $("bOrig").onclick=kkOrig;function kkOrigLbl(){var _L=(document.documentElement.lang||"en").slice(0,2);$("bOrigT").textContent={ms:"Tonton video asal saya",id:"Tonton video asli saya",fi:"Panoorin ang orihinal kong video",th:"ดูวิดีโอต้นฉบับของฉัน",vi:"Xem video gốc của tôi",pt:"Ver meu vídeo original"}[_L]||"Watch my original video"}kkOrigLbl();try{new MutationObserver(kkOrigLbl).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
 document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub"||e.target.id==="oPrem"))kkStopRun()});
@@ -788,7 +851,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=7" defer></script>
+<script src="/kolabku/i18n.js?v=8" defer></script>
 <script>window.KK_EARLY_BIRD=true</script><script src="/kolabku/pay.js?v=3" defer></script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>

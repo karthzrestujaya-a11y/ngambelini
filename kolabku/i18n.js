@@ -154,6 +154,20 @@
     ["✅ Saved. We deleted the server copy for your privacy.", "✅ Disimpan. Kami telah padam salinan di pelayan untuk privasi anda.", "✅ Tersimpan. Salinan di server sudah kami hapus demi privasimu.", "✅ Na-save. Binura namin ang kopya sa server para sa privacy mo.", "✅ บันทึกแล้ว เราลบสำเนาบนเซิร์ฟเวอร์เพื่อความเป็นส่วนตัวของคุณ", "✅ Đã lưu. Chúng tôi đã xóa bản trên máy chủ để bảo vệ quyền riêng tư của bạn.", "✅ Salvo. Apagamos a cópia do servidor para proteger sua privacidade."],
   ];
   T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 países"]);
+  T.push(["Upload your video", "Muat naik video anda", "Unggah videomu", "I-upload ang video mo", "อัปโหลดวิดีโอของคุณ", "Tải video của bạn lên", "Envie seu vídeo"]);
+  T.push(["Pick the country", "Pilih negara", "Pilih negara", "Piliin ang bansa", "เลือกประเทศ", "Chọn quốc gia", "Escolha o país"]);
+  T.push(["Make video", "Buat video", "Buat video", "Gawin ang video", "สร้างวิดีโอ", "Tạo video", "Criar vídeo"]);
+  T.push(["The AI voice and subtitles will speak this country's slang.", "Suara AI dan sari kata akan guna slanga negara ini.", "Suara AI dan subtitle akan pakai bahasa gaul negara ini.", "Ang AI voice at subtitles ay gagamit ng slang ng bansang ito.", "เสียง AI และซับไตเติลจะใช้ภาษาบ้านๆ ของประเทศนี้", "Giọng AI và phụ đề sẽ dùng tiếng lóng của nước này.", "A voz de IA e as legendas vão usar a gíria deste país."]);
+  T.push(["Upload your video first (step 1).", "Muat naik video anda dahulu (langkah 1).", "Unggah videomu dulu (langkah 1).", "I-upload muna ang video mo (hakbang 1).", "อัปโหลดวิดีโอก่อน (ขั้นที่ 1)", "Hãy tải video lên trước (bước 1).", "Envie seu vídeo primeiro (passo 1)."]);
+  T.push(["✅ Video uploaded", "✅ Video sudah dimuat naik", "✅ Video sudah terunggah", "✅ Na-upload na ang video", "✅ อัปโหลดวิดีโอแล้ว", "✅ Đã tải video lên", "✅ Vídeo enviado"]);
+  T.push(["⚙️ More options", "⚙️ Pilihan lain", "⚙️ Opsi lainnya", "⚙️ Iba pang opsyon", "⚙️ ตัวเลือกเพิ่มเติม", "⚙️ Tùy chọn khác", "⚙️ Mais opções"]);
+  T.push(["Tap the picture to watch it first.", "Tekan gambar untuk tonton dahulu.", "Ketuk gambar untuk menonton dulu.", "I-tap ang larawan para mapanood muna.", "แตะที่ภาพเพื่อดูก่อน", "Chạm vào hình để xem trước.", "Toque na imagem para assistir primeiro."]);
+  T.push(["↺ Use my last video", "↺ Guna video terakhir saya", "↺ Pakai video terakhirku", "↺ Gamitin ang huli kong video", "↺ ใช้วิดีโอล่าสุดของฉัน", "↺ Dùng video gần nhất của tôi", "↺ Usar meu último vídeo"]);
+  T.push(["Tap a video to watch it full screen.", "Tekan video untuk tonton skrin penuh.", "Ketuk video untuk menonton layar penuh.", "I-tap ang video para mapanood nang full screen.", "แตะวิดีโอเพื่อดูแบบเต็มจอ", "Chạm vào video để xem toàn màn hình.", "Toque em um vídeo para ver em tela cheia."]);
+  T.push(["Original video", "Video asal", "Video asli", "Orihinal na video", "วิดีโอต้นฉบับ", "Video gốc", "Vídeo original"]);
+  T.push(["New video", "Video baru", "Video baru", "Bagong video", "วิดีโอใหม่", "Video mới", "Vídeo novo"]);
+  T.push(["Your last video has expired. Please upload it again.", "Video terakhir anda sudah tamat tempoh. Sila muat naik semula.", "Video terakhirmu sudah kedaluwarsa. Silakan unggah lagi.", "Expired na ang huli mong video. I-upload ulit.", "วิดีโอล่าสุดหมดอายุแล้ว กรุณาอัปโหลดใหม่", "Video gần nhất đã hết hạn. Vui lòng tải lên lại.", "Seu último vídeo expirou. Envie de novo."]);
+  T.push(["Could not open your last video. Please upload it again.", "Tidak dapat buka video terakhir anda. Sila muat naik semula.", "Tidak bisa membuka video terakhirmu. Silakan unggah lagi.", "Hindi mabuksan ang huli mong video. I-upload ulit.", "เปิดวิดีโอล่าสุดไม่ได้ กรุณาอัปโหลดใหม่", "Không mở được video gần nhất. Vui lòng tải lên lại.", "Não foi possível abrir seu último vídeo. Envie de novo."]);
   var IDX = { ms: 1, id: 2, fil: 3, th: 4, vi: 5, pt: 6 };
   var COMMENTS = {
     ms: "berapa harga?\nada warna lain tak?\ndah order, lambat sampai 😡",
