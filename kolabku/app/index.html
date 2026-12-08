@@ -646,11 +646,15 @@ async function run(record){
     var stopped=RUN.stop;RUN=null;btn.innerHTML=record?"⬇️ Make video":"▶️ Preview";
     try{vid._gain.disconnect();mon.disconnect();dubOut.disconnect()}catch(e){}
     if(rec){
-      if(rec.state!=="inactive"){await new Promise(function(r){rec.onstop=r;rec.stop()})}
+      // iPhone Safari: a paused recorder may never fire onstop. Resume first, and never wait more than 4 s.
+      clog("render stop state="+rec.state+" chunks="+chunks.length+" stopped="+stopped);
+      if(rec.state==="paused"){try{rec.resume()}catch(e){}}
+      if(rec.state!=="inactive"){await Promise.race([new Promise(function(r){rec.onstop=r;try{rec.requestData()}catch(e){}rec.stop()}),new Promise(function(r){setTimeout(r,4000)})]);await new Promise(function(r){setTimeout(r,300)})}
+      clog("render stopped chunks="+chunks.length);
       $("rProg").classList.add("hide");$("rBar").style.width="0";
       if(!stopped&&!chunks.length){clog('render empty mime='+mime);toast('Could not make the video on this browser. Try Chrome or Safari.')}
       if(!stopped&&chunks.length){
-        var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]});if(window.kkFixMp4Blob)blob=await window.kkFixMp4Blob(blob);var url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+S.plat+"_"+Date.now()+"."+ext;
+        var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]});if(window.kkFixMp4Blob){var raw=blob;try{blob=await Promise.race([window.kkFixMp4Blob(blob),new Promise(function(r){setTimeout(function(){clog("mp4fix timeout");r(raw)},6000)})])}catch(e){clog("mp4fix fail "+(e&&e.message));blob=raw}}var url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+S.plat+"_"+Date.now()+"."+ext;
         var file=new File([blob],name,{type:blob.type});
         var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
         var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
