@@ -189,7 +189,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
         <button class="btn alt" id="bPreview">▶️ Preview</button>
         <button class="btn big" id="bRender">⬇️ Make video</button>
         <p class="small mute">Keep this screen open while it makes the video (about as long as the video).</p>
-        <div class="prog hide" id="rProg"><i id="rBar"></i></div><p class="small hide" id="rNote" style="color:#ffcf5a;margin:6px 0 0">⏳ <span id="rNoteT"></span></p>
+        <p class="small hide" id="freeNote" style="color:#9ad;margin:6px 0"></p><div class="prog hide" id="rProg"><i id="rBar"></i></div><p class="small hide" id="rNote" style="color:#ffcf5a;margin:6px 0 0">⏳ <span id="rNoteT"></span></p>
         <div id="rOut"></div>
         <p class="small" id="syncNote"></p>
 
@@ -404,7 +404,7 @@ var ME=null;
 try{var pq=new URLSearchParams(location.search).get("pilot");if(pq){localStorage.setItem("kk-pilot",pq.toUpperCase());history.replaceState(null,"",location.pathname)}}catch(e){}
 function redeemPilot(){var code=null;try{code=localStorage.getItem("kk-pilot")}catch(e){}if(!code)return;
   api("redeem",{code:code}).then(function(j){localStorage.removeItem("kk-pilot");if(j.added){toast("🎁 Pilot credits added: +"+j.added.video+" AI video, +"+j.added.photo+" photo edits");loadMe()}},function(e){if(e.code!=="retry")localStorage.removeItem("kk-pilot");toast(e.message)})}
-function loadMe(){api("me").then(function(j){ME=j;var c=j.credits,a=j.admin;
+function loadMe(){api("me").then(function(j){ME=j;try{kkFreeUI()}catch(e){}var c=j.credits,a=j.admin;
   var t=a?'<span class="chip">♾️ Unlimited (admin)</span>':'<span class="chip">🎙️ Voice dubs: '+c.dub_credits+'</span><span class="chip">📸 AI videos: '+c.video_credits+'</span><span class="chip">🖼️ Photo edits: '+(c.photo_credits||0)+'</span>'+(c.lipsync_credits>0?'<span class="chip">⭐ Premium voice: '+c.lipsync_credits+'</span>':'');
   $("pCredits").innerHTML=t;$("eCredits").innerHTML=t;$("mCredits").innerHTML=t+'<p class="small mute" style="width:100%">Need more? WhatsApp us at <a href="https://wa.me/60164413310?text=KolabKu%20top%20up" target="_blank">016-441 3310</a>.</p>';
   $("dubLeft").textContent=a?"":"("+c.dub_credits+" left)";premUI();
@@ -642,11 +642,12 @@ async function getDub(){
 var RUN=null;
 function plan(){
   var c=S.country,edit=$("oEdit").checked;
-  var cta=(edit||S.cutN)?ctaFor(c):"",keep=edit?S.keep:[{start:0,end:S.duration}];
+  var cutN=kkFree()?15:S.cutN;
+  var cta=(edit||cutN)?ctaFor(c):"",keep=edit?S.keep:[{start:0,end:S.duration}];
   var oe=+S.res.outro_start;if(oe>1){keep=keep.map(function(k){return{start:k.start,end:Math.min(k.end,oe)}}).filter(function(k){return k.end-k.start>0.3})}
-  if(S.cutN&&window.KKS)keep=KKS.cut(oe>1?S.keep.map(function(k){return{start:k.start,end:Math.min(k.end,oe)}}).filter(function(k){return k.end-k.start>0.3}):S.keep,S.res.moments,S.cutN-(cta?2.2:0),oe>1?oe:S.duration);
+  if(cutN&&window.KKS)keep=KKS.cut(oe>1?S.keep.map(function(k){return{start:k.start,end:Math.min(k.end,oe)}}).filter(function(k){return k.end-k.start>0.3}):S.keep,S.res.moments,cutN-(cta?2.2:0),oe>1?oe:S.duration);
   var kt=keep.reduce(function(a,x){return a+x.end-x.start},0);
-  return{keep:keep,subs:$("oSubs").checked?subsFor(c):[],lines:subsFor(c),title:((edit||S.cutN)&&!S.res.has_top_text)?((S.res.title||{})[c]||""):"",cta:cta,dub:$("oDub").checked,bub:$("oBub").checked,ai:kt<(S.duration||0)-0.5};
+  return{keep:keep,subs:$("oSubs").checked?subsFor(c):[],lines:subsFor(c),title:((edit||cutN)&&!S.res.has_top_text)?((S.res.title||{})[c]||""):"",cta:cta,dub:$("oDub").checked,bub:$("oBub").checked,ai:kt<(S.duration||0)-0.5};
 }
 async function run(record){
   if(!RUN)clog("run "+(record?"render":"preview")+" dub="+$("oDub").checked);
@@ -807,6 +808,9 @@ async function kkIosMux(vblob,MIX,P){
   var out=await r.blob();clog("ios mux ok lines="+MIX.lines.length+" segs="+MIX.segs.length+" orig="+(orig?1:0)+" "+Math.round((performance.now()-t0)/100)/10+"s");
   return new Blob([out],{type:"video/mp4"});
 }
+function kkFree(){return !!(ME&&ME.paid===false&&!ME.admin)}
+function kkFreeUI(){var n=$("freeNote");if(!n)return;var f=kkFree();n.classList.toggle("hide",!f);if(!f)return;var L=(document.documentElement.lang||"en").slice(0,2);
+ n.textContent={ms:"🎁 Percuma: 3 video 15 saat dengan logo KolabKu. Langgan untuk video penuh.",id:"🎁 Gratis: 3 video 15 detik dengan logo KolabKu. Berlangganan untuk video penuh.",fi:"🎁 Libre: 3 video na 15 segundo na may logo ng KolabKu. Mag-subscribe para sa buong video.",th:"🎁 ฟรี: วิดีโอ 15 วินาที 3 คลิป มีโลโก้ KolabKu สมัครแพ็กเกจเพื่อทำวิดีโอเต็ม",vi:"🎁 Miễn phí: 3 video 15 giây có logo KolabKu. Đăng ký để làm video đầy đủ.",pt:"🎁 Grátis: 3 vídeos de 15 s com o logo KolabKu. Assine para vídeos completos."}[L]||"🎁 Free: 3 videos of 15 seconds with the KolabKu logo. Subscribe for full-length videos."}
 function kkStopRun(){if(RUN&&!RUN.rec){RUN.stop=true;clog("run stopped by option change")}}
 $("bOrig").onclick=kkOrig;function kkOrigLbl(){var _L=(document.documentElement.lang||"en").slice(0,2);$("bOrigT").textContent={ms:"Tonton video asal saya",id:"Tonton video asli saya",fi:"Panoorin ang orihinal kong video",th:"ดูวิดีโอต้นฉบับของฉัน",vi:"Xem video gốc của tôi",pt:"Ver meu vídeo original"}[_L]||"Watch my original video"}kkOrigLbl();try{new MutationObserver(kkOrigLbl).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
 document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub"||e.target.id==="oPrem"))kkStopRun()});
