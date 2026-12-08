@@ -39,7 +39,7 @@
     ".nlx-an i{font-style:normal;font-size:24px;line-height:1}.nlx-an b{display:block;font-size:14px;line-height:1.25}.nlx-an small{display:block;font-size:12px;color:#5B6680;line-height:1.3}" +
     ".nlx-an a:focus-visible,.nlx-an button:focus-visible{outline:2px solid #1F3A68;outline-offset:2px;border-radius:10px}" +
     ".nlx-an button{flex:none;width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#5B6680;font-size:20px;line-height:1;cursor:pointer}.nlx-an button:hover{background:rgba(31,58,104,.08);color:#1F3A68}" +
-    "@media (max-width:600px){.nlx-an{left:10px;bottom:10px;width:calc(100% - 20px);max-width:none}}" +
+    "@media (max-width:600px){.nlx-an{left:10px;bottom:10px;width:calc(100% - 20px);max-width:none}body:has(#nlxAn:not(.off)) .to-top{bottom:96px!important}}" +
     "@media (prefers-reduced-motion:reduce){.nlx-an{transition:none}}";
   document.head.appendChild(css);
 
@@ -52,8 +52,12 @@
       '<h3 class="nlx-h">Anak anda Tahun berapa? / Your child\'s Standard?</h3>' +
       '<p class="nlx-p">Jawab 2 soalan contoh, tak perlu daftar. / Answer 2 sample questions, no sign-up.</p>' +
       '<div class="nlx-yr">' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" data-y="' + n + '">' + n + "</button>"; }).join("") + "</div></div>";
-    var hero = document.getElementById("home");
-    if (hero && hero.parentNode) hero.parentNode.insertBefore(w, hero.nextSibling); else document.body.prepend(w);
+    /* 9 Dis 2026 (Syafiqah): kotak Cuba Dulu dalam intro, tepat di atas "Why parents choose NestLearn.One" (#intro .why-h);
+       jika tajuk itu tiada: selepas #intro, kemudian selepas hero */
+    var wh = document.querySelector("#intro .why-h"), it = document.getElementById("intro"), hero = document.getElementById("home");
+    if (wh) wh.parentNode.insertBefore(w, wh);
+    else if (it && it.offsetParent) it.parentNode.insertBefore(w, it.nextSibling);
+    else if (hero && hero.parentNode) hero.parentNode.insertBefore(w, hero.nextSibling); else document.body.prepend(w);
     var card = w.querySelector("#nlxCard");
     card.addEventListener("click", function (e) {
       var y = e.target.closest("[data-y]"); if (y) { log("nl_try_y" + y.dataset.y); ask(+y.dataset.y, 0, 0); }
