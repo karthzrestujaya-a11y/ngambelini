@@ -435,10 +435,9 @@ async function startVideo(f){
   if(!/^video\//.test(f.type)&&!/\.(mp4|mov|webm)$/i.test(f.name)){toast("Please choose a video file.");return}
   if(f.size>100*1024*1024){toast("Video is over 100 MB. Please use a shorter one.");return}
   S.dubBufs=null;S.loc={};
-  var mov=/quicktime/.test(f.type)||/\.mov$/i.test(f.name||"")||await kkIsHevc(f),ok=false;
-  if(mov){var cf=await kkConvert(f);if(cf&&await kkLoad(cf)){f=cf;ok=true}}
-  if(!ok)ok=await kkLoad(f);
-  if(!ok&&!mov){clog("no video frames: "+(f.type||f.name));var cf2=await kkConvert(f);if(cf2&&await kkLoad(cf2)){f=cf2;ok=true}}
+  // Fast path (8 Dec): play the phone's own file first; only send it to the converter if this phone can't show the picture.
+  var ok=await kkLoad(f);
+  if(!ok){clog("no video frames, converting: "+(f.type||f.name));var cf2=await kkConvert(f);if(cf2&&await kkLoad(cf2)){f=cf2;ok=true}}
   if(!ok){clog("no video frames: "+(f.type||f.name));toast("This phone can't show the picture of this video (often iPhone HEVC/.mov). Please export or save it as MP4 (H.264, 'Most Compatible') and upload again.");return}
   S.duration=vid.duration||0;S.vad=null;S.scans=null;S.syncC={};
   S.vadP=window.KKS?KKS.voice(f).then(function(v){S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;
