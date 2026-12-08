@@ -17,6 +17,8 @@
     ["Made from 1 product photo with KolabKu", "Dibuat daripada 1 gambar produk dengan KolabKu", "Dibuat dari 1 foto produk pakai KolabKu", "Gawa mula sa 1 litrato ng produkto gamit ang KolabKu", "สร้างจากรูปสินค้า 1 รูปด้วย KolabKu", "Làm từ 1 ảnh sản phẩm với KolabKu", "Feito com 1 foto do produto no KolabKu"],
     ["🔊 Tap for sound", "🔊 Tekan untuk bunyi", "🔊 Ketuk untuk suara", "🔊 I-tap para sa tunog", "🔊 แตะเพื่อเปิดเสียง", "🔊 Chạm để bật tiếng", "🔊 Toque para ouvir"],
     ["From", "Dari", "Mulai", "Mula", "เริ่ม", "Chỉ từ", "A partir de"],
+    ["a month =", "sebulan =", "sebulan =", "kada buwan =", "ต่อเดือน =", "mỗi tháng =", "por mês ="],
+    ["videos · First 3 videos free", "video · 3 video pertama percuma", "video · 3 video pertama gratis", "na video · Libre ang unang 3 video", "คลิป · 3 คลิปแรกฟรี", "video · 3 video đầu miễn phí", "vídeos · Os 3 primeiros vídeos são grátis"],
     ["/month · start free", "/bulan · mula percuma", "/bulan · mulai gratis", "/buwan · simulan nang libre", "/เดือน · เริ่มใช้ฟรี", "/tháng · bắt đầu miễn phí", "/mês · comece grátis"],
     ["More tools", "Alat lain", "Fitur lain", "Iba pang tools", "เครื่องมืออื่นๆ", "Công cụ khác", "Mais ferramentas"],
     ["Your short video,", "Video pendek anda,", "Video pendekmu,", "Ang short video mo,", "วิดีโอสั้นของคุณ", "Video ngắn của bạn,", "Seu vídeo curto,"],
@@ -271,7 +273,7 @@
   var C_OF = { ms: "MY", id: "ID", fil: "PH", th: "TH", vi: "VN", pt: "BR", en: "MY" };
   function landing() {
     var c = country() || C_OF[LANG] || "MY";
-    var p = document.getElementById("lpPrice"); if (p) p.textContent = LITE[c] || LITE.MY;
+    var p = document.getElementById("lpPrice"); if (p) p.textContent = "XXXX"; /* price TBC with Jodifun */
     var v = document.getElementById("lpVid");
     if (v && !v.closest(".hide")) {
       var want = "/kolabku/demo/" + c + ".mp4";
