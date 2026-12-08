@@ -1,686 +1,205 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* old app links → /kolabku/app/ (pilot codes, payments, Google/WhatsApp login returns); returning app users go straight to the app */
+(function(){var q=new URLSearchParams(location.search),h=location.hash||"",app=["pilot","paid","pay","c","code","error","error_description","token_hash","type"];
+var go=app.some(function(k){return q.has(k)})||/access_token|refresh_token|error=/.test(h);
+if(!go&&!location.search){try{go=!!(localStorage.getItem("kk-country")||localStorage.getItem("kk-lang"))&&!sessionStorage.getItem("kk-home")}catch(e){}}
+if(q.has("home")){try{sessionStorage.setItem("kk-home","1")}catch(e){}go=false}
+if(go)location.replace("/kolabku/app/"+location.search+h)})();</script>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam &amp; Brazil</title>
-<meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia, the Philippines, Thailand, Vietnam and Brazil. Turn a product photo into a selling video.">
-<meta property="og:title" content="KolabKu — your TikTok video, in local slang">
-<meta property="og:description" content="AI check, slang subtitles, edited copy, slang voice dub and photo-to-video for TikTok sellers and affiliates.">
-<meta property="og:image" content="https://ngambelini.com/kolabku/og.png">
-<meta name="theme-color" content="#0d0b14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff3d6e'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+Thai:wght@600;800&family=Noto+Sans+Arabic:wght@600;800&family=Noto+Sans+Tamil:wght@600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KolabKu — your product video in local slang, 6 countries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0b14;--card:#17141f;--card2:#201b2b;--line:#2d2639;--ink:#f6f3fb;--mute:#a79fb7;--pink:#ff3d6e;--cyan:#19d3c5;--yel:#ffd23f;--ok:#3ddc84;--bad:#ff6b6b;--r:18px}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans","Noto Sans Thai","Noto Sans Arabic",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-a{color:var(--cyan)}button,input,textarea,select{font:inherit;color:inherit}
-.wrap{max-width:560px;margin:0 auto;padding:16px 16px 110px}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;max-width:560px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px}
-.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pink),#ff7a59);font-style:normal;font-weight:900}
-.logo b{color:var(--cyan)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
-h1{font-size:30px;line-height:1.12;margin:6px 0 10px;letter-spacing:-.6px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--pink),var(--yel));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 6px}
-p{margin:6px 0}.mute{color:var(--mute)}.small{font-size:13px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px 16px;font-weight:800;cursor:pointer;background:var(--pink);color:#fff;text-decoration:none;margin-top:10px}
-.btn.alt{background:var(--card2);border:1px solid var(--line);color:var(--ink)}.btn.cy{background:var(--cyan);color:#06201d}.btn.wa{background:#25d366;color:#062b14}
-.btn[disabled]{opacity:.5;pointer-events:none}
-.row{display:flex;gap:10px}.row>*{flex:1}
-input[type=text],input[type=url],textarea,select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:6px;outline:none}
-textarea{min-height:110px;resize:vertical}input:focus,textarea:focus{border-color:var(--cyan)}
-label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
-.pills{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.pill{flex:1;min-width:0;white-space:nowrap;font-size:14px;text-align:center;padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer;font-weight:600}
-.pill.on{border-color:var(--pink);background:rgba(255,61,110,.14)}
-#cPills{display:grid;grid-template-columns:repeat(3,1fr)}#cPills .pill{padding:10px 4px}#cPills .pill[data-c=SA]{grid-column:1/-1}
-[dir=rtl]{font-family:"Noto Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}.copy[dir=rtl]{padding:12px 12px 12px 64px;text-align:right}.copy[dir=rtl] button{right:auto;left:8px}
-.drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 14px;text-align:center;cursor:pointer;background:var(--card2)}
-.drop b{display:block;font-size:17px;margin-bottom:4px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.demo{margin:14px auto 4px;max-width:300px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative}
-.demo video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;cursor:pointer}
-.demoCap{font-size:12px;color:var(--mute,#aaa);text-align:center;padding:7px 6px;background:var(--card2)}
-.price1{text-align:center;font-size:16px;margin:10px 0 2px}
-.price1 b{color:var(--pink);font-size:20px}
-.feat .ft:first-child{grid-column:1/-1}
-.more{margin-top:10px}
-.more summary{cursor:pointer;color:var(--pink);font-weight:800;font-size:14px;padding:6px 2px}
-.feat .ft{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;cursor:pointer;color:var(--ink)}
-.feat .ft:active{transform:scale(.97);border-color:var(--pink)}
-.feat .ft b{display:block;font-size:14px;margin-bottom:2px}
-.feat .ft .go{display:block;margin-top:6px;color:var(--pink);font-weight:800;font-size:12px}
-.card.flash{animation:fl 1.2s ease 2}@keyframes fl{50%{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,61,110,.35)}}
-.score{display:flex;align-items:center;gap:14px}
-.ring{--v:0;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--cyan)) calc(var(--v)*1%),var(--card2) 0);flex:none}
-.ring span{width:66px;height:66px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:24px}
-ul.l{margin:6px 0;padding-left:18px}ul.l li{margin:4px 0}
-.risk{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.35);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}
-.stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:70vh;margin:10px auto 0}
-.stage canvas,.stage video{width:100%;height:100%;display:block;object-fit:contain}
-.prog{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yel));transition:width .3s}
-.opts label.ck{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--card2);cursor:pointer}
-.opts input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
-.copy{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 64px 12px 12px;margin-top:8px;white-space:pre-wrap;font-size:14px}
-.copy button{position:absolute;top:8px;right:8px;background:var(--line);border:0;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(13,11,20,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:9}
-nav.tabs button{flex:1;max-width:112px;background:none;border:0;color:var(--mute);font-size:11px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav.tabs button span{font-size:20px}nav.tabs button.on{color:var(--ink)}nav.tabs button.on span{filter:drop-shadow(0 0 6px rgba(255,61,110,.8))}
-.hide{display:none!important}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw;box-shadow:0 8px 30px rgba(0,0,0,.4)}
-.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px}@keyframes s{to{transform:rotate(360deg)}}
-.wa-code{font-size:34px;font-weight:800;letter-spacing:4px;text-align:center;margin:10px 0}
-table.plan{width:100%;border-collapse:collapse;font-size:13px}table.plan td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}table.plan td:first-child{font-weight:800;width:44px}
-.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);margin:3px 4px 0 0;font-size:13px}
-.credit{display:flex;gap:8px;flex-wrap:wrap}
-.sub-li{display:flex;gap:8px;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.sub-li span{color:var(--mute);min-width:70px;font-variant-numeric:tabular-nums}
-img.cover{width:100%;border-radius:14px;display:block;margin-top:10px}
-footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
+/* VOICE: punchy seller-to-seller, short lines, KL street energy
+   IDEA: a phone feed — the page behaves like scrolling TikTok: tall videos lead every section
+   PICTURE: the Teh Halia hero clip in a phone frame, then six country clips side by side
+   COLOUR and TYPE: KolabKu night #0d0b12, coral #ff4d6d to mango #ffb020, teal #2dd4bf accent; Plus Jakarta Sans
+   LAYOUT: hero = text + phone; samples rail; how it works; country prices; FAQ; final CTA */
+:root{color-scheme:dark;--bg:#0d0b12;--card:#17141f;--line:#2a2535;--ink:#f4f2f7;--mute:#a39cb3;--coral:#ff4d6d;--mango:#ffb020;--teal:#2dd4bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1120px;margin:0 auto}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0}h2{font-size:clamp(26px,4vw,38px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.go{background:linear-gradient(90deg,var(--coral),var(--mango));color:#1a0b10}.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="KolabKu — your product video in local slang, 6 countries">
+<meta property="og:description" content="Upload one video. Get it dubbed in Malaysia, Indonesia, Philippines, Thailand, Vietnam and Brazil street slang. From RM9.50/month.">
+<meta property="og:image" content="https://ngambelini.com/kolabku/og.png">
+<meta property="og:url" content="https://ngambelini.com/kolabku/">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header class="top">
-  <div class="logo"><i>K</i><span>Kolab<b>Ku</b></span></div>
-  <div id="who" class="chip hide"></div>
-</header>
 
-<!-- ============ LANDING / LOGIN ============ -->
-<main class="wrap" id="landing">
-  <span class="chip">🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries</span>
-  <h1>1 video → 6 countries.<br><em>Record once, sell everywhere.</em></h1>
-  <p class="small mute" style="margin-top:-4px">For TikTok · Instagram Reels · Facebook Reels · YouTube Shorts</p>
-  <p class="mute">Upload a video. In about a minute you get an honest AI check, subtitles in real street slang, a tighter edited copy and a slang AI voice. Or snap a product photo and get a talking selling video.</p>
-  <div class="demo hide" id="lpDemo">
-    <video id="lpVid" muted loop playsinline preload="none"></video>
-    <div class="demoCap"><span>Made from 1 product photo with KolabKu</span> · <span id="lpSnd">🔊 Tap for sound</span></div>
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(13,11,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}.logo i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--coral),var(--mango));color:#fff}
+.logo b{color:var(--teal)}.sp{flex:1}
+.flags{display:flex;gap:4px;flex-wrap:wrap}.flags button{background:none;border:1px solid transparent;border-radius:10px;font-size:20px;min-width:40px;min-height:40px;cursor:pointer;opacity:.55}
+.flags button[aria-pressed=true]{opacity:1;border-color:var(--line);background:var(--card)}
+.lang{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font-weight:600;cursor:pointer}
+@media(max-width:600px){.top .wrap{flex-wrap:wrap}.flags{order:3;width:100%;justify-content:space-between}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="logo"><i>K</i>Kolab<b>Ku</b></div><div class="sp"></div>
+  <select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="ms">BM</option><option value="id">ID</option><option value="tl">PH</option><option value="th">ไทย</option><option value="vi">VI</option><option value="pt">PT</option></select>
+  <a class="btn ghost" style="min-height:40px;padding:0 14px" href="/kolabku/app/" data-t="login">Log in</a>
+  <nav class="flags" id="flags" aria-label="Country"></nav>
+</div></header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,58px)}.hero h1 span{display:block;background:linear-gradient(90deg,var(--coral),var(--mango));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin:18px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--mute)}
+.phone{position:relative;justify-self:center;width:min(320px,80vw);aspect-ratio:9/16;border-radius:34px;border:8px solid #000;box-shadow:0 0 0 2px var(--line),0 30px 80px -20px rgba(255,77,109,.45);overflow:hidden;background:#000}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 14px;border-radius:99px;border:0;background:rgba(0,0,0,.65);color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.phone{order:-1}}
+</style>
+<section class="band hero"><div class="wrap">
+  <div>
+    <h1><b data-t="h1a" style="font-weight:inherit">1 video → 6 countries.</b><span data-t="h1b">Record once, sell everywhere.</span></h1>
+    <p class="lead" data-t="lead">Upload your TikTok or Reel. KolabKu rewrites it in real street slang, voices it in the local accent, matched to your mouth, and gives you every size: TikTok, Reels, Shorts.</p>
+    <div class="cta"><a class="btn go" href="/kolabku/app/" data-t="try">Try 1 video free</a><a class="btn ghost" href="#samples" data-t="see">See 6 countries</a></div>
+    <div class="chips"><span data-t="c1">No card needed</span><span data-t="c2">Voice-note what you want</span><span data-t="c3">All sizes free</span></div>
   </div>
-  <p class="price1"><span>From</span> <b id="lpPrice">RM9.90</b><span>/month · start free</span></p>
-  <div class="feat">
-    <button type="button" class="ft" data-go="video"><b>🎙️ Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="photo"><b>📸 Photo → video</b>A presenter sells your product<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="video"><b>🎯 AI check</b>Score, hook, what to fix<span class="go">Try free ›</span></button>
-  </div>
-  <details class="more"><summary>More tools</summary>
-  <div class="feat">
-    <button type="button" class="ft" data-go="video"><b>🛡️ Ban check</b>Words that get TikTok Shop videos flagged<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="video"><b>💬 Slang subtitles</b>KL · Jakarta · Taglish · Thai · Viet · Brasil<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="video"><b>✂️ Edited copy</b>Cuts dead air, adds hook &amp; CTA<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="script"><b>📝 Link → script</b>Paste a product link<span class="go">Try free ›</span></button>
-    <button type="button" class="ft" data-go="trends"><b>🔥 Trends</b>This week's sounds &amp; hashtags<span class="go">Try free ›</span></button>
-  </div>
-  </details>
-  <div class="card" id="startBox">
-    <h2>Start free</h2>
-    <p class="small mute">Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs and 1 AI photo-video free.</p>
-    <button class="btn wa" id="waBtn">💬 Continue with WhatsApp</button>
-    <div id="waBox"></div>
-    <button class="btn alt" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button>
-    <p class="small mute" id="inapp" style="margin-top:10px"></p>
-  </div>
-  <footer>KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>AI can make mistakes. Check every video before you post. Label AI-made videos as AI-generated on TikTok.</footer>
-</main>
+  <div class="phone"><video id="hv" src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline></video><button class="snd" id="hs" data-t="sound">🔊 Tap for sound</button></div>
+</div></section>
 
-<!-- ============ APP ============ -->
-<main class="wrap hide" id="app">
+<style>
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 2px 8px}
+.clip{flex:0 0 min(200px,46vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);padding:0}
+.clip[aria-current=true]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+.clip video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}.clip div{padding:10px 12px;font-weight:700}.clip small{display:block;color:var(--mute);font-weight:400}
+.rnav{display:flex;gap:8px;margin-top:6px}.rnav button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+</style>
+<section class="band" id="samples"><div class="wrap">
+  <h2 data-t="sh">Same blender. Six countries. Six local voices.</h2>
+  <p class="mute" data-t="ss">Made in KolabKu from one product photo. Tap any clip for sound.</p>
+  <div class="rail" id="rail"></div>
+  <div class="rnav"><button id="pv" aria-label="Previous">‹</button><button id="nx" aria-label="Next">›</button></div>
+</div></section>
 
-  <!-- Country (shared) -->
-  <div class="card" style="padding:12px 14px">
-    <div class="small mute">Target country</div>
-    <div class="pills" id="cPills">
-      <div class="pill" data-c="MY">🇲🇾 Malaysia</div><div class="pill" data-c="ID">🇮🇩 Indonesia</div><div class="pill" data-c="PH">🇵🇭 Philippines</div>
-      <div class="pill" data-c="TH">🇹🇭 Thailand</div><div class="pill" data-c="VN">🇻🇳 Vietnam</div><div class="pill" data-c="BR">🇧🇷 Brazil</div><div class="pill hide" data-c="LK" id="lkPill" style="grid-column:1/-1">🇱🇰 Sri Lanka (Tamil)</div>
-    </div>
-  </div>
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}.step b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#062320;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2 data-t="hh">How it works</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
 
-  <!-- VIDEO -->
-  <section data-tab="video">
-    <div class="card" id="vPick">
-      <h2>🎬 Upload your short video</h2>
-      <p class="small mute">MP4 or MOV, up to 60 seconds. Your video stays private.</p>
-      <label class="drop" for="vFile"><b>Tap to choose a video</b><span class="small mute">or drop it here</span></label>
-      <input type="file" id="vFile" accept="video/mp4,video/quicktime,video/webm,video/*" class="hide">
-    </div>
-    <div class="card hide" id="vWork"><div id="vStatus"></div><div class="prog"><i id="vBar"></i></div></div>
-    <div id="vResult" class="hide">
-      <div class="card">
-        <div class="score"><div class="ring" id="sRing"><span id="sNum">0</span></div><div><h2 style="margin:0">AI check</h2><p id="sVerdict" class="mute"></p></div></div>
-        <h3>⚡ Hook (first 3 seconds): <span id="hScore"></span></h3><p id="hComment" class="small"></p>
-        <div class="copy" id="hBetter"></div>
-        <h3>✅ What works</h3><ul class="l" id="sGood"></ul>
-        <h3>🔧 Fix these</h3><ul class="l" id="sFix"></ul>
-        <div id="sRisks"></div>
-      </div>
-      <div class="card">
-        <h2>Make your new video</h2>
-        <div class="small mute">Post to</div>
-        <div class="pills" id="plat"><div class="pill on" data-p="tt">TikTok</div><div class="pill" data-p="ig">IG Reels</div><div class="pill" data-p="fb">FB Reels</div><div class="pill" data-p="yt">YT Shorts</div></div>
-        <div class="stage"><canvas id="cv" width="720" height="1280"></canvas></div>
-        <div class="opts">
-          <label class="ck"><input type="checkbox" id="oSubs"> 💬 Slang subtitles</label>
-          <label class="ck"><input type="checkbox" id="oEdit" checked> ✂️ Edited copy (cut dead air, hook title, CTA end)</label>
-          <label class="ck"><input type="checkbox" id="oDub"> 🎙️ Replace voice with slang AI voice <span class="small mute" id="dubLeft"></span></label>
-          <div class="row hide" id="dubVoice"><div class="pill on" data-v="female">Female voice</div><div class="pill" data-v="male">Male voice</div></div>
-        </div>
-        <button class="btn alt" id="bPreview">▶️ Preview</button>
-        <button class="btn" id="bRender">⬇️ Make video</button>
-        <p class="small mute">Keep this screen open while it makes the video (about as long as the video).</p>
-        <div class="prog hide" id="rProg"><i id="rBar"></i></div>
-        <div id="rOut"></div>
-      </div>
-      <div class="card">
-        <h2>Caption &amp; subtitles</h2>
-        <div class="copy" id="capBox"></div>
-        <button class="btn alt" id="bSrt">⬇️ Download subtitle file (.srt)</button>
-        <h3>Subtitle lines</h3><div id="subList"></div>
-      </div>
-      <button class="btn alt" id="bNew">➕ Check another video</button>
-    </div>
-  </section>
+<style>
+.eb{margin:18px 0 22px;padding:16px 18px;border-radius:16px;background:linear-gradient(90deg,rgba(255,77,109,.16),rgba(255,176,32,.16));border:1px solid rgba(255,176,32,.45);font-weight:600}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.plan.hot{border-color:var(--coral);box-shadow:0 20px 60px -30px var(--coral)}
+.plan h3{margin:0;font-size:20px}.tag{align-self:flex-start;font-size:12px;font-weight:800;background:var(--coral);color:#fff;border-radius:99px;padding:3px 10px}
+.price{font-size:clamp(30px,4vw,40px);font-weight:800;white-space:nowrap}.price small{font-size:15px;color:var(--mute);font-weight:600}
+.plan ul{list-style:none;padding:0;margin:8px 0 16px;flex:1}.plan li{padding:6px 0;border-top:1px solid var(--line)}.plan li:first-child{border-top:0}
+.free{margin-top:16px;padding:14px 18px;border:1px dashed var(--line);border-radius:16px}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="band" id="price"><div class="wrap">
+  <h2 id="ph">Prices</h2>
+  <div class="eb" data-t="eb">🎁 Early bird, first 100 paying customers: your price locked for 12 months + 10 bonus dubs + 1 free premium lip-sync video.</div>
+  <div class="plans" id="plans"></div>
+  <div class="free" data-t="free"><b>Free to start:</b> AI check, subtitles, edited copy, scripts and planner. New accounts also get 3 slang dubs and 1 AI photo video. Every size (TikTok, Reels, Shorts) and "Download all" are free on every plan.</div>
+  <p class="small mute" data-t="pay">Pay inside the app with card (Stripe). Cancel anytime.</p>
+</div></section>
 
-  <!-- PHOTO -> VIDEO -->
-  <section data-tab="photo" class="hide">
-    <div class="card">
-      <h2>🖼️ Photo edit</h2>
-      <p class="small mute">Make your product photo look professional: clean studio shot, lifestyle scene or bold colour background.</p>
-      <div class="credit" id="eCredits"></div>
-      <label class="drop" for="eFile" id="eDrop"><b>Tap to add a product photo</b><span class="small mute">Any phone photo is fine</span></label>
-      <input type="file" id="eFile" accept="image/jpeg,image/png,image/webp" class="hide">
-      <img id="ePrev" class="cover hide" alt="">
-      <label>Style</label>
-      <div class="pills" id="eStyle"><div class="pill on" data-s="studio">⬜ Studio</div><div class="pill" data-s="scene">🏡 Lifestyle</div><div class="pill" data-s="bg">🎨 Colour</div></div>
-      <label>Anything special? (optional)</label><input type="text" id="eNotes" placeholder="e.g. add some flowers, raya theme">
-      <button class="btn" id="eGo">✨ Edit photo (1 credit)</button>
-      <div id="eOut"></div>
-    </div>
-    <div class="card">
-      <h2>📸 Photo → selling video</h2>
-      <p class="small mute">Snap your product. AI makes an 8-second vertical video with a presenter speaking local slang. Great for affiliate posts.</p>
-      <div class="credit" id="pCredits"></div>
-      <label class="drop" for="pFile" id="pDrop"><b>Tap to add a product photo</b><span class="small mute">Clear photo, product in the middle</span></label>
-      <input type="file" id="pFile" accept="image/jpeg,image/png,image/webp" class="hide">
-      <img id="pPrev" class="cover hide" alt="">
-      <label>Product name</label><input type="text" id="pName" placeholder="e.g. Matte lipstick, shade Chilli Red">
-      <label>Anything to mention? (optional)</label><input type="text" id="pNotes" placeholder="e.g. long-lasting, 3 shades, free gift">
-      <label>Style</label>
-      <div class="pills" id="pStyle"><div class="pill on" data-s="presenter">🧑 Presenter holds it</div><div class="pill" data-s="product">✨ Product showcase</div></div>
-      <button class="btn" id="pGo">✨ Make my video (1 credit)</button>
-      <div id="pOut"></div>
-    </div>
-  </section>
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:10px}summary{cursor:pointer;font-weight:700;min-height:24px}details p{margin:10px 0 0;color:var(--mute)}
+.end{text-align:center}.end h2{margin-bottom:16px}
+footer{border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--mute)}
+</style>
+<section class="band"><div class="wrap" id="faq"><h2 data-t="fh">Questions</h2></div></section>
+<section class="band end"><div class="wrap"><h2 data-t="eh">Your next video could sell in 6 countries.</h2><a class="btn go" href="/kolabku/app/" data-t="try">Try 1 video free</a></div></section>
+<footer class="band">KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="https://ngambelini.com/privacy.html">Privacy</a> · <a href="https://ngambelini.com/terms.html">Terms</a><br><span data-t="ai">AI can make mistakes. Check every video before posting. Label AI videos as AI-generated on TikTok.</span><br><span data-t="pv">We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></footer>
 
-  <!-- SCRIPT -->
-  <section data-tab="script" class="hide">
-    <div class="card">
-      <h2>📝 Product link → script</h2>
-      <p class="small mute">Paste a TikTok Shop, Shopee, Lazada or Mercado Livre link (or describe the product). Get 3 ready 15-second scripts with hooks.</p>
-      <label>Product link</label><input type="url" id="sLink" placeholder="https://…">
-      <label>Or describe it</label><input type="text" id="sInfo" placeholder="e.g. Portable blender 380ml, USB-C, RM39">
-      <button class="btn" id="sGo">Write scripts</button>
-      <div id="sOut"></div>
-    </div>
-  </section>
-
-  <!-- TRENDS -->
-  <section data-tab="trends" class="hide">
-    <div class="card">
-      <h2>🔥 Trend finder</h2>
-      <p class="small mute">Sounds, hashtags and formats trending this week in your country, searched live.</p>
-      <label>Your niche (optional)</label><input type="text" id="tNiche" placeholder="e.g. skincare, kitchen, baju raya">
-      <button class="btn" id="tGo">Find trends</button>
-      <div id="tOut"></div>
-    </div>
-  </section>
-
-  <!-- MORE -->
-  <section data-tab="more" class="hide">
-    <div class="card">
-      <h2>🖼️ Cover maker</h2>
-      <p class="small mute">A scroll-stopping cover from your video or a photo.</p>
-      <div class="row"><button class="btn alt" id="cFromVid">Use my video</button><label class="btn alt" for="cFile" style="margin-top:10px">Use a photo</label></div>
-      <input type="file" id="cFile" accept="image/*" class="hide">
-      <label>Cover title</label><input type="text" id="cTitle" dir="auto" placeholder="e.g. Murah gila weh!">
-      <button class="btn" id="cGo">Make cover</button>
-      <div id="cOut"></div>
-    </div>
-    <div class="card">
-      <h2>💬 Comment replies</h2>
-      <p class="small mute">Paste comments from your video (one per line). Get friendly replies in slang.</p>
-      <label>Product (optional)</label><input type="text" id="rProd">
-      <label>Comments</label><textarea id="rCom" placeholder="berapa harga?&#10;ada warna lain tak?&#10;dah order, lambat sampai 😡"></textarea>
-      <button class="btn" id="rGo">Write replies</button>
-      <div id="rOut2"></div>
-    </div>
-    <div class="card">
-      <h2>📅 Post planner</h2>
-      <p class="small mute">A 7-day posting plan with the best times for your country.</p>
-      <label>Niche</label><input type="text" id="plNiche" placeholder="e.g. home & kitchen affiliate">
-      <label>Posts per day</label><div class="pills" id="plPer"><div class="pill on" data-n="1">1</div><div class="pill" data-n="2">2</div><div class="pill" data-n="3">3</div></div>
-      <button class="btn" id="plGo">Plan my week</button>
-      <div id="plOut"></div>
-    </div>
-    <div class="card">
-      <h2>Account</h2>
-      <div class="credit" id="mCredits"></div>
-      <button class="btn alt" id="bOut">Log out</button>
-    </div>
-  </section>
-</main>
-
-<nav class="tabs hide" id="tabs">
-  <button data-t="video" class="on"><span>🎬</span>Video</button>
-  <button data-t="photo"><span>📸</span>Photo</button>
-  <button data-t="script"><span>📝</span>Script</button>
-  <button data-t="trends"><span>🔥</span>Trends</button>
-  <button data-t="more"><span>➕</span>More</button>
-</nav>
-
-<script src="/vendor/supabase.js"></script>
 <script>
-(function(){
-"use strict";
-var SB_URL="https://okotkpoagvnrktpsftap.supabase.co", SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
-var FN=SB_URL+"/functions/v1/kolabku";
-var sb=window.supabase.createClient(SB_URL,SB_KEY);
-var $=function(id){return document.getElementById(id)};
-var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic",LK:"Sri Lankan Tamil"};
-var LK_USERS=["wa601151280203@wa.ngambelini.com","kaarthigeyen.ramachandren.85@gmail.com"];
-try{var _qc=(new URLSearchParams(location.search).get("c")||"").toUpperCase();if(/^(MY|ID|PH|TH|VN|BR)$/.test(_qc)){localStorage.setItem("kk-country",_qc);localStorage.removeItem("kk-lang")}}catch(e){}
-var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3500)}
-function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
-function rtlAttr(){return S.country==="SA"?' dir="rtl"':""}
-function copyBox(text){return '<div class="copy"'+rtlAttr()+'>'+esc(text)+'<button type="button" onclick="navigator.clipboard.writeText(this.parentNode.firstChild.textContent).then(function(){})">Copy</button></div>'}
-function track(ev){try{sb.from("events").insert({ev:"visit",src:"kolabku",sid:sid(),detail:(ev+":"+S.country).slice(0,60)}).then(function(){},function(){})}catch(e){}}
-function sid(){var k="kk-sid",v=localStorage.getItem(k);if(!v){v="kk"+Math.random().toString(36).slice(2,12);localStorage.setItem(k,v)}return v}
+{
+const C=[
+ {c:"MY",f:"🇲🇾",n:"Malaysia",s:"KL street Malay",p:["RM9.50","RM18.50","RM49.10"]},
+ {c:"ID",f:"🇮🇩",n:"Indonesia",s:"Jakarta slang",p:["Rp32.000","Rp68.000","Rp167.000"]},
+ {c:"PH",f:"🇵🇭",n:"Philippines",s:"Taglish",p:["₱131","₱248","₱653"]},
+ {c:"TH",f:"🇹🇭",n:"Thailand",s:"Bangkok Thai",p:["฿77","฿149","฿347"]},
+ {c:"VN",f:"🇻🇳",n:"Vietnam",s:"Saigon Vietnamese",p:["59.000₫","122.000₫","248.000₫"]},
+ {c:"BR",f:"🇧🇷",n:"Brazil",s:"São Paulo Portuguese",p:["R$13,10","R$24,80","R$59,90"]}];
+const T={
+ms:{login:"Log masuk",h1a:"1 video → 6 negara.",h1b:"Rakam sekali, jual di mana-mana.",lead:"Upload TikTok atau Reel korang. KolabKu tulis semula dalam slanga jalanan betul, suarakan dalam loghat tempatan, ikut gerak mulut, dan bagi semua saiz: TikTok, Reels, Shorts.",try:"Cuba 1 video percuma",see:"Tengok 6 negara",c1:"Tak perlu kad",c2:"Voice note apa korang nak",c3:"Semua saiz percuma",sound:"🔊 Tekan untuk bunyi",sh:"Blender sama. Enam negara. Enam suara tempatan.",ss:"Dibuat dalam KolabKu dari satu gambar produk. Tekan mana-mana klip untuk bunyi.",hh:"Macam mana nak guna",eb:"🎁 Early bird, 100 pelanggan pertama: harga dikunci 12 bulan + 10 dub percuma + 1 video premium lip-sync percuma.",free:"<b>Mula percuma:</b> semakan AI, sari kata, salinan disunting, skrip dan perancang. Akaun baru dapat 3 dub slanga dan 1 video gambar AI. Semua saiz (TikTok, Reels, Shorts) dan \"Muat turun semua\" percuma untuk semua pelan.",pay:"Bayar dalam app dengan kad (Stripe). Boleh cancel bila-bila masa.",fh:"Soalan",eh:"Video korang yang seterusnya boleh jual di 6 negara.",ai:"AI boleh silap. Semak setiap video sebelum post. Labelkan video AI sebagai AI-generated di TikTok.",pv:"Kami simpan teks skrip sahaja untuk tambah baik hasil. Video dan gambar anda dipadam selepas dimuat turun, atau dalam masa 5 jam."},
+id:{login:"Masuk",h1a:"1 video → 6 negara.",h1b:"Rekam sekali, jualan di mana-mana.",lead:"Upload TikTok atau Reels kamu. KolabKu tulis ulang pakai bahasa gaul lokal, kasih suara logat setempat yang pas sama gerak mulut, plus semua ukuran: TikTok, Reels, Shorts.",try:"Coba 1 video gratis",see:"Lihat 6 negara",c1:"Nggak perlu kartu",c2:"Kirim voice note maunya apa",c3:"Semua ukuran gratis",sound:"🔊 Ketuk untuk suara",sh:"Blender yang sama. Enam negara. Enam suara lokal.",ss:"Dibuat di KolabKu dari satu foto produk. Ketuk klip mana aja untuk suara.",hh:"Cara pakainya",eb:"🎁 Early bird, 100 pelanggan pertama: harga dikunci 12 bulan + 10 dub bonus + 1 video premium lip-sync gratis.",free:"<b>Mulai gratis:</b> cek AI, subtitle, versi editan, skrip dan planner. Akun baru dapat 3 dub bahasa gaul dan 1 video foto AI. Semua ukuran (TikTok, Reels, Shorts) dan \"Download semua\" gratis di semua paket.",pay:"Bayar di dalam aplikasi pakai kartu (Stripe). Bisa batal kapan aja.",fh:"Pertanyaan",eh:"Video kamu berikutnya bisa laku di 6 negara.",ai:"AI bisa salah. Cek setiap video sebelum posting. Tandai video AI sebagai AI-generated di TikTok.",pv:"Kami cuma simpan teks skrip untuk memperbaiki hasil. Video dan foto kamu dihapus setelah di-download, atau paling lama 5 jam."},
+tl:{login:"Mag-log in",h1a:"1 video → 6 na bansa.",h1b:"Isang record lang, benta kahit saan.",lead:"I-upload ang TikTok o Reel mo. Isusulat ulit ng KolabKu sa totoong street slang, lalagyan ng local na boses na sakto sa galaw ng bibig, at bibigyan ka ng lahat ng size: TikTok, Reels, Shorts.",try:"Subukan ang 1 video nang libre",see:"Tingnan ang 6 na bansa",c1:"Walang card na kailangan",c2:"I-voice note lang ang gusto mo",c3:"Libre lahat ng size",sound:"🔊 Pindutin para sa tunog",sh:"Parehong blender. Anim na bansa. Anim na local na boses.",ss:"Ginawa sa KolabKu mula sa isang product photo. Pindutin ang kahit anong clip para sa tunog.",hh:"Paano gamitin",eb:"🎁 Early bird, unang 100 na magbabayad: naka-lock ang presyo mo nang 12 buwan + 10 bonus dubs + 1 libreng premium lip-sync video.",free:"<b>Libre para magsimula:</b> AI check, subtitles, edited copy, scripts at planner. May 3 slang dubs at 1 AI photo video ang bagong account. Lahat ng size (TikTok, Reels, Shorts) at \"I-download lahat\" ay libre sa bawat plan.",pay:"Magbayad sa loob ng app gamit ang card (Stripe). Pwedeng i-cancel kahit kailan.",fh:"Mga tanong",eh:"Pwedeng mabenta sa 6 na bansa ang susunod mong video.",ai:"Pwedeng magkamali ang AI. I-check ang bawat video bago i-post. Lagyan ng AI-generated label ang AI videos sa TikTok.",pv:"Script text lang ang tinatago namin para gumanda ang resulta. Binubura ang videos at photos mo pagka-download, o sa loob ng 5 oras."},
+th:{login:"เข้าสู่ระบบ",h1a:"1 คลิป → 6 ประเทศ",h1b:"ถ่ายครั้งเดียว ขายได้ทุกที่",lead:"อัปโหลด TikTok หรือ Reels ของคุณ KolabKu จะเขียนใหม่เป็นภาษาพูดแบบคนท้องถิ่น พากย์เสียงสำเนียงท้องถิ่นให้ตรงกับปาก และได้ทุกขนาด: TikTok, Reels, Shorts",try:"ลองฟรี 1 คลิป",see:"ดู 6 ประเทศ",c1:"ไม่ต้องใช้บัตร",c2:"ส่งวอยซ์บอกสิ่งที่อยากได้",c3:"ทุกขนาดฟรี",sound:"🔊 แตะเพื่อเปิดเสียง",sh:"เครื่องปั่นเดียวกัน หกประเทศ หกเสียงท้องถิ่น",ss:"ทำใน KolabKu จากรูปสินค้าเพียงรูปเดียว แตะคลิปไหนก็ได้เพื่อฟังเสียง",hh:"ใช้งานยังไง",eb:"🎁 Early bird สำหรับ 100 คนแรกที่ชำระเงิน: ล็อกราคา 12 เดือน + โบนัส 10 พากย์ + วิดีโอ premium lip-sync ฟรี 1 คลิป",free:"<b>เริ่มต้นฟรี:</b> ตรวจด้วย AI, ซับไตเติล, ฉบับตัดต่อ, สคริปต์ และตัววางแผน บัญชีใหม่ได้พากย์ภาษาพูด 3 ครั้ง และวิดีโอรูป AI 1 คลิป ทุกขนาด (TikTok, Reels, Shorts) และ \"ดาวน์โหลดทั้งหมด\" ฟรีทุกแพ็กเกจ",pay:"ชำระในแอปด้วยบัตร (Stripe) ยกเลิกได้ทุกเมื่อ",fh:"คำถาม",eh:"คลิปถัดไปของคุณขายได้ใน 6 ประเทศ",ai:"AI อาจผิดพลาดได้ ตรวจทุกคลิปก่อนโพสต์ และติดป้าย AI-generated บน TikTok",pv:"เราเก็บเฉพาะข้อความสคริปต์เพื่อปรับปรุงผลลัพธ์ วิดีโอและรูปของคุณจะถูกลบหลังดาวน์โหลด หรือภายใน 5 ชั่วโมง"},
+vi:{login:"Đăng nhập",h1a:"1 video → 6 quốc gia.",h1b:"Quay một lần, bán khắp nơi.",lead:"Tải lên TikTok hoặc Reels của bạn. KolabKu viết lại bằng tiếng lóng đời thường, lồng giọng địa phương khớp khẩu hình, và xuất đủ mọi kích thước: TikTok, Reels, Shorts.",try:"Thử miễn phí 1 video",see:"Xem 6 quốc gia",c1:"Không cần thẻ",c2:"Gửi voice note nói bạn muốn gì",c3:"Mọi kích thước đều miễn phí",sound:"🔊 Chạm để bật tiếng",sh:"Cùng một máy xay. Sáu quốc gia. Sáu giọng địa phương.",ss:"Làm trong KolabKu chỉ từ một ảnh sản phẩm. Chạm vào clip bất kỳ để nghe.",hh:"Cách dùng",eb:"🎁 Early bird cho 100 khách trả phí đầu tiên: giữ nguyên giá 12 tháng + tặng 10 lượt lồng tiếng + 1 video premium lip-sync miễn phí.",free:"<b>Bắt đầu miễn phí:</b> kiểm tra AI, phụ đề, bản đã chỉnh, kịch bản và lịch đăng. Tài khoản mới được 3 lượt lồng tiếng và 1 video ảnh AI. Mọi kích thước (TikTok, Reels, Shorts) và \"Tải tất cả\" đều miễn phí ở mọi gói.",pay:"Thanh toán trong app bằng thẻ (Stripe). Huỷ bất cứ lúc nào.",fh:"Câu hỏi",eh:"Video tiếp theo của bạn có thể bán ở 6 quốc gia.",ai:"AI có thể sai. Kiểm tra từng video trước khi đăng. Gắn nhãn AI-generated cho video AI trên TikTok.",pv:"Chúng tôi chỉ giữ phần chữ kịch bản để cải thiện kết quả. Video và ảnh của bạn bị xoá sau khi tải về, hoặc trong vòng 5 giờ."},
+pt:{login:"Entrar",h1a:"1 vídeo → 6 países.",h1b:"Grave uma vez, venda em todo lugar.",lead:"Envie seu TikTok ou Reels. O KolabKu reescreve com a gíria de verdade de cada país, dubla com sotaque local sincronizado com a boca e entrega todos os formatos: TikTok, Reels, Shorts.",try:"Teste 1 vídeo grátis",see:"Ver os 6 países",c1:"Sem cartão",c2:"Mande um áudio dizendo o que quer",c3:"Todos os formatos grátis",sound:"🔊 Toque para ouvir",sh:"Mesmo liquidificador. Seis países. Seis vozes locais.",ss:"Feito no KolabKu a partir de uma foto do produto. Toque em qualquer clipe para ouvir.",hh:"Como funciona",eb:"🎁 Early bird para os 100 primeiros pagantes: preço travado por 12 meses + 10 dublagens bônus + 1 vídeo premium lip-sync grátis.",free:"<b>Comece grátis:</b> checagem por IA, legendas, versão editada, roteiros e planejador. Contas novas ganham 3 dublagens com gíria e 1 vídeo de foto com IA. Todos os formatos (TikTok, Reels, Shorts) e \"Baixar tudo\" são grátis em todos os planos.",pay:"Pague no app com cartão (Stripe). Cancele quando quiser.",fh:"Perguntas",eh:"Seu próximo vídeo pode vender em 6 países.",ai:"A IA pode errar. Confira cada vídeo antes de postar. Marque vídeos de IA como AI-generated no TikTok.",pv:"Guardamos só o texto do roteiro para melhorar os resultados. Seus vídeos e fotos são apagados depois do download, ou em até 5 horas."}};
+const UI={en:["Prices in ","/month","Best value","Start free","Questions","🔊 Tap for sound"],ms:["Harga di ","/bulan","Paling berbaloi","Mula percuma","Soalan","🔊 Tekan untuk bunyi"],id:["Harga di ","/bulan","Paling hemat","Mulai gratis","Pertanyaan","🔊 Ketuk untuk suara"],tl:["Presyo sa ","/buwan","Sulit na sulit","Simulan nang libre","Mga tanong","🔊 Pindutin para sa tunog"],th:["ราคาใน ","/เดือน","คุ้มที่สุด","เริ่มฟรี","คำถาม","🔊 แตะเพื่อเปิดเสียง"],vi:["Giá tại ","/tháng","Đáng tiền nhất","Bắt đầu miễn phí","Câu hỏi","🔊 Chạm để bật tiếng"],pt:["Preços em ","/mês","Melhor custo","Começar grátis","Perguntas","🔊 Toque para ouvir"]};
+const ST={en:[["Upload","Your TikTok, Reel or Short. Or just a product photo."],["Pick country + voice-note","Choose the country and slang. Say what you want in a voice note. Edit any line before the voice is made."],["Download all sizes","Voice matched to the mouth, bubbles, cut to 15, 30 or 60s. Every size in one tap."]],
+ms:[["Upload","TikTok, Reel atau Short korang. Atau gambar produk je."],["Pilih negara + voice note","Pilih negara dan slanga. Cakap apa nak dalam voice note. Edit ayat sebelum suara dibuat."],["Muat turun semua saiz","Suara ikut mulut, bubble, potong 15, 30 atau 60s. Semua saiz sekali tekan."]],
+id:[["Upload","TikTok, Reels atau Shorts kamu. Atau cukup foto produk."],["Pilih negara + voice note","Pilih negara dan bahasa gaulnya. Bilang maunya apa lewat voice note. Edit kalimat mana aja sebelum suaranya dibuat."],["Download semua ukuran","Suara pas sama mulut, bubble teks, dipotong 15, 30 atau 60 detik. Semua ukuran sekali ketuk."]],
+tl:[["I-upload","Ang TikTok, Reel o Short mo. O kahit product photo lang."],["Pumili ng bansa + voice note","Piliin ang bansa at slang. Sabihin ang gusto mo sa voice note. I-edit ang kahit anong linya bago gawin ang boses."],["I-download lahat ng size","Boses na sakto sa bibig, bubbles, hiwa sa 15, 30 o 60s. Lahat ng size sa isang pindot."]],
+th:[["อัปโหลด","คลิป TikTok, Reels หรือ Shorts ของคุณ หรือแค่รูปสินค้า"],["เลือกประเทศ + ส่งวอยซ์","เลือกประเทศและภาษาพูด บอกสิ่งที่อยากได้ด้วยวอยซ์ แก้ไขประโยคไหนก็ได้ก่อนสร้างเสียง"],["ดาวน์โหลดทุกขนาด","เสียงตรงกับปาก มีบับเบิล ตัดเป็น 15, 30 หรือ 60 วินาที ได้ทุกขนาดในแตะเดียว"]],
+vi:[["Tải lên","TikTok, Reels hoặc Shorts của bạn. Hoặc chỉ cần ảnh sản phẩm."],["Chọn quốc gia + voice note","Chọn quốc gia và kiểu tiếng lóng. Nói điều bạn muốn qua voice note. Sửa câu nào cũng được trước khi tạo giọng."],["Tải mọi kích thước","Giọng khớp khẩu hình, bong bóng chữ, cắt 15, 30 hoặc 60 giây. Mọi kích thước chỉ một chạm."]],
+pt:[["Envie","Seu TikTok, Reels ou Shorts. Ou só uma foto do produto."],["Escolha o país + mande um áudio","Escolha o país e a gíria. Diga o que quer num áudio. Edite qualquer frase antes de gerar a voz."],["Baixe todos os formatos","Voz sincronizada com a boca, balões, cortes de 15, 30 ou 60s. Todos os formatos num toque."]]};
+const PL={en:[["Lite",["20 slang dubs a month","All 6 countries","All sizes + Download all"]],["Starter",["30 slang dubs a month","2 AI photo videos","All sizes + Download all"]],["Pro",["100 slang dubs a month","5 AI photo videos","12 premium lip-sync videos","All sizes + Download all","Premium voices powered by ElevenLabs"]]],
+ms:[["Lite",["20 dub slanga sebulan","Semua 6 negara","Semua saiz + Muat turun semua"]],["Starter",["30 dub slanga sebulan","2 video gambar AI","Semua saiz + Muat turun semua"]],["Pro",["100 dub slanga sebulan","5 video gambar AI","12 video premium lip-sync","Semua saiz + Muat turun semua","Suara premium dikuasakan ElevenLabs"]]],
+id:[["Lite",["20 dub bahasa gaul per bulan","Semua 6 negara","Semua ukuran + Download semua"]],["Starter",["30 dub bahasa gaul per bulan","2 video foto AI","Semua ukuran + Download semua"]],["Pro",["100 dub bahasa gaul per bulan","5 video foto AI","12 video premium lip-sync","Semua ukuran + Download semua","Suara premium didukung ElevenLabs"]]],
+tl:[["Lite",["20 slang dubs kada buwan","Lahat ng 6 na bansa","Lahat ng size + I-download lahat"]],["Starter",["30 slang dubs kada buwan","2 AI photo videos","Lahat ng size + I-download lahat"]],["Pro",["100 slang dubs kada buwan","5 AI photo videos","12 premium lip-sync videos","Lahat ng size + I-download lahat","Premium na boses mula sa ElevenLabs"]]],
+th:[["Lite",["พากย์ภาษาพูด 20 ครั้ง/เดือน","ครบ 6 ประเทศ","ทุกขนาด + ดาวน์โหลดทั้งหมด"]],["Starter",["พากย์ภาษาพูด 30 ครั้ง/เดือน","วิดีโอรูป AI 2 คลิป","ทุกขนาด + ดาวน์โหลดทั้งหมด"]],["Pro",["พากย์ภาษาพูด 100 ครั้ง/เดือน","วิดีโอรูป AI 5 คลิป","วิดีโอ premium lip-sync 12 คลิป","ทุกขนาด + ดาวน์โหลดทั้งหมด","เสียงพรีเมียมจาก ElevenLabs"]]],
+vi:[["Lite",["20 lượt lồng tiếng/tháng","Cả 6 quốc gia","Mọi kích thước + Tải tất cả"]],["Starter",["30 lượt lồng tiếng/tháng","2 video ảnh AI","Mọi kích thước + Tải tất cả"]],["Pro",["100 lượt lồng tiếng/tháng","5 video ảnh AI","12 video premium lip-sync","Mọi kích thước + Tải tất cả","Giọng premium từ ElevenLabs"]]],
+pt:[["Lite",["20 dublagens com gíria por mês","Os 6 países","Todos os formatos + Baixar tudo"]],["Starter",["30 dublagens com gíria por mês","2 vídeos de foto com IA","Todos os formatos + Baixar tudo"]],["Pro",["100 dublagens com gíria por mês","5 vídeos de foto com IA","12 vídeos premium lip-sync","Todos os formatos + Baixar tudo","Vozes premium com tecnologia ElevenLabs"]]]};
+const FQ={en:[["Is the slang real, or textbook?","Real street slang per country, like KL Malay with aku, kau, camne. You can edit every line before the voice is made."],["Does the voice match the mouth?","Each line starts and stops with the speaker's mouth. Long lines are rewritten shorter so they fit."],["Do I need to film again for each country?","No. Record once, KolabKu makes the other countries."],["Can I cancel?","Yes, anytime inside the app."]],
+ms:[["Slanga betul ke, atau bahasa buku?","Slanga jalanan betul ikut negara, contoh Melayu KL dengan aku, kau, camne. Boleh edit setiap ayat sebelum suara dibuat."],["Suara ikut mulut ke?","Setiap ayat mula dan berhenti ikut mulut. Ayat panjang ditulis semula supaya muat."],["Kena rakam semula untuk setiap negara?","Tak. Rakam sekali, KolabKu buat negara lain."],["Boleh cancel?","Boleh, bila-bila masa dalam app."]],
+id:[["Bahasa gaulnya beneran, atau bahasa buku?","Bahasa gaul beneran tiap negara, misalnya Jakarta pakai gue, lo, banget. Kamu bisa edit setiap kalimat sebelum suaranya dibuat."],["Suaranya pas sama mulut?","Setiap kalimat mulai dan berhenti ikut mulut pembicara. Kalimat panjang ditulis ulang biar muat."],["Harus syuting ulang untuk tiap negara?","Nggak. Rekam sekali, KolabKu bikin versi negara lain."],["Bisa batal?","Bisa, kapan aja di dalam aplikasi."]],
+tl:[["Totoong slang ba, o pang-textbook?","Totoong street slang kada bansa, gaya ng Taglish sa Manila. Pwede mong i-edit ang bawat linya bago gawin ang boses."],["Sakto ba ang boses sa bibig?","Bawat linya ay nagsisimula at humihinto kasabay ng bibig. Pinaiikli ang mahahabang linya para kumasya."],["Kailangan ko bang mag-shoot ulit para sa bawat bansa?","Hindi. Isang record lang, KolabKu na ang gagawa ng ibang bansa."],["Pwede bang mag-cancel?","Oo, kahit kailan sa loob ng app."]],
+th:[["ใช้ภาษาพูดจริง หรือภาษาตำรา?","ภาษาพูดจริงของแต่ละประเทศ เช่น ภาษากรุงเทพฯ แบบเป็นกันเอง แก้ไขทุกประโยคได้ก่อนสร้างเสียง"],["เสียงตรงกับปากไหม?","แต่ละประโยคเริ่มและหยุดตามปากผู้พูด ประโยคยาวจะถูกเขียนให้สั้นลงให้พอดี"],["ต้องถ่ายใหม่สำหรับแต่ละประเทศไหม?","ไม่ต้อง ถ่ายครั้งเดียว KolabKu ทำเวอร์ชันประเทศอื่นให้"],["ยกเลิกได้ไหม?","ได้ ยกเลิกในแอปได้ทุกเมื่อ"]],
+vi:[["Tiếng lóng thật hay văn sách vở?","Tiếng lóng đời thường thật của từng nước, như giọng Sài Gòn. Bạn sửa được từng câu trước khi tạo giọng."],["Giọng có khớp khẩu hình không?","Mỗi câu bắt đầu và dừng theo miệng người nói. Câu dài được viết lại ngắn hơn cho vừa."],["Có phải quay lại cho từng nước không?","Không. Quay một lần, KolabKu làm bản cho các nước khác."],["Có huỷ được không?","Được, bất cứ lúc nào trong app."]],
+pt:[["A gíria é de verdade ou de livro?","Gíria de rua de verdade em cada país, como o paulistano do dia a dia. Você edita cada frase antes de gerar a voz."],["A voz bate com a boca?","Cada frase começa e termina junto com a boca de quem fala. Frases longas são reescritas mais curtas para caber."],["Preciso gravar de novo para cada país?","Não. Grave uma vez, o KolabKu faz os outros países."],["Posso cancelar?","Sim, quando quiser, dentro do app."]]};
 
-function clog(m){try{if(S.session)api("client_log",{msg:String(m).slice(0,580)}).catch(function(){})}catch(e){}}
-window.addEventListener("error",function(e){clog("err: "+(e.message||"")+" @"+(e.lineno||""))});
-async function api(action,body,opt){
-  var s=(await sb.auth.getSession()).data.session; if(!s){showLanding();throw new Error("Please log in first.")}
-  var r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:SB_KEY},body:JSON.stringify(Object.assign({action:action},body||{}))});
-  var j=await r.json().catch(function(){return{}});
-  if(!r.ok||j.error){var e=new Error(j.message||("Error "+r.status));e.code=j.error;throw e}
-  return j;
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const CL={MY:"ms",ID:"id",PH:"tl",TH:"th",VN:"vi",BR:"pt"},LC={ms:"MY",id:"ID",tl:"PH",th:"TH",vi:"VN",pt:"BR"};
+const NL=(navigator.language||"en").toLowerCase(),NB=NL.slice(0,2);
+const BL={ms:"ms",id:"id",fil:"tl",tl:"tl",th:"th",vi:"vi",pt:"pt"}[NB]||(NL.startsWith("fil")?"tl":null);
+let L=lsGet("kkl")||BL||"en",K=lsGet("kkc")||LC[L]||"MY";
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
+document.querySelectorAll("[data-t]").forEach(e=>e.dataset.en=e.innerHTML);
+function render(){
+  document.documentElement.lang=L==="tl"?"fil":L==="pt"?"pt-BR":L;
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=L==="en"?e.dataset.en:(T[L]||{})[e.dataset.t];e.innerHTML=v!=null?v:e.dataset.en});
+  $("lang").value=L;const U=UI[L]||UI.en;
+  $("flags").innerHTML=C.map(x=>`<button aria-pressed="${x.c===K}" data-c="${x.c}" title="${x.n}">${x.f}</button>`).join("");
+  const k=C.find(x=>x.c===K);
+  $("ph").textContent=U[0]+k.n+" "+k.f;
+  $("plans").innerHTML=(PL[L]||PL.en).map((p,i)=>`<div class="plan${i===2?" hot":""}">${i===2?`<span class="tag">${U[2]}</span>`:""}<h3>${p[0]}</h3><div class="price">${esc(k.p[i])}<small>${U[1]}</small></div><ul>${p[1].map(f=>"<li>✓ "+esc(f)+"</li>").join("")}</ul><a class="btn ${i===2?"go":"ghost"}" href="/kolabku/app/">${U[3]}</a></div>`).join("");
+  $("steps").innerHTML=(ST[L]||ST.en).map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
+  $("faq").innerHTML=`<h2>${U[4]}</h2>`+(FQ[L]||FQ.en).map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
+  $("rail").querySelectorAll(".clip").forEach(b=>b.setAttribute("aria-current",b.dataset.c===K));
 }
-
-/* ---------- login ---------- */
-var ua=navigator.userAgent||"";
-if(/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Line\//i.test(ua)) $("inapp").textContent="Tip: Google login doesn't work inside the TikTok/Facebook/Instagram app. Use WhatsApp, or open this page in Chrome/Safari.";
-$("gBtn").onclick=function(){track("kk_google");sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/kolabku/"}})};
-function waFn(b){return fetch(SB_URL+"/functions/v1/wa-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
-var waT=null;
-function waPoll(){
-  clearTimeout(waT);var p=JSON.parse(localStorage.getItem("kk-wa")||"null");
-  if(!p||Date.now()-p.at>600000){localStorage.removeItem("kk-wa");return}
-  waFn({action:"check",nonce:p.nonce}).then(function(j){
-    if(j&&j.status==="ok"&&j.token_hash){localStorage.removeItem("kk-wa");sb.auth.verifyOtp({token_hash:j.token_hash,type:"magiclink"}).then(function(r){if(r.error)toast("Login failed. Try again.");else{track("kk_login_wa")}});return}
-    if(j&&(j.status==="expired"||j.status==="gone")){localStorage.removeItem("kk-wa");$("waBox").innerHTML='<p class="small mute">Code expired. Tap WhatsApp again.</p>';return}
-    waT=setTimeout(waPoll,2500)
-  },function(){waT=setTimeout(waPoll,4000)})
+$("rail").innerHTML=C.map(x=>`<button class="clip" data-c="${x.c}"><video src="s_${x.c}.mp4" poster="s_${x.c}.jpg" muted loop playsinline preload="metadata"></video><div>${x.f} ${x.n}<small>${x.s}</small></div></button>`).join("");
+$("rail").addEventListener("click",e=>{const b=e.target.closest(".clip");if(!b)return;const v=b.querySelector("video");
+  document.querySelectorAll(".clip video,#hv").forEach(o=>{if(o!==v){o.muted=true;if(o.id!=="hv")o.pause()}});
+  v.muted=false;v.currentTime=0;v.play().catch(()=>{});K=b.dataset.c;try{localStorage.setItem("kkc",K)}catch(e){}render()});
+$("flags").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;K=b.dataset.c;lsSet("kkc",K);if(!lsGet("kkl")){L=CL[K]||L}render()});
+$("lang").addEventListener("change",e=>{L=e.target.value;lsSet("kkl",L);render()});
+$("hs").addEventListener("click",()=>{const v=$("hv");v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{});document.querySelectorAll(".clip video").forEach(o=>{o.muted=true;o.pause()})}$("hs").textContent=v.muted?(UI[L]||UI.en)[5]:"🔇"});
+const step=d=>{const r=$("rail");r.scrollBy({left:d*r.clientWidth*.8,behavior:"smooth"})};
+$("pv").onclick=()=>step(-1);$("nx").onclick=()=>step(1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+render();
 }
-$("waBtn").onclick=function(){
-  $("waBox").innerHTML='<p class="small mute"><span class="spin"></span> Getting your code… (up to 10 seconds)</p>';track("kk_wa_start");
-  waFn({action:"start"}).then(function(j){
-    if(!j||!j.code){$("waBox").innerHTML='<p class="small mute">Busy. Try again in a minute.</p>';return}
-    localStorage.setItem("kk-wa",JSON.stringify({nonce:j.nonce,at:Date.now()}));
-    var href="https://wa.me/"+(j.wa||"60164413310")+"?text="+encodeURIComponent("LOGIN "+j.code+" KolabKu");
-    $("waBox").innerHTML='<p class="small">Send this code to us on WhatsApp. You\'ll be logged in here automatically.</p><div class="wa-code">'+j.code.slice(0,3)+" "+j.code.slice(3)+'</div><a class="btn wa" target="_blank" rel="noopener" href="'+href+'">Open WhatsApp &amp; send</a><p class="small mute">⏳ Waiting for your message…</p>';
-    waPoll();
-  },function(){$("waBox").innerHTML='<p class="small mute">Busy. Try again.</p>'})
-};
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&localStorage.getItem("kk-wa"))waPoll()});
-if(localStorage.getItem("kk-wa"))waPoll();
-
-document.querySelectorAll(".ft").forEach(function(b){b.onclick=function(){try{sessionStorage.setItem("kk-go",b.dataset.go)}catch(e){}if(S.session){openTab(b.dataset.go);return}var x=$("startBox");x.scrollIntoView({behavior:"smooth",block:"center"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash");toast("Log in free first (WhatsApp or Google), then it opens.")}});
-function showLanding(){SHOWN=null;$("landing").classList.remove("hide");$("app").classList.add("hide");$("tabs").classList.add("hide");$("who").classList.add("hide")}
-var SHOWN=null;
-function showApp(s){
-  var uid=(s.user||{}).id;if(SHOWN===uid){return}SHOWN=uid;
-  $("landing").classList.add("hide");$("app").classList.remove("hide");$("tabs").classList.remove("hide");
-  var u=s.user||{},m=u.user_metadata||{};var nm=m.full_name||m.name||(m.phone)||(u.email||"").split("@")[0];
-  $("who").textContent="👤 "+String(nm).slice(0,18);$("who").classList.remove("hide");loadMe();redeemPilot();
-  var go=null;try{go=sessionStorage.getItem("kk-go");sessionStorage.removeItem("kk-go")}catch(e){}if(go)openTab(go);
-}
-sb.auth.onAuthStateChange(function(ev,s){S.session=s;try{var lk=$("lkPill"),ok=!!(s&&s.user&&LK_USERS.indexOf(s.user.email)>=0);if(lk)lk.classList.toggle("hide",!ok);if(!ok&&S.country==="LK")setCountry("MY")}catch(e){}if(s)showApp(s);else showLanding();if(ev==="SIGNED_IN"&&location.hash)history.replaceState(null,"",location.pathname)});
-sb.auth.getSession().then(function(r){S.session=r.data.session;if(r.data.session)showApp(r.data.session);else{showLanding();track("kk_view")}});
-$("bOut").onclick=function(){sb.auth.signOut()};
-
-var ME=null;
-try{var pq=new URLSearchParams(location.search).get("pilot");if(pq){localStorage.setItem("kk-pilot",pq.toUpperCase());history.replaceState(null,"",location.pathname)}}catch(e){}
-function redeemPilot(){var code=null;try{code=localStorage.getItem("kk-pilot")}catch(e){}if(!code)return;
-  api("redeem",{code:code}).then(function(j){localStorage.removeItem("kk-pilot");if(j.added){toast("🎁 Pilot credits added: +"+j.added.video+" AI video, +"+j.added.photo+" photo edits");loadMe()}},function(e){if(e.code!=="retry")localStorage.removeItem("kk-pilot");toast(e.message)})}
-function loadMe(){api("me").then(function(j){ME=j;var c=j.credits,a=j.admin;
-  var t=a?'<span class="chip">♾️ Unlimited (admin)</span>':'<span class="chip">🎙️ Voice dubs: '+c.dub_credits+'</span><span class="chip">📸 AI videos: '+c.video_credits+'</span><span class="chip">🖼️ Photo edits: '+(c.photo_credits||0)+'</span>';
-  $("pCredits").innerHTML=t;$("eCredits").innerHTML=t;$("mCredits").innerHTML=t+'<p class="small mute" style="width:100%">Need more? WhatsApp us at <a href="https://wa.me/60164413310?text=KolabKu%20top%20up" target="_blank">016-441 3310</a>.</p>';
-  $("dubLeft").textContent=a?"":"("+c.dub_credits+" left)";
-}).catch(function(){})}
-
-/* ---------- tabs & country ---------- */
-function openTab(t){document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===t)});document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==t)});window.scrollTo(0,0)}
-document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){openTab(b.dataset.t)}});
-function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
-function loadFonts(c){try{if(document.fonts&&c==="TH")document.fonts.load("800 52px 'Noto Sans Thai'","ไทยค่ะ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="VN")document.fonts.load("800 52px 'Plus Jakarta Sans'","ệ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="SA")arFont().then(function(){if(S.res)drawStill()})}catch(e){}}
-function arFont(){try{return document.fonts?Promise.all([document.fonts.load("800 52px 'Noto Sans Arabic'","يا جماعة"),document.fonts.load("600 22px 'Noto Sans Arabic'","الرابط")]).catch(function(){}):Promise.resolve()}catch(e){return Promise.resolve()}}
-/* TH/VN/BR/SA copy comes from a 2nd light AI call, cached in S.res */
-function ensureLoc(c){
-  var r=S.res;if(!r||!EXTRA[c])return Promise.resolve();
-  if(r.subs&&r.subs[c]&&r.subs[c].length)return Promise.resolve();
-  if(S.loc[c])return S.loc[c];
-  if(S.country===c)$("subList").innerHTML='<p class="small mute"><span class="spin"></span> Writing '+EXTRA[c]+' slang subtitles… (about 15 seconds)</p>';
-  var p=api("localise",{country:c,duration:S.duration||r.duration_s||0,transcript:r.transcript||[],lines:(r.subs&&r.subs.MY)||[],title:(r.title||{}).MY||"",hook:(r.hook&&r.hook.better&&r.hook.better.MY)||""}).then(function(j){
-    if(S.res!==r)return;var x=j.result||{};
-    ["subs","title","cta","caption","hashtags"].forEach(function(k){r[k]=r[k]||{};r[k][c]=x[k]});
-    r.hook=r.hook||{};r.hook.better=r.hook.better||{};r.hook.better[c]=x.hook_better||"";
-    delete S.loc[c];track("kk_localise");if(S.country===c){fillCountry();drawStill()}
-  },function(e){delete S.loc[c];if(S.res===r&&S.country===c)$("subList").innerHTML='<p class="small" style="color:var(--bad)">Could not write '+EXTRA[c]+' subtitles. Tap the country again to retry.</p>';throw e});
-  S.loc[c]=p;return p;
-}
-document.querySelectorAll("#cPills .pill").forEach(function(p){p.onclick=function(){setCountry(p.dataset.c)}});setCountry(S.country);
-function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(function(p){p.onclick=function(){document.querySelectorAll("#"+id+" .pill").forEach(function(x){x.classList.toggle("on",x===p)});cb(p)}})}
-pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;S.dubBufs=null});
-$("oDub").onchange=function(){$("dubVoice").classList.toggle("hide",!this.checked)};
-
-/* ---------- upload helper ---------- */
-async function upload(file){
-  var u=await api("upload_url",{mime:file.type||"video/mp4"});
-  var r=await sb.storage.from("kolabku").uploadToSignedUrl(u.path,u.token,file,{contentType:file.type});
-  if(r.error)throw new Error("Upload failed. Check your internet and try again.");
-  return u.path;
-}
-
-/* ---------- VIDEO ---------- */
-var vid=document.createElement("video");vid.playsInline=true;vid.preload="auto";vid.crossOrigin="anonymous";
-var cv=$("cv"),cx=cv.getContext("2d");
-$("vFile").onchange=function(){if(this.files[0])startVideo(this.files[0]);this.value=""};
-var drop=document.querySelector("#vPick .drop");
-drop.addEventListener("dragover",function(e){e.preventDefault()});drop.addEventListener("drop",function(e){e.preventDefault();if(e.dataTransfer.files[0])startVideo(e.dataTransfer.files[0])});
-function vStat(t,p){$("vStatus").innerHTML=t;$("vBar").style.width=(p||0)+"%"}
-async function startVideo(f){
-  if(!/^video\//.test(f.type)&&!/\.(mp4|mov|webm)$/i.test(f.name)){toast("Please choose a video file.");return}
-  if(f.size>100*1024*1024){toast("Video is over 100 MB. Please use a shorter one.");return}
-  if(S.url)URL.revokeObjectURL(S.url);S.file=f;S.url=URL.createObjectURL(f);S.dubBufs=null;S.loc={};
-  vid.src=S.url;await new Promise(function(res){vid.onloadedmetadata=res;vid.onerror=res});
-  S.duration=vid.duration||0;
-  if(S.duration>75){toast("Video is longer than 60 seconds. Please trim it first.");return}
-  $("vPick").classList.add("hide");$("vResult").classList.add("hide");$("vWork").classList.remove("hide");
-  track("kk_upload");
-  var fake=0,tick=setInterval(function(){fake=Math.min(95,fake+(fake<40?3:fake<80?1.2:.3));$("vBar").style.width=fake+"%"},700);
-  try{
-    vStat("⬆️ Uploading your video…",5);var path=await upload(f);
-    vStat("🤖 AI is watching your video… (about 1 minute)",30);
-    var j=await api("analyse",{path:path});
-    S.res=j.result;clearInterval(tick);vStat("Done",100);
-    showResult();track("kk_analysed");
-  }catch(e){clearInterval(tick);$("vWork").classList.add("hide");$("vPick").classList.remove("hide");toast(e.message)}
-}
-function fillList(id,arr){$(id).innerHTML=(arr||[]).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")||"<li class='mute'>—</li>"}
-function showResult(){
-  var r=S.res;$("vWork").classList.add("hide");$("vResult").classList.remove("hide");
-  var sc=Math.round(+r.score||0);$("sNum").textContent=sc;$("sRing").style.setProperty("--v",sc);$("sRing").style.setProperty("--c",sc>=75?"var(--ok)":sc>=50?"var(--yel)":"var(--bad)");
-  $("sVerdict").textContent=r.verdict||"";
-  $("hScore").textContent=(r.hook&&r.hook.score!=null?Math.round(r.hook.score)+"/100":"");$("hComment").textContent=(r.hook&&r.hook.comment)||"";
-  fillList("sGood",r.good);fillList("sFix",r.fix);
-  var risks=r.ban_risks||[];
-  $("sRisks").innerHTML=risks.length?"<h3>🛡️ Ban risks found</h3>"+risks.map(function(x){return'<div class="risk"><b>"'+esc(x.said)+'"</b><br>'+esc(x.why)+'<br>✅ Say instead: <b>'+esc(x.safer)+"</b></div>"}).join(""):'<h3>🛡️ Ban check</h3><p class="small" style="color:var(--ok)">No risky words found.</p>';
-  // keep list sanity
-  var D=S.duration||r.duration_s||0, k=(r.keep||[]).map(function(x){return{start:Math.max(0,+x.start||0),end:Math.min(D,+x.end||0)}}).filter(function(x){return x.end-x.start>=0.4}).sort(function(a,b){return a.start-b.start});
-  var merged=[];k.forEach(function(x){var l=merged[merged.length-1];if(l&&x.start<=l.end+0.15)l.end=Math.max(l.end,x.end);else merged.push(x)});
-  var tot=merged.reduce(function(a,x){return a+x.end-x.start},0);
-  S.keep=(merged.length&&tot>=D*0.4)?merged:[{start:0,end:D}];
-  fillCountry();if(EXTRA[S.country])ensureLoc(S.country).catch(function(e){toast(e.message)});vid.currentTime=Math.min(1,D/3);vid.onseeked=function(){vid.onseeked=null;drawStill()};
-  window.scrollTo({top:$("vResult").offsetTop-10,behavior:"smooth"});
-}
-var PCTA={ig:{MY:"Link kat bio tau! 👆",ID:"Link ada di bio ya! 👆",PH:"Link nasa bio! 👆",TH:"ลิงก์อยู่ในไบโอนะคะ! 👆",VN:"Link ở bio nha mấy bà! 👆",BR:"Link na bio, gente! 👆",SA:"الرابط في البايو يا جماعة! 👆"},fb:{MY:"Link dalam komen! 👇",ID:"Link ada di komen! 👇",PH:"Link nasa comments! 👇",TH:"ลิงก์อยู่ในคอมเมนต์เลย! 👇",VN:"Link ở bình luận nha! 👇",BR:"Link nos comentários! 👇",SA:"الرابط في التعليقات! 👇"},yt:{MY:"Link kat description! 👇",ID:"Link di deskripsi! 👇",PH:"Link nasa description! 👇",TH:"ลิงก์อยู่ในคำอธิบายนะ! 👇",VN:"Link ở phần mô tả nha! 👇",BR:"Link na descrição! 👇",SA:"الرابط في الوصف تحت! 👇"}};
-var PTAGS={tt:[],ig:["#reels","#reelsinstagram"],fb:["#fbreels","#reels"],yt:["#shorts","#youtubeshorts"]};
-function ctaFor(c){return S.plat==="tt"?((S.res.cta||{})[c]||""):(PCTA[S.plat][c]||(S.res&&S.res.cta||{})[c]||"")}
-function subsFor(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x){return{start:+x.start||0,end:+x.end||0,text:String(x.text||""),g:x.g==="m"||x.g==="f"?x.g:""}}).filter(function(x){return x.text&&x.end>x.start})}
-function fillCountry(){
-  var c=S.country,r=S.res;
-  var hb=esc((r.hook&&r.hook.better&&r.hook.better[c])||"");$("hBetter").innerHTML="<b>Try this hook:</b> "+(c==="SA"?'<span dir="rtl" style="display:block">'+hb+"</span>":hb);
-  ["capBox","subList"].forEach(function(id){if(c==="SA")$(id).setAttribute("dir","rtl");else $(id).removeAttribute("dir")});
-  var capTxt=((r.caption||{})[c]||"");if(S.plat!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link").replace(/ตะกร้า(สี)?(เหลือง|ส้ม)?/g,"ลิงก์").replace(/giỏ\s*(hàng)?\s*(màu)?\s*(vàng|cam)?/gi,"link").replace(/(carrinho|cestinha|sacolinha)(\s+(laranja|amarel[oa]))?/gi,"link").replace(/(ال)?(سلة|سله)(\s+(ال)?(صفراء|صفرا))?/g,"الرابط");
-  var cap=capTxt+"\n\n"+((r.hashtags||{})[c]||[]).map(function(h){return h.charAt(0)==="#"?h:"#"+h}).concat(PTAGS[S.plat]).join(" ");
-  $("capBox").innerHTML=esc(cap)+'<button type="button" id="capCopy">Copy</button>';$("capCopy").onclick=function(){navigator.clipboard.writeText(cap);toast("Copied")};
-  $("subList").innerHTML=subsFor(c).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("");
-  $("cTitle").value=(r.title||{})[c]||"";S.dubBufs=null;
-}
-function fmt(t){var m=Math.floor(t/60),s=(t%60).toFixed(1);return m+":"+(s<10?"0":"")+s}
-$("bNew").onclick=function(){S.res=null;S.loc={};$("vResult").classList.add("hide");$("vPick").classList.remove("hide");$("rOut").innerHTML="";window.scrollTo(0,0)};
-$("bSrt").onclick=function(){
-  var p=function(n,w){return String(n).padStart(w,"0")},ts=function(t){var ms=Math.round(t*1000);return p(Math.floor(ms/3600000),2)+":"+p(Math.floor(ms/60000)%60,2)+":"+p(Math.floor(ms/1000)%60,2)+","+p(ms%1000,3)};
-  if(!subsFor(S.country).length){toast("Subtitles are still being written. Try again in a moment.");return}
-  var srt=subsFor(S.country).map(function(x,i){return(i+1)+"\n"+ts(x.start)+" --> "+ts(x.end)+"\n"+x.text+"\n"}).join("\n");
-  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([srt],{type:"text/plain"}));a.download="KolabKu_"+S.country+".srt";a.click();
-};
-
-/* ---------- drawing ---------- */
-var SEG=null;try{if(window.Intl&&Intl.Segmenter)SEG=new Intl.Segmenter("th",{granularity:"word"})}catch(e){}
-/* words for wrapping/karaoke: Thai has no spaces, so split it with Intl.Segmenter */
-function toks(text){text=String(text||"").trim();if(!text)return[];var out=[];text.split(/\s+/).forEach(function(w,i,a){var sp=i<a.length-1?" ":"";
-  if(SEG&&/[\u0E00-\u0E7F]/.test(w)){var m=[];Array.from(SEG.segment(w)).forEach(function(s){var p=s.segment;if(m.length&&(/^[\u0E30-\u0E3A\u0E45-\u0E4E!?.,…~]+$/.test(p)||/^[\u0E00-\u0E7F]$/.test(p)))m[m.length-1]+=p;else m.push(p)});m[m.length-1]+=sp;out=out.concat(m)}else out.push(w+sp)});return out}
-var AR_RE=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
-function isAr(s){return AR_RE.test(String(s||""))}
-/* Arabic: Noto Sans Arabic first so letters shape and join; direction rtl for bidi */
-function fnt(w,px,s){return w+" "+px+"px "+(isAr(s)?"'Noto Sans Arabic','Plus Jakarta Sans',Arial":"'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial")}
-function setDir(s){try{cx.direction=isAr(s)?"rtl":"ltr"}catch(e){}}
-function wrap(ctx,text,maxW){var w=toks(text),lines=[],cur="";w.forEach(function(x){var t=cur+x;if(ctx.measureText(t.trim()).width>maxW&&cur){lines.push(cur.trim());cur=x}else cur=t});if(cur.trim())lines.push(cur.trim());return lines}
-function drawFrame(o){
-  var W=cv.width,H=cv.height,vw=vid.videoWidth||9,vh=vid.videoHeight||16;
-  cx.fillStyle="#000";cx.fillRect(0,0,W,H);
-  var z=o.zoom||1,sc=Math.max(W/vw,H/vh)*z,dw=vw*sc,dh=vh*sc;
-  if(vw/vh>0.7){ // landscape/square: blurred fill + fit
-    var bs=Math.max(W/vw,H/vh)*1.1;cx.filter="blur(24px) brightness(.55)";cx.drawImage(vid,(W-vw*bs)/2,(H-vh*bs)/2,vw*bs,vh*bs);cx.filter="none";
-    sc=(W/vw)*z;dw=vw*sc;dh=vh*sc;
-  }
-  cx.drawImage(vid,(W-dw)/2,(H-dh)/2,dw,dh);
-  if(o.dim){cx.fillStyle="rgba(0,0,0,"+o.dim+")";cx.fillRect(0,0,W,H)}
-  cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";
-  if(o.title){ // hook title
-    cx.font=fnt(800,58,o.title);setDir(o.title);var tl=wrap(cx,o.title.toUpperCase(),W-120),ty=H*0.17,a=Math.min(1,o.titleT*4);
-    cx.save();cx.globalAlpha=a;cx.translate(W/2,ty);cx.scale(0.85+0.15*a,0.85+0.15*a);
-    tl.forEach(function(l,i){var y=(i-(tl.length-1)/2)*70,w=cx.measureText(l).width+36;cx.fillStyle="#ff3d6e";roundRect(-w/2,y-36,w,72,14);cx.fillStyle="#fff";cx.fillText(l,0,y+2)});cx.restore();setDir("");
-  }
-  if(o.sub){
-    var ar=isAr(o.sub.text);cx.font=fnt(800,46,o.sub.text);setDir(o.sub.text);var sl=wrap(cx,o.sub.text,W-110),sy=H*0.79,pop=Math.min(1,o.sub.t*8);
-    var words=toks(o.sub.text),act=Math.min(words.length-1,Math.floor(o.sub.p*words.length)),idx=0;
-    cx.save();cx.translate(W/2,sy);cx.scale(0.9+0.1*pop,0.9+0.1*pop);
-    sl.forEach(function(l,i){var y=(i-(sl.length-1)/2)*56,lw=toks(l),full=cx.measureText(l).width,x=ar?full/2:-full/2;
-      /* RTL: words go right-to-left, so the karaoke highlight moves right-to-left too */
-      cx.textAlign=ar?"right":"left";lw.forEach(function(wd){var ww=cx.measureText(wd).width;wd=wd.trim();cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(wd,x,y);cx.fillStyle=idx===act?"#ffd23f":"#fff";cx.fillText(wd,x,y);x+=ar?-ww:ww;idx++})});
-    cx.restore();cx.textAlign="center";setDir("");
-  }
-  if(window.kkTag)window.kkTag(cx,W,H);
-  if(o.cta){
-    var a2=Math.min(1,o.ctaT*3);cx.save();cx.globalAlpha=a2;
-    cx.font=fnt(800,60,o.cta);setDir(o.cta);var cl=wrap(cx,o.cta,W-120);
-    cl.forEach(function(l,i){var y=H*0.42+(i-(cl.length-1)/2)*72;cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(l,W/2,y);cx.fillStyle="#fff";cx.fillText(l,W/2,y)});
-    setDir("");
-    cx.restore();
-  }
-  cx.font="600 22px 'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial";cx.fillStyle="rgba(255,255,255,.55)";cx.textAlign="right";cx.fillText("KolabKu",W-24,40);cx.textAlign="center";
-}
-function roundRect(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();cx.fill()}
-function subAt(subs,t){for(var i=0;i<subs.length;i++){var s=subs[i];if(t>=s.start&&t<s.end)return{text:s.text,t:t-s.start,p:(t-s.start)/(s.end-s.start)}}return null}
-function drawStill(){if(!S.res)return;var c=S.country,t=vid.currentTime||0;drawFrame({sub:$("oSubs").checked?(subAt(subsFor(c),t)||(subsFor(c)[0]?{text:subsFor(c)[0].text,t:1,p:0}:null)):null,title:$("oEdit").checked?(S.res.title||{})[c]:"",titleT:1})}
-["oSubs","oEdit"].forEach(function(id){$(id).addEventListener("change",drawStill)});
-
-/* ---------- dub audio ---------- */
-var AC=null;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();return AC}
-async function getDub(){
-  var k=S.country+S.voice;if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
-  var subs=subsFor(S.country);var j=await api("dub",{country:S.country,voice:S.voice,lines:subs});
-  var bufs=await Promise.all(j.audio.map(function(b64){if(!b64)return null;var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return ac().decodeAudioData(u.buffer).catch(function(){return null})}));
-  S.dubBufs=bufs;S.dubKey=k;loadMe();return bufs;
-}
-
-/* ---------- render / preview engine ---------- */
-var RUN=null;
-function plan(){
-  var c=S.country,edit=$("oEdit").checked;
-  return{keep:edit?S.keep:[{start:0,end:S.duration}],subs:$("oSubs").checked?subsFor(c):[],lines:subsFor(c),title:edit?((S.res.title||{})[c]||""):"",cta:edit?ctaFor(c):"",dub:$("oDub").checked};
-}
-async function run(record){
-  if(RUN){RUN.stop=true;return}
-  var btn=record?$("bRender"):$("bPreview");
-  if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);return}busy(btn,false)}
-  if(S.country==="SA")await arFont();
-  var P=plan();
-  var bufs=null;
-  if(P.dub){busy(btn,true,"Making slang voice…");try{bufs=await getDub()}catch(e){busy(btn,false);toast(e.message);return}busy(btn,false)}
-  var ctx=ac();if(ctx.state==="suspended")await ctx.resume();
-  if(!vid._src){vid._src=ctx.createMediaElementSource(vid);vid._gain=ctx.createGain();vid._src.connect(vid._gain)}
-  var dest=ctx.createMediaStreamDestination(),mon=ctx.createGain();mon.gain.value=record?0:1;
-  vid._gain.disconnect();vid._gain.connect(dest);vid._gain.connect(mon);mon.connect(ctx.destination);
-  vid._gain.gain.value=P.dub?0.0:1;
-  var dubOut=ctx.createGain();dubOut.connect(dest);dubOut.connect(mon);
-  var rec=null,chunks=[],mime="";
-  if(record){
-    var st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(function(t){st.addTrack(t)});
-    ["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].some(function(m){if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)){mime=m;return true}});
-    if(!mime){toast("This browser can't make videos. Please use Chrome.");return}
-    rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:8e6,audioBitsPerSecond:160000});rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-    $("rProg").classList.remove("hide");
-  }
-  RUN={stop:false};btn.innerHTML=record?"⏹ Stop":"⏹ Stop preview";
-  var total=P.keep.reduce(function(a,x){return a+x.end-x.start},0)+(P.cta?2.2:0),done=0,outT=0,started={};
-  var srcs=[];
-  function startDubFor(t){if(!bufs)return;P.lines.forEach(function(s,i){if(started[i]||!bufs[i])return;if(t>=s.start-0.03&&t<s.end){started[i]=1;var n=ctx.createBufferSource();n.buffer=bufs[i];var slot=Math.max(0.6,s.end-s.start+0.35),rate=Math.min(1.3,Math.max(1,bufs[i].duration/slot));n.playbackRate.value=rate;n.connect(dubOut);var off=Math.max(0,(t-s.start))*rate;if(off<bufs[i].duration-0.1){n.start(0,off);srcs.push(n)}}})}
-  try{
-    for(var si=0;si<P.keep.length&&!RUN.stop;si++){
-      var seg=P.keep[si];
-      vid.currentTime=seg.start;await new Promise(function(r){var f=function(){vid.removeEventListener("seeked",f);r()};vid.addEventListener("seeked",f);setTimeout(r,1500)});
-      P.lines.forEach(function(s,i){if(s.start>=seg.start-0.05)delete started[i]});
-      if(rec){if(rec.state==="inactive"){rec.start(250);var w0=performance.now();await new Promise(function(r){(function wl(){if(performance.now()-w0>600){r();return}drawFrame({zoom:1,title:"",titleT:0,sub:""});requestAnimationFrame(wl)})()})}else rec.resume()}
-      await vid.play();
-      var zoom=(si%2)?1.06:1.0;
-      await new Promise(function(res){
-        (function loop(){
-          if(RUN.stop||vid.currentTime>=seg.end-0.02||vid.ended){vid.pause();res();return}
-          var t=vid.currentTime,o=outT+(t-seg.start);startDubFor(t);if(P.dub&&bufs){var inL=P.lines.some(function(L){return t>=L.start-0.15&&t<L.end+0.25});vid._gain.gain.setTargetAtTime(inL?0:1,ctx.currentTime,0.05)}
-          drawFrame({zoom:zoom,title:P.title&&o<2.6?P.title:"",titleT:o,sub:subAt(P.subs,t)});
-          var pr=(done+(t-seg.start))/total;if(record)$("rBar").style.width=Math.min(99,pr*100)+"%";
-          requestAnimationFrame(loop);
-        })();
-      });
-      if(rec&&rec.state==="recording")rec.pause();
-      done+=seg.end-seg.start;outT+=seg.end-seg.start;
-    }
-    if(P.cta&&!RUN.stop){
-      if(rec)rec.resume();var t0=performance.now();
-      await new Promise(function(res){(function loop(){var e=(performance.now()-t0)/1000;if(RUN.stop||e>2.2){res();return}drawFrame({dim:.45,cta:P.cta,ctaT:e});if(record)$("rBar").style.width=Math.min(99,(done+e)/total*100)+"%";requestAnimationFrame(loop)})()});
-    }
-  }catch(err){clog('render fail: '+(err&&(err.name+' '+err.message)));toast('Video making stopped: '+((err&&err.message)||'error')+'. Try again in Chrome or Safari.')}finally{
-    srcs.forEach(function(n){try{n.stop()}catch(e){}});vid.pause();
-    var stopped=RUN.stop;RUN=null;btn.innerHTML=record?"⬇️ Make video":"▶️ Preview";
-    try{vid._gain.disconnect();mon.disconnect();dubOut.disconnect()}catch(e){}
-    if(rec){
-      if(rec.state!=="inactive"){await new Promise(function(r){rec.onstop=r;rec.stop()})}
-      $("rProg").classList.add("hide");$("rBar").style.width="0";
-      if(!stopped&&!chunks.length){clog('render empty mime='+mime);toast('Could not make the video on this browser. Try Chrome or Safari.')}
-      if(!stopped&&chunks.length){
-        var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]});if(window.kkFixMp4Blob)blob=await window.kkFixMp4Blob(blob);var url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+S.plat+"_"+Date.now()+"."+ext;
-        var file=new File([blob],name,{type:blob.type});
-        var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
-        var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-        $("rOut").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;margin-top:12px;max-height:70vh;background:#000"></video>'+
-          (can?'<button class="btn cy" id="shareV">💾 Save to phone / share</button>':'')+
-          '<a class="btn '+(can?'alt':'cy')+'" id="dlV" href="'+url+'" download="'+name+'">⬇️ Download video</a>'+
-          '<div id="srvLink"><p class="small mute"><span class="spin"></span> Making a backup download link…</p></div>'+
-          (ios?'<p class="small mute">iPhone: tap <b>Save to phone</b>, then <b>Save Video</b> to put it in Photos.</p>':'')+
-          (ext==="webm"?'<p class="small mute">Saved as WebM. For MP4, use Chrome on Android or Safari on iPhone.</p>':'')+
-          '<p class="small mute">Posting AI voice or AI edits? Turn on the "AI-generated" label.</p>';
-        if(can)$("shareV").onclick=function(){navigator.share({files:[file]}).catch(function(e){if(e&&e.name!=="AbortError"){clog("share: "+e.name+" "+e.message);toast("Use the Download button instead.")}})};
-        clog("render ok "+ext+" "+Math.round(blob.size/1024)+"KB "+(can?"share":"noshare"));
-        (async function(){try{
-          var u=await api("upload_url",{mime:ext==="mp4"?"video/mp4":"video/webm",kind:"out"});
-          var up=await sb.storage.from("kolabku").uploadToSignedUrl(u.path,u.token,file,{contentType:file.type});
-          if(up.error)throw up.error;
-          var sg=await api("sign",{path:u.path,name:name});
-          $("srvLink").innerHTML='<a class="btn alt" href="'+sg.url+'" target="_blank" rel="noopener">🔗 Download link (works on any phone, 7 days)</a>';
-        }catch(e){clog("backup link: "+(e&&e.message));$("srvLink").innerHTML=""}})();
-        track("kk_render");
-      }
-    }
-    drawStill();
-  }
-}
-$("bPreview").onclick=function(){run(false)};$("bRender").onclick=function(){run(true)};
-
-/* ---------- PHOTO -> VIDEO ---------- */
-$("pFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;
-  if(f.size>7e6){f=await shrink(f)}
-  $("pPrev").src=URL.createObjectURL(f);$("pPrev").classList.remove("hide");$("pDrop").classList.add("hide");
-  S.photoPath=null;try{S.photoPath=await upload(f)}catch(e){toast(e.message)}};
-function shrink(f){return new Promise(function(res){var im=new Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){res(new File([b],"photo.jpg",{type:"image/jpeg"}))},"image/jpeg",.9)};im.src=URL.createObjectURL(f)})}
-$("pGo").onclick=async function(){
-  if(!S.photoPath){toast("Add a product photo first.");return}
-  var b=this;busy(b,true,"Starting…");
-  try{var j=await api("photo_video",{path:S.photoPath,product:$("pName").value,notes:$("pNotes").value,style:S.style,country:S.country});loadMe();track("kk_photo_video");
-    $("pOut").innerHTML='<p class="small">🎙️ Presenter will say: <b>'+esc(j.said)+'</b></p><p class="small mute"><span class="spin"></span> Making your video… usually 1–3 minutes. You can use other tools meanwhile.</p>';
-    busy(b,false);pollJob(j.job);
-  }catch(e){busy(b,false);toast(e.message)}
-};
-function pollJob(id){api("job",{id:id}).then(function(j){
-  if(j.status==="running"){setTimeout(function(){pollJob(id)},6000);return}
-  if(j.status==="failed"){$("pOut").innerHTML='<p class="small" style="color:var(--bad)">The video engine couldn\'t make this one. Your credit was returned. Try a clearer photo.</p>';loadMe();return}
-  $("pOut").innerHTML='<video src="'+j.url+'" controls playsinline autoplay style="width:100%;border-radius:14px;margin-top:12px;background:#000"></video><a class="btn cy" href="'+j.url+'" download>⬇️ Download video</a><p class="small mute">AI-made video: turn on TikTok\'s "AI-generated content" label when posting.</p>';
-}).catch(function(){setTimeout(function(){pollJob(id)},8000)})}
-
-/* ---------- photo edit ---------- */
-pillGroup("eStyle",function(p){S.eStyle=p.dataset.s});
-pillGroup("plat",function(p){S.plat=p.dataset.p;if(S.res){fillCountry();drawStill()}});
-$("eFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>4e6)f=await shrink(f);
-  $("ePrev").src=URL.createObjectURL(f);$("ePrev").classList.remove("hide");$("eDrop").classList.add("hide");$("eOut").innerHTML="";
-  S.editPath=null;try{S.editPath=await upload(f)}catch(e){toast(e.message)}};
-$("eGo").onclick=async function(){if(!S.editPath){toast("Add a product photo first.");return}var b=this;busy(b,true,"Editing photo… (about 20 seconds)");
-  try{var r=await api("photo_edit",{path:S.editPath,style:S.eStyle,notes:$("eNotes").value});track("kk_photo_edit");loadMe();
-    $("eOut").innerHTML='<img class="cover" src="'+r.image+'"><a class="btn cy" href="'+r.image+'" download="KolabKu_photo.png">⬇️ Download photo</a>';
-  }catch(e){toast(e.message)}busy(b,false)};
-
-/* ---------- text tools ---------- */
-function list(arr,f){return(arr||[]).map(f).join("")}
-$("sGo").onclick=async function(){var b=this;if(!$("sLink").value.trim()&&!$("sInfo").value.trim()){toast("Paste a link or describe the product.");return}busy(b,true,"Writing scripts…");
-  try{var r=(await api("script",{link:$("sLink").value.trim(),info:$("sInfo").value.trim(),country:S.country})).result;track("kk_script");
-    $("sOut").innerHTML='<h3>'+esc(r.product||"")+'</h3>'+list(r.scripts,function(s,i){
-      var txt="HOOK: "+s.hook+"\n\n"+(s.lines||[]).map(function(l){return"["+l.t+"] "+l.say+(l.show?"\n   🎥 "+l.show:"")}).join("\n")+"\n\nCTA: "+s.cta+"\n\n"+s.caption+"\n"+(s.hashtags||[]).join(" ");
-      return'<h3>Script '+(i+1)+" · "+esc(s.style)+"</h3>"+copyBox(txt)});
-  }catch(e){toast(e.message)}busy(b,false)};
-$("tGo").onclick=async function(){var b=this;busy(b,true,"Searching this week's trends…");
-  try{var r=(await api("trends",{country:S.country,niche:$("tNiche").value})).result;track("kk_trends");
-    $("tOut").innerHTML='<p class="small mute">As of '+esc(r.as_of||"today")+"</p><h3>🎵 Sounds</h3>"+list(r.sounds,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small mute'>"+esc(x.why)+"</span></p>"})+
-    "<h3>#️⃣ Hashtags</h3>"+list(r.hashtags,function(x){return'<span class="tag" title="'+esc(x.why)+'">'+esc(x.tag)+"</span>"})+
-    "<h3>🎬 Formats</h3>"+list(r.formats,function(x){return"<p><b>"+esc(x.name)+"</b> — <span class='small'>"+esc(x.how)+"</span></p>"})+
-    "<h3>🛍️ Products moving</h3>"+list(r.products,function(x){return"<p><b>"+esc(x.name)+"</b> — <span class='small mute'>"+esc(x.why)+"</span></p>"})+
-    (r.idea?"<h3>💡 Try this</h3>"+copyBox(r.idea.hook+"\n\n"+r.idea.plan):"");
-  }catch(e){toast(e.message)}busy(b,false)};
-$("rGo").onclick=async function(){var b=this;busy(b,true,"Writing replies…");
-  try{var r=(await api("replies",{comments:$("rCom").value,product:$("rProd").value,country:S.country})).result;track("kk_replies");
-    $("rOut2").innerHTML=list(r.replies,function(x){return'<p class="small mute" style="margin-top:12px">💬 '+esc(x.comment)+"</p>"+copyBox(x.reply)})+(r.pin?"<h3>📌 Pin this</h3>"+copyBox(r.pin):"");
-  }catch(e){toast(e.message)}busy(b,false)};
-$("plGo").onclick=async function(){var b=this;busy(b,true,"Planning your week…");
-  try{var r=(await api("planner",{niche:$("plNiche").value,per_day:S.per,country:S.country})).result;track("kk_planner");
-    $("plOut").innerHTML='<table class="plan">'+list(r.days,function(d){return"<tr><td>"+esc(d.day)+"</td><td>"+list(d.posts,function(p){return"<div style='margin-bottom:6px'><b>"+esc(p.time)+"</b> · "+(p.platform?"<span class='tag'>"+esc(p.platform)+"</span> ":"")+esc(p.format)+"<br>🪝 "+esc(p.hook)+"<br><span class='mute'>"+esc(p.idea)+"</span></div>"})+"</td></tr>"})+"</table><h3>Tips</h3><ul class='l'>"+list(r.tips,function(t){return"<li>"+esc(t)+"</li>"})+"</ul>";
-  }catch(e){toast(e.message)}busy(b,false)};
-
-/* ---------- cover ---------- */
-function frameFromVideo(){var c=document.createElement("canvas"),k=Math.min(1,1080/Math.max(vid.videoWidth,vid.videoHeight));c.width=vid.videoWidth*k;c.height=vid.videoHeight*k;c.getContext("2d").drawImage(vid,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.88)}
-$("cFromVid").onclick=function(){if(!S.url||!vid.videoWidth){toast("Upload a video in the Video tab first.");return}S.coverFrame=frameFromVideo();$("cOut").innerHTML='<img class="cover" src="'+S.coverFrame+'"><p class="small mute">Using this frame. Tip: in the Video tab, preview and stop at your best moment, then come back.</p>'};
-$("cFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;f=await shrink(f);var r=new FileReader();r.onload=function(){S.coverFrame=r.result;$("cOut").innerHTML='<img class="cover" src="'+S.coverFrame+'">'};r.readAsDataURL(f)};
-$("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.videoWidth)S.coverFrame=frameFromVideo();else{toast("Choose your video or a photo first.");return}}busy(b,true,"Designing cover…");
-  try{var r=await api("cover",{frame:S.coverFrame,title:$("cTitle").value,country:S.country});track("kk_cover");
-    $("cOut").innerHTML='<img class="cover" src="'+r.image+'"><a class="btn cy" href="'+r.image+'" download="KolabKu_cover.png">⬇️ Download cover</a>';
-  }catch(e){toast(e.message)}busy(b,false)};
-try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
-})();
 </script>
-<script src="/kolabku/i18n.js?v=4" defer></script>
-<script src="/kolabku/pay.js?v=2" defer></script>
-<script src="/kolabku/wm.js?v=2" defer></script>
-<script src="/kolabku/mp4fix.js?v=1" defer></script>
+<script src="/attrib.js?v=2612041230"></script>
 </body>
 </html>
