@@ -293,6 +293,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
 var SB_URL="https://okotkpoagvnrktpsftap.supabase.co", SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
 var FN=SB_URL+"/functions/v1/kolabku";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
+// owner dashboard: after sign-in, go back to /kolabku/admin/ if the admin page sent us here (flag valid 30 min)
+(function(){function back(){try{var v=JSON.parse(localStorage.getItem("kk_after_login")||"null");if(!v)return;localStorage.removeItem("kk_after_login");if(v.p==="/kolabku/admin/"&&Date.now()-v.t<18e5)location.replace(v.p)}catch(e){try{localStorage.removeItem("kk_after_login")}catch(_){}}}sb.auth.onAuthStateChange(function(ev,s){if(s&&ev==="SIGNED_IN")back()});sb.auth.getSession().then(function(r){if(r.data.session)back()})})();
 var $=function(id){return document.getElementById(id)};
 var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic",LK:"Sri Lankan Tamil"};
 var LK_USERS=["wa601151280203@wa.ngambelini.com","kaarthigeyen.ramachandren.85@gmail.com"];
@@ -664,6 +666,7 @@ async function run(record){
         $("dlV").addEventListener("click",function(){if(!INAPP)savedOne(0)});
         if(can)$("shareV").onclick=function(){navigator.share({files:[file]}).then(function(){savedOne(0)}).catch(function(e){if(e&&e.name!=="AbortError"){clog("share: "+e.name+" "+e.message);toast("Use the Download button instead.")}})};
         clog("render ok "+ext+" "+Math.round(blob.size/1024)+"KB "+(can?"share":"noshare"));
+        try{$("rOut").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
         (async function(){try{
           var u=await api("upload_url",{mime:ext==="mp4"?"video/mp4":"video/webm",kind:"out"});
           var up=await sb.storage.from("kolabku").uploadToSignedUrl(u.path,u.token,file,{contentType:file.type});
@@ -750,7 +753,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=5" defer></script>
+<script src="/kolabku/i18n.js?v=6" defer></script>
 <script>window.KK_EARLY_BIRD=true</script><script src="/kolabku/pay.js?v=3" defer></script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>

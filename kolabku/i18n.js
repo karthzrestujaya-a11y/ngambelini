@@ -176,6 +176,7 @@
   function country() { var c = localStorage.getItem("kk-country"); return LANG_OF[c] ? c : null; }
   function pickLang() {
     var s = localStorage.getItem("kk-lang"); if (s && (s === "en" || IDX[s])) return s;
+    try { var hm = localStorage.getItem("kk-mylang"); if (hm && IDX[hm] && document.getElementById("cv")) return hm; } catch (e) {}
     var c = country(); if (c) return LANG_OF[c];
     var n = (navigator.language || "en").toLowerCase();
     if (/^(ms|zsm)/.test(n)) return "ms"; if (/^(id|in)\b/.test(n)) return "id"; if (/^(fil|tl)/.test(n)) return "fil";
@@ -223,6 +224,7 @@
 
   function apply(lang) {
     LANG = lang; build(lang); busy = true;
+    try { if (lang !== "en" && IDX[lang] && (!document.getElementById("cv") || !localStorage.getItem("kk-mylang"))) localStorage.setItem("kk-mylang", lang); } catch (e) {}
     document.documentElement.lang = lang === "fil" ? "fil" : lang;
     doNode(document.body); priceEg(); landing(); busy = false;
     var b = document.getElementById("kkLang");
@@ -233,7 +235,7 @@
     if (document.getElementById("kkLang")) return;
     var b = document.createElement("button"); b.id = "kkLang"; b.type = "button";
     b.setAttribute("style", "position:fixed;top:10px;right:10px;z-index:50;background:#1d1a26;color:#fff;border:1px solid #3a3547;border-radius:999px;padding:6px 12px;font:600 13px system-ui;cursor:pointer");
-    b.onclick = function () { var c = country() || "MY"; var next = LANG === "en" ? LANG_OF[c] : "en"; localStorage.setItem("kk-lang", next); apply(next); };
+    b.onclick = function () { var c = country() || "MY", home = null; try { home = localStorage.getItem("kk-mylang"); } catch (e) {} var next = LANG === "en" ? (home && IDX[home] ? home : LANG_OF[c]) : "en"; localStorage.setItem("kk-lang", next); apply(next); };
     document.body.appendChild(b);
   }
 
@@ -249,6 +251,9 @@
       var p = e.target.closest && e.target.closest("#cPills .pill"); if (!p) return;
       setTimeout(function () {
         var c = p.getAttribute("data-c"); if (!LANG_OF[c]) return;
+        // 8 Dec: inside the app the country pill is the AUDIENCE (voice/slang), not the seller's language,
+        // so menus stay in the seller's own language. Only the landing page (no seller language yet) follows the pill.
+        if (document.getElementById("cPills") && document.getElementById("cv")) return;
         var saved = localStorage.getItem("kk-lang");
         if (!saved || saved !== "en") { localStorage.removeItem("kk-lang"); apply(LANG_OF[c]); } else apply("en");
       }, 0);
