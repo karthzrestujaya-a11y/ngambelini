@@ -676,6 +676,7 @@ async function run(record){
   vg.gain.value=P.dub?0.0:1;
   var dubOut=ctx.createGain();dubOut.connect(dest);dubOut.connect(mon);
   var rec=null,chunks=[],mime="";
+  var MIX=(record&&(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||window.__kkForceMix))?{lines:[],segs:[],rt0:0,pz:0,pAt:0}:null;function recClock(){return MIX?((MIX.pAt||performance.now())-MIX.rt0-MIX.pz)/1000:0}
   if(record){
     var st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(function(t){st.addTrack(t)});
     ["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].some(function(m){if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)){mime=m;return true}});
@@ -686,14 +687,15 @@ async function run(record){
   RUN.prep=false;btn.innerHTML=record?kkTxt("making",0):"⏹ Stop preview";if(record){$("rNote").classList.remove("hide")}
   var total=P.keep.reduce(function(a,x){return a+x.end-x.start},0)+(P.cta?2.2:0),done=0,outT=0,started={};
   var srcs=[];
-  function startDubFor(t){if(!bufs)return;P.lines.forEach(function(s,i){if(started[i]||!bufs[i])return;if(t>=s.start-0.03&&t<s.end){started[i]=1;P.lines.forEach(function(L,j){if(j<i&&L._dend&&L._dend>t+0.15)clog("voice line "+j+" cut by line "+i+" ("+(L._dend-t).toFixed(2)+"s left)")});srcs.forEach(function(q){try{q.stop(ctx.currentTime+0.04)}catch(e){}});var n=ctx.createBufferSource();n.buffer=bufs[i];var slot=s.win||Math.max(0.6,s.end-s.start+0.35),rate=Math.min(1.03,Math.max(1,bufs[i].duration/slot));n.playbackRate.value=rate;s._dend=s.start+bufs[i].duration/rate;n.connect(dubOut);var off=Math.max(0,(t-s.start))*rate;if(off<bufs[i].duration-0.1){n.start(0,off);srcs.push(n)}}})}
+  function startDubFor(t){if(!bufs)return;P.lines.forEach(function(s,i){if(started[i]||!bufs[i])return;if(t>=s.start-0.03&&t<s.end){started[i]=1;P.lines.forEach(function(L,j){if(j<i&&L._dend&&L._dend>t+0.15)clog("voice line "+j+" cut by line "+i+" ("+(L._dend-t).toFixed(2)+"s left)")});srcs.forEach(function(q){try{q.stop(ctx.currentTime+0.04)}catch(e){}});var n=ctx.createBufferSource();n.buffer=bufs[i];var slot=s.win||Math.max(0.6,s.end-s.start+0.35),rate=Math.min(1.03,Math.max(1,bufs[i].duration/slot));n.playbackRate.value=rate;s._dend=s.start+bufs[i].duration/rate;n.connect(dubOut);var off=Math.max(0,(t-s.start))*rate;if(off<bufs[i].duration-0.1){n.start(0,off);srcs.push(n);if(MIX)MIX.lines.push({o:recClock(),buf:bufs[i],rate:rate,off:off,i:i})}}})}
   try{
     for(var si=0;si<P.keep.length&&!RUN.stop;si++){
       var seg=P.keep[si];
       vid.currentTime=seg.start;await new Promise(function(r){var f=function(){vid.removeEventListener("seeked",f);r()};vid.addEventListener("seeked",f);setTimeout(r,1500)});
       P.lines.forEach(function(s,i){if(s.start>=seg.start-0.05)delete started[i]});
-      if(rec){if(rec.state==="inactive"){rec.start(250);var w0=performance.now();await new Promise(function(r){(function wl(){if(performance.now()-w0>600){r();return}drawFrame({zoom:1,title:"",titleT:0,sub:""});requestAnimationFrame(wl)})()})}else rec.resume()}
+      if(rec){if(rec.state==="inactive"){rec.start(250);if(MIX)MIX.rt0=performance.now();var w0=performance.now();await new Promise(function(r){(function wl(){if(performance.now()-w0>600){r();return}drawFrame({zoom:1,title:"",titleT:0,sub:""});requestAnimationFrame(wl)})()})}else{rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}}
       await Promise.race([vid.play(),new Promise(function(_,rj){setTimeout(function(){rj(new Error("This phone did not start the video. Tap the button again."))},4000)})]);
+      if(MIX)MIX.segs.push({o:recClock()-(vid.currentTime-seg.start),s:seg.start,e:seg.end});
       var zoom=(si%2)?1.06:1.0;
       await new Promise(function(res){
         (function loop(){
@@ -704,11 +706,11 @@ async function run(record){
           requestAnimationFrame(loop);
         })();
       });
-      if(rec&&rec.state==="recording")rec.pause();
+      if(rec&&rec.state==="recording"){rec.pause();if(MIX)MIX.pAt=performance.now()}
       done+=seg.end-seg.start;outT+=seg.end-seg.start;
     }
     if(P.cta&&!RUN.stop){
-      if(rec)rec.resume();var t0=performance.now();
+      if(rec){rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}var t0=performance.now();
       await new Promise(function(res){(function loop(){var e=(performance.now()-t0)/1000;if(RUN.stop||e>2.2){res();return}drawFrame({dim:.45,cta:P.cta,ctaT:e});if(record)$("rBar").style.width=Math.min(99,(done+e)/total*100)+"%";requestAnimationFrame(loop)})()});
     }
   }catch(err){clog('render fail: '+(err&&(err.name+' '+err.message)));toast('Video making stopped: '+((err&&err.message)||'error')+'. Try again in Chrome or Safari.')}finally{
@@ -724,7 +726,7 @@ async function run(record){
       $("rProg").classList.add("hide");$("rNote").classList.add("hide");$("rBar").style.width="0";
       if(!stopped&&!chunks.length){clog('render empty mime='+mime);toast('Could not make the video on this browser. Try Chrome or Safari.')}
       if(!stopped&&chunks.length){
-        var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]});if(window.kkFixMp4Blob){var raw=blob;try{blob=await Promise.race([window.kkFixMp4Blob(blob),new Promise(function(r){setTimeout(function(){clog("mp4fix timeout");r(raw)},6000)})])}catch(e){clog("mp4fix fail "+(e&&e.message));blob=raw}}var url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+S.plat+"_"+Date.now()+"."+ext;
+        var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]});if(window.kkFixMp4Blob){var raw=blob;try{blob=await Promise.race([window.kkFixMp4Blob(blob),new Promise(function(r){setTimeout(function(){clog("mp4fix timeout");r(raw)},6000)})])}catch(e){clog("mp4fix fail "+(e&&e.message));blob=raw}}if(MIX){try{busy(btn,true,kkTxt("sound"));var mb=await kkIosMux(blob,MIX,P);if(mb){blob=mb;ext="mp4"}}catch(e){clog("mux fail "+(e&&e.message));toast(kkTxt("nosound"))}busy(btn,false)}var url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+S.plat+"_"+Date.now()+"."+ext;
         var file=new File([blob],name,{type:blob.type});
         var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
         var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -762,13 +764,13 @@ async function run(record){
 }
 // Changing voice/country/premium while a preview plays: stop it cleanly so the next tap starts fresh with the new voice.
 function kkTxt(k,n){var L=(document.documentElement.lang||"en").slice(0,3);var T={
- en:{making:"⏳ Making video… {n}%",note:"Please wait. Keep this screen open, don't tap the button."},
- ms:{making:"⏳ Sedang buat video… {n}%",note:"Sila tunggu. Biarkan skrin ini terbuka, jangan tekan butang."},
- id:{making:"⏳ Membuat video… {n}%",again:"Ketuk lagi untuk berhenti",note:"Tunggu ya. Biarkan layar ini terbuka, jangan ketuk tombol."},
- fil:{making:"⏳ Ginagawa ang video… {n}%",again:"I-tap ulit para huminto",note:"Maghintay. Huwag isara ang screen at huwag pindutin ang button."},
- th:{making:"⏳ กำลังทำวิดีโอ… {n}%",again:"แตะอีกครั้งเพื่อหยุด",note:"กรุณารอ เปิดหน้าจอนี้ไว้ อย่าแตะปุ่ม"},
- vi:{making:"⏳ Đang tạo video… {n}%",again:"Chạm lần nữa để dừng",note:"Vui lòng chờ. Giữ màn hình này mở, đừng chạm nút."},
- pt:{making:"⏳ Criando vídeo… {n}%",again:"Toque de novo para parar",note:"Aguarde. Mantenha esta tela aberta e não toque no botão."}};
+ en:{sound:"🔊 Adding sound…",nosound:"Could not add the sound. Please try again.",making:"⏳ Making video… {n}%",note:"Please wait. Keep this screen open, don't tap the button."},
+ ms:{sound:"🔊 Sedang masukkan suara…",nosound:"Suara tak dapat dimasukkan. Sila cuba lagi.",making:"⏳ Sedang buat video… {n}%",note:"Sila tunggu. Biarkan skrin ini terbuka, jangan tekan butang."},
+ id:{sound:"🔊 Menambahkan suara…",nosound:"Suara gagal ditambahkan. Coba lagi.",making:"⏳ Membuat video… {n}%",again:"Ketuk lagi untuk berhenti",note:"Tunggu ya. Biarkan layar ini terbuka, jangan ketuk tombol."},
+ fil:{sound:"🔊 Nilalagyan ng tunog…",nosound:"Hindi nailagay ang tunog. Subukan ulit.",making:"⏳ Ginagawa ang video… {n}%",again:"I-tap ulit para huminto",note:"Maghintay. Huwag isara ang screen at huwag pindutin ang button."},
+ th:{sound:"🔊 กำลังใส่เสียง…",nosound:"ใส่เสียงไม่สำเร็จ ลองอีกครั้ง",making:"⏳ กำลังทำวิดีโอ… {n}%",again:"แตะอีกครั้งเพื่อหยุด",note:"กรุณารอ เปิดหน้าจอนี้ไว้ อย่าแตะปุ่ม"},
+ vi:{sound:"🔊 Đang thêm âm thanh…",nosound:"Không thêm được âm thanh. Thử lại.",making:"⏳ Đang tạo video… {n}%",again:"Chạm lần nữa để dừng",note:"Vui lòng chờ. Giữ màn hình này mở, đừng chạm nút."},
+ pt:{sound:"🔊 Adicionando som…",nosound:"Não foi possível adicionar o som. Tente de novo.",making:"⏳ Criando vídeo… {n}%",again:"Toque de novo para parar",note:"Aguarde. Mantenha esta tela aberta e não toque no botão."}};
  var d=T[L]||T[L.slice(0,2)]||T.en;if(k==="making"){var e=$("rNoteT");if(e)e.textContent=d.note}return (d[k]||"").replace("{n}",n==null?0:n)}
 function kkOrig(){if(!S.url)return;kkStopRun();var L=(document.documentElement.lang||"en").slice(0,2),cl={ms:"Tutup",id:"Tutup",fi:"Isara",th:"ปิด",vi:"Đóng",pt:"Fechar"}[L]||"Close";
  var m=document.createElement("div");m.id="origM";m.setAttribute("style","position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px");
@@ -776,6 +778,35 @@ function kkOrig(){if(!S.url)return;kkStopRun();var L=(document.documentElement.l
  m.querySelector("button").onclick=function(){var v=m.querySelector("video");try{v.pause()}catch(e){}m.remove()};document.body.appendChild(m);clog("watch original")}
 /* tap a result video: full screen (iPhone Safari only has webkitEnterFullscreen on <video>) */
 function kkFull(v){try{if(document.fullscreenElement||document.webkitFullscreenElement)return;var f=v.requestFullscreen||v.webkitRequestFullscreen;if(f){var p=f.call(v);if(p&&p.catch)p.catch(function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()})}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();var q=v.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}
+// iPhone Safari records silent audio from Web Audio, so we build the sound track ourselves and the server joins it to the video.
+async function kkIosMux(vblob,MIX,P){
+  var t0=performance.now(),sr=44100,dur=0;
+  var vd=document.createElement("video");vd.preload="metadata";vd.src=URL.createObjectURL(vblob);
+  dur=await new Promise(function(r){vd.onloadedmetadata=function(){r(vd.duration)};vd.onerror=function(){r(0)};setTimeout(function(){r(0)},4000)});
+  if(!isFinite(dur)||dur<=0){var last=MIX.segs.length?MIX.segs[MIX.segs.length-1]:null;dur=(last?last.o+(last.e-last.s):5)+(P.cta?2.2:0)+0.5}
+  var oc=new OfflineAudioContext(2,Math.ceil(dur*sr),sr);
+  // original sound, ducked while a new voice line plays
+  var orig=null;try{if(S.file){var ab=await S.file.arrayBuffer();orig=await oc.decodeAudioData(ab)}}catch(e){clog("orig decode fail "+(e&&e.message))}
+  if(orig){MIX.segs.forEach(function(g){var src=oc.createBufferSource();src.buffer=orig;var gn=oc.createGain();src.connect(gn);gn.connect(oc.destination);
+    var st=Math.max(0,g.o);gn.gain.setValueAtTime(1,0);
+    if(P.dub){P.lines.forEach(function(L){var a=Math.max(L.start-0.15,g.s),b=Math.min(Math.max(L.end,L._dend||0)+0.15,g.e);if(b>a){gn.gain.setTargetAtTime(0,st+(a-g.s),0.05);gn.gain.setTargetAtTime(1,st+(b-g.s),0.05)}})}
+    try{src.start(st,g.s,Math.max(0.05,g.e-g.s))}catch(e){}})}
+  // new voice lines; each stops when the next one starts (same as the preview)
+  MIX.lines.sort(function(a,b){return a.o-b.o});
+  MIX.lines.forEach(function(l,k){var src=oc.createBufferSource();src.buffer=l.buf;src.playbackRate.value=l.rate;var gn=oc.createGain();gn.gain.value=1.15;src.connect(gn);gn.connect(oc.destination);
+    var st=Math.max(0,l.o);try{src.start(st,l.off);var nx=MIX.lines[k+1];if(nx)src.stop(Math.max(st+0.05,nx.o+0.04))}catch(e){}});
+  var buf=await oc.startRendering();
+  // 16-bit WAV
+  var n=buf.length,ch=2,dv=new DataView(new ArrayBuffer(44+n*ch*2)),w=function(o,str){for(var i=0;i<str.length;i++)dv.setUint8(o+i,str.charCodeAt(i))};
+  w(0,"RIFF");dv.setUint32(4,36+n*ch*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,n*ch*2,true);
+  var L0=buf.getChannelData(0),R0=buf.getChannelData(1),o=44;for(var i=0;i<n;i++){var a=Math.max(-1,Math.min(1,L0[i])),b=Math.max(-1,Math.min(1,R0[i]));dv.setInt16(o,a*32767,true);dv.setInt16(o+2,b*32767,true);o+=4}
+  var wav=new Uint8Array(dv.buffer),vb=new Uint8Array(await vblob.arrayBuffer()),body=new Uint8Array(vb.length+wav.length);body.set(vb,0);body.set(wav,vb.length);
+  var tok=S.session&&S.session.access_token;
+  var r=await fetch(KK_CONVERT_URL.replace(/\/$/,"")+"/mux?return=file",{method:"POST",headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/octet-stream","x-video-bytes":String(vb.length)},body:body});
+  if(!r.ok)throw new Error("server "+r.status);
+  var out=await r.blob();clog("ios mux ok lines="+MIX.lines.length+" segs="+MIX.segs.length+" orig="+(orig?1:0)+" "+Math.round((performance.now()-t0)/100)/10+"s");
+  return new Blob([out],{type:"video/mp4"});
+}
 function kkStopRun(){if(RUN&&!RUN.rec){RUN.stop=true;clog("run stopped by option change")}}
 $("bOrig").onclick=kkOrig;function kkOrigLbl(){var _L=(document.documentElement.lang||"en").slice(0,2);$("bOrigT").textContent={ms:"Tonton video asal saya",id:"Tonton video asli saya",fi:"Panoorin ang orihinal kong video",th:"ดูวิดีโอต้นฉบับของฉัน",vi:"Xem video gốc của tôi",pt:"Ver meu vídeo original"}[_L]||"Watch my original video"}kkOrigLbl();try{new MutationObserver(kkOrigLbl).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
 document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub"||e.target.id==="oPrem"))kkStopRun()});
