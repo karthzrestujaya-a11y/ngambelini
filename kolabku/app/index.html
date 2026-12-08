@@ -62,6 +62,12 @@ ul.l{margin:6px 0;padding-left:18px}ul.l li{margin:4px 0}
 .risk{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.35);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}
 .stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:70vh;margin:10px auto 0}
 .stage canvas,.stage video{width:100%;height:100%;display:block;object-fit:contain}
+#vWork{text-align:center;padding:18px 4px}#vStatus{font-weight:700}#vTip{min-height:2.6em;margin:12px 0 0;transition:opacity .25s}
+.vEye{display:flex;justify-content:center;gap:8px;margin-bottom:12px}.vEye i{width:12px;height:12px;border-radius:50%;background:var(--pink);animation:vB 1.2s ease-in-out infinite}.vEye i:nth-child(2){background:var(--yel);animation-delay:.15s}.vEye i:nth-child(3){background:var(--cyan);animation-delay:.3s}
+@keyframes vB{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1);opacity:1}}
+.vProg{height:10px}.vProg i{position:relative;overflow:hidden;transition:width .25s linear}.vProg i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:vS 1.4s linear infinite}
+@keyframes vS{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.bgRow{display:flex;gap:14px;margin-top:8px}.bgSw{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:12px;color:var(--mute)}.bgSw i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);box-shadow:0 0 0 2px transparent}.bgSw.on i{border-color:#fff;box-shadow:0 0 0 2px var(--pink)}.bgSw.on{color:var(--ink)}
 .prog{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yel));transition:width .3s}
 .opts label.ck{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--card2);cursor:pointer}
 .opts input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
@@ -163,7 +169,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
         <p class="small mute">MP4 or MOV, up to 60 seconds. Your video stays private.</p>
         <p class="small mute">We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</p>
       </div>
-      <div class="hide" id="vWork"><div id="vStatus"></div><div class="prog"><i id="vBar"></i></div></div>
+      <div class="hide" id="vWork"><div class="vEye" aria-hidden="true"><i></i><i></i><i></i></div><div id="vStatus"></div><div class="prog vProg"><i id="vBar"></i></div><p class="small mute" id="vTip"></p></div>
       <div id="vDone">
         <p class="done1">✅ Video uploaded</p>
         <button type="button" class="small" id="bOrig" style="background:none;border:0;color:#9ad;text-decoration:underline;margin:4px 0 0;padding:4px 0;cursor:pointer">🎞️ <span id="bOrigT">Watch my original video</span></button>
@@ -202,6 +208,8 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
             <label class="ck"><input type="checkbox" id="oEdit" checked> ✂️ Edited copy (cut dead air, hook title, CTA end)</label>
             <div class="small mute" style="margin-top:12px">Video length (AI keeps the best parts)</div>
             <div class="pills" id="cutLen"><div class="pill on" data-n="0">Full</div><div class="pill" data-n="60">60s</div><div class="pill" data-n="30">30s</div><div class="pill" data-n="15">15s</div></div>
+            <div class="hide" id="bgWrap"><div class="small mute" style="margin-top:12px">Background for wide video</div>
+            <div class="bgRow" id="bgRow"><div class="bgSw on" data-bg="blur"><i style="background:linear-gradient(135deg,#6b5a8a,#2b3f5c,#8a6a4a);filter:blur(1.5px)"></i><span>Blurred</span></div><div class="bgSw" data-bg="black"><i style="background:#000"></i><span>Black</span></div><div class="bgSw" data-bg="white"><i style="background:#fff"></i><span>White</span></div><div class="bgSw" data-bg="pink"><i style="background:#ff3d6e"></i><span>Pink</span></div></div></div>
           </div>
           <div class="small mute" style="margin-top:12px">Post to</div>
           <div class="pills" id="plat"><div class="pill on" data-p="tt">TikTok</div><div class="pill" data-p="ig">IG Reels</div><div class="pill" data-p="fb">FB Reels</div><div class="pill" data-p="yt">YT Shorts</div></div>
@@ -407,7 +415,7 @@ function redeemPilot(){var code=null;try{code=localStorage.getItem("kk-pilot")}c
 function loadMe(){api("me").then(function(j){ME=j;try{kkFreeUI()}catch(e){}var c=j.credits,a=j.admin;
   var t=a?'<span class="chip">♾️ Unlimited (admin)</span>':'<span class="chip">🎙️ Voice dubs: '+c.dub_credits+'</span><span class="chip">📸 AI videos: '+c.video_credits+'</span><span class="chip">🖼️ Photo edits: '+(c.photo_credits||0)+'</span>'+(c.lipsync_credits>0?'<span class="chip">⭐ Premium voice: '+c.lipsync_credits+'</span>':'');
   $("pCredits").innerHTML=t;$("eCredits").innerHTML=t;$("mCredits").innerHTML=t+'<p class="small mute" style="width:100%">Need more? WhatsApp us at <a href="https://wa.me/60164413310?text=KolabKu%20top%20up" target="_blank">016-441 3310</a>.</p>';
-  $("dubLeft").textContent=a?"":"("+c.dub_credits+" left)";premUI();
+  $("dubLeft").innerHTML=a?"":"("+(+c.dub_credits)+" <span>left</span>)";premUI();
 }).catch(function(){})}
 
 /* ---------- tabs & country ---------- */
@@ -435,9 +443,10 @@ function ensureLoc(c){
 document.querySelectorAll("#cPills .pill").forEach(function(p){p.onclick=function(){setCountry(p.dataset.c)}});setCountry(S.country);
 function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(function(p){p.onclick=function(){document.querySelectorAll("#"+id+" .pill").forEach(function(x){x.classList.toggle("on",x===p)});cb(p)}})}
 pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;S.dubBufs=null;kkStopRun()});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
+S.bg="blur";document.querySelectorAll("#bgRow .bgSw").forEach(function(b){b.addEventListener("click",function(){S.bg=b.dataset.bg;document.querySelectorAll("#bgRow .bgSw").forEach(function(x){x.classList.toggle("on",x===b)});if(S.res&&!RUN)drawStill()})});
 $("oDub").onchange=function(){$("dubVoice").classList.toggle("hide",!this.checked);premUI()};
 function premOK(){if(!S.session)return false;if(!ME||!ME.credits)return true;if(ME.admin)return true;var n=ME.credits.lipsync_credits;return n===undefined||n===null||n>0}
-function premUI(){var ok=premOK();if(!ok)$("oPrem").checked=false;$("premBox").classList.toggle("hide",!ok||!$("oDub").checked);var n=ME&&ME.credits&&ME.credits.lipsync_credits;$("premLeft").textContent=(ME&&!ME.admin&&typeof n==="number")?"("+n+" left)":""}
+function premUI(){var ok=premOK();if(!ok)$("oPrem").checked=false;$("premBox").classList.toggle("hide",!ok||!$("oDub").checked);var n=ME&&ME.credits&&ME.credits.lipsync_credits;$("premLeft").innerHTML=(ME&&!ME.admin&&typeof n==="number")?"("+n+" <span>left</span>)":""}
 
 /* ---------- upload helper ---------- */
 async function upload(file){
@@ -456,6 +465,7 @@ $("vFile").onchange=function(){if(this.files[0])startVideo(this.files[0]);this.v
 var drop=document.querySelector("#vPick .drop");
 drop.addEventListener("dragover",function(e){e.preventDefault()});drop.addEventListener("drop",function(e){e.preventDefault();if(e.dataTransfer.files[0])startVideo(e.dataTransfer.files[0])});
 function vStat(t,p){$("vStatus").innerHTML=t;$("vBar").style.width=(p||0)+"%"}
+var VTIPS=["💡 Videos under 30 seconds finish faster","💡 Portrait video works best for TikTok","💡 A strong first 3 seconds keeps people watching","💡 Clear voice gives better subtitles","💡 After this you can switch to another country's slang"];
 /* KolabKu converter: phone video the browser can't draw (iPhone HEVC/.mov) -> H.264 MP4. Free for all plans. Returns an MP4 File, or null on failure/timeout. */
 var KK_CONVERT_URL="https://66-42-61-124.sslip.io";
 async function kkIsHevc(f){try{var n=f.size,a=new Uint8Array(await f.slice(0,Math.min(n,262144)).arrayBuffer()),b=n>262144?new Uint8Array(await f.slice(Math.max(262144,n-262144)).arrayBuffer()):new Uint8Array(0),t=function(u){for(var i=0;i<u.length-3;i++)if(u[i]===104&&(u[i+1]===118&&u[i+2]===99&&u[i+3]===49||u[i+1]===101&&u[i+2]===118&&u[i+3]===49))return true;return false};return t(a)||t(b)}catch(e){return false}}
@@ -485,7 +495,9 @@ async function startVideo(f){
   if(S.duration>75){toast("Video is longer than 60 seconds. Please trim it first.");return}
   $("vPick").classList.add("hide");$("vResult").classList.add("hide");$("vWork").classList.remove("hide");
   track("kk_upload");
-  var fake=0,tick=setInterval(function(){fake=Math.min(95,fake+(fake<40?3:fake<80?1.2:.3));$("vBar").style.width=fake+"%"},700);
+  /* waiting bar: fills over ~40 s (never 100% until the AI is done) + rotating tips */
+  var t0w=Date.now(),tipN=0,tick=setInterval(function(){var e=(Date.now()-t0w)/1000;$("vBar").style.width=Math.min(95,5+90*(1-Math.exp(-e/16)))+"%";
+    if(e>=tipN*4.5){var tp=$("vTip"),tl=VTIPS[tipN%VTIPS.length];tipN++;tp.style.opacity=0;setTimeout(function(){tp.textContent=tl;tp.style.opacity=1},250)}},250);
   try{
     vStat("⬆️ Uploading your video…",5);var path=await upload(f);S.srcPath=path;
     vStat("🤖 AI is watching your video… (about 1 minute)",30);
@@ -525,7 +537,7 @@ function showResult(){
   var merged=[];k.forEach(function(x){var l=merged[merged.length-1];if(l&&x.start<=l.end+0.15)l.end=Math.max(l.end,x.end);else merged.push(x)});
   var tot=merged.reduce(function(a,x){return a+x.end-x.start},0);
   S.keep=(merged.length&&tot>=D*0.4)?merged:[{start:0,end:D}];
-  S.syncC={};S.scans=null;$("wmTip").classList.toggle("hide",!r.has_watermark);
+  S.syncC={};S.scans=null;$("wmTip").classList.toggle("hide",!r.has_watermark);$("bgWrap").classList.toggle("hide",!(vid.videoWidth>vid.videoHeight));
   if(window.KKS){var tms=[];(r.transcript||[]).concat((r.subs&&r.subs.MY)||[]).forEach(function(x){var a=+x.start||0,b=+x.end||a;[a+0.25,(a+b)/2].forEach(function(t){if(t<D&&!tms.some(function(u){return Math.abs(u-t)<0.45}))tms.push(t)})});tms.sort(function(a,b){return a-b});
     KKS.faces(S.url,tms.slice(0,40)).then(function(sc){S.scans=sc;clog("faces "+sc.filter(function(x){return x.faces.length}).length+"/"+sc.length);drawStill()}).catch(function(e){clog("faces: "+(e&&e.message))})}
   fillCountry();if(EXTRA[S.country])ensureLoc(S.country).catch(function(e){toast(e.message)});vid.currentTime=Math.min(1,D/3);vid.onseeked=function(){vid.onseeked=null;drawStill()};
@@ -573,12 +585,14 @@ function isAr(s){return AR_RE.test(String(s||""))}
 function fnt(w,px,s){return w+" "+px+"px "+(isAr(s)?"'Noto Sans Arabic','Plus Jakarta Sans',Arial":"'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial")}
 function setDir(s){try{cx.direction=isAr(s)?"rtl":"ltr"}catch(e){}}
 function wrap(ctx,text,maxW){var w=toks(text),lines=[],cur="";w.forEach(function(x){var t=cur+x;if(ctx.measureText(t.trim()).width>maxW&&cur){lines.push(cur.trim());cur=x}else cur=t});if(cur.trim())lines.push(cur.trim());return lines}
+var BGC={black:"#000",white:"#fff",pink:"#ff3d6e"};
 function drawFrame(o){
   var W=cv.width,H=cv.height,vw=vid.videoWidth||9,vh=vid.videoHeight||16;
   cx.fillStyle="#000";cx.fillRect(0,0,W,H);
   var z=o.zoom||1,sc=Math.max(W/vw,H/vh)*z,dw=vw*sc,dh=vh*sc;
-  if(vw/vh>0.7){ // landscape/square: blurred fill + fit
-    var bs=Math.max(W/vw,H/vh)*1.1;cx.filter="blur(24px) brightness(.55)";cx.drawImage(vid,(W-vw*bs)/2,(H-vh*bs)/2,vw*bs,vh*bs);cx.filter="none";
+  if(vw/vh>0.7){ // landscape/square: background (blurred by default, or the seller's colour for wide video) + fit
+    var bg=(vw>vh&&BGC[S.bg])||null;
+    if(bg){cx.fillStyle=bg;cx.fillRect(0,0,W,H)}else{var bs=Math.max(W/vw,H/vh)*1.1;cx.filter="blur(24px) brightness(.55)";cx.drawImage(vid,(W-vw*bs)/2,(H-vh*bs)/2,vw*bs,vh*bs);cx.filter="none"}
     sc=(W/vw)*z;dw=vw*sc;dh=vh*sc;
   }
   cx.drawImage(vid,(W-dw)/2,(H-dh)/2,dw,dh);var R={x:(W-dw)/2,y:(H-dh)/2,w:dw,h:dh};
@@ -633,7 +647,7 @@ async function getDub(){
   var LS=subsFor(S.country);bufs=bufs.map(function(b,i){var w=LS[i]&&LS[i].win;return b&&w&&window.KKS&&KKS.stretch?KKS.stretch(ac(),b,Math.min(1.3,b.duration/w)):b});
   S.dubBufs=bufs;S.dubKey=k;loadMe();
   var L2=subsFor(S.country),fit=0,syn=L2.filter(function(x){return x.synced}).length;L2.forEach(function(x,i){if(bufs[i]&&bufs[i].duration<=x.win*1.15+0.1)fit++});
-  $("syncNote").innerHTML="✅ Timing check: <b>"+fit+" of "+L2.length+"</b> voice lines fit the speaker"+(syn?" · "+syn+" matched to the actor's lips":"")+(nfix?" · "+nfix+" shortened to fit":"");
+  $("syncNote").innerHTML="✅ <span>Timing check:</span> <b>"+fit+"/"+L2.length+"</b> <span>voice lines fit the speaker</span>"+(syn?" · "+syn+" <span>matched to the actor's lips</span>":"")+(nfix?" · "+nfix+" <span>shortened to fit</span>":"");
   clog("dub sync fit "+fit+"/"+L2.length+" syn "+syn+" fix "+nfix);
   return bufs;
 }
@@ -736,8 +750,8 @@ async function run(record){
           '<h3>New video</h3><video class="cmpV" id="newV" src="'+url+'" controls playsinline preload="metadata"></video>'+
           (can?'<button class="btn cy" id="shareV">💾 Save to phone / share</button>':'')+
           '<a class="btn '+(can?'alt':'cy')+'" id="dlV" href="'+url+'" download="'+name+'">⬇️ Download video</a>'+
-          '<div id="srvLink"><p class="small mute"><span class="spin"></span> Making a backup download link…</p></div>'+DL5+
-          (ios?'<p class="small mute">iPhone: tap <b>Save to phone</b>, then <b>Save Video</b> to put it in Photos.</p>':'')+
+          '<div id="srvLink"><p class="small mute"><span class="spin"></span> <span>Making a backup download link…</span></p></div>'+DL5+
+          (ios?'<p class="small mute">iPhone: tap Save to phone, then Save Video to put it in Photos.</p>':'')+
           (ext==="webm"?'<p class="small mute">Saved as WebM. For MP4, use Chrome on Android or Safari on iPhone.</p>':'')+
           '<p class="small mute">Posting AI voice or AI edits? Turn on the "AI-generated" label.</p>'+
           '<p class="small mute">Want your own cloned voice? <a href="https://try.elevenlabs.io/s78khpszisjx" target="_blank" rel="sponsored noopener">Try ElevenLabs →</a></p>';
@@ -888,7 +902,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=8" defer></script>
+<script src="/kolabku/i18n.js?v=9" defer></script>
 <script>window.KK_EARLY_BIRD=true</script><script src="/kolabku/pay.js?v=3" defer></script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
