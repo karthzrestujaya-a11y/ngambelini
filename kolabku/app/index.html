@@ -407,6 +407,13 @@ function showApp(s){
 sb.auth.onAuthStateChange(function(ev,s){S.session=s;try{var lk=$("lkPill"),ok=!!(s&&s.user&&LK_USERS.indexOf(s.user.email)>=0);if(lk)lk.classList.toggle("hide",!ok);if(!ok&&S.country==="LK")setCountry("MY")}catch(e){}if(s)showApp(s);else showLanding();if(ev==="SIGNED_IN"&&location.hash)history.replaceState(null,"",location.pathname)});
 sb.auth.getSession().then(function(r){S.session=r.data.session;if(r.data.session)showApp(r.data.session);else{showLanding();track("kk_view")}});
 $("bOut").onclick=function(){sb.auth.signOut()};
+(function(){var w=$("who");if(!w)return;w.style.cursor="pointer";w.title="Account";
+ w.onclick=function(e){e.stopPropagation();var m=$("whoMenu");if(m){m.remove();return}
+  var u=(S.session&&S.session.user)||{},id=u.email||"";var ph=(id.match(/^wa(\d+)@/)||[])[1];var lbl=ph?("WhatsApp +"+ph):id;
+  m=document.createElement("div");m.id="whoMenu";m.setAttribute("style","position:fixed;top:54px;right:10px;z-index:60;background:#1d1a26;border:1px solid #3a3547;border-radius:14px;padding:12px;min-width:220px;box-shadow:0 8px 30px rgba(0,0,0,.5);font:14px system-ui;color:#fff");
+  var t=document.createElement("div");t.textContent=lbl;t.setAttribute("style","color:#aaa;font-size:12px;margin-bottom:10px;word-break:break-all");m.appendChild(t);
+  var b=document.createElement("button");b.id="whoOut";b.className="btn alt";b.textContent="Log out";b.style.width="100%";b.onclick=function(){m.remove();sb.auth.signOut()};m.appendChild(b);
+  document.body.appendChild(m);setTimeout(function(){document.addEventListener("click",function c(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener("click",c)}})},0)}})();
 
 var ME=null;
 try{var pq=new URLSearchParams(location.search).get("pilot");if(pq){localStorage.setItem("kk-pilot",pq.toUpperCase());history.replaceState(null,"",location.pathname)}}catch(e){}
