@@ -13,6 +13,7 @@ const cors = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+const OWN_LINE = "60164413310"; // KolabKu login line = owner's own number
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
 const db = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const WA_NUMBER = "60164413310";
@@ -54,8 +55,18 @@ Deno.serve(async (req) => {
     const nonce = String(body.nonce || "");
     if (!/^[0-9a-f]{48}$/.test(nonce)) return json({ error: "bad_input" }, 400);
     const nonce_hash = await sha(nonce);
-    const { data: row } = await sb.from("wa_login").select("id, phone, wa_name, status, expires_at").eq("nonce_hash", nonce_hash).maybeSingle();
+    const { data: row } = await sb.from("wa_login").select("id, code, phone, wa_name, status, expires_at, created_at").eq("nonce_hash", nonce_hash).maybeSingle();
     if (!row || row.status === "used") return json({ status: "gone" });
+    if (row.status === "pending" && Date.parse(row.expires_at) >= Date.now()) {
+      // The owner's own line (016) can't message itself: WhatsApp logs it as an "echo" TO 016.
+      // Only someone holding the 016 WhatsApp Business app can create that echo, so accept it as 016 logging in.
+      const { data: echo } = await sb.from("core_wa_log").select("id").eq("direction", "echo").eq("phone", OWN_LINE)
+        .ilike("body", `%${row.code}%`).gte("at", row.created_at).limit(1);
+      if (echo?.length) {
+        await sb.from("wa_login").update({ phone: OWN_LINE, wa_name: "KolabKu owner", status: "ok" }).eq("id", row.id).eq("status", "pending");
+        row.status = "ok"; row.phone = OWN_LINE; row.wa_name = "KolabKu owner";
+      }
+    }
     if (row.status === "pending") return json({ status: Date.parse(row.expires_at) < Date.now() ? "expired" : "pending" });
     if (row.status !== "ok" || !row.phone) return json({ status: "gone" });
     // claim it once (two polls at the same moment must not both get a token)
