@@ -40,6 +40,8 @@
     ".nlx-an a:focus-visible,.nlx-an button:focus-visible{outline:2px solid #1F3A68;outline-offset:2px;border-radius:10px}" +
     ".nlx-an button{flex:none;width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#5B6680;font-size:20px;line-height:1;cursor:pointer}.nlx-an button:hover{background:rgba(31,58,104,.08);color:#1F3A68}" +
     "@media (max-width:600px){.nlx-an{left:10px;bottom:10px;width:calc(100% - 20px);max-width:none}body:has(#nlxAn:not(.off)) .to-top{bottom:96px!important}}" +
+    "body:has(#waSusila) .nlx-an{bottom:74px}" +
+    "@media (max-width:600px){.nlx-an{z-index:61}body:has(#waSusila) .nlx-an{bottom:72px}body:has(#waSusila):has(#nlxAn:not(.off)) .to-top{bottom:150px!important}}" +
     "@media (prefers-reduced-motion:reduce){.nlx-an{transition:none}}";
   document.head.appendChild(css);
 
