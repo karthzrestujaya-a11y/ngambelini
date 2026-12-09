@@ -279,6 +279,10 @@
   T.push(["Make again", "Buat lagi", "Buat lagi", "Gumawa ulit", "ทำอีกครั้ง", "Làm lại", "Fazer de novo"]);
   T.push(["Other country", "Negara lain", "Negara lain", "Ibang bansa", "ประเทศอื่น", "Nước khác", "Outro país"]);
   T.push(["Video", "Video", "Video", "Video", "วิดีโอ", "Video", "Vídeo"]);
+  T.push(["Make it a video", "Jadikan video", "Jadikan video", "Gawing video", "ทำเป็นวิดีโอ", "Biến thành video", "Transformar em vídeo"]);
+  T.push(["Photo added. Add the product name, then tap Make my video.", "Gambar dah dimasukkan. Tulis nama produk, kemudian tekan Buat video saya.", "Foto sudah masuk. Tulis nama produk, lalu ketuk Buat videoku.", "Nadagdag na ang photo. Ilagay ang pangalan ng produkto, tapos i-tap ang Gawin ang video ko.", "ใส่รูปแล้ว ใส่ชื่อสินค้า แล้วแตะ สร้างวิดีโอให้ฉัน", "Đã thêm ảnh. Nhập tên sản phẩm rồi bấm Tạo video cho tôi.", "Foto adicionada. Escreva o nome do produto e toque em Criar meu vídeo."]);
+  T.push(["Could not load the photo. Download it, then add it in Photo to video.", "Gambar tak dapat dimuat. Muat turun dulu, kemudian masukkan dalam Gambar jadi video.", "Foto gagal dimuat. Unduh dulu, lalu tambahkan di Foto jadi video.", "Hindi ma-load ang photo. I-download muna, tapos idagdag sa Photo to video.", "โหลดรูปไม่ได้ ดาวน์โหลดก่อน แล้วเพิ่มในรูปเป็นวิดีโอ", "Không tải được ảnh. Hãy tải về rồi thêm vào Ảnh thành video.", "Não foi possível carregar a foto. Baixe-a e adicione em Foto para vídeo."]);
+  T.push(["Download photo", "Muat turun gambar", "Unduh foto", "I-download ang photo", "ดาวน์โหลดรูป", "Tải ảnh về", "Baixar foto"]);
   var IDX = { ms: 1, id: 2, fil: 3, th: 4, vi: 5, pt: 6 };
   var COMMENTS = {
     ms: "berapa harga?\nada warna lain tak?\ndah order, lambat sampai ",
