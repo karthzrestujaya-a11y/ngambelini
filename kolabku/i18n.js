@@ -180,6 +180,23 @@
     ["No videos yet.", "Belum ada video.", "Belum ada video.", "Wala pang video.", "ยังไม่มีวิดีโอ", "Chưa có video.", "Ainda não há vídeos."],
     ["Last video", "Video terakhir", "Video terakhir", "Huling video", "วิดีโอล่าสุด", "Video gần nhất", "Último vídeo"],
     ["Close", "Tutup", "Tutup", "Isara", "ปิด", "Đóng", "Fechar"],
+    ["Slang video", "Video slang", "Video slang", "Slang video", "วิดีโอสแลง", "Video tiếng lóng", "Vídeo com gíria"],
+    ["Upload a video, pick a country", "Upload video, pilih negara", "Upload video, pilih negara", "Mag-upload ng video, pumili ng bansa", "อัปโหลดวิดีโอ เลือกประเทศ", "Tải video lên, chọn quốc gia", "Envie um vídeo, escolha o país"],
+    ["From one product photo", "Dari satu gambar produk", "Dari satu foto produk", "Mula sa isang product photo", "จากรูปสินค้ารูปเดียว", "Từ một ảnh sản phẩm", "A partir de uma foto do produto"],
+    ["Make product photos look neat", "Gambar produk jadi kemas", "Foto produk jadi rapi", "Gawing malinis ang product photo", "ทำรูปสินค้าให้ดูดี", "Ảnh sản phẩm gọn đẹp", "Fotos do produto bem feitas"],
+    ["Shorter video", "Potong pendek", "Potong pendek", "Paikliin ang video", "ตัดให้สั้น", "Cắt ngắn", "Vídeo mais curto"],
+    ["Keeps the best part", "Simpan bahagian terbaik", "Simpan bagian terbaik", "Itinatabi ang pinakamagandang parte", "เก็บช่วงที่ดีที่สุด", "Giữ đoạn hay nhất", "Mantém a melhor parte"],
+    ["A cover that stops the scroll", "Gambar depan yang menarik", "Cover yang bikin berhenti scroll", "Cover na nagpapatigil sa scroll", "ปกที่ทำให้หยุดเลื่อน", "Ảnh bìa thu hút", "Capa que para o scroll"],
+    ["Step", "Langkah", "Langkah", "Hakbang", "ขั้นตอนที่", "Bước", "Etapa"],
+    ["of 3", "daripada 3", "dari 3", "sa 3", "จาก 3", "trên 3", "de 3"],
+    ["Next", "Seterusnya", "Lanjut", "Susunod", "ถัดไป", "Tiếp", "Próximo"],
+    ["selected", "dipilih", "dipilih", "napili", "เลือกแล้ว", "đã chọn", "selecionados"],
+    ["Subtitles and edited copy are free.", "Sari kata dan versi suntingan percuma.", "Subtitle dan versi editan gratis.", "Libre ang subtitles at edited copy.", "ซับไตเติลและฉบับตัดต่อใช้ฟรี", "Phụ đề và bản chỉnh sửa miễn phí.", "Legendas e versão editada são grátis."],
+    ["Uses 1 voice dub.", "Guna 1 alih suara.", "Pakai 1 dubbing suara.", "Gagamit ng 1 voice dub.", "ใช้พากย์เสียง 1 ครั้ง", "Dùng 1 lượt lồng tiếng.", "Usa 1 dublagem."],
+    ["Uses 1 voice dub + 1 premium credit.", "Guna 1 alih suara + 1 kredit premium.", "Pakai 1 dubbing suara + 1 kredit premium.", "Gagamit ng 1 voice dub + 1 premium credit.", "ใช้พากย์เสียง 1 ครั้ง + เครดิตพรีเมียม 1", "Dùng 1 lượt lồng tiếng + 1 tín dụng cao cấp.", "Usa 1 dublagem + 1 crédito premium."],
+    ["App language", "Bahasa app", "Bahasa aplikasi", "Wika ng app", "ภาษาแอป", "Ngôn ngữ ứng dụng", "Idioma do app"],
+    ["Original video", "Video asal", "Video asli", "Orihinal na video", "วิดีโอต้นฉบับ", "Video gốc", "Vídeo original"],
+    ["New video", "Video baru", "Video baru", "Bagong video", "วิดีโอใหม่", "Video mới", "Vídeo novo"],
   ];
   T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 países"]);
   T.push(["Upload your video", "Muat naik video anda", "Unggah videomu", "I-upload ang video mo", "อัปโหลดวิดีโอของคุณ", "Tải video của bạn lên", "Envie seu vídeo"]);

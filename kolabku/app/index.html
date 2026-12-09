@@ -227,12 +227,59 @@ nav.tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-
 #rcNone{text-align:center;padding:10px 0 2px}
 section[data-tab=more]:not(.hide){display:flex;flex-direction:column}
 section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkPlans{order:-1}
-#kkSheet{position:fixed;inset:0;z-index:30}
-#kkSheet .shBg{position:absolute;inset:0;background:rgba(31,27,36,.4)}
-#kkSheet .shBox{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-#kkSheet h3{margin:0 0 8px;font-size:18px}
-.shIt{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-top:8px;font:600 15px inherit;color:var(--ink);cursor:pointer;text-align:left}
-.shIt .ti{width:44px;height:44px;border-radius:12px}.shIt .ti svg{width:22px;height:22px}
+#kkSheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto}
+#kkSheet .shBox{max-width:560px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+#kkSheet .xbar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}#kkSheet .xbar h2{margin:0;font-size:23px}
+#kkSheet .x{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;padding:0}
+#kkSheet .x svg,#kkSheet .ar{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kkSheet .crow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px 12px 12px;margin-top:10px;cursor:pointer;color:var(--ink);font:inherit}
+#kkSheet .crow .ti{width:56px;height:56px;border-radius:16px}#kkSheet .crow .ti svg{width:28px;height:28px}
+#kkSheet .ct{flex:1;min-width:0}#kkSheet .ct b{display:block;font-size:17px;font-weight:600}#kkSheet .ct span{display:block;font-size:14px;color:var(--mute);margin-top:1px}
+#kkSheet .ar{margin-left:auto;flex:none}
+
+/* stage 6: 3-step video flow like the mockup (same elements, shown one step at a time) */
+section[data-tab=video][data-step="1"] #step2,section[data-tab=video][data-step="1"] #step3,
+section[data-tab=video][data-step="2"] #step1,section[data-tab=video][data-step="2"] #step3,
+section[data-tab=video][data-step="3"] #step1,section[data-tab=video][data-step="3"] #step2,
+section[data-tab=video][data-step="3"] #kkFoot{display:none}
+section[data-tab=video] .stepH .num{display:none}
+.kkSteps{display:flex;align-items:center;gap:10px;margin:2px 0 0;min-height:32px}
+.kkBack{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
+.kkBack svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kkBar{flex:1;display:flex;gap:6px}.kkBar i{flex:1;height:4px;border-radius:2px;background:var(--line)}.kkBar i.on{background:var(--pink)}
+.kkStepT{font-size:13px;color:var(--mute);margin:6px 0 0}
+.kkFoot{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 8px;z-index:3}
+.kkFoot .btn{margin:0}
+#step1 > .sub{display:none}
+section[data-up="1"] #step1 > .sub{display:block;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+#moreOpts summary{display:flex;align-items:center;gap:8px}
+.kkSum{margin-left:auto;font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap}
+.kkCost{text-align:center;font-size:13px;color:var(--mute);margin:8px 0 0}
+
+/* stage 7: tool screens, result toggle, account card, country cards (UI only) */
+.kkTop{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0 6px;font:600 17px inherit;color:var(--ink);cursor:pointer}
+.kkTop svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section[data-tab=more] .kkTop{display:none}
+#app[data-on=more] #cCard{display:none}
+section #cCard{margin:4px 0 14px}
+h2.kkH{display:flex;align-items:center;gap:12px;font-size:20px}
+h2.kkH .ti{width:48px;height:48px;border-radius:14px}h2.kkH .ti svg{width:24px;height:24px}
+.kkSeg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0 10px}
+.kkSeg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font:600 14px inherit;color:var(--mute);cursor:pointer}
+.kkSeg button.on{background:var(--accSoft);color:var(--pink)}
+#rOut.kkTog h3{display:none}#rOut.kkTog video.cmpV.kkOff{display:none}
+#rOut .kkVid{position:relative}#rOut .kkVid .tag{position:absolute;left:10px;top:16px;z-index:2;margin:0;font:500 12px var(--mono);background:rgba(255,255,255,.92);border:0;border-radius:8px;padding:3px 8px;color:var(--ink)}
+#shareV{order:-1}
+.kkAcc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0 6px}
+.kkAcc .av{width:44px;height:44px;border-radius:50%;background:var(--accSoft);color:var(--pink);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.kkAcc b{font-size:16px}
+.kkRow{display:flex;align-items:center;gap:8px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:6px 0 0;font:15px inherit;color:var(--ink);cursor:pointer;text-align:left}
+.kkRow span{flex:1}.kkRow svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+header.top #who{display:none!important}
+#step2 #cPills{grid-template-columns:1fr;gap:8px}
+#step2 #cPills .pill{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:14px 16px;border-radius:16px;font-size:16px;text-align:left;border-width:1.5px}
+#step2 #cPills .pill.on{border-color:var(--pink)}
+#step2 #cPills .pill.on:after{content:"";margin-left:auto;width:20px;height:20px;background:var(--pink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -302,7 +349,8 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
   </section>
   <section data-tab="contoh" class="hide"><div class="card"><h2>Example videos</h2><p class="small mute">Made with KolabKu, one per country.</p><div class="cGrid"><div class="cxv" id="cxMY"><video controls playsinline preload="none" poster="/kolabku/s_MY.jpg" src="/kolabku/s_MY.mp4"></video><span class="tag">MY</span></div><div class="cxv" id="cxID"><video controls playsinline preload="none" poster="/kolabku/s_ID.jpg" src="/kolabku/s_ID.mp4"></video><span class="tag">ID</span></div><div class="cxv" id="cxPH"><video controls playsinline preload="none" poster="/kolabku/s_PH.jpg" src="/kolabku/s_PH.mp4"></video><span class="tag">PH</span></div><div class="cxv" id="cxTH"><video controls playsinline preload="none" poster="/kolabku/s_TH.jpg" src="/kolabku/s_TH.mp4"></video><span class="tag">TH</span></div><div class="cxv" id="cxVN"><video controls playsinline preload="none" poster="/kolabku/s_VN.jpg" src="/kolabku/s_VN.mp4"></video><span class="tag">VN</span></div><div class="cxv" id="cxBR"><video controls playsinline preload="none" poster="/kolabku/s_BR.jpg" src="/kolabku/s_BR.mp4"></video><span class="tag">BR</span></div></div></div></section>
   <section data-tab="recent" class="hide"><div class="card"><h2>Recent</h2><p class="small mute">Your last video stays on this phone for 5 hours.</p><div id="rcHas" class="hide"><button type="button" class="rcItem" data-kk="last"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></i><span><b>Last video</b><span class="small mute">Use my last video</span></span></button></div><div id="rcNone"><p class="mute">No videos yet.</p><button type="button" class="btn" data-kk="video">Make a slang video</button></div></div></section>
-  <section data-tab="video" class="hide">
+  <section data-tab="video" class="hide" data-step="1">
+    <div class="kkSteps"><button type="button" class="kkBack hide" id="kkBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><div class="kkBar"><i class="on"></i><i></i><i></i></div></div><p class="kkStepT"><span>Step</span> <span class="mono" id="kkSN">1</span> <span>of 3</span></p>
     <!-- STEP 1 -->
     <div class="card step" id="step1">
       <h2 class="stepH"><span class="num">1</span><span>Upload your video</span></h2>
@@ -338,12 +386,13 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
         <p class="small hide" id="wmTip" style="background:#fff7e0;color:#3a2a00;border-radius:10px;padding:8px 10px">This video has a TikTok/app logo on it. For a clean result, upload the original video from your phone gallery (not one downloaded from TikTok).</p>
         <button class="btn alt" id="bPreview">Preview</button>
         <button class="btn big" id="bRender">Make video</button>
+        <p class="kkCost" id="kkCost"><span data-c="free">Subtitles and edited copy are free.</span><span data-c="dub" class="hide">Uses 1 voice dub.</span><span data-c="prem" class="hide">Uses 1 voice dub + 1 premium credit.</span></p>
         <p class="small mute">Keep this screen open while it makes the video (about as long as the video).</p>
         <p class="small hide" id="freeNote" style="color:#9ad;margin:6px 0"></p><div class="prog hide" id="rProg"><i id="rBar"></i></div><p class="small hide" id="rNote" style="color:#ffcf5a;margin:6px 0 0"><span id="rNoteT"></span></p>
         <div id="rOut"></div>
         <p class="small" id="syncNote"></p>
 
-        <details class="more opt" id="moreOpts"><summary>More options</summary>
+        <details class="more opt" id="moreOpts"><summary><span>More options</span><span class="kkSum"><span class="mono" id="kkSumN">0</span> <span>selected</span> · <span id="kkSumP">TikTok</span></span></summary>
           <div class="opts">
             <label class="ck"><input type="checkbox" id="oDub"> Replace voice with slang AI voice <span class="small mute" id="dubLeft"></span></label>
             <label class="ck hide" id="premBox"><input type="checkbox" id="oPrem"> Premium voice (ElevenLabs) — uses 1 premium credit <span class="small mute" id="premLeft"></span></label>
@@ -375,12 +424,14 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
       </div>
       <p class="small mute" id="s3wait">Upload your video first (step 1).</p>
     </div>
+    <div class="kkFoot" id="kkFoot"><button type="button" class="btn" id="kkNext" disabled>Next</button></div>
   </section>
 
   <!-- PHOTO -> VIDEO -->
   <section data-tab="photo" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
     <div class="card">
-      <h2>Photo edit</h2>
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="14" rx="3.5"/><circle cx="7.6" cy="8.6" r="1.4"/><path d="M3.5 15.5l3.6-3.4 2.6 2.4"/><path d="M19.2 9.3l1.5 1.5a1.2 1.2 0 0 1 0 1.7l-7 7-3.4.8.8-3.4 7-7a1.2 1.2 0 0 1 1.1-.6z"/></svg></i><span>Photo edit</span></h2>
       <p class="small mute">Make your product photo look professional: clean studio shot, lifestyle scene or bold colour background.</p>
       <div class="credit" id="eCredits"></div>
       <label class="drop" for="eFile" id="eDrop"><b>Tap to add a product photo</b><span class="small mute">Any phone photo is fine</span></label>
@@ -393,7 +444,7 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
       <div id="eOut"></div>
     </div>
     <div class="card">
-      <h2>Photo → selling video</h2>
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="14" height="14" rx="3.5"/><circle cx="7.6" cy="8" r="1.4"/><path d="M3.5 15l3.6-3.4 3.2 2.9"/><path d="M14 13.6l7 4.1-7 4.1z"/></svg></i><span>Photo → selling video</span></h2>
       <p class="small mute">Snap your product. AI makes an 8-second vertical video with a presenter speaking local slang. Great for affiliate posts.</p>
       <div class="credit" id="pCredits"></div>
       <label class="drop" for="pFile" id="pDrop"><b>Tap to add a product photo</b><span class="small mute">Clear photo, product in the middle</span></label>
@@ -410,8 +461,9 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
 
   <!-- SCRIPT -->
   <section data-tab="script" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
     <div class="card">
-      <h2>Product link → script</h2>
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1"/></svg></i><span>Product link → script</span></h2>
       <p class="small mute">Paste a TikTok Shop, Shopee, Lazada or Mercado Livre link (or describe the product). Get 3 ready 15-second scripts with hooks.</p>
       <label>Product link</label><input type="url" id="sLink" placeholder="https://…">
       <label>Or describe it</label><input type="text" id="sInfo" placeholder="e.g. Portable blender 380ml, USB-C, RM39">
@@ -422,8 +474,9 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
 
   <!-- TRENDS -->
   <section data-tab="trends" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
     <div class="card">
-      <h2>Trend finder</h2>
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><span>Trend finder</span></h2>
       <p class="small mute">Sounds, hashtags and formats trending this week in your country, searched live.</p>
       <label>Your niche (optional)</label><input type="text" id="tNiche" placeholder="e.g. skincare, kitchen, baju raya">
       <button class="btn" id="tGo">Find trends</button>
@@ -433,8 +486,9 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
 
   <!-- MORE -->
   <section data-tab="more" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
     <div class="card">
-      <h2>Cover maker</h2>
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3.5"/><path d="M3.5 9h17"/><path d="M8 4l2 5M13 4l2 5"/><path d="M10.5 12.5v4.5l3.8-2.25z"/></svg></i><span>Cover maker</span></h2>
       <p class="small mute">A scroll-stopping cover from your video or a photo.</p>
       <div class="row"><button class="btn alt" id="cFromVid">Use my video</button><label class="btn alt" for="cFile" style="margin-top:10px">Use a photo</label></div>
       <input type="file" id="cFile" accept="image/*" class="hide">
@@ -443,7 +497,7 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
       <div id="cOut"></div>
     </div>
     <div class="card">
-      <h2>Comment replies</h2>
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17h0A1.5 1.5 0 0 1 4 15.5z"/><path d="M11 7.8L8.3 10.4l2.7 2.6"/><path d="M8.5 10.4H14a2.2 2.2 0 0 1 2.2 2.2v.6"/></svg></i><span>Comment replies</span></h2>
       <p class="small mute">Paste comments from your video (one per line). Get friendly replies in slang.</p>
       <label>Product (optional)</label><input type="text" id="rProd">
       <label>Comments</label><textarea id="rCom" placeholder="berapa harga?&#10;ada warna lain tak?&#10;dah order, lambat sampai "></textarea>
@@ -451,7 +505,7 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
       <div id="rOut2"></div>
     </div>
     <div class="card">
-      <h2>Post planner</h2>
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></i><span>Post planner</span></h2>
       <p class="small mute">A 7-day posting plan with the best times for your country.</p>
       <label>Niche</label><input type="text" id="plNiche" placeholder="e.g. home & kitchen affiliate">
       <label>Posts per day</label><div class="pills" id="plPer"><div class="pill on" data-n="1">1</div><div class="pill" data-n="2">2</div><div class="pill" data-n="3">3</div></div>
@@ -460,6 +514,8 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
     </div>
     <div class="card">
       <h2>Account</h2>
+      <div class="kkAcc"><div class="av" id="kkAv">K</div><div><b id="kkName"></b></div></div>
+      <button type="button" class="kkRow" id="kkLangRow"><span>App language</span><b id="kkLangV"></b><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="credit" id="mCredits"></div>
       <button class="btn alt" id="bOut">Log out</button>
     </div>
@@ -473,7 +529,7 @@ section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkP
   <button data-t="recent"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>Recent</button>
   <button data-t="more"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span>Account</button>
 </nav>
-<div id="kkSheet" class="hide"><div class="shBg" data-kk="close"></div><div class="shBox"><h3>What do you want to make?</h3><button type="button" class="shIt" data-kk="video"><i class="ti"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg></i><span>Make a slang video</span></button><button type="button" class="shIt" data-kk="photo2"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="14" height="14" rx="3.5"/><circle cx="7.6" cy="8" r="1.4"/><path d="M3.5 15l3.6-3.4 3.2 2.9"/><path d="M14 13.6l7 4.1-7 4.1z"/></svg></i><span>Photo → video</span></button><button type="button" class="shIt" data-kk="photo1"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="14" rx="3.5"/><circle cx="7.6" cy="8.6" r="1.4"/><path d="M3.5 15.5l3.6-3.4 2.6 2.4"/><path d="M19.2 9.3l1.5 1.5a1.2 1.2 0 0 1 0 1.7l-7 7-3.4.8.8-3.4 7-7a1.2 1.2 0 0 1 1.1-.6z"/></svg></i><span>Photo edit</span></button><button type="button" class="shIt" data-kk="script"><i class="ti"><svg viewBox="0 0 24 24"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1"/></svg></i><span>Link → script</span></button><button type="button" class="shIt" data-kk="trends"><i class="ti"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><span>Trends</span></button><button type="button" class="shIt" data-kk="more0"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3.5"/><path d="M3.5 9h17"/><path d="M8 4l2 5M13 4l2 5"/><path d="M10.5 12.5v4.5l3.8-2.25z"/></svg></i><span>Cover maker</span></button><button type="button" class="btn alt" data-kk="close">Close</button></div></div>
+<div id="kkSheet" class="hide"><div class="shBox"><div class="xbar"><h2>What do you want to make?</h2><button type="button" class="x" data-kk="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" class="crow" data-kk="video"><i class="ti"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg></i><span class="ct"><b>Slang video</b><span>Upload a video, pick a country</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="photo2"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="14" height="14" rx="3.5"/><circle cx="7.6" cy="8" r="1.4"/><path d="M3.5 15l3.6-3.4 3.2 2.9"/><path d="M14 13.6l7 4.1-7 4.1z"/></svg></i><span class="ct"><b>Photo → video</b><span>From one product photo</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="photo1"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="14" rx="3.5"/><circle cx="7.6" cy="8.6" r="1.4"/><path d="M3.5 15.5l3.6-3.4 2.6 2.4"/><path d="M19.2 9.3l1.5 1.5a1.2 1.2 0 0 1 0 1.7l-7 7-3.4.8.8-3.4 7-7a1.2 1.2 0 0 1 1.1-.6z"/></svg></i><span class="ct"><b>Photo edit</b><span>Make product photos look neat</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="video"><i class="ti"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></i><span class="ct"><b>Shorter video</b><span>Keeps the best part</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="more0"><i class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3.5"/><path d="M3.5 9h17"/><path d="M8 4l2 5M13 4l2 5"/><path d="M10.5 12.5v4.5l3.8-2.25z"/></svg></i><span class="ct"><b>Cover maker</b><span>A cover that stops the scroll</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
 
 <script src="/vendor/supabase.js"></script>
 <script src="/kolabku/sync.js?v=6"></script>
@@ -1055,7 +1111,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=15" defer></script>
+<script src="/kolabku/i18n.js?v=18" defer></script>
 <script>window.KK_EARLY_BIRD=true</script><script src="/kolabku/pay.js?v=3" defer></script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
@@ -1073,7 +1129,7 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   var mo=new MutationObserver(syncOn);document.querySelectorAll("section[data-tab]").forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:["class"]})});
   function card(tab,n){var s=document.querySelector('section[data-tab="'+tab+'"]');return s?s.querySelectorAll(":scope > .card")[n]:null}
   function go(tab,n){openTab(tab);if(n==null)return;var c=card(tab,n);if(c)setTimeout(function(){window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-70)},60)}
-  var MAP={video:["video"],ai:["video"],subs:["video"],photo1:["photo",0],photo2:["photo",1],script:["script"],trends:["trends"],more0:["more",0],more1:["more",1],more2:["more",2],contoh:["contoh"]};
+  var MAP={home:["home"],video:["video"],ai:["video"],subs:["video"],photo1:["photo",0],photo2:["photo",1],script:["script"],trends:["trends"],more0:["more",0],more1:["more",1],more2:["more",2],contoh:["contoh"]};
   function sheet(on){$("kkSheet").classList.toggle("hide",!on)}
   document.addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("[data-kk]");if(!b)return;var k=b.getAttribute("data-kk");
@@ -1088,6 +1144,64 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   if($("bLast"))new MutationObserver(syncLast).observe($("bLast"),{attributes:true,attributeFilter:["class"]});syncLast();
   function bal(){var ch=[].map.call(document.querySelectorAll("#mCredits .chip"),function(x){return x.textContent.trim()});var h=$("hBal");h.textContent=ch.join(" · ");h.classList.toggle("hide",!ch.length)}
   if($("mCredits"))new MutationObserver(bal).observe($("mCredits"),{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script>
+/* stage 6: video flow in 3 steps. UI only: shows one existing step card at a time. */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var sec=document.querySelector('section[data-tab="video"]');if(!sec)return;
+  var res=$("vResult"),pick=$("vPick"),next=$("kkNext");
+  var sub=$("sRing")&&$("sRing").closest(".sub");if(sub)$("step1").appendChild(sub);
+  function ready(){return res&&!res.classList.contains("hide")}
+  function setStep(n){sec.setAttribute("data-step",n);$("kkSN").textContent=n;
+    [].forEach.call(document.querySelectorAll(".kkBar i"),function(x,i){x.classList.toggle("on",i<n)});
+    $("kkBack").classList.toggle("hide",n<2);next.disabled=(n===1&&!ready());window.scrollTo(0,0)}
+  function cur(){return +sec.getAttribute("data-step")||1}
+  function sync(){sec.setAttribute("data-up",ready()?"1":"0");if(!ready()&&cur()!==1)setStep(1);else next.disabled=(cur()===1&&!ready())}
+  if(res)new MutationObserver(sync).observe(res,{attributes:true,attributeFilter:["class"]});
+  if(pick)new MutationObserver(function(){if(!pick.classList.contains("hide"))setStep(1)}).observe(pick,{attributes:true,attributeFilter:["class"]});
+  next.onclick=function(){if(cur()<3)setStep(cur()+1)};
+  $("kkBack").onclick=function(){if(cur()>1)setStep(cur()-1)};
+  sync();
+  /* folded options summary + cost line */
+  var ids=["oDub","oPrem","oSubs","oBub","oEdit"];
+  function sum(){var n=0;ids.forEach(function(i){var x=$(i);if(x&&x.checked&&!(x.closest(".hide")))n++});$("kkSumN").textContent=n;
+    var p=document.querySelector("#plat .pill.on");if(p)$("kkSumP").textContent=p.textContent.trim();
+    var d=$("oDub")&&$("oDub").checked,pr=$("oPrem")&&$("oPrem").checked&&!$("premBox").classList.contains("hide");
+    [].forEach.call(document.querySelectorAll("#kkCost span"),function(x){var c=x.getAttribute("data-c");x.classList.toggle("hide",c!==(pr&&d?"prem":d?"dub":"free"))})}
+  document.addEventListener("change",function(e){if(e.target&&ids.indexOf(e.target.id)>=0)setTimeout(sum,0)});
+  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#plat .pill,#moreOpts label"))setTimeout(sum,30)});
+  ids.forEach(function(i){var x=$(i);if(x)new MutationObserver(sum).observe(x,{attributes:true})});
+  sum();
+})();
+</script>
+<script>
+/* stage 7: result Original/New toggle, account card. UI only. */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var out=$("rOut");
+  function tog(){var v=out.querySelectorAll("video.cmpV");if(v.length<2||out.querySelector(".kkSeg"))return;
+    out.classList.add("kkTog");var sg=document.createElement("div");sg.className="kkSeg";
+    sg.innerHTML='<button type="button" data-i="0">Original video</button><button type="button" data-i="1" class="on">New video</button>';
+    v[0].parentNode.insertBefore(sg,out.querySelector("h3")||v[0]);
+    var w=document.createElement("div");w.className="kkVid";v[1].parentNode.insertBefore(w,v[1]);w.appendChild(v[1]);
+    var c=document.querySelector("#cPills .pill.on");if(c&&c.dataset.c){var t=document.createElement("span");t.className="tag";t.textContent=c.dataset.c;w.appendChild(t)}
+    var w0=document.createElement("div");w0.className="kkVid";v[0].parentNode.insertBefore(w0,v[0]);w0.appendChild(v[0]);
+    function show(i){[w0,w].forEach(function(x,j){x.style.display=j===i?"":"none"});[].forEach.call(sg.children,function(b,j){b.classList.toggle("on",j===i)})}
+    sg.onclick=function(e){var b=e.target.closest("button");if(b)show(+b.dataset.i)};show(1);
+    var sh=$("shareV"),dl=$("dlV");if(sh)w.parentNode.insertBefore(sh,w.nextSibling);if(dl)(sh||w).parentNode.insertBefore(dl,(sh||w).nextSibling)}
+  if(out)new MutationObserver(tog).observe(out,{childList:true});
+  function acc(){var n=($("who")&&$("who").textContent||"").trim();$("kkName").textContent=n;$("kkAv").textContent=(n.charAt(0)||"K").toUpperCase();
+    var l=$("kkLang");$("kkLangV").textContent=l?(l.getAttribute("title")||l.textContent):""}
+  if($("who"))new MutationObserver(acc).observe($("who"),{childList:true,characterData:true,subtree:true});
+  var lo=new MutationObserver(acc);(function w(){var l=$("kkLang");if(l){lo.observe(l,{childList:true,attributes:true,subtree:true});acc()}else setTimeout(w,300)})();
+  /* tools: put the shared country card under the back bar, like the mockup */
+  var app=$("app");function place(){var t=app.getAttribute("data-on"),c=$("cCard");if(!c||["photo","script","trends"].indexOf(t)<0)return;
+    var top=document.querySelector('section[data-tab="'+t+'"] > .kkTop');if(top&&c.previousElementSibling!==top)top.parentNode.insertBefore(c,top.nextSibling)}
+  new MutationObserver(function(){setTimeout(place,0)}).observe(app,{attributes:true,attributeFilter:["data-on"]});
+  $("kkLangRow").onclick=function(){var l=$("kkLang");if(l)l.click()};
+  acc();
 })();
 </script>
 </body>

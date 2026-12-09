@@ -143,6 +143,15 @@ Ring and bar colour: green at 75 or more, amber at 50–74, pink-red under 50.
 - Payment methods go in one mute line at the bottom.
 - **In the live app, only restyle the plan cards** (look only, via CSS around what `pay.js` renders). Do not change `pay.js`, prices, plan names, promo or early-bird logic, or the checkout flow.
 
+### Screens and flow (live app)
+
+- **+ menu**: full screen, title "Nak buat apa?", X button top right, one row per tool (icon tile, name, one short line, chevron).
+- **Slang video**: 3 steps, one at a time, with a pink progress bar, "Langkah N daripada 3", a back arrow from step 2, and a sticky "Seterusnya" button. Step 1 upload + AI check, step 2 country (big cards, one per row, tick on the chosen one), step 3 preview and make. "Pilihan lain" is folded and shows "N dipilih · TikTok". Under "Buat video" a short line says what it uses (free / 1 voice dub / + premium).
+- **Result**: toggle "Video asal / Video baru", country tag (mono) on the video, "Simpan ke telefon / kongsi" as the main button, download under it.
+- **Tool screens**: "< Alat" back bar on top, then the country card, then a card whose title has the pink icon tile.
+- **Account**: name card with a round initial, an "App language" row, then log out, then plans.
+- The step logic only shows and hides the existing cards; ids and handlers stay as they are.
+
 ## 6. Icons
 
 - Use line icons only, on a 24px grid with stroke width 2 and round caps and joins. No fill.
