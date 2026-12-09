@@ -330,7 +330,7 @@
   var C_OF = { ms: "MY", id: "ID", fil: "PH", th: "TH", vi: "VN", pt: "BR", en: "MY" };
   function landing() {
     var c = country() || C_OF[LANG] || "MY";
-    var p = document.getElementById("lpPrice"); if (p) p.textContent = "XXXX"; /* price TBC with Jodifun */
+    var p = document.getElementById("lpPrice"); if (p) { p.textContent = LITE[c] || LITE.MY; var bs = p.parentNode.querySelectorAll("b"); if (bs[1]) bs[1].textContent = "20"; } /* Lite price per country = 20 videos (owner asked 10 Dec, same as /kolabku/ landing) */
     var v = document.getElementById("lpVid");
     if (v && !v.closest(".hide")) {
       var want = "/kolabku/demo/" + c + ".mp4";
