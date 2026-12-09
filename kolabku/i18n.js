@@ -8,6 +8,7 @@
 
   // [en, ms, id, fil, th, vi, pt]
   var T = [
+    ["🎉 Welcome", "🎉 Selamat datang", "🎉 Selamat datang", "🎉 Maligayang pagdating", "🎉 ยินดีต้อนรับ", "🎉 Chào mừng", "🎉 Bem-vindo"],
     ["🎉 Welcome, Jodifun!", "🎉 Selamat datang, Jodifun!", "🎉 Selamat datang, Jodifun!", "🎉 Maligayang pagdating, Jodifun!", "🎉 ยินดีต้อนรับ Jodifun!", "🎉 Chào mừng Jodifun!", "🎉 Bem-vindo, Jodifun!"],
     ["Send this code to us on WhatsApp. You'll be logged in here automatically.", "Hantar kod ini kepada kami di WhatsApp. Anda akan log masuk di sini secara automatik.", "Kirim kode ini ke kami lewat WhatsApp. Kamu akan otomatis masuk di sini.", "Ipadala ang code na ito sa amin sa WhatsApp. Awtomatiko kang mala-log in dito.", "ส่งรหัสนี้ให้เราทาง WhatsApp แล้วคุณจะเข้าสู่ระบบที่นี่อัตโนมัติ", "Gửi mã này cho chúng tôi qua WhatsApp. Bạn sẽ tự động đăng nhập tại đây.", "Envie este código para nós no WhatsApp. Você entra aqui automaticamente."],
     ["Open WhatsApp & send", "Buka WhatsApp & hantar", "Buka WhatsApp & kirim", "Buksan ang WhatsApp at ipadala", "เปิด WhatsApp แล้วส่ง", "Mở WhatsApp & gửi", "Abrir WhatsApp e enviar"],
