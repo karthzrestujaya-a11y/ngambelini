@@ -166,6 +166,20 @@
     ["We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.", "Kami simpan teks skrip sahaja untuk tambah baik hasil. Video dan gambar anda dipadam selepas dimuat turun, atau dalam masa 5 jam.", "Kami hanya menyimpan teks skrip untuk meningkatkan hasil. Video dan fotomu dihapus setelah diunduh, atau dalam 5 jam.", "Script text lang ang itinatago namin para gumanda ang resulta. Binubura ang mga video at litrato mo pagkatapos i-download, o sa loob ng 5 oras.", "เราเก็บเฉพาะข้อความสคริปต์เพื่อปรับปรุงผลลัพธ์ วิดีโอและรูปของคุณจะถูกลบหลังดาวน์โหลด หรือภายใน 5 ชั่วโมง", "Chúng tôi chỉ giữ văn bản kịch bản để cải thiện kết quả. Video và ảnh của bạn sẽ bị xóa sau khi tải xuống, hoặc trong vòng 5 giờ.", "Guardamos só o texto do roteiro para melhorar os resultados. Seus vídeos e fotos são apagados após o download, ou em até 5 horas."],
     ["Download link (works on any phone, 5 hours)", "Pautan muat turun (boleh guna di mana-mana telefon, 5 jam)", "Link unduhan (bisa di HP apa saja, 5 jam)", "Download link (gumagana sa kahit anong phone, 5 oras)", "ลิงก์ดาวน์โหลด (ใช้ได้ทุกมือถือ 5 ชั่วโมง)", "Link tải (dùng được trên mọi điện thoại, 5 giờ)", "Link de download (funciona em qualquer celular, 5 horas)"],
     ["Saved. We deleted the server copy for your privacy.", "Disimpan. Kami telah padam salinan di pelayan untuk privasi anda.", "Tersimpan. Salinan di server sudah kami hapus demi privasimu.", "Na-save. Binura namin ang kopya sa server para sa privacy mo.", "บันทึกแล้ว เราลบสำเนาบนเซิร์ฟเวอร์เพื่อความเป็นส่วนตัวของคุณ", "Đã lưu. Chúng tôi đã xóa bản trên máy chủ để bảo vệ quyền riêng tư của bạn.", "Salvo. Apagamos a cópia do servidor para proteger sua privacidade."],
+    ["Home", "Utama", "Beranda", "Home", "หน้าแรก", "Trang chủ", "Início"],
+    ["Examples", "Contoh", "Contoh", "Halimbawa", "ตัวอย่าง", "Ví dụ", "Exemplos"],
+    ["Recent", "Terbaru", "Terbaru", "Kamakailan", "ล่าสุด", "Gần đây", "Recentes"],
+    ["Make a slang video", "Buat video slang", "Bikin video slang", "Gumawa ng slang video", "ทำวิดีโอสแลง", "Làm video tiếng lóng", "Fazer vídeo com gíria"],
+    ["Use my last video", "Guna video terakhir", "Pakai video terakhir", "Gamitin ang huling video", "ใช้วิดีโอล่าสุด", "Dùng video gần nhất", "Usar meu último vídeo"],
+    ["Example videos", "Contoh video", "Contoh video", "Mga halimbawang video", "วิดีโอตัวอย่าง", "Video mẫu", "Vídeos de exemplo"],
+    ["See all", "Lihat semua", "Lihat semua", "Tingnan lahat", "ดูทั้งหมด", "Xem tất cả", "Ver todos"],
+    ["Tools", "Alat", "Alat", "Mga tool", "เครื่องมือ", "Công cụ", "Ferramentas"],
+    ["What do you want to make?", "Nak buat apa?", "Mau bikin apa?", "Ano ang gagawin mo?", "อยากทำอะไร?", "Bạn muốn làm gì?", "O que você quer fazer?"],
+    ["Made with KolabKu, one per country.", "Dibuat dengan KolabKu, satu untuk setiap negara.", "Dibuat dengan KolabKu, satu per negara.", "Gawa sa KolabKu, isa bawat bansa.", "ทำด้วย KolabKu ประเทศละหนึ่งคลิป", "Làm bằng KolabKu, mỗi nước một video.", "Feito com KolabKu, um por país."],
+    ["Your last video stays on this phone for 5 hours.", "Video terakhir anda disimpan dalam telefon ini selama 5 jam.", "Video terakhirmu disimpan di HP ini selama 5 jam.", "Nasa phone na ito ang huli mong video nang 5 oras.", "วิดีโอล่าสุดของคุณเก็บไว้ในเครื่องนี้ 5 ชั่วโมง", "Video gần nhất được lưu trên máy này 5 giờ.", "Seu último vídeo fica neste celular por 5 horas."],
+    ["No videos yet.", "Belum ada video.", "Belum ada video.", "Wala pang video.", "ยังไม่มีวิดีโอ", "Chưa có video.", "Ainda não há vídeos."],
+    ["Last video", "Video terakhir", "Video terakhir", "Huling video", "วิดีโอล่าสุด", "Video gần nhất", "Último vídeo"],
+    ["Close", "Tutup", "Tutup", "Isara", "ปิด", "Đóng", "Fechar"],
   ];
   T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 países"]);
   T.push(["Upload your video", "Muat naik video anda", "Unggah videomu", "I-upload ang video mo", "อัปโหลดวิดีโอของคุณ", "Tải video của bạn lên", "Envie seu vídeo"]);
@@ -297,7 +311,7 @@
     document.documentElement.lang = lang === "fil" ? "fil" : lang;
     doNode(document.body); priceEg(); landing(); busy = false;
     var b = document.getElementById("kkLang");
-    if (b) { var c = country() || "MY", local = LANG_OF[c]; b.textContent = LANG === "en" ? "EN ⇄ " + NAME[local] : "" + (NAME[LANG] || "BM") + " ⇄ EN"; }
+    if (b) { var c = country() || "MY", local = LANG_OF[c]; b.textContent = LANG === "en" ? "EN" : (NAME[LANG] || "BM"); b.title = LANG === "en" ? "EN ⇄ " + NAME[local] : (NAME[LANG] || "BM") + " ⇄ EN"; b.setAttribute("aria-label", b.title); }
   }
 
   function addToggle() {
