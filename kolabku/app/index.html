@@ -316,6 +316,15 @@ body.kkVidFoot #kkHelp{bottom:calc(150px + env(safe-area-inset-bottom))}
 .kkChg{display:block;text-align:center;font-size:14px;font-weight:600;color:var(--pink);margin:8px 0 4px;cursor:pointer}
 #pEdit{margin-top:10px}
 .kkAccEnd{padding:4px 2px 8px}.kkAccEnd .kkNeed{text-align:center;margin:0 0 10px}
+/* 10 Dec: /kolabku/app/ before login = sign-in page only; the full landing lives at /kolabku/ (owner asked) */
+#landing>.chip,#landing>h1,#landing>p,#landing>.demo,#landing>.price1,#landing>.feat,#landing>details.more{display:none!important}
+#landing #startBox{margin-top:8px}
+.kkAbout{display:block;text-align:center;font-size:14px;font-weight:600;color:var(--pink);text-decoration:none;margin:14px 0 6px}
+body.kkLock:after{content:"";position:fixed;inset:0;z-index:70;background:transparent;cursor:progress}
+/* 10 Dec: help button can be dragged anywhere (snaps to the nearest side, position remembered) */
+#kkHelp{touch-action:none;-webkit-user-select:none;user-select:none;transition:left .18s,top .18s}
+#kkHelp.drag{transition:none;box-shadow:0 10px 26px rgba(31,27,36,.24);transform:scale(1.06)}
+#kkHelp.moved{right:auto!important;bottom:auto!important}
 </style>
 </head>
 <body>
@@ -359,6 +368,7 @@ body.kkVidFoot #kkHelp{bottom:calc(150px + env(safe-area-inset-bottom))}
     <button class="btn alt" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button>
     <p class="small mute" id="inapp" style="margin-top:10px"></p>
   </div>
+  <a class="kkAbout" href="/kolabku/">What is KolabKu? See prices and how it works ›</a>
   <footer>KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>AI can make mistakes. Check every video before you post. Label AI-made videos as AI-generated on TikTok.<br><span>We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></footer>
 </main>
 
@@ -584,7 +594,9 @@ try{var _qc=(new URLSearchParams(location.search).get("c")||"").toUpperCase();if
 var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},Math.min(9000,Math.max(3500,String(m).length*60)))}
-function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false}}
+function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true;kkLock(btn,true)}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false;kkLock(btn,false)}}
+/* 10 Dec: while AI is working, block taps on the rest of the screen (no blur); keyboard closes. Safety: unlock after 3 min. */
+var KKL=0,KKT=null;function kkLock(btn,on){if(on){if(btn.dataset.lk)return;btn.dataset.lk="1";KKL++;try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}else{if(!btn.dataset.lk)return;delete btn.dataset.lk;KKL=Math.max(0,KKL-1)}document.body.classList.toggle("kkLock",KKL>0);clearTimeout(KKT);if(KKL>0)KKT=setTimeout(function(){KKL=0;document.body.classList.remove("kkLock")},18e4)}
 function rtlAttr(){return S.country==="SA"?' dir="rtl"':""}
 function copyBox(text){return '<div class="copy"'+rtlAttr()+'>'+esc(text)+'<button type="button" onclick="navigator.clipboard.writeText(this.parentNode.firstChild.textContent).then(function(){})">Copy</button></div>'}
 function track(ev){try{sb.from("events").insert({ev:"visit",src:"kolabku",sid:sid(),detail:(ev+":"+S.country).slice(0,60)}).then(function(){},function(){})}catch(e){}}
@@ -1123,7 +1135,7 @@ $("sGo").onclick=async function(){var b=this;if(!$("sLink").value.trim()&&!$("sI
       return'<h3>Script '+(i+1)+" · "+esc(s.style)+"</h3>"+copyBox(txt)});
   }catch(e){toast(e.message)}busy(b,false)};
 $("tGo").onclick=async function(){var b=this;busy(b,true,"Searching this week's trends…");
-  try{var r=(await api("trends",{country:S.country,niche:$("tNiche").value})).result;track("kk_trends");
+  try{var r=(await Promise.race([api("trends",{country:S.country,niche:$("tNiche").value}),new Promise(function(_,no){setTimeout(function(){no(new Error("This is taking too long. Please try again."))},9e4)})])).result;track("kk_trends");
     $("tOut").innerHTML='<p class="small mute">As of '+esc(r.as_of||"today")+"</p><h3>Sounds</h3>"+list(r.sounds,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small mute'>"+esc(x.why)+"</span></p>"})+
     "<h3>Hashtags</h3>"+list(r.hashtags,function(x){return'<span class="tag" title="'+esc(x.why)+'">'+esc(x.tag)+"</span>"})+
     "<h3>Formats</h3>"+list(r.formats,function(x){return"<p><b>"+esc(x.name)+"</b> — <span class='small'>"+esc(x.how)+"</span></p>"})+
@@ -1150,7 +1162,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=22" defer></script>
+<script src="/kolabku/i18n.js?v=24" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
@@ -1266,5 +1278,17 @@ new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last)
   sync();
 })();
 </script>
+<script>/* draggable help button: drag to move, tap to open */
+(function(){var b=document.getElementById("kkHelp");if(!b)return;var K="kk-help-pos",sx,sy,ox,oy,mv=false,down=false;
+function clamp(x,y){var w=b.offsetWidth,h=b.offsetHeight,W=innerWidth,H=innerHeight;return[Math.min(Math.max(8,x),W-w-8),Math.min(Math.max(60,y),H-h-90)]}
+function put(x,y){var c=clamp(x,y);b.classList.add("moved");b.style.left=c[0]+"px";b.style.top=c[1]+"px"}
+function snap(){var r=b.getBoundingClientRect(),x=(r.left+r.width/2<innerWidth/2)?8:innerWidth-r.width-8;put(x,r.top);try{localStorage.setItem(K,JSON.stringify({s:x<20?"l":"r",y:r.top/innerHeight}))}catch(e){}}
+try{var v=JSON.parse(localStorage.getItem(K)||"null");if(v){var w0=b.offsetWidth||52;put(v.s==="l"?8:innerWidth-w0-8,v.y*innerHeight)}}catch(e){}
+b.addEventListener("pointerdown",function(e){down=true;mv=false;var r=b.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;try{b.setPointerCapture(e.pointerId)}catch(x){}});
+b.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.abs(dx)+Math.abs(dy)<8)return;mv=true;b.classList.add("drag");put(ox+dx,oy+dy)});
+function up(){if(!down)return;down=false;b.classList.remove("drag");if(mv)snap()}
+b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);
+b.addEventListener("click",function(e){if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true);
+addEventListener("resize",function(){if(b.classList.contains("moved")){var r=b.getBoundingClientRect();put(r.left<innerWidth/2?8:innerWidth-r.width-8,r.top)}})})();</script>
 </body>
 </html>
