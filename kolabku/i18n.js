@@ -343,14 +343,47 @@
     document.documentElement.lang = lang === "fil" ? "fil" : lang;
     doNode(document.body); priceEg(); landing(); busy = false;
     var b = document.getElementById("kkLang");
-    if (b) { var c = country() || "MY", local = LANG_OF[c]; b.textContent = LANG === "en" ? "EN" : (NAME[LANG] || "BM"); b.title = LANG === "en" ? "EN ⇄ " + NAME[local] : (NAME[LANG] || "BM") + " ⇄ EN"; b.setAttribute("aria-label", b.title); }
+    if (b) { var c = country() || "MY", local = LANG_OF[c]; b.textContent = NAME[LANG] || "BM"; b.title = FULL[LANG] || FULL.ms; b.setAttribute("aria-label", b.title); var ls = document.getElementById("kkLangSheet"); if (ls) markLang(ls); }
+  }
+
+  /* language picker sheet (like the mockup): 7 languages, the current one ticked */
+  var FULL = { ms: "Bahasa Melayu", en: "English", id: "Bahasa Indonesia", fil: "Filipino", th: "ไทย", vi: "Tiếng Việt", pt: "Português" };
+  var ORDER = ["ms", "en", "id", "fil", "th", "vi", "pt"];
+  function markLang(box) { [].forEach.call(box.querySelectorAll("[data-l]"), function (o) { var on = o.getAttribute("data-l") === LANG; o.className = "kl" + (on ? " on" : ""); o.setAttribute("aria-checked", on ? "true" : "false"); }); }
+  function openLangSheet() {
+    var box = document.getElementById("kkLangSheet");
+    if (!box) {
+      var st = document.createElement("style");
+      st.textContent = "#kkLangSheet{position:fixed;inset:0;z-index:60}#kkLangSheet .kbg{position:absolute;inset:0;background:rgba(31,27,36,.35)}" +
+        "#kkLangSheet .kcard{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg,#FAF7F4);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto}" +
+        "#kkLangSheet .khd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#kkLangSheet .khd b{font-size:19px;color:var(--ink,#1F1B24)}" +
+        "#kkLangSheet .kx{width:40px;height:40px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line,#ECE6E1);display:grid;place-items:center;cursor:pointer;padding:0}" +
+        "#kkLangSheet .kx svg{width:22px;height:22px;fill:none;stroke:var(--ink,#1F1B24);stroke-width:2;stroke-linecap:round}" +
+        "#kkLangSheet .kl{display:flex;align-items:center;width:100%;text-align:left;background:var(--card,#fff);border:1px solid var(--line,#ECE6E1);border-radius:14px;padding:14px 16px;margin-top:8px;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink,#1F1B24);cursor:pointer}" +
+        "#kkLangSheet .kl:after{content:'';margin-left:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--line,#ECE6E1);box-sizing:border-box;flex:none}" +
+        "#kkLangSheet .kl.on{border-color:var(--pink,#E0335F)}#kkLangSheet .kl.on:after{border:6px solid var(--pink,#E0335F)}";
+      document.head.appendChild(st);
+      box = document.createElement("div"); box.id = "kkLangSheet"; box.className = "hide"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+      box.innerHTML = '<div class="kbg" data-kx="1"></div><div class="kcard" role="radiogroup"><div class="khd"><b>App language</b><button type="button" class="kx" data-kx="1" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+        ORDER.map(function (l) { return '<button type="button" role="radio" class="kl" data-l="' + l + '">' + FULL[l] + "</button>"; }).join("") + "</div>";
+      document.body.appendChild(box);
+      box.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target : e.target.parentNode;
+        if (t.closest("[data-kx]")) { box.classList.add("hide"); return; }
+        var o = t.closest("[data-l]"); if (!o) return;
+        var l = o.getAttribute("data-l"); localStorage.setItem("kk-lang", l); box.classList.add("hide"); apply(l);
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.classList.add("hide"); });
+      doNode(box);
+    }
+    markLang(box); box.classList.remove("hide");
   }
 
   function addToggle() {
     if (document.getElementById("kkLang")) return;
     var b = document.createElement("button"); b.id = "kkLang"; b.type = "button";
     b.setAttribute("style", "position:fixed;top:10px;right:10px;z-index:50;background:#1d1a26;color:#fff;border:1px solid #3a3547;border-radius:999px;padding:6px 12px;font:600 13px system-ui;cursor:pointer");
-    b.onclick = function () { var c = country() || "MY", home = null; try { home = localStorage.getItem("kk-mylang"); } catch (e) {} var next = LANG === "en" ? (home && IDX[home] ? home : LANG_OF[c]) : "en"; localStorage.setItem("kk-lang", next); apply(next); };
+    b.onclick = openLangSheet;
     var hd = document.querySelector("header.top");
     if (hd) { b.style.position = "static"; b.style.marginLeft = "8px"; b.style.flexShrink = "0";
       var w = document.getElementById("who"), box = document.createElement("div");
