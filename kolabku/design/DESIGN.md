@@ -44,7 +44,8 @@ The light theme is the only theme. Do not bring back the old dark UI.
 ## 3. Fonts
 
 - **Plus Jakarta Sans** (weights 400, 500, 600, 700, 800) is used for all text.
-- **Geist Mono** (weights 500, 600) is used only for numbers and codes: credits ("3"), prices ("RM18.50"), times ("0:24"), scores ("58/100"), country tags ("MY"), promo codes ("LAUNCH50").
+- **Geist Mono** (weights 500, 600) is used only for codes and counters: credits ("3"), times ("0:24"), scores ("58/100"), country tags ("MY"), promo codes ("LAUNCH50").
+- **Prices are NOT mono.** Write prices ("RM18.50") in Plus Jakarta Sans 800, pink, so they match the plan name next to them.
 
 Load both fonts from Google Fonts:
 
@@ -137,7 +138,7 @@ Ring and bar colour: green at 75 or more, amber at 50–74, pink-red under 50.
 ### Plans (Pilih pelan)
 
 - Promo boxes first: launch code (warn soft) and early bird (ok soft).
-- Then one card per plan: name, price in pink Geist Mono, then "/bulan", one line of what you get, and a small "Pilih" button.
+- Then one card per plan: name, price in pink Plus Jakarta Sans 800, then "/bulan", one line of what you get, and a small "Pilih" button.
 - The recommended plan (Starter) gets a pink border.
 - Payment methods go in one mute line at the bottom.
 - **In the live app, only restyle the plan cards** (look only, via CSS around what `pay.js` renders). Do not change `pay.js`, prices, plan names, promo or early-bird logic, or the checkout flow.
