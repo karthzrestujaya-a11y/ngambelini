@@ -37,7 +37,8 @@ label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
 .pills{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .pill{flex:1;min-width:0;white-space:nowrap;font-size:14px;text-align:center;padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer;font-weight:600}
 .pill.on{border-color:var(--pink);background:rgba(255,61,110,.14)}
-#cPills{display:grid;grid-template-columns:repeat(3,1fr)}#cPills .pill{padding:10px 4px}#cPills .pill[data-c=SA]{grid-column:1/-1}
+#cPills{display:grid;grid-template-columns:repeat(3,1fr)}#cPills .pill{padding:10px 4px}
+.pill:not([data-c]){white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:flex;align-items:center;justify-content:center}#cPills .pill[data-c=SA]{grid-column:1/-1}
 [dir=rtl]{font-family:"Noto Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}.copy[dir=rtl]{padding:12px 12px 12px 64px;text-align:right}.copy[dir=rtl] button{right:auto;left:8px}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 14px;text-align:center;cursor:pointer;background:var(--card2)}
 .drop b{display:block;font-size:17px;margin-bottom:4px}
@@ -911,7 +912,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=12" defer></script>
+<script src="/kolabku/i18n.js?v=13" defer></script>
 <script>window.KK_EARLY_BIRD=true</script><script src="/kolabku/pay.js?v=3" defer></script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
