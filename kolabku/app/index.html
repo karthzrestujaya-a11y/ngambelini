@@ -174,6 +174,26 @@ ul.l{font-size:13.5px;line-height:1.5}
 #mCredits p{text-align:center;font-size:13px;margin-top:10px}
 #pCredits .chip,#eCredits .chip{font-family:inherit}
 #bOut{margin-top:14px}
+
+/* stage 4: landing layout like the mockup (order only, same content) */
+#landing{display:flex;flex-direction:column}
+#landing>*{order:10}
+#landing .kkHero{order:0;position:relative;align-self:center;width:120px;height:120px;border-radius:32px;background:var(--accSoft);display:grid;place-items:center;margin:18px 0 16px;animation:kkTap 2.8s cubic-bezier(.3,.7,.4,1) infinite}
+#landing .kkHero:after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--pink);opacity:0;animation:kkRip 2.8s ease-out infinite}
+#landing .kkHero svg{width:52px;height:52px;animation:kkSym 2.8s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes kkTap{0%,62%,100%{transform:scale(1)}68%{transform:scale(.9)}78%{transform:scale(1.05)}88%{transform:scale(.99)}}
+@keyframes kkSym{0%,62%,100%{transform:scale(1)}68%{transform:scale(.86)}78%{transform:scale(1.12) rotate(-4deg)}88%{transform:scale(1)}}
+@keyframes kkRip{0%,66%{opacity:0;transform:scale(1)}70%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){#landing .kkHero,#landing .kkHero:after,#landing .kkHero svg{animation:none}}
+#landing .jbanner{order:1;background:none!important;color:var(--pink)!important;font-size:15px!important;font-weight:700!important;padding:0!important;margin:0 0 4px!important;border-radius:0!important}
+#landing>h1{order:2;text-align:center;font-size:30px;margin:0 0 8px}
+#landing>h1 em{font-size:20px;font-weight:600;display:inline-block;margin-top:4px;letter-spacing:-.2px}
+#landing>p[style*="margin-top:-4px"]{order:3;text-align:center;margin:0 0 10px!important}
+#landing>.chip{order:4;align-self:center;margin-bottom:6px}
+#landing>#startBox{order:5;margin-top:10px}
+#startBox h2{text-align:center}#startBox>p.small{text-align:center}
+#landing>p.mute:not(.small){order:6;text-align:center;font-size:14.5px;margin-top:8px}
+#landing>footer{order:20}
 </style>
 </head>
 <body>
@@ -184,6 +204,7 @@ ul.l{font-size:13.5px;line-height:1.5}
 
 <!-- ============ LANDING / LOGIN ============ -->
 <main class="wrap" id="landing">
+  <div class="kkHero" aria-hidden="true"><svg viewBox="0 0 168 164"><path fill="#E0335F" fill-rule="evenodd" d="M0 74 C0 32 29 0 67 0 H101 C140 0 168 28 168 65 C168 102 142 128 104 132 L54 137 C41 139 24 153 13 162 C7 167 0 163 0 156 Z M61 47 C61 41 67 38 72 41 L106 62 C111 65 111 70 106 73 L72 94 C67 98 61 95 61 89 Z"/></svg></div>
   <div class="jbanner" style="text-align:center;border-radius:22px;padding:22px 16px;margin:6px 0 14px;background:linear-gradient(135deg,#ff3d6e,#ff9f1c);color:#fff;font-weight:800;font-size:26px;line-height:1.2">Welcome</div>
   <span class="chip">🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries</span>
   <h1>1 video → 6 countries.<br><em>Record once, sell everywhere.</em></h1>
