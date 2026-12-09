@@ -229,6 +229,14 @@ html,body{background:#E9E5E1}body{min-height:100vh;display:flex;flex-direction:c
 .hh{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink)!important}.hh:before{content:"";width:8px;height:8px;border-radius:50%;flex:none}.hh.ok:before{background:#14866D}.hh.fx:before{background:#E8A317}.hh.rk:before{background:#E0335F}
 .ais ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5}
 .risk{background:#FFF4F6;border:1px solid #F6C9D4;border-radius:12px;padding:8px 10px;margin-top:8px}.risk b{font-size:14px}.risk p{margin:3px 0 0;font-size:13px}.risk .say{color:#14866D}.risk .say span{font-weight:600}
+
+#s1 .hero{position:relative;cursor:pointer;animation:kkTap 2.8s cubic-bezier(.3,.7,.4,1) infinite}
+#s1 .hero:after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--acc);opacity:0;animation:kkRip 2.8s ease-out infinite}
+#s1 .hero svg.sym{animation:kkSym 2.8s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes kkTap{0%,62%,100%{transform:scale(1)}68%{transform:scale(.9)}78%{transform:scale(1.05)}88%{transform:scale(.99)}}
+@keyframes kkSym{0%,62%,100%{transform:scale(1)}68%{transform:scale(.86)}78%{transform:scale(1.12) rotate(-4deg)}88%{transform:scale(1)}}
+@keyframes kkRip{0%,66%{opacity:0;transform:scale(1)}70%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){#s1 .hero,#s1 .hero:after,#s1 .hero svg.sym{animation:none}}
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJLb2xhYkt1Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjY0IiBmaWxsPSIjRTAzMzVGIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZmlsbC1ydWxlPSJldmVub2RkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OSA1Mykgc2NhbGUoLjk0KSIgZD0iTTAgNzQgQzAgMzIgMjkgMCA2NyAwIEgxMDEgQzE0MCAwIDE2OCAyOCAxNjggNjUgQzE2OCAxMDIgMTQyIDEyOCAxMDQgMTMyIEw1NCAxMzcgQzQxIDEzOSAyNCAxNTMgMTMgMTYyIEM3IDE2NyAwIDE2MyAwIDE1NiBaIE02MSA0NyBDNjEgNDEgNjcgMzggNzIgNDEgTDEwNiA2MiBDMTExIDY1IDExMSA3MCAxMDYgNzMgTDcyIDk0IEM2NyA5OCA2MSA5NSA2MSA4OSBaIi8+PC9zdmc+"></head><body class="A jak">
 
 <div class="phone"><div class="stat"><span>9:41</span><i></i><span>100%</span></div>
