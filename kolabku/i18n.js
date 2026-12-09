@@ -8,15 +8,15 @@
 
   // [en, ms, id, fil, th, vi, pt]
   var T = [
-    ["🎉 Welcome", "🎉 Selamat datang", "🎉 Selamat datang", "🎉 Maligayang pagdating", "🎉 ยินดีต้อนรับ", "🎉 Chào mừng", "🎉 Bem-vindo"],
-    ["🎉 Welcome, Jodifun!", "🎉 Selamat datang, Jodifun!", "🎉 Selamat datang, Jodifun!", "🎉 Maligayang pagdating, Jodifun!", "🎉 ยินดีต้อนรับ Jodifun!", "🎉 Chào mừng Jodifun!", "🎉 Bem-vindo, Jodifun!"],
+    ["Welcome", "Selamat datang", "Selamat datang", "Maligayang pagdating", "ยินดีต้อนรับ", "Chào mừng", "Bem-vindo"],
+    ["Welcome, Jodifun!", "Selamat datang, Jodifun!", "Selamat datang, Jodifun!", "Maligayang pagdating, Jodifun!", "ยินดีต้อนรับ Jodifun!", "Chào mừng Jodifun!", "Bem-vindo, Jodifun!"],
     ["Send this code to us on WhatsApp. You'll be logged in here automatically.", "Hantar kod ini kepada kami di WhatsApp. Anda akan log masuk di sini secara automatik.", "Kirim kode ini ke kami lewat WhatsApp. Kamu akan otomatis masuk di sini.", "Ipadala ang code na ito sa amin sa WhatsApp. Awtomatiko kang mala-log in dito.", "ส่งรหัสนี้ให้เราทาง WhatsApp แล้วคุณจะเข้าสู่ระบบที่นี่อัตโนมัติ", "Gửi mã này cho chúng tôi qua WhatsApp. Bạn sẽ tự động đăng nhập tại đây.", "Envie este código para nós no WhatsApp. Você entra aqui automaticamente."],
     ["Open WhatsApp & send", "Buka WhatsApp & hantar", "Buka WhatsApp & kirim", "Buksan ang WhatsApp at ipadala", "เปิด WhatsApp แล้วส่ง", "Mở WhatsApp & gửi", "Abrir WhatsApp e enviar"],
-    ["⏳ Waiting for your message…", "⏳ Menunggu mesej anda…", "⏳ Menunggu pesanmu…", "⏳ Hinihintay ang mensahe mo…", "⏳ กำลังรอข้อความของคุณ…", "⏳ Đang chờ tin nhắn của bạn…", "⏳ Aguardando sua mensagem…"],
+    ["Waiting for your message…", "Menunggu mesej anda…", "Menunggu pesanmu…", "Hinihintay ang mensahe mo…", "กำลังรอข้อความของคุณ…", "Đang chờ tin nhắn của bạn…", "Aguardando sua mensagem…"],
     ["1 video → 6 countries.", "1 video → 6 negara.", "1 video → 6 negara.", "1 video → 6 bansa.", "1 วิดีโอ → 6 ประเทศ", "1 video → 6 quốc gia.", "1 vídeo → 6 países."],
     ["Record once, sell everywhere.", "Rakam sekali, jual di mana-mana.", "Rekam sekali, jualan di mana-mana.", "Isang record, benta kahit saan.", "ถ่ายครั้งเดียว ขายได้ทุกที่", "Quay một lần, bán khắp nơi.", "Grave uma vez, venda em todo lugar."],
     ["Made from 1 product photo with KolabKu", "Dibuat daripada 1 gambar produk dengan KolabKu", "Dibuat dari 1 foto produk pakai KolabKu", "Gawa mula sa 1 litrato ng produkto gamit ang KolabKu", "สร้างจากรูปสินค้า 1 รูปด้วย KolabKu", "Làm từ 1 ảnh sản phẩm với KolabKu", "Feito com 1 foto do produto no KolabKu"],
-    ["🔊 Tap for sound", "🔊 Tekan untuk bunyi", "🔊 Ketuk untuk suara", "🔊 I-tap para sa tunog", "🔊 แตะเพื่อเปิดเสียง", "🔊 Chạm để bật tiếng", "🔊 Toque para ouvir"],
+    ["Tap for sound", "Tekan untuk bunyi", "Ketuk untuk suara", "I-tap para sa tunog", "แตะเพื่อเปิดเสียง", "Chạm để bật tiếng", "Toque para ouvir"],
     ["From", "Dari", "Mulai", "Mula", "เริ่ม", "Chỉ từ", "A partir de"],
     ["a month =", "sebulan =", "sebulan =", "kada buwan =", "ต่อเดือน =", "mỗi tháng =", "por mês ="],
     ["videos · First 3 videos free", "video · 3 video pertama percuma", "video · 3 video pertama gratis", "na video · Libre ang unang 3 video", "คลิป · 3 คลิปแรกฟรี", "video · 3 video đầu miễn phí", "vídeos · Os 3 primeiros vídeos são grátis"],
@@ -32,22 +32,22 @@
      "อัปโหลดวิดีโอ ภายในประมาณหนึ่งนาที คุณจะได้ผลตรวจจาก AI แบบตรงไปตรงมา ซับไตเติลภาษาบ้านๆ คลิปที่ตัดกระชับขึ้น และเสียง AI ภาษาวัยรุ่น หรือถ่ายรูปสินค้า แล้วรับวิดีโอขายของที่มีคนพูดให้",
      "Tải video lên. Khoảng một phút là có ngay đánh giá AI thật lòng, phụ đề bằng tiếng lóng đời thường, bản cắt gọn hơn và giọng AI kiểu lóng. Hoặc chụp ảnh sản phẩm để có video bán hàng biết nói.",
      "Envie um vídeo. Em cerca de um minuto você recebe uma análise sincera da IA, legendas na gíria de verdade, uma versão mais enxuta e uma voz de IA com gíria. Ou tire uma foto do produto e ganhe um vídeo de vendas falado."],
-    ["🎯 AI check", "🎯 Semakan AI", "🎯 Cek AI", "🎯 AI check", "🎯 ตรวจด้วย AI", "🎯 AI chấm điểm", "🎯 Análise da IA"],
+    ["AI check", "Semakan AI", "Cek AI", "AI check", "ตรวจด้วย AI", "AI chấm điểm", "Análise da IA"],
     ["Score, hook, what to fix", "Markah, hook, apa nak dibaiki", "Skor, hook, apa yang perlu diperbaiki", "Score, hook, ano ang aayusin", "คะแนน, ฮุก, จุดที่ต้องแก้", "Điểm, hook, chỗ cần sửa", "Nota, gancho, o que corrigir"],
     ["Try free ›", "Cuba percuma ›", "Coba gratis ›", "Subukan nang libre ›", "ลองฟรี ›", "Dùng thử miễn phí ›", "Teste grátis ›"],
-    ["🛡️ Ban check", "🛡️ Semakan larangan", "🛡️ Cek kata terlarang", "🛡️ Ban check", "🛡️ ตรวจคำต้องห้าม", "🛡️ Kiểm tra từ cấm", "🛡️ Risco de banimento"],
+    ["Ban check", "Semakan larangan", "Cek kata terlarang", "Ban check", "ตรวจคำต้องห้าม", "Kiểm tra từ cấm", "Risco de banimento"],
     ["Words that get TikTok Shop videos flagged", "Perkataan yang buat video TikTok Shop kena flag", "Kata-kata yang bikin video TikTok Shop kena flag", "Mga salitang nagpapa-flag sa TikTok Shop videos", "คำที่ทำให้วิดีโอ TikTok Shop โดนแบน", "Những từ khiến video TikTok Shop bị gắn cờ", "Palavras que fazem vídeos do TikTok Shop serem barrados"],
-    ["💬 Slang subtitles", "💬 Sari kata slanga", "💬 Subtitle gaul", "💬 Slang subtitles", "💬 ซับภาษาบ้านๆ", "💬 Phụ đề tiếng lóng", "💬 Legendas com gíria"],
+    ["Slang subtitles", "Sari kata slanga", "Subtitle gaul", "Slang subtitles", "ซับภาษาบ้านๆ", "Phụ đề tiếng lóng", "Legendas com gíria"],
     ["KL · Jakarta · Taglish · Thai · Viet · Brasil", "KL · Jakarta · Taglish · Thai · Viet · Brasil", "KL · Jakarta · Taglish · Thai · Viet · Brasil", "KL · Jakarta · Taglish · Thai · Viet · Brasil", "KL · Jakarta · Taglish · ไทย · Viet · Brasil", "KL · Jakarta · Taglish · Thai · Việt · Brasil", "KL · Jakarta · Taglish · Thai · Viet · Brasil"],
-    ["✂️ Edited copy", "✂️ Salinan disunting", "✂️ Versi editan", "✂️ Edited copy", "✂️ คลิปตัดใหม่", "✂️ Bản đã cắt", "✂️ Versão editada"],
+    ["Edited copy", "Salinan disunting", "Versi editan", "Edited copy", "คลิปตัดใหม่", "Bản đã cắt", "Versão editada"],
     ["Cuts dead air, adds hook & CTA", "Buang senyap, tambah hook & CTA", "Potong jeda kosong, tambah hook & CTA", "Tinatanggal ang patay na hangin, nagdadagdag ng hook at CTA", "ตัดช่วงเงียบ เพิ่มฮุกและ CTA", "Cắt khoảng lặng, thêm hook & CTA", "Corta silêncios, adiciona gancho e CTA"],
-    ["🎙️ Slang voice", "🎙️ Suara slanga", "🎙️ Suara gaul", "🎙️ Slang voice", "🎙️ เสียงภาษาบ้านๆ", "🎙️ Giọng lóng", "🎙️ Voz com gíria"],
+    ["Slang voice", "Suara slanga", "Suara gaul", "Slang voice", "เสียงภาษาบ้านๆ", "Giọng lóng", "Voz com gíria"],
     ["Dub into another country", "Alih suara ke negara lain", "Dubbing ke negara lain", "I-dub para sa ibang bansa", "พากย์เป็นภาษาประเทศอื่น", "Lồng tiếng sang nước khác", "Dublar para outro país"],
-    ["📸 Photo → video", "📸 Gambar → video", "📸 Foto → video", "📸 Photo → video", "📸 รูป → วิดีโอ", "📸 Ảnh → video", "📸 Foto → vídeo"],
+    ["Photo → video", "Gambar → video", "Foto → video", "Photo → video", "รูป → วิดีโอ", "Ảnh → video", "Foto → vídeo"],
     ["A presenter sells your product", "Pengacara jual produk anda", "Presenter jualan produkmu", "May presenter na magbebenta ng produkto mo", "พรีเซนเตอร์ช่วยขายสินค้าให้", "Người dẫn bán sản phẩm giúp bạn", "Um apresentador vende seu produto"],
-    ["📝 Link → script", "📝 Pautan → skrip", "📝 Link → naskah", "📝 Link → script", "📝 ลิงก์ → สคริปต์", "📝 Link → kịch bản", "📝 Link → roteiro"],
+    ["Link → script", "Pautan → skrip", "Link → naskah", "Link → script", "ลิงก์ → สคริปต์", "Link → kịch bản", "Link → roteiro"],
     ["Paste a product link", "Tampal pautan produk", "Tempel link produk", "I-paste ang link ng produkto", "วางลิงก์สินค้า", "Dán link sản phẩm", "Cole o link do produto"],
-    ["🔥 Trends", "🔥 Trend", "🔥 Tren", "🔥 Trends", "🔥 เทรนด์", "🔥 Xu hướng", "🔥 Tendências"],
+    ["Trends", "Trend", "Tren", "Trends", "เทรนด์", "Xu hướng", "Tendências"],
     ["This week's sounds & hashtags", "Lagu & hashtag minggu ini", "Sound & hashtag minggu ini", "Sounds at hashtags ngayong linggo", "เพลงและแฮชแท็กสัปดาห์นี้", "Âm thanh & hashtag tuần này", "Sons e hashtags da semana"],
     ["Start free", "Mula percuma", "Mulai gratis", "Magsimula nang libre", "เริ่มใช้ฟรี", "Bắt đầu miễn phí", "Comece grátis"],
     ["Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs and 1 AI photo-video free.",
@@ -57,7 +57,7 @@
      "ฟรี: ตรวจด้วย AI, ซับไตเติล, คลิปตัดใหม่, สคริปต์, เทรนด์, ตอบคอมเมนต์ และวางแผนโพสต์ บัญชีใหม่ยังได้พากย์เสียงฟรี 3 ครั้ง และวิดีโอจากรูปด้วย AI ฟรี 1 คลิป",
      "Miễn phí: AI chấm điểm, phụ đề, bản cắt, kịch bản, xu hướng, trả lời bình luận và lịch đăng. Tài khoản mới còn được tặng 3 lần lồng tiếng lóng và 1 video AI từ ảnh.",
      "Grátis: análises da IA, legendas, versões editadas, roteiros, tendências, respostas e planejador. Contas novas também ganham 3 dublagens com gíria e 1 vídeo de foto com IA."],
-    ["💬 Continue with WhatsApp", "💬 Teruskan dengan WhatsApp", "💬 Lanjut dengan WhatsApp", "💬 Magpatuloy gamit ang WhatsApp", "💬 เข้าสู่ระบบด้วย WhatsApp", "💬 Tiếp tục với WhatsApp", "💬 Continuar com WhatsApp"],
+    ["Continue with WhatsApp", "Teruskan dengan WhatsApp", "Lanjut dengan WhatsApp", "Magpatuloy gamit ang WhatsApp", "เข้าสู่ระบบด้วย WhatsApp", "Tiếp tục với WhatsApp", "Continuar com WhatsApp"],
     ["Continue with Google", "Teruskan dengan Google", "Lanjut dengan Google", "Magpatuloy gamit ang Google", "เข้าสู่ระบบด้วย Google", "Tiếp tục với Google", "Continuar com Google"],
     ["Privacy", "Privasi", "Privasi", "Privacy", "ความเป็นส่วนตัว", "Quyền riêng tư", "Privacidade"],
     ["Terms", "Terma", "Ketentuan", "Terms", "ข้อกำหนด", "Điều khoản", "Termos"],
@@ -69,39 +69,39 @@
      "AI có thể sai. Hãy xem lại mọi video trước khi đăng. Gắn nhãn AI-generated cho video làm bằng AI trên TikTok.",
      "A IA pode errar. Confira cada vídeo antes de postar. Marque vídeos feitos com IA como gerados por IA no TikTok."],
     ["Target country", "Negara sasaran", "Negara tujuan", "Target na bansa", "ประเทศเป้าหมาย", "Quốc gia mục tiêu", "País de destino"],
-    ["🎬 Upload your short video", "🎬 Muat naik video pendek anda", "🎬 Unggah video pendekmu", "🎬 I-upload ang short video mo", "🎬 อัปโหลดวิดีโอสั้นของคุณ", "🎬 Tải video ngắn của bạn lên", "🎬 Envie seu vídeo curto"],
+    ["Upload your short video", "Muat naik video pendek anda", "Unggah video pendekmu", "I-upload ang short video mo", "อัปโหลดวิดีโอสั้นของคุณ", "Tải video ngắn của bạn lên", "Envie seu vídeo curto"],
     ["MP4 or MOV, up to 60 seconds. Your video stays private.", "MP4 atau MOV, sehingga 60 saat. Video anda kekal peribadi.", "MP4 atau MOV, maksimal 60 detik. Videomu tetap privat.", "MP4 o MOV, hanggang 60 segundo. Pribado ang video mo.", "MP4 หรือ MOV ยาวไม่เกิน 60 วินาที วิดีโอของคุณเป็นส่วนตัว", "MP4 hoặc MOV, tối đa 60 giây. Video của bạn được giữ riêng tư.", "MP4 ou MOV, até 60 segundos. Seu vídeo continua privado."],
     ["Tap to choose a video", "Tekan untuk pilih video", "Ketuk untuk pilih video", "I-tap para pumili ng video", "แตะเพื่อเลือกวิดีโอ", "Chạm để chọn video", "Toque para escolher um vídeo"],
     ["or drop it here", "atau letak di sini", "atau taruh di sini", "o i-drop dito", "หรือลากมาวางที่นี่", "hoặc thả vào đây", "ou solte aqui"],
     ["AI check", "Semakan AI", "Cek AI", "AI check", "ผลตรวจ AI", "AI chấm điểm", "Análise da IA"],
-    ["⚡ Hook (first 3 seconds):", "⚡ Hook (3 saat pertama):", "⚡ Hook (3 detik pertama):", "⚡ Hook (unang 3 segundo):", "⚡ ฮุก (3 วินาทีแรก):", "⚡ Hook (3 giây đầu):", "⚡ Gancho (3 primeiros segundos):"],
-    ["✅ What works", "✅ Apa yang berkesan", "✅ Yang sudah bagus", "✅ Ano ang gumagana", "✅ จุดที่ดีแล้ว", "✅ Điểm tốt", "✅ O que funciona"],
-    ["🔧 Fix these", "🔧 Baiki yang ini", "🔧 Perbaiki ini", "🔧 Ayusin ang mga ito", "🔧 แก้จุดเหล่านี้", "🔧 Sửa những điểm này", "🔧 Corrija isto"],
+    ["Hook (first 3 seconds):", "Hook (3 saat pertama):", "Hook (3 detik pertama):", "Hook (unang 3 segundo):", "ฮุก (3 วินาทีแรก):", "Hook (3 giây đầu):", "Gancho (3 primeiros segundos):"],
+    ["What works", "Apa yang berkesan", "Yang sudah bagus", "Ano ang gumagana", "จุดที่ดีแล้ว", "Điểm tốt", "O que funciona"],
+    ["Fix these", "Baiki yang ini", "Perbaiki ini", "Ayusin ang mga ito", "แก้จุดเหล่านี้", "Sửa những điểm này", "Corrija isto"],
     ["Make your new video", "Buat video baru anda", "Buat video barumu", "Gawin ang bago mong video", "ทำวิดีโอใหม่ของคุณ", "Tạo video mới", "Faça seu novo vídeo"],
     ["Post to", "Hantar ke", "Posting ke", "I-post sa", "โพสต์ไปที่", "Đăng lên", "Postar em"],
-    ["✂️ Edited copy (cut dead air, hook title, CTA end)", "✂️ Salinan disunting (buang senyap, tajuk hook, CTA di hujung)", "✂️ Versi editan (potong jeda, judul hook, CTA di akhir)", "✂️ Edited copy (tanggal ang patay na hangin, hook title, CTA sa dulo)", "✂️ คลิปตัดใหม่ (ตัดช่วงเงียบ ใส่หัวข้อฮุก ปิดท้ายด้วย CTA)", "✂️ Bản đã cắt (bỏ khoảng lặng, tiêu đề hook, CTA cuối)", "✂️ Versão editada (sem silêncios, título-gancho, CTA no fim)"],
-    ["💬 Slang subtitles", "💬 Sari kata slanga", "💬 Subtitle gaul", "💬 Slang subtitles", "💬 ซับภาษาบ้านๆ", "💬 Phụ đề tiếng lóng", "💬 Legendas com gíria"],
-    ["🎙️ Replace voice with slang AI voice", "🎙️ Tukar suara dengan suara AI slanga", "🎙️ Ganti suara dengan suara AI gaul", "🎙️ Palitan ang boses ng slang AI voice", "🎙️ เปลี่ยนเสียงเป็นเสียง AI ภาษาบ้านๆ", "🎙️ Thay giọng bằng giọng AI kiểu lóng", "🎙️ Trocar a voz por voz de IA com gíria"],
+    ["Edited copy (cut dead air, hook title, CTA end)", "Salinan disunting (buang senyap, tajuk hook, CTA di hujung)", "Versi editan (potong jeda, judul hook, CTA di akhir)", "Edited copy (tanggal ang patay na hangin, hook title, CTA sa dulo)", "คลิปตัดใหม่ (ตัดช่วงเงียบ ใส่หัวข้อฮุก ปิดท้ายด้วย CTA)", "Bản đã cắt (bỏ khoảng lặng, tiêu đề hook, CTA cuối)", "Versão editada (sem silêncios, título-gancho, CTA no fim)"],
+    ["Slang subtitles", "Sari kata slanga", "Subtitle gaul", "Slang subtitles", "ซับภาษาบ้านๆ", "Phụ đề tiếng lóng", "Legendas com gíria"],
+    ["Replace voice with slang AI voice", "Tukar suara dengan suara AI slanga", "Ganti suara dengan suara AI gaul", "Palitan ang boses ng slang AI voice", "เปลี่ยนเสียงเป็นเสียง AI ภาษาบ้านๆ", "Thay giọng bằng giọng AI kiểu lóng", "Trocar a voz por voz de IA com gíria"],
     ["Female voice", "Suara perempuan", "Suara perempuan", "Boses babae", "เสียงผู้หญิง", "Giọng nữ", "Voz feminina"],
     ["Male voice", "Suara lelaki", "Suara laki-laki", "Boses lalaki", "เสียงผู้ชาย", "Giọng nam", "Voz masculina"],
-    ["▶️ Preview", "▶️ Pratonton", "▶️ Pratinjau", "▶️ Preview", "▶️ ดูตัวอย่าง", "▶️ Xem trước", "▶️ Pré-visualizar"],
-    ["⬇️ Make video", "⬇️ Buat video", "⬇️ Buat video", "⬇️ Gawin ang video", "⬇️ สร้างวิดีโอ", "⬇️ Tạo video", "⬇️ Criar vídeo"],
+    ["Preview", "Pratonton", "Pratinjau", "Preview", "ดูตัวอย่าง", "Xem trước", "Pré-visualizar"],
+    ["Make video", "Buat video", "Buat video", "Gawin ang video", "สร้างวิดีโอ", "Tạo video", "Criar vídeo"],
     ["Keep this screen open while it makes the video (about as long as the video).", "Biarkan skrin ini terbuka semasa video dibuat (lebih kurang sepanjang video).", "Biarkan layar ini terbuka selama video dibuat (kira-kira selama durasi video).", "Huwag isara ang screen na ito habang ginagawa ang video (halos kasinghaba ng video).", "เปิดหน้านี้ค้างไว้ระหว่างสร้างวิดีโอ (ใช้เวลาประมาณความยาววิดีโอ)", "Giữ màn hình này mở trong lúc tạo video (khoảng bằng độ dài video).", "Mantenha esta tela aberta enquanto o vídeo é criado (mais ou menos a duração do vídeo)."],
     ["Caption & subtitles", "Kapsyen & sari kata", "Caption & subtitle", "Caption at subtitles", "แคปชันและซับไตเติล", "Caption & phụ đề", "Legenda e legendas do vídeo"],
-    ["⬇️ Download subtitle file (.srt)", "⬇️ Muat turun fail sari kata (.srt)", "⬇️ Unduh file subtitle (.srt)", "⬇️ I-download ang subtitle file (.srt)", "⬇️ ดาวน์โหลดไฟล์ซับ (.srt)", "⬇️ Tải file phụ đề (.srt)", "⬇️ Baixar arquivo de legenda (.srt)"],
+    ["Download subtitle file (.srt)", "Muat turun fail sari kata (.srt)", "Unduh file subtitle (.srt)", "I-download ang subtitle file (.srt)", "ดาวน์โหลดไฟล์ซับ (.srt)", "Tải file phụ đề (.srt)", "Baixar arquivo de legenda (.srt)"],
     ["Subtitle lines", "Baris sari kata", "Baris subtitle", "Mga linya ng subtitle", "บรรทัดซับไตเติล", "Các dòng phụ đề", "Linhas da legenda"],
-    ["➕ Check another video", "➕ Semak video lain", "➕ Cek video lain", "➕ I-check ang ibang video", "➕ ตรวจวิดีโออื่น", "➕ Chấm video khác", "➕ Analisar outro vídeo"],
-    ["🖼️ Photo edit", "🖼️ Sunting gambar", "🖼️ Edit foto", "🖼️ Photo edit", "🖼️ แต่งรูป", "🖼️ Chỉnh ảnh", "🖼️ Edição de foto"],
+    ["Check another video", "Semak video lain", "Cek video lain", "I-check ang ibang video", "ตรวจวิดีโออื่น", "Chấm video khác", "Analisar outro vídeo"],
+    ["Photo edit", "Sunting gambar", "Edit foto", "Photo edit", "แต่งรูป", "Chỉnh ảnh", "Edição de foto"],
     ["Make your product photo look professional: clean studio shot, lifestyle scene or bold colour background.", "Buat gambar produk nampak profesional: gaya studio bersih, suasana gaya hidup atau latar warna terang.", "Bikin foto produk terlihat profesional: foto studio bersih, suasana lifestyle, atau latar warna mencolok.", "Gawing propesyonal ang product photo mo: malinis na studio shot, lifestyle scene o matingkad na kulay na background.", "ทำให้รูปสินค้าดูโปร: แบบสตูดิโอสะอาดตา ฉากไลฟ์สไตล์ หรือพื้นหลังสีสด", "Làm ảnh sản phẩm trông chuyên nghiệp: nền studio sạch, bối cảnh đời thường hoặc nền màu nổi bật.", "Deixe a foto do produto profissional: estúdio limpo, cena lifestyle ou fundo de cor forte."],
     ["Tap to add a product photo", "Tekan untuk tambah gambar produk", "Ketuk untuk tambah foto produk", "I-tap para magdagdag ng product photo", "แตะเพื่อเพิ่มรูปสินค้า", "Chạm để thêm ảnh sản phẩm", "Toque para adicionar a foto do produto"],
     ["Any phone photo is fine", "Gambar telefon pun boleh", "Foto dari HP pun boleh", "Okay lang ang kahit anong phone photo", "ใช้รูปจากมือถือได้เลย", "Ảnh chụp điện thoại là được", "Qualquer foto de celular serve"],
     ["Style", "Gaya", "Gaya", "Style", "สไตล์", "Phong cách", "Estilo"],
-    ["⬜ Studio", "⬜ Studio", "⬜ Studio", "⬜ Studio", "⬜ สตูดิโอ", "⬜ Studio", "⬜ Estúdio"],
-    ["🏡 Lifestyle", "🏡 Gaya hidup", "🏡 Lifestyle", "🏡 Lifestyle", "🏡 ไลฟ์สไตล์", "🏡 Đời thường", "🏡 Lifestyle"],
-    ["🎨 Colour", "🎨 Warna", "🎨 Warna", "🎨 Kulay", "🎨 สีสด", "🎨 Màu sắc", "🎨 Cor"],
+    ["Studio", "Studio", "Studio", "Studio", "สตูดิโอ", "Studio", "Estúdio"],
+    ["Lifestyle", "Gaya hidup", "Lifestyle", "Lifestyle", "ไลฟ์สไตล์", "Đời thường", "Lifestyle"],
+    ["Colour", "Warna", "Warna", "Kulay", "สีสด", "Màu sắc", "Cor"],
     ["Anything special? (optional)", "Ada permintaan khas? (pilihan)", "Ada permintaan khusus? (opsional)", "May espesyal na gusto? (opsyonal)", "มีอะไรพิเศษไหม? (ไม่บังคับ)", "Yêu cầu đặc biệt? (không bắt buộc)", "Algo especial? (opcional)"],
-    ["✨ Edit photo (1 credit)", "✨ Sunting gambar (1 kredit)", "✨ Edit foto (1 kredit)", "✨ I-edit ang photo (1 credit)", "✨ แต่งรูป (1 เครดิต)", "✨ Chỉnh ảnh (1 lượt)", "✨ Editar foto (1 crédito)"],
-    ["📸 Photo → selling video", "📸 Gambar → video jualan", "📸 Foto → video jualan", "📸 Photo → selling video", "📸 รูป → วิดีโอขายของ", "📸 Ảnh → video bán hàng", "📸 Foto → vídeo de vendas"],
+    ["Edit photo (1 credit)", "Sunting gambar (1 kredit)", "Edit foto (1 kredit)", "I-edit ang photo (1 credit)", "แต่งรูป (1 เครดิต)", "Chỉnh ảnh (1 lượt)", "Editar foto (1 crédito)"],
+    ["Photo → selling video", "Gambar → video jualan", "Foto → video jualan", "Photo → selling video", "รูป → วิดีโอขายของ", "Ảnh → video bán hàng", "Foto → vídeo de vendas"],
     ["Snap your product. AI makes an 8-second vertical video with a presenter speaking local slang. Great for affiliate posts.", "Tangkap gambar produk. AI buat video menegak 8 saat dengan pengacara bercakap slanga tempatan. Sesuai untuk post affiliate.", "Foto produkmu. AI membuat video vertikal 8 detik dengan presenter yang ngomong pakai bahasa gaul lokal. Cocok untuk posting affiliate.", "Kunan ang produkto mo. Gagawa ang AI ng 8-segundong vertical video na may presenter na nagsasalita ng lokal na slang. Swak sa affiliate posts.", "ถ่ายรูปสินค้า AI จะทำวิดีโอแนวตั้ง 8 วินาที มีพรีเซนเตอร์พูดภาษาบ้านๆ เหมาะกับโพสต์แอฟฟิลิเอต", "Chụp sản phẩm. AI tạo video dọc 8 giây với người dẫn nói tiếng lóng địa phương. Hợp cho bài affiliate.", "Fotografe seu produto. A IA cria um vídeo vertical de 8 segundos com um apresentador falando a gíria local. Ótimo para posts de afiliado."],
     ["Clear photo, product in the middle", "Gambar jelas, produk di tengah", "Foto jelas, produk di tengah", "Malinaw na photo, nasa gitna ang produkto", "รูปชัด สินค้าอยู่ตรงกลาง", "Ảnh rõ, sản phẩm ở giữa", "Foto nítida, produto no centro"],
     ["Product name", "Nama produk", "Nama produk", "Pangalan ng produkto", "ชื่อสินค้า", "Tên sản phẩm", "Nome do produto"],
@@ -113,29 +113,29 @@
     ["No AI video credits left. WhatsApp 016-441 3310 to top up.", "Kredit video AI sudah habis. WhatsApp 016-441 3310 untuk tambah nilai.", "Kredit video AI habis. WhatsApp 016-441 3310 untuk isi ulang.", "Ubos na ang AI video credit. Mag-WhatsApp sa 016-441 3310 para mag-top up.", "เครดิตวิดีโอ AI หมดแล้ว WhatsApp 016-441 3310 เพื่อเติม", "Hết lượt video AI. WhatsApp 016-441 3310 để nạp thêm.", "Sem créditos de vídeo IA. WhatsApp 016-441 3310 para recarregar."],
     ["No voice dub credits left. WhatsApp 016-441 3310 to top up.", "Kredit alih suara sudah habis. WhatsApp 016-441 3310 untuk tambah nilai.", "Kredit dubbing habis. WhatsApp 016-441 3310 untuk isi ulang.", "Ubos na ang voice dub credit. Mag-WhatsApp sa 016-441 3310 para mag-top up.", "เครดิตพากย์เสียงหมดแล้ว WhatsApp 016-441 3310 เพื่อเติม", "Hết lượt lồng tiếng. WhatsApp 016-441 3310 để nạp thêm.", "Sem créditos de dublagem. WhatsApp 016-441 3310 para recarregar."],
     ["No premium voice credits left. WhatsApp 016-441 3310 to top up.", "Kredit suara premium sudah habis. WhatsApp 016-441 3310 untuk tambah nilai.", "Kredit suara premium habis. WhatsApp 016-441 3310 untuk isi ulang.", "Ubos na ang premium voice credit. Mag-WhatsApp sa 016-441 3310 para mag-top up.", "เครดิตเสียงพรีเมียมหมดแล้ว WhatsApp 016-441 3310 เพื่อเติม", "Hết lượt giọng cao cấp. WhatsApp 016-441 3310 để nạp thêm.", "Sem créditos de voz premium. WhatsApp 016-441 3310 para recarregar."],
-    ["🧑 Presenter holds it", "🧑 Pengacara pegang produk", "🧑 Presenter pegang produk", "🧑 Hawak ng presenter", "🧑 พรีเซนเตอร์ถือสินค้า", "🧑 Người dẫn cầm sản phẩm", "🧑 Apresentador segura"],
-    ["✨ Product showcase", "✨ Paparan produk", "✨ Pamer produk", "✨ Product showcase", "✨ โชว์สินค้า", "✨ Trưng bày sản phẩm", "✨ Vitrine do produto"],
-    ["✨ Make my video (1 credit)", "✨ Buat video saya (1 kredit)", "✨ Buat videoku (1 kredit)", "✨ Gawin ang video ko (1 credit)", "✨ สร้างวิดีโอให้ฉัน (1 เครดิต)", "✨ Tạo video cho tôi (1 lượt)", "✨ Criar meu vídeo (1 crédito)"],
-    ["📝 Product link → script", "📝 Pautan produk → skrip", "📝 Link produk → naskah", "📝 Product link → script", "📝 ลิงก์สินค้า → สคริปต์", "📝 Link sản phẩm → kịch bản", "📝 Link do produto → roteiro"],
+    ["Presenter holds it", "Pengacara pegang produk", "Presenter pegang produk", "Hawak ng presenter", "พรีเซนเตอร์ถือสินค้า", "Người dẫn cầm sản phẩm", "Apresentador segura"],
+    ["Product showcase", "Paparan produk", "Pamer produk", "Product showcase", "โชว์สินค้า", "Trưng bày sản phẩm", "Vitrine do produto"],
+    ["Make my video (1 credit)", "Buat video saya (1 kredit)", "Buat videoku (1 kredit)", "Gawin ang video ko (1 credit)", "สร้างวิดีโอให้ฉัน (1 เครดิต)", "Tạo video cho tôi (1 lượt)", "Criar meu vídeo (1 crédito)"],
+    ["Product link → script", "Pautan produk → skrip", "Link produk → naskah", "Product link → script", "ลิงก์สินค้า → สคริปต์", "Link sản phẩm → kịch bản", "Link do produto → roteiro"],
     ["Product link", "Pautan produk", "Link produk", "Link ng produkto", "ลิงก์สินค้า", "Link sản phẩm", "Link do produto"],
     ["Or describe it", "Atau terangkan", "Atau jelaskan", "O ilarawan ito", "หรือบรรยายสินค้า", "Hoặc mô tả sản phẩm", "Ou descreva"],
     ["Write scripts", "Tulis skrip", "Tulis naskah", "Gumawa ng scripts", "เขียนสคริปต์", "Viết kịch bản", "Escrever roteiros"],
-    ["🔥 Trend finder", "🔥 Pencari trend", "🔥 Pencari tren", "🔥 Trend finder", "🔥 ค้นหาเทรนด์", "🔥 Tìm xu hướng", "🔥 Buscador de tendências"],
+    ["Trend finder", "Pencari trend", "Pencari tren", "Trend finder", "ค้นหาเทรนด์", "Tìm xu hướng", "Buscador de tendências"],
     ["Sounds, hashtags and formats trending this week in your country, searched live.", "Lagu, hashtag dan format yang trending minggu ini di negara anda, dicari secara langsung.", "Sound, hashtag, dan format yang lagi tren minggu ini di negaramu, dicari langsung.", "Mga sounds, hashtags at format na trending ngayong linggo sa bansa mo, hinanap nang live.", "เพลง แฮชแท็ก และรูปแบบคลิปที่กำลังฮิตสัปดาห์นี้ในประเทศคุณ ค้นหาแบบสด", "Âm thanh, hashtag và định dạng đang hot tuần này ở nước bạn, tìm trực tiếp.", "Sons, hashtags e formatos em alta nesta semana no seu país, pesquisados ao vivo."],
     ["Your niche (optional)", "Niche anda (pilihan)", "Niche kamu (opsional)", "Niche mo (opsyonal)", "หมวดของคุณ (ไม่บังคับ)", "Ngách của bạn (không bắt buộc)", "Seu nicho (opcional)"],
     ["Find trends", "Cari trend", "Cari tren", "Hanapin ang trends", "ค้นหาเทรนด์", "Tìm xu hướng", "Buscar tendências"],
-    ["🖼️ Cover maker", "🖼️ Pembuat kulit video", "🖼️ Pembuat cover", "🖼️ Cover maker", "🖼️ ทำหน้าปก", "🖼️ Tạo ảnh bìa", "🖼️ Criador de capa"],
+    ["Cover maker", "Pembuat kulit video", "Pembuat cover", "Cover maker", "ทำหน้าปก", "Tạo ảnh bìa", "Criador de capa"],
     ["A scroll-stopping cover from your video or a photo.", "Kulit video yang buat orang berhenti scroll, dari video atau gambar anda.", "Cover yang bikin orang berhenti scroll, dari video atau fotomu.", "Cover na papahintuin ang pag-scroll, mula sa video o photo mo.", "หน้าปกที่ทำให้คนหยุดเลื่อน จากวิดีโอหรือรูปของคุณ", "Ảnh bìa khiến người xem dừng lướt, từ video hoặc ảnh của bạn.", "Uma capa que faz parar de rolar, a partir do seu vídeo ou de uma foto."],
     ["Use my video", "Guna video saya", "Pakai videoku", "Gamitin ang video ko", "ใช้วิดีโอของฉัน", "Dùng video của tôi", "Usar meu vídeo"],
     ["Use a photo", "Guna gambar", "Pakai foto", "Gumamit ng photo", "ใช้รูป", "Dùng ảnh", "Usar uma foto"],
     ["Cover title", "Tajuk kulit", "Judul cover", "Title ng cover", "หัวข้อบนปก", "Tiêu đề ảnh bìa", "Título da capa"],
     ["Make cover", "Buat kulit", "Buat cover", "Gawin ang cover", "สร้างหน้าปก", "Tạo ảnh bìa", "Criar capa"],
-    ["💬 Comment replies", "💬 Balas komen", "💬 Balas komentar", "💬 Comment replies", "💬 ตอบคอมเมนต์", "💬 Trả lời bình luận", "💬 Respostas aos comentários"],
+    ["Comment replies", "Balas komen", "Balas komentar", "Comment replies", "ตอบคอมเมนต์", "Trả lời bình luận", "Respostas aos comentários"],
     ["Paste comments from your video (one per line). Get friendly replies in slang.", "Tampal komen dari video anda (satu baris satu). Dapatkan balasan mesra dalam slanga.", "Tempel komentar dari videomu (satu per baris). Dapatkan balasan ramah pakai bahasa gaul.", "I-paste ang mga comment mula sa video mo (isa bawat linya). Makakuha ng friendly na sagot sa slang.", "วางคอมเมนต์จากวิดีโอ (บรรทัดละหนึ่งอัน) รับคำตอบเป็นกันเองแบบภาษาบ้านๆ", "Dán bình luận từ video (mỗi dòng một cái). Nhận câu trả lời thân thiện bằng tiếng lóng.", "Cole os comentários do vídeo (um por linha). Receba respostas simpáticas na gíria."],
     ["Product (optional)", "Produk (pilihan)", "Produk (opsional)", "Produkto (opsyonal)", "สินค้า (ไม่บังคับ)", "Sản phẩm (không bắt buộc)", "Produto (opcional)"],
     ["Comments", "Komen", "Komentar", "Mga comment", "คอมเมนต์", "Bình luận", "Comentários"],
     ["Write replies", "Tulis balasan", "Tulis balasan", "Gumawa ng replies", "เขียนคำตอบ", "Viết câu trả lời", "Escrever respostas"],
-    ["📅 Post planner", "📅 Perancang post", "📅 Perencana posting", "📅 Post planner", "📅 วางแผนโพสต์", "📅 Lịch đăng bài", "📅 Planejador de posts"],
+    ["Post planner", "Perancang post", "Perencana posting", "Post planner", "วางแผนโพสต์", "Lịch đăng bài", "Planejador de posts"],
     ["A 7-day posting plan with the best times for your country.", "Pelan post 7 hari dengan masa terbaik untuk negara anda.", "Rencana posting 7 hari dengan jam terbaik untuk negaramu.", "7-araw na posting plan na may pinakamagandang oras para sa bansa mo.", "แผนโพสต์ 7 วัน พร้อมเวลาที่ดีที่สุดสำหรับประเทศคุณ", "Kế hoạch đăng 7 ngày với khung giờ tốt nhất cho nước bạn.", "Um plano de 7 dias com os melhores horários para o seu país."],
     ["Niche", "Niche", "Niche", "Niche", "หมวด", "Ngách", "Nicho"],
     ["Posts per day", "Post sehari", "Posting per hari", "Posts bawat araw", "โพสต์ต่อวัน", "Số bài mỗi ngày", "Posts por dia"],
@@ -160,12 +160,12 @@
     ["e.g. skincare, kitchen, baju raya", "cth. penjagaan kulit, dapur, baju raya", "mis. skincare, dapur, baju lebaran", "hal. skincare, kusina, damit", "เช่น สกินแคร์ ของใช้ในครัว เสื้อผ้า", "vd. skincare, đồ bếp, quần áo", "ex.: skincare, cozinha, moda"],
     ["e.g. Murah gila weh!", "cth. Murah gila weh!", "mis. Murah banget sumpah!", "hal. Sobrang mura, grabe!", "เช่น ถูกมากแม่!", "vd. Rẻ quá trời luôn!", "ex.: Barato demais, gente!"],
     ["e.g. home & kitchen affiliate", "cth. affiliate rumah & dapur", "mis. affiliate rumah & dapur", "hal. home & kitchen affiliate", "เช่น แอฟฟิลิเอตของใช้ในบ้าน", "vd. affiliate đồ gia dụng", "ex.: afiliado de casa e cozinha"],
-    ["⭐ Premium voice (ElevenLabs) — uses 1 premium credit", "⭐ Suara premium (ElevenLabs) — guna 1 kredit premium", "⭐ Suara premium (ElevenLabs) — pakai 1 kredit premium", "⭐ Premium voice (ElevenLabs) — gagamit ng 1 premium credit", "⭐ เสียงพรีเมียม (ElevenLabs) — ใช้ 1 เครดิตพรีเมียม", "⭐ Giọng cao cấp (ElevenLabs) — dùng 1 tín dụng cao cấp", "⭐ Voz premium (ElevenLabs) — usa 1 crédito premium"],
+    ["Premium voice (ElevenLabs) — uses 1 premium credit", "Suara premium (ElevenLabs) — guna 1 kredit premium", "Suara premium (ElevenLabs) — pakai 1 kredit premium", "Premium voice (ElevenLabs) — gagamit ng 1 premium credit", "เสียงพรีเมียม (ElevenLabs) — ใช้ 1 เครดิตพรีเมียม", "Giọng cao cấp (ElevenLabs) — dùng 1 tín dụng cao cấp", "Voz premium (ElevenLabs) — usa 1 crédito premium"],
     ["Premium voice busy — used standard voice, your premium credit was returned.", "Suara premium sibuk — guna suara biasa, kredit premium anda telah dipulangkan.", "Suara premium lagi sibuk — pakai suara standar, kredit premiummu sudah dikembalikan.", "Busy ang premium voice — standard voice ang ginamit, ibinalik ang premium credit mo.", "เสียงพรีเมียมไม่ว่าง — ใช้เสียงมาตรฐานแทน คืนเครดิตพรีเมียมให้แล้ว", "Giọng cao cấp đang bận — đã dùng giọng thường, tín dụng cao cấp đã được hoàn lại.", "Voz premium ocupada — usamos a voz padrão e devolvemos seu crédito premium."],
     ["Download your video within 5 hours — we delete it after that for your privacy.", "Muat turun video anda dalam masa 5 jam — kami padam selepas itu untuk privasi anda.", "Unduh videomu dalam 5 jam — setelah itu kami hapus demi privasimu.", "I-download ang video mo sa loob ng 5 oras — buburahin namin ito pagkatapos para sa privacy mo.", "ดาวน์โหลดวิดีโอภายใน 5 ชั่วโมง — หลังจากนั้นเราจะลบทิ้งเพื่อความเป็นส่วนตัวของคุณ", "Tải video trong vòng 5 giờ — sau đó chúng tôi sẽ xóa để bảo vệ quyền riêng tư của bạn.", "Baixe seu vídeo em até 5 horas — depois disso apagamos para proteger sua privacidade."],
     ["We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.", "Kami simpan teks skrip sahaja untuk tambah baik hasil. Video dan gambar anda dipadam selepas dimuat turun, atau dalam masa 5 jam.", "Kami hanya menyimpan teks skrip untuk meningkatkan hasil. Video dan fotomu dihapus setelah diunduh, atau dalam 5 jam.", "Script text lang ang itinatago namin para gumanda ang resulta. Binubura ang mga video at litrato mo pagkatapos i-download, o sa loob ng 5 oras.", "เราเก็บเฉพาะข้อความสคริปต์เพื่อปรับปรุงผลลัพธ์ วิดีโอและรูปของคุณจะถูกลบหลังดาวน์โหลด หรือภายใน 5 ชั่วโมง", "Chúng tôi chỉ giữ văn bản kịch bản để cải thiện kết quả. Video và ảnh của bạn sẽ bị xóa sau khi tải xuống, hoặc trong vòng 5 giờ.", "Guardamos só o texto do roteiro para melhorar os resultados. Seus vídeos e fotos são apagados após o download, ou em até 5 horas."],
-    ["🔗 Download link (works on any phone, 5 hours)", "🔗 Pautan muat turun (boleh guna di mana-mana telefon, 5 jam)", "🔗 Link unduhan (bisa di HP apa saja, 5 jam)", "🔗 Download link (gumagana sa kahit anong phone, 5 oras)", "🔗 ลิงก์ดาวน์โหลด (ใช้ได้ทุกมือถือ 5 ชั่วโมง)", "🔗 Link tải (dùng được trên mọi điện thoại, 5 giờ)", "🔗 Link de download (funciona em qualquer celular, 5 horas)"],
-    ["✅ Saved. We deleted the server copy for your privacy.", "✅ Disimpan. Kami telah padam salinan di pelayan untuk privasi anda.", "✅ Tersimpan. Salinan di server sudah kami hapus demi privasimu.", "✅ Na-save. Binura namin ang kopya sa server para sa privacy mo.", "✅ บันทึกแล้ว เราลบสำเนาบนเซิร์ฟเวอร์เพื่อความเป็นส่วนตัวของคุณ", "✅ Đã lưu. Chúng tôi đã xóa bản trên máy chủ để bảo vệ quyền riêng tư của bạn.", "✅ Salvo. Apagamos a cópia do servidor para proteger sua privacidade."],
+    ["Download link (works on any phone, 5 hours)", "Pautan muat turun (boleh guna di mana-mana telefon, 5 jam)", "Link unduhan (bisa di HP apa saja, 5 jam)", "Download link (gumagana sa kahit anong phone, 5 oras)", "ลิงก์ดาวน์โหลด (ใช้ได้ทุกมือถือ 5 ชั่วโมง)", "Link tải (dùng được trên mọi điện thoại, 5 giờ)", "Link de download (funciona em qualquer celular, 5 horas)"],
+    ["Saved. We deleted the server copy for your privacy.", "Disimpan. Kami telah padam salinan di pelayan untuk privasi anda.", "Tersimpan. Salinan di server sudah kami hapus demi privasimu.", "Na-save. Binura namin ang kopya sa server para sa privacy mo.", "บันทึกแล้ว เราลบสำเนาบนเซิร์ฟเวอร์เพื่อความเป็นส่วนตัวของคุณ", "Đã lưu. Chúng tôi đã xóa bản trên máy chủ để bảo vệ quyền riêng tư của bạn.", "Salvo. Apagamos a cópia do servidor para proteger sua privacidade."],
   ];
   T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 países"]);
   T.push(["Upload your video", "Muat naik video anda", "Unggah videomu", "I-upload ang video mo", "อัปโหลดวิดีโอของคุณ", "Tải video của bạn lên", "Envie seu vídeo"]);
@@ -173,8 +173,8 @@
   T.push(["Make video", "Buat video", "Buat video", "Gawin ang video", "สร้างวิดีโอ", "Tạo video", "Criar vídeo"]);
   T.push(["The AI voice and subtitles will speak this country's slang.", "Suara AI dan sari kata akan guna slanga negara ini.", "Suara AI dan subtitle akan pakai bahasa gaul negara ini.", "Ang AI voice at subtitles ay gagamit ng slang ng bansang ito.", "เสียง AI และซับไตเติลจะใช้ภาษาบ้านๆ ของประเทศนี้", "Giọng AI và phụ đề sẽ dùng tiếng lóng của nước này.", "A voz de IA e as legendas vão usar a gíria deste país."]);
   T.push(["Upload your video first (step 1).", "Muat naik video anda dahulu (langkah 1).", "Unggah videomu dulu (langkah 1).", "I-upload muna ang video mo (hakbang 1).", "อัปโหลดวิดีโอก่อน (ขั้นที่ 1)", "Hãy tải video lên trước (bước 1).", "Envie seu vídeo primeiro (passo 1)."]);
-  T.push(["✅ Video uploaded", "✅ Video sudah dimuat naik", "✅ Video sudah terunggah", "✅ Na-upload na ang video", "✅ อัปโหลดวิดีโอแล้ว", "✅ Đã tải video lên", "✅ Vídeo enviado"]);
-  T.push(["⚙️ More options", "⚙️ Pilihan lain", "⚙️ Opsi lainnya", "⚙️ Iba pang opsyon", "⚙️ ตัวเลือกเพิ่มเติม", "⚙️ Tùy chọn khác", "⚙️ Mais opções"]);
+  T.push(["Video uploaded", "Video sudah dimuat naik", "Video sudah terunggah", "Na-upload na ang video", "อัปโหลดวิดีโอแล้ว", "Đã tải video lên", "Vídeo enviado"]);
+  T.push(["More options", "Pilihan lain", "Opsi lainnya", "Iba pang opsyon", "ตัวเลือกเพิ่มเติม", "Tùy chọn khác", "Mais opções"]);
   T.push(["Tap the picture to watch it first.", "Tekan gambar untuk tonton dahulu.", "Ketuk gambar untuk menonton dulu.", "I-tap ang larawan para mapanood muna.", "แตะที่ภาพเพื่อดูก่อน", "Chạm vào hình để xem trước.", "Toque na imagem para assistir primeiro."]);
   T.push(["↺ Use my last video", "↺ Guna video terakhir saya", "↺ Pakai video terakhirku", "↺ Gamitin ang huli kong video", "↺ ใช้วิดีโอล่าสุดของฉัน", "↺ Dùng video gần nhất của tôi", "↺ Usar meu último vídeo"]);
   T.push(["Tap a video to watch it full screen.", "Tekan video untuk tonton skrin penuh.", "Ketuk video untuk menonton layar penuh.", "I-tap ang video para mapanood nang full screen.", "แตะวิดีโอเพื่อดูแบบเต็มจอ", "Chạm vào video để xem toàn màn hình.", "Toque em um vídeo para ver em tela cheia."]);
@@ -183,22 +183,22 @@
   T.push(["Your last video has expired. Please upload it again.", "Video terakhir anda sudah tamat tempoh. Sila muat naik semula.", "Video terakhirmu sudah kedaluwarsa. Silakan unggah lagi.", "Expired na ang huli mong video. I-upload ulit.", "วิดีโอล่าสุดหมดอายุแล้ว กรุณาอัปโหลดใหม่", "Video gần nhất đã hết hạn. Vui lòng tải lên lại.", "Seu último vídeo expirou. Envie de novo."]);
   T.push(["Could not open your last video. Please upload it again.", "Tidak dapat buka video terakhir anda. Sila muat naik semula.", "Tidak bisa membuka video terakhirmu. Silakan unggah lagi.", "Hindi mabuksan ang huli mong video. I-upload ulit.", "เปิดวิดีโอล่าสุดไม่ได้ กรุณาอัปโหลดใหม่", "Không mở được video gần nhất. Vui lòng tải lên lại.", "Não foi possível abrir seu último vídeo. Envie de novo."]);
   // app Video tab: waiting state, result, more options, background for wide video (8 Dec)
-  T.push(["💡 This video has a TikTok/app logo on it. For a clean result, upload the original video from your phone gallery (not one downloaded from TikTok).", "💡 Video ini ada logo TikTok/aplikasi. Untuk hasil yang bersih, muat naik video asal dari galeri telefon anda (bukan yang dimuat turun dari TikTok).", "💡 Video ini ada logo TikTok/aplikasi. Biar hasilnya bersih, unggah video asli dari galeri HP-mu (bukan yang diunduh dari TikTok).", "💡 May logo ng TikTok/app ang video na ito. Para malinis ang resulta, i-upload ang orihinal na video mula sa gallery ng phone mo (hindi yung na-download mula sa TikTok).", "💡 วิดีโอนี้มีโลโก้ TikTok/แอปติดอยู่ เพื่อผลลัพธ์ที่สะอาด ให้อัปโหลดวิดีโอต้นฉบับจากแกลเลอรีในโทรศัพท์ (ไม่ใช่คลิปที่ดาวน์โหลดจาก TikTok)", "💡 Video này có logo TikTok/ứng dụng. Để có kết quả sạch, hãy tải lên video gốc từ thư viện điện thoại (không phải video tải về từ TikTok).", "💡 Este vídeo tem a logo do TikTok/app. Para um resultado limpo, envie o vídeo original da galeria do celular (não um baixado do TikTok)."]);
-  T.push(["🗯️ Show them as speech bubbles beside the speaker", "🗯️ Tunjuk sebagai belon cakap di sebelah orang yang bercakap", "🗯️ Tampilkan sebagai balon kata di samping pembicara", "🗯️ Ipakita bilang speech bubble sa tabi ng nagsasalita", "🗯️ แสดงเป็นบอลลูนคำพูดข้างคนพูด", "🗯️ Hiện thành bong bóng thoại cạnh người nói", "🗯️ Mostrar como balões de fala ao lado de quem fala"]);
+  T.push(["This video has a TikTok/app logo on it. For a clean result, upload the original video from your phone gallery (not one downloaded from TikTok).", "Video ini ada logo TikTok/aplikasi. Untuk hasil yang bersih, muat naik video asal dari galeri telefon anda (bukan yang dimuat turun dari TikTok).", "Video ini ada logo TikTok/aplikasi. Biar hasilnya bersih, unggah video asli dari galeri HP-mu (bukan yang diunduh dari TikTok).", "May logo ng TikTok/app ang video na ito. Para malinis ang resulta, i-upload ang orihinal na video mula sa gallery ng phone mo (hindi yung na-download mula sa TikTok).", "วิดีโอนี้มีโลโก้ TikTok/แอปติดอยู่ เพื่อผลลัพธ์ที่สะอาด ให้อัปโหลดวิดีโอต้นฉบับจากแกลเลอรีในโทรศัพท์ (ไม่ใช่คลิปที่ดาวน์โหลดจาก TikTok)", "Video này có logo TikTok/ứng dụng. Để có kết quả sạch, hãy tải lên video gốc từ thư viện điện thoại (không phải video tải về từ TikTok).", "Este vídeo tem a logo do TikTok/app. Para um resultado limpo, envie o vídeo original da galeria do celular (não um baixado do TikTok)."]);
+  T.push(["Show them as speech bubbles beside the speaker", "Tunjuk sebagai belon cakap di sebelah orang yang bercakap", "Tampilkan sebagai balon kata di samping pembicara", "Ipakita bilang speech bubble sa tabi ng nagsasalita", "แสดงเป็นบอลลูนคำพูดข้างคนพูด", "Hiện thành bong bóng thoại cạnh người nói", "Mostrar como balões de fala ao lado de quem fala"]);
   T.push(["Video length (AI keeps the best parts)", "Panjang video (AI simpan bahagian terbaik)", "Durasi video (AI simpan bagian terbaik)", "Haba ng video (itatabi ng AI ang pinakamagandang parte)", "ความยาววิดีโอ (AI เก็บช่วงที่ดีที่สุดไว้)", "Độ dài video (AI giữ lại đoạn hay nhất)", "Duração do vídeo (a IA mantém as melhores partes)"]);
   T.push(["Full", "Penuh", "Penuh", "Buo", "เต็ม", "Đầy đủ", "Completo"]);
   T.push(["left", "lagi", "lagi", "natitira", "ครั้งที่เหลือ", "còn lại", "restantes"]);
-  T.push(["⬆️ Uploading your video…", "⬆️ Sedang muat naik video anda…", "⬆️ Mengunggah videomu…", "⬆️ Ina-upload ang video mo…", "⬆️ กำลังอัปโหลดวิดีโอ…", "⬆️ Đang tải video lên…", "⬆️ Enviando seu vídeo…"]);
-  T.push(["🤖 AI is watching your video… (about 1 minute)", "🤖 AI sedang tonton video anda… (lebih kurang 1 minit)", "🤖 AI sedang menonton videomu… (sekitar 1 menit)", "🤖 Pinapanood ng AI ang video mo… (mga 1 minuto)", "🤖 AI กำลังดูวิดีโอของคุณ… (ประมาณ 1 นาที)", "🤖 AI đang xem video của bạn… (khoảng 1 phút)", "🤖 A IA está assistindo seu vídeo… (cerca de 1 minuto)"]);
-  T.push(["🔄 Converting your video so it works on any phone…", "🔄 Sedang tukar format video supaya boleh main di mana-mana telefon…", "🔄 Mengonversi videomu supaya bisa diputar di HP apa pun…", "🔄 Kino-convert ang video mo para gumana sa kahit anong phone…", "🔄 กำลังแปลงวิดีโอให้เล่นได้ทุกโทรศัพท์…", "🔄 Đang chuyển đổi video để chạy được trên mọi điện thoại…", "🔄 Convertendo seu vídeo para funcionar em qualquer celular…"]);
+  T.push(["Uploading your video…", "Sedang muat naik video anda…", "Mengunggah videomu…", "Ina-upload ang video mo…", "กำลังอัปโหลดวิดีโอ…", "Đang tải video lên…", "Enviando seu vídeo…"]);
+  T.push(["AI is watching your video… (about 1 minute)", "AI sedang tonton video anda… (lebih kurang 1 minit)", "AI sedang menonton videomu… (sekitar 1 menit)", "Pinapanood ng AI ang video mo… (mga 1 minuto)", "AI กำลังดูวิดีโอของคุณ… (ประมาณ 1 นาที)", "AI đang xem video của bạn… (khoảng 1 phút)", "A IA está assistindo seu vídeo… (cerca de 1 minuto)"]);
+  T.push(["Converting your video so it works on any phone…", "Sedang tukar format video supaya boleh main di mana-mana telefon…", "Mengonversi videomu supaya bisa diputar di HP apa pun…", "Kino-convert ang video mo para gumana sa kahit anong phone…", "กำลังแปลงวิดีโอให้เล่นได้ทุกโทรศัพท์…", "Đang chuyển đổi video để chạy được trên mọi điện thoại…", "Convertendo seu vídeo para funcionar em qualquer celular…"]);
   T.push(["Done", "Siap", "Selesai", "Tapos na", "เสร็จแล้ว", "Xong", "Pronto"]);
-  T.push(["💡 Videos under 30 seconds finish faster", "💡 Video bawah 30 saat siap lebih cepat", "💡 Video di bawah 30 detik lebih cepat selesai", "💡 Mas mabilis matapos ang video na wala pang 30 segundo", "💡 วิดีโอที่สั้นกว่า 30 วินาทีจะเสร็จเร็วกว่า", "💡 Video dưới 30 giây xử lý nhanh hơn", "💡 Vídeos com menos de 30 segundos ficam prontos mais rápido"]);
-  T.push(["💡 Portrait video works best for TikTok", "💡 Video menegak paling sesuai untuk TikTok", "💡 Video vertikal paling cocok untuk TikTok", "💡 Pinakabagay sa TikTok ang patayong video", "💡 วิดีโอแนวตั้งเหมาะกับ TikTok ที่สุด", "💡 Video dọc hợp với TikTok nhất", "💡 Vídeo vertical funciona melhor no TikTok"]);
-  T.push(["💡 A strong first 3 seconds keeps people watching", "💡 3 saat pertama yang kuat buat orang terus tonton", "💡 3 detik pertama yang kuat bikin orang terus nonton", "💡 Malakas na unang 3 segundo, mas maraming manonood hanggang dulo", "💡 3 วินาทีแรกที่ปังทำให้คนดูต่อ", "💡 3 giây đầu cuốn hút sẽ giữ chân người xem", "💡 Um começo forte nos 3 primeiros segundos prende a atenção"]);
-  T.push(["💡 Clear voice gives better subtitles", "💡 Suara yang jelas beri sari kata lebih tepat", "💡 Suara yang jelas bikin subtitle lebih akurat", "💡 Mas malinaw na boses, mas magandang subtitles", "💡 เสียงชัดได้ซับที่แม่นกว่า", "💡 Giọng rõ thì phụ đề chuẩn hơn", "💡 Voz clara gera legendas melhores"]);
-  T.push(["💡 After this you can switch to another country's slang", "💡 Lepas ini anda boleh tukar ke slanga negara lain", "💡 Setelah ini kamu bisa ganti ke bahasa gaul negara lain", "💡 Pagkatapos nito, puwede kang lumipat sa slang ng ibang bansa", "💡 หลังจากนี้เปลี่ยนเป็นภาษาบ้านๆ ของประเทศอื่นได้", "💡 Sau đó bạn có thể đổi sang tiếng lóng nước khác", "💡 Depois você pode trocar para a gíria de outro país"]);
-  T.push(["⬇️ Download video", "⬇️ Muat turun video", "⬇️ Unduh video", "⬇️ I-download ang video", "⬇️ ดาวน์โหลดวิดีโอ", "⬇️ Tải video về", "⬇️ Baixar vídeo"]);
-  T.push(["💾 Save to phone / share", "💾 Simpan ke telefon / kongsi", "💾 Simpan ke HP / bagikan", "💾 I-save sa phone / i-share", "💾 บันทึกลงเครื่อง / แชร์", "💾 Lưu vào máy / chia sẻ", "💾 Salvar no celular / compartilhar"]);
+  T.push(["Videos under 30 seconds finish faster", "Video bawah 30 saat siap lebih cepat", "Video di bawah 30 detik lebih cepat selesai", "Mas mabilis matapos ang video na wala pang 30 segundo", "วิดีโอที่สั้นกว่า 30 วินาทีจะเสร็จเร็วกว่า", "Video dưới 30 giây xử lý nhanh hơn", "Vídeos com menos de 30 segundos ficam prontos mais rápido"]);
+  T.push(["Portrait video works best for TikTok", "Video menegak paling sesuai untuk TikTok", "Video vertikal paling cocok untuk TikTok", "Pinakabagay sa TikTok ang patayong video", "วิดีโอแนวตั้งเหมาะกับ TikTok ที่สุด", "Video dọc hợp với TikTok nhất", "Vídeo vertical funciona melhor no TikTok"]);
+  T.push(["A strong first 3 seconds keeps people watching", "3 saat pertama yang kuat buat orang terus tonton", "3 detik pertama yang kuat bikin orang terus nonton", "Malakas na unang 3 segundo, mas maraming manonood hanggang dulo", "3 วินาทีแรกที่ปังทำให้คนดูต่อ", "3 giây đầu cuốn hút sẽ giữ chân người xem", "Um começo forte nos 3 primeiros segundos prende a atenção"]);
+  T.push(["Clear voice gives better subtitles", "Suara yang jelas beri sari kata lebih tepat", "Suara yang jelas bikin subtitle lebih akurat", "Mas malinaw na boses, mas magandang subtitles", "เสียงชัดได้ซับที่แม่นกว่า", "Giọng rõ thì phụ đề chuẩn hơn", "Voz clara gera legendas melhores"]);
+  T.push(["After this you can switch to another country's slang", "Lepas ini anda boleh tukar ke slanga negara lain", "Setelah ini kamu bisa ganti ke bahasa gaul negara lain", "Pagkatapos nito, puwede kang lumipat sa slang ng ibang bansa", "หลังจากนี้เปลี่ยนเป็นภาษาบ้านๆ ของประเทศอื่นได้", "Sau đó bạn có thể đổi sang tiếng lóng nước khác", "Depois você pode trocar para a gíria de outro país"]);
+  T.push(["Download video", "Muat turun video", "Unduh video", "I-download ang video", "ดาวน์โหลดวิดีโอ", "Tải video về", "Baixar vídeo"]);
+  T.push(["Save to phone / share", "Simpan ke telefon / kongsi", "Simpan ke HP / bagikan", "I-save sa phone / i-share", "บันทึกลงเครื่อง / แชร์", "Lưu vào máy / chia sẻ", "Salvar no celular / compartilhar"]);
   T.push(["Making a backup download link…", "Sedang buat pautan muat turun simpanan…", "Membuat link unduhan cadangan…", "Gumagawa ng backup na download link…", "กำลังสร้างลิงก์ดาวน์โหลดสำรอง…", "Đang tạo link tải dự phòng…", "Criando um link de download reserva…"]);
   T.push(["Posting AI voice or AI edits? Turn on the \"AI-generated\" label.", "Pos video dengan suara AI atau suntingan AI? Hidupkan label \"AI-generated\".", "Posting suara AI atau editan AI? Nyalakan label \"AI-generated\".", "Magpo-post ng AI voice o AI edit? I-on ang label na \"AI-generated\".", "โพสต์เสียง AI หรือคลิปที่ AI ตัดต่อ? เปิดป้าย \"AI-generated\" ด้วย", "Đăng video có giọng AI hoặc chỉnh sửa bằng AI? Hãy bật nhãn \"AI-generated\".", "Vai postar voz de IA ou edição com IA? Ative o selo \"AI-generated\"."]);
   T.push(["Want your own cloned voice?", "Nak klon suara anda sendiri?", "Mau kloning suaramu sendiri?", "Gusto mo ng sarili mong cloned voice?", "อยากได้เสียงโคลนของตัวเองไหม?", "Muốn có giọng nhân bản của chính bạn?", "Quer clonar a sua própria voz?"]);
@@ -211,8 +211,8 @@
   T.push(["shortened to fit", "dipendekkan supaya muat", "dipendekkan agar pas", "pinaikli para magkasya", "ย่อให้พอดี", "rút gọn cho vừa", "encurtadas para caber"]);
   T.push(["Try this hook:", "Cuba hook ini:", "Coba hook ini:", "Subukan ang hook na ito:", "ลองฮุกนี้:", "Thử hook này:", "Teste este gancho:"]);
   T.push(["No risky words found.", "Tiada perkataan berisiko.", "Tidak ada kata berisiko.", "Walang delikadong salita.", "ไม่พบคำเสี่ยง", "Không có từ rủi ro.", "Nenhuma palavra de risco encontrada."]);
-  T.push(["🛡️ Ban risks found", "🛡️ Risiko larangan dijumpai", "🛡️ Ditemukan kata berisiko", "🛡️ May nakitang ban risk", "🛡️ พบคำเสี่ยงโดนแบน", "🛡️ Phát hiện rủi ro bị cấm", "🛡️ Riscos de banimento encontrados"]);
-  T.push(["✅ Say instead:", "✅ Cakap begini:", "✅ Ganti dengan:", "✅ Sabihin na lang:", "✅ พูดแบบนี้แทน:", "✅ Nói thế này:", "✅ Diga assim:"]);
+  T.push(["Ban risks found", "Risiko larangan dijumpai", "Ditemukan kata berisiko", "May nakitang ban risk", "พบคำเสี่ยงโดนแบน", "Phát hiện rủi ro bị cấm", "Riscos de banimento encontrados"]);
+  T.push(["Say instead:", "Cakap begini:", "Ganti dengan:", "Sabihin na lang:", "พูดแบบนี้แทน:", "Nói thế này:", "Diga assim:"]);
   T.push(["Copy", "Salin", "Salin", "Kopyahin", "คัดลอก", "Sao chép", "Copiar"]);
   T.push(["Copied", "Disalin", "Disalin", "Nakopya", "คัดลอกแล้ว", "Đã sao chép", "Copiado"]);
   T.push(["Use the Download button instead.", "Guna butang Muat turun.", "Pakai tombol Unduh saja.", "Gamitin na lang ang Download button.", "ใช้ปุ่มดาวน์โหลดแทน", "Hãy dùng nút Tải về.", "Use o botão Baixar."]);
@@ -225,12 +225,12 @@
   T.push(["Pink", "Merah jambu", "Pink", "Pink", "ชมพู", "Hồng", "Rosa"]);
   var IDX = { ms: 1, id: 2, fil: 3, th: 4, vi: 5, pt: 6 };
   var COMMENTS = {
-    ms: "berapa harga?\nada warna lain tak?\ndah order, lambat sampai 😡",
-    id: "harganya berapa kak?\nada warna lain gak?\nudah order, lama banget sampainya 😡",
-    fil: "magkano po?\nmay ibang kulay ba?\nnag-order na ko, ang tagal dumating 😡",
-    th: "ราคาเท่าไหร่คะ?\nมีสีอื่นไหม?\nสั่งแล้ว ของมาช้ามาก 😡",
-    vi: "giá bao nhiêu vậy shop?\ncó màu khác không?\nđặt rồi mà giao lâu quá 😡",
-    pt: "quanto custa?\ntem outras cores?\njá comprei e não chegou ainda 😡"
+    ms: "berapa harga?\nada warna lain tak?\ndah order, lambat sampai ",
+    id: "harganya berapa kak?\nada warna lain gak?\nudah order, lama banget sampainya ",
+    fil: "magkano po?\nmay ibang kulay ba?\nnag-order na ko, ang tagal dumating ",
+    th: "ราคาเท่าไหร่คะ?\nมีสีอื่นไหม?\nสั่งแล้ว ของมาช้ามาก ",
+    vi: "giá bao nhiêu vậy shop?\ncó màu khác không?\nđặt rồi mà giao lâu quá ",
+    pt: "quanto custa?\ntem outras cores?\njá comprei e não chegou ainda "
   };
 
   var map = {}, rev = {};
@@ -264,7 +264,7 @@
     if (n.hasAttribute && n.hasAttribute("placeholder")) {
       var p = n.getAttribute("placeholder");
       if (n.id === "sInfo") { /* set by priceEg */ }
-      else if (n.id === "rCom") { n.setAttribute("placeholder", LANG === "en" ? "berapa harga?\nada warna lain tak?\ndah order, lambat sampai 😡" : COMMENTS[LANG]); }
+      else if (n.id === "rCom") { n.setAttribute("placeholder", LANG === "en" ? "berapa harga?\nada warna lain tak?\ndah order, lambat sampai " : COMMENTS[LANG]); }
       else { var y = tr(p); if (y) n.setAttribute("placeholder", y); }
     }
     for (var c = n.firstChild; c; c = c.nextSibling) doNode(c);
@@ -297,7 +297,7 @@
     document.documentElement.lang = lang === "fil" ? "fil" : lang;
     doNode(document.body); priceEg(); landing(); busy = false;
     var b = document.getElementById("kkLang");
-    if (b) { var c = country() || "MY", local = LANG_OF[c]; b.textContent = LANG === "en" ? "🌐 EN ⇄ " + NAME[local] : "🌐 " + (NAME[LANG] || "BM") + " ⇄ EN"; }
+    if (b) { var c = country() || "MY", local = LANG_OF[c]; b.textContent = LANG === "en" ? "EN ⇄ " + NAME[local] : "" + (NAME[LANG] || "BM") + " ⇄ EN"; }
   }
 
   function addToggle() {
