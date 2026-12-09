@@ -274,6 +274,11 @@
   T.push(["Black", "Hitam", "Hitam", "Itim", "ดำ", "Đen", "Preto"]);
   T.push(["White", "Putih", "Putih", "Puti", "ขาว", "Trắng", "Branco"]);
   T.push(["Pink", "Merah jambu", "Pink", "Pink", "ชมพู", "Hồng", "Rosa"]);
+  T.push(["Caption & hashtags", "Caption & hashtag", "Caption & hashtag", "Caption at hashtag", "แคปชันและแฮชแท็ก", "Caption & hashtag", "Legenda e hashtags"]);
+  T.push(["Save / share", "Simpan / Kongsi", "Simpan / Bagikan", "I-save / I-share", "บันทึก / แชร์", "Lưu / Chia sẻ", "Salvar / Enviar"]);
+  T.push(["Make again", "Buat lagi", "Buat lagi", "Gumawa ulit", "ทำอีกครั้ง", "Làm lại", "Fazer de novo"]);
+  T.push(["Other country", "Negara lain", "Negara lain", "Ibang bansa", "ประเทศอื่น", "Nước khác", "Outro país"]);
+  T.push(["Video", "Video", "Video", "Video", "วิดีโอ", "Video", "Vídeo"]);
   var IDX = { ms: 1, id: 2, fil: 3, th: 4, vi: 5, pt: 6 };
   var COMMENTS = {
     ms: "berapa harga?\nada warna lain tak?\ndah order, lambat sampai ",
