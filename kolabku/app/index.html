@@ -313,6 +313,8 @@ body.kkVidFoot #kkHelp{bottom:calc(150px + env(safe-area-inset-bottom))}
 #kkHelpBox .hbWa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;text-decoration:none}
 #kkHelpBox .hbWa svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #kkHelpBox .hbNote{text-align:center;margin:8px 0 0}
+.kkChg{display:block;text-align:center;font-size:14px;font-weight:600;color:var(--pink);margin:8px 0 4px;cursor:pointer}
+#pEdit{margin-top:10px}
 </style>
 </head>
 <body>
@@ -482,7 +484,7 @@ body.kkVidFoot #kkHelp{bottom:calc(150px + env(safe-area-inset-bottom))}
       <div class="credit" id="pCredits"></div>
       <label class="drop" for="pFile" id="pDrop"><b>Tap to add a product photo</b><span class="small mute">Clear photo, product in the middle</span></label>
       <input type="file" id="pFile" accept="image/jpeg,image/png,image/webp" class="hide">
-      <img id="pPrev" class="cover hide" alt="">
+      <img id="pPrev" class="cover hide" alt=""><label for="pFile" id="pChg" class="kkChg hide">Change photo</label>
       <label>Product name</label><input type="text" id="pName" placeholder="e.g. Matte lipstick, shade Chilli Red">
       <label>Anything to mention? (optional)</label><input type="text" id="pNotes" placeholder="e.g. long-lasting, 3 shades, free gift">
       <label>Style</label>
@@ -1078,10 +1080,12 @@ $("bPreview").onclick=function(){if(!RUN)kkUnlock();run(false)};if(location.host
 /* ---------- PHOTO -> VIDEO ---------- */
 $("pFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;
   if(f.size>7e6){f=await shrink(f)}
-  $("pPrev").src=URL.createObjectURL(f);$("pPrev").classList.remove("hide");$("pDrop").classList.add("hide");
-  S.photoPath=null;try{S.photoPath=await upload(f)}catch(e){toast(e.message)}};
+  $("pPrev").src=URL.createObjectURL(f);$("pPrev").classList.remove("hide");$("pDrop").classList.add("hide");$("pChg").classList.remove("hide");
+  S.photoFile=f;S.photoPath=null;try{S.photoPath=await upload(f)}catch(e){toast(e.message)}};
 function shrink(f){return new Promise(function(res){var im=new Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){res(new File([b],"photo.jpg",{type:"image/jpeg"}))},"image/jpeg",.9)};im.src=URL.createObjectURL(f)})}
 $("pGo").onclick=async function(){
+  /* photo already deleted after download: upload the same photo again (kept on this phone), no need to pick it again */
+  if(!S.photoPath&&S.photoFile){var b0=this;busy(b0,true,"Starting…");try{S.photoPath=await upload(S.photoFile)}catch(e){busy(b0,false);toast(e.message);return}busy(b0,false)}
   if(!S.photoPath){toast("Add a product photo first.");return}
   var b=this;busy(b,true,"Starting…");
   try{var j=await api("photo_video",{path:S.photoPath,product:$("pName").value,notes:$("pNotes").value,style:S.style,country:S.country});loadMe();track("kk_photo_video");
@@ -1092,7 +1096,8 @@ $("pGo").onclick=async function(){
 function pollJob(id,src){api("job",{id:id}).then(function(j){
   if(j.status==="running"){setTimeout(function(){pollJob(id,src)},6000);return}
   if(j.status==="failed"){$("pOut").innerHTML='<p class="small" style="color:var(--bad)">The video engine couldn\'t make this one. Your credit was returned. Try a clearer photo.</p>';loadMe();return}
-  $("pOut").innerHTML='<video src="'+j.url+'" controls playsinline autoplay style="width:100%;border-radius:14px;margin-top:12px;background:#000"></video><a class="btn cy" href="'+j.url+'" download id="pDl">Download video</a>'+DL5+'<p class="small mute">AI-made video: turn on TikTok\'s "AI-generated content" label when posting.</p>';
+  $("pOut").innerHTML='<video src="'+j.url+'" controls playsinline autoplay style="width:100%;border-radius:14px;margin-top:12px;background:#000"></video><a class="btn cy" href="'+j.url+'" download id="pDl">Download video</a>'+DL5+'<button type="button" class="btn alt" id="pEdit">Edit and make again</button><p class="small mute">AI-made video: turn on TikTok\'s "AI-generated content" label when posting.</p>';
+  $("pEdit").onclick=function(){$("pName").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{$("pNotes").focus({preventScroll:true})}catch(e){}},400);toast("Change the text or style, then tap Make my video. Same photo, 1 credit.")};
   var uid=S.session&&S.session.user&&S.session.user.id;
   if(uid)$("pDl").addEventListener("click",function(){var me=this;if(me.dataset.sent)return;me.dataset.sent="1";kkDownloaded(uid+"/out/"+id+".mp4",src,8000);if(src&&S.photoPath===src)S.photoPath=null},{once:true});
 }).catch(function(){setTimeout(function(){pollJob(id,src)},8000)})}
@@ -1144,7 +1149,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=20" defer></script>
+<script src="/kolabku/i18n.js?v=21" defer></script>
 <script>window.KK_EARLY_BIRD=true</script><script src="/kolabku/pay.js?v=3" defer></script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
