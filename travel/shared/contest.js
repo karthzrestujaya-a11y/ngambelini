@@ -110,19 +110,7 @@
   window.NBN_FX = window.NBN_FX || {};
   window.NBN_FX.contest = { views: { contest: view } };
 
-  // Small banner on the travel home (above the trip card) and the trip page
-  var prev = window.fxHome;
-  window.fxHome = async function (el) {
-    if (prev) await prev(el);
-    var n = (location.hash || "#home").slice(1).split("?")[0] || "home";
-    if (n !== "home") return;
-    try {
-      var L = window.FX().L;
-      var a = document.createElement("a"); a.className = "ct-banner"; a.href = "#contest";
-      a.innerHTML = "<b>🏆 " + L("Peraduan Foto Trip: menang iPhone 18 Pro Max", "Trip Photo Contest: win an iPhone 18 Pro Max") + "</b><small>" + L("Tamat 31 Jan · Lihat cara sertai ›", "Ends 31 Jan · See how to join ›") + "</small>";
-      var card = el.querySelector("#tsCard"); if (card) card.parentNode.insertBefore(a, card); else el.prepend(a);
-    } catch (e) {}
-  };
+  // Home banner removed 9 Dec 2026 (Kaarti asked). The #contest page still opens by direct link.
 
   var css = document.createElement("style");
   css.textContent =
