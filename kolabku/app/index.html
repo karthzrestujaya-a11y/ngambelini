@@ -292,6 +292,27 @@ button,input,select,textarea{font-family:"Plus Jakarta Sans",system-ui,sans-seri
 .t3{min-width:0;font-size:13px!important;line-height:1.25!important}
 .t3>span,.t3{overflow-wrap:anywhere}
 nav.tabs{background:var(--card)!important}
+
+/* help button + Susila panel (UI only; opens WhatsApp to Susila) */
+#kkHelp{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 18px rgba(31,27,36,.14);display:grid;place-items:center;cursor:pointer;padding:0}
+#kkHelp svg{width:26px;height:26px;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.kkVidFoot #kkHelp{bottom:calc(150px + env(safe-area-inset-bottom))}
+#kkHelpBox{position:fixed;inset:0;z-index:40}
+#kkHelpBox .hbBg{position:absolute;inset:0;background:rgba(31,27,36,.35)}
+#kkHelpBox .hbCard{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:86vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#kkHelpBox .hbTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+#kkHelpBox h2{margin:0;font-size:21px}#kkHelpBox .hbTop p{margin:4px 0 0}
+#kkHelpBox .x{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+#kkHelpBox .x svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+#kkHelpBox .hq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:8px;padding:0 14px}
+#kkHelpBox .hq summary{list-style:none;display:flex;align-items:center;gap:8px;padding:13px 0;font-weight:600;font-size:15px;cursor:pointer}
+#kkHelpBox .hq summary::-webkit-details-marker{display:none}
+#kkHelpBox .hq summary:after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);flex:none}
+#kkHelpBox .hq[open] summary:after{transform:rotate(-135deg)}
+#kkHelpBox .hq p{margin:0 0 13px;font-size:14px;color:var(--mute);line-height:1.45}
+#kkHelpBox .hbWa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;text-decoration:none}
+#kkHelpBox .hbWa svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kkHelpBox .hbNote{text-align:center;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -1123,7 +1144,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=18" defer></script>
+<script src="/kolabku/i18n.js?v=19" defer></script>
 <script>window.KK_EARLY_BIRD=true</script><script src="/kolabku/pay.js?v=3" defer></script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
@@ -1214,6 +1235,24 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   new MutationObserver(function(){setTimeout(place,0)}).observe(app,{attributes:true,attributeFilter:["data-on"]});
   $("kkLangRow").onclick=function(){var l=$("kkLang");if(l)l.click()};
   acc();
+})();
+</script>
+<button type="button" id="kkHelp" class="hide" aria-label="Help"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/><path d="M8.5 10h7M8.5 13h4"/></svg></button>
+<div id="kkHelpBox" class="hide" role="dialog" aria-modal="true" aria-labelledby="kkHelpT"><div class="hbBg" data-hb="x"></div><div class="hbCard"><div class="hbTop"><div><h2 id="kkHelpT">Need help?</h2><p class="small mute">Quick answers. Still stuck? Ask Susila.</p></div><button type="button" class="x" data-hb="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><details class="hq"><summary><span>How do I make a slang video?</span></summary><p>Tap +, choose Slang video, upload your video (MP4 or MOV, up to 60 seconds), pick the country, then tap Make video.</p></details><details class="hq"><summary><span>What uses a credit?</span></summary><p>A slang AI voice uses 1 voice dub. Subtitles and the edited copy are free. Your balance is in Account.</p></details><details class="hq"><summary><span>My video won't upload or make</span></summary><p>Use the original video from your phone gallery (MP4 or MOV, under 60 seconds), not one downloaded from TikTok. Keep the screen open while it makes the video.</p></details><details class="hq"><summary><span>How do I save my video?</span></summary><p>When it is ready, tap Save to phone / share, or Download video.</p></details><details class="hq"><summary><span>How do I change the language?</span></summary><p>Go to Account, then App language.</p></details><a class="btn hbWa" id="kkHelpWa" href="https://wa.me/60164413310" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg><span>Ask Susila AI on WhatsApp</span></a><p class="small mute hbNote">Susila is our AI assistant. It replies in your language. 016-441 3310</p></div></div>
+<script>
+/* help button: shows only inside the app (after sign-in), opens a sheet; "Ask Susila" opens WhatsApp with a KolabKu message in the app language */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var app=$("app"),btn=$("kkHelp"),box=$("kkHelpBox"),wa=$("kkHelpWa");if(!app||!btn)return;
+  var MSG={en:"Hi Susila, I need help with KolabKu.",ms:"Hai Susila, saya perlukan bantuan dengan KolabKu.",id:"Hai Susila, saya butuh bantuan soal KolabKu.",fil:"Hi Susila, kailangan ko ng tulong sa KolabKu.",th:"สวัสดี Susila ขอความช่วยเหลือเรื่อง KolabKu",vi:"Chào Susila, mình cần giúp về KolabKu.",pt:"Oi Susila, preciso de ajuda com o KolabKu."};
+  function lang(){var l=(document.documentElement.lang||"en").toLowerCase().slice(0,3).replace(/-.*/,"");if(l==="tl")l="fil";return MSG[l]?l:(MSG[l.slice(0,2)]?l.slice(0,2):"en")}
+  function sync(){btn.classList.toggle("hide",app.classList.contains("hide")||!box.classList.contains("hide"));
+    document.body.classList.toggle("kkVidFoot",app.getAttribute("data-on")==="video")}
+  new MutationObserver(sync).observe(app,{attributes:true,attributeFilter:["class","data-on"]});
+  btn.onclick=function(){wa.href="https://wa.me/60164413310?text="+encodeURIComponent(MSG[lang()]);box.classList.remove("hide");sync()};
+  box.addEventListener("click",function(e){if(e.target.closest("[data-hb=x]")){box.classList.add("hide");sync()}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.classList.contains("hide")){box.classList.add("hide");sync()}});
+  sync();
 })();
 </script>
 </body>
