@@ -34,5 +34,15 @@ Claude: when Kaarti opens this repo, tell them about any item below that is stil
 - Live now (10 Dec 2026): a round help button in the KolabKu app opens quick answers and "Ask Susila AI on WhatsApp" (wa.me/60164413310 with a KolabKu message in the app language).
 - Kaarti's idea is for Susila to answer inside the app. The repo has no web API for Susila, which only works through WhatsApp. If Kaarti shares a Susila web endpoint, the same panel (`#kkHelpBox`) can become a chat.
 
+
+## Changed by the owner's request (for Kaarti to know, 10 Dec 2026)
+
+### 7. Landing and app routes (commit a07148f)
+- `/kolabku/` now always shows the landing page, returning users too. Kaarti's rule "returning app users go straight to the app" was removed because the owner could not open the landing page.
+- Still going to the app as before: `?pilot`, `?paid`, `?pay`, `?code`, login returns (`access_token`, `error=`, `token_hash`, `type`). `?c=MY` etc. (country pages) now opens the landing in that country instead of the app. Any other `?c=` value still goes to the app.
+- `/kolabku/app/` before login is now the sign-in card only (Kaarti's Welcome banner kept), with a link back to `/kolabku/`. Login logic is unchanged.
+- The XXXX price line now shows the Lite price per country = 20 videos, on both the landing and the app. Check it with Jodifun when the price is final.
+- Landing hero: Kaarti's "Welcome / Video goes here" box is hidden (still in the HTML) and replaced by a mosaic of 6 example videos (blender clips + the owner's straightener photo-video `ex_straightener.mp4`). When the Jodifun video is ready, it can replace a tile or bring the box back.
+
 ## Done
 - (Move items here with the date and commit when they are finished.)
