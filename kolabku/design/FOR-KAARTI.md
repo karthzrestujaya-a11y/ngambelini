@@ -30,5 +30,9 @@ Claude: when Kaarti opens this repo, tell them about any item below that is stil
 - Syafiqah will generate real example videos with the app and add them. The current examples are `s_XX.mp4` / `s_XX.jpg`.
 - Question for Kaarti: are the credits used to make them on Kaarti's account or Syafiqah's?
 
+### 6. Susila chat inside the app
+- Live now (10 Dec 2026): a round help button in the KolabKu app opens quick answers and "Ask Susila AI on WhatsApp" (wa.me/60164413310 with a KolabKu message in the app language).
+- Kaarti's idea is for Susila to answer inside the app. The repo has no web API for Susila, which only works through WhatsApp. If Kaarti shares a Susila web endpoint, the same panel (`#kkHelpBox`) can become a chat.
+
 ## Done
 - (Move items here with the date and commit when they are finished.)
