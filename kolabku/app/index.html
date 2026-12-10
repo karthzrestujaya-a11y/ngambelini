@@ -358,6 +358,21 @@ section[data-tab="photo"][data-only="0"] .kkPvC,section[data-tab="photo"][data-o
 footer{font-size:13px!important;line-height:1.55!important}
 .kkNeed{display:none;margin:8px 0 0;text-align:center;font-size:14px;color:var(--mute)}
 #kkNext:disabled+.kkNeed{display:block}
+.kkWait{margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kkWt{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.kkWs{flex:1;min-width:0}.kkWn{font:500 13px "Geist Mono",ui-monospace,monospace;color:var(--mute)}
+.kkWb{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.kkWb i{display:block;height:100%;width:6%;background:var(--pink);border-radius:99px;transition:width .5s linear}
+.kkWh{margin:8px 0 0;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.kkWb i{transition:none}}
+.kkPw{position:relative;margin-top:10px}.kkPw>img.cover{margin-top:0;transition:filter .3s}
+.kkPw.on>img.cover{filter:blur(10px) brightness(.92);transform:scale(1.02)}.kkPw{overflow:hidden;border-radius:14px}
+.kkPo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(250,247,244,.25)}
+.kkPo .kkWait{margin:0;width:100%;max-width:320px;text-align:center;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);box-shadow:0 4px 16px rgba(31,27,36,.1)}
+.kkPo .kkWt{justify-content:center}.kkPo .kkWs{flex:0 1 auto}
+.kkRing{display:block;width:34px;height:34px;margin:2px auto 10px;border-radius:50%;border:3px solid #F6D3DC;border-top-color:var(--pink);animation:kkSpin .9s linear infinite}
+@keyframes kkSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.kkRing{animation-duration:2.5s}}
 </style>
 </head>
 <body>
@@ -1144,11 +1159,12 @@ $("pGo").onclick=async function(){
   /* photo already deleted after download: upload the same photo again (kept on this phone), no need to pick it again */
   if(!S.photoPath&&S.photoFile){var b0=this;busy(b0,true,"Starting…");try{S.photoPath=await upload(S.photoFile)}catch(e){busy(b0,false);toast(e.message);return}busy(b0,false)}
   if(!S.photoPath){toast("Add a product photo first.");return}
-  var b=this;busy(b,true,"Starting…");
+  var b=this;busy(b,true,"Starting…");$("pOut").innerHTML="";var kw=kkWait($("pOut"),["Sending your photo…","AI is writing what the presenter will say…","Getting the video ready…"],25,$("pPrev"));
   try{var j=await api("photo_video",{path:S.photoPath,product:$("pName").value,notes:$("pNotes").value,style:S.style,country:S.country});loadMe();track("kk_photo_video");
-    $("pOut").innerHTML='<p class="small">Presenter will say: <b>'+esc(j.said)+'</b></p><p class="small mute"><span class="spin"></span> Making your video… usually 1–3 minutes. You can use other tools meanwhile.</p>';
+    $("pOut").innerHTML='<p class="small">Presenter will say: <b>'+esc(j.said)+'</b></p><p class="small mute">Making your video… usually 1–3 minutes. You can use other tools meanwhile.</p>';
+    kkWait($("pOut"),["The presenter is reading the lines…","Recording the video…","Adding the voice…","Almost done…"],120,$("pPrev"));
     busy(b,false);pollJob(j.job,S.photoPath);
-  }catch(e){busy(b,false);toast(e.message)}
+  }catch(e){kw();busy(b,false);toast(e.message)}
 };
 function pollJob(id,src){api("job",{id:id}).then(function(j){
   if(j.status==="running"){setTimeout(function(){pollJob(id,src)},6000);return}
@@ -1165,7 +1181,24 @@ pillGroup("plat",function(p){S.plat=p.dataset.p;if(S.res){fillCountry();drawStil
 $("eFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>4e6)f=await shrink(f);
   $("ePrev").src=URL.createObjectURL(f);$("ePrev").classList.remove("hide");$("eDrop").classList.add("hide");$("eOut").innerHTML="";
   S.editPath=null;try{S.editPath=await upload(f)}catch(e){toast(e.message)}};
-$("eGo").onclick=async function(){if(!S.editPath){toast("Add a product photo first.");return}var b=this;busy(b,true,"Editing photo… (about 20 seconds)");
+/* waiting: the product photo blurs with a moving bar and what is happening now on top, so a long wait never looks stuck. UI only. */
+function kkWait(out,steps,secs,img){if(!out)return function(){};var t0=Date.now();
+  out.insertAdjacentHTML("beforeend",'<i class="kkWm" hidden></i>');var mk=out.lastElementChild,box,wrap=null;
+  var html='<div class="kkWt"><span class="kkWs"></span><span class="kkWn"></span></div><div class="kkWb"><i></i></div><p class="kkWh">You can stay on this page. Please don\'t close the app.</p>';
+  if(img&&!img.classList.contains("hide")&&img.getAttribute("src")){
+    wrap=img.parentNode.classList&&img.parentNode.classList.contains("kkPw")?img.parentNode:null;
+    if(!wrap){wrap=document.createElement("div");wrap.className="kkPw";img.parentNode.insertBefore(wrap,img);wrap.appendChild(img)}
+    var o=wrap.querySelector(".kkPo");if(o)o.remove();
+    wrap.insertAdjacentHTML("beforeend",'<div class="kkPo"><div class="kkWait"><span class="kkRing"></span>'+html+'</div></div>');wrap.classList.add("on");box=wrap.lastElementChild;
+    try{wrap.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
+  }else{out.insertAdjacentHTML("beforeend",'<div class="kkWait">'+html+'</div>');box=out.lastElementChild}
+  var st=box.querySelector(".kkWs"),nm=box.querySelector(".kkWn"),bar=box.querySelector(".kkWb i"),cur=-1;
+  function stop(){clearInterval(iv);if(box.isConnected)box.remove();if(wrap&&!wrap.querySelector(".kkPo"))wrap.classList.remove("on")}
+  function tick(){if(!mk.isConnected||!box.isConnected){stop();return}var e=(Date.now()-t0)/1000,f=Math.min(.94,1-Math.exp(-e/(secs*.55)));
+    bar.style.width=(6+f*94).toFixed(1)+"%";var i=Math.min(steps.length-1,Math.floor(e/(secs/steps.length)));if(i!==cur){cur=i;st.textContent=steps[i]}nm.textContent=Math.floor(e)+"s"}
+  var iv=setInterval(tick,500);tick();
+  return stop}
+$("eGo").onclick=async function(){if(!S.editPath){toast("Add a product photo first.");return}var b=this;busy(b,true,"Editing photo… (about 20 seconds)");$("eOut").innerHTML="";var kw=kkWait($("eOut"),["Sending your photo…","AI is cleaning up the background…","Adding light and colour…","Almost done…"],20,$("ePrev"));
   try{var r=await api("photo_edit",{path:S.editPath,style:S.eStyle,notes:$("eNotes").value});track("kk_photo_edit");loadMe();
     $("eOut").innerHTML='<img class="cover" src="'+r.image+'"><a class="btn cy" href="'+r.image+'" download="KolabKu_photo.png">Download photo</a>';
     $("eOut").insertAdjacentHTML("beforeend",'<button type="button" class="btn alt" id="eToVid">Make it a video</button>');
@@ -1174,7 +1207,7 @@ $("eGo").onclick=async function(){if(!S.editPath){toast("Add a product photo fir
         var sec=document.querySelector('section[data-tab="photo"]');sec.setAttribute("data-only","1");var c=$("pPrev").closest(".card");window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-70);
         var oh=$("pHint");if(oh)oh.remove();var lb=$("pName").previousElementSibling;if(lb&&lb.tagName==="LABEL")lb.insertAdjacentHTML("beforebegin",'<p class="kkHint" id="pHint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Photo added. Add the product name, then tap Make my video.</span></p>')}
       catch(e){busy(b2,false);toast("Could not load the photo. Download it, then add it in Photo to video.")}};
-  }catch(e){toast(e.message)}busy(b,false)};
+  }catch(e){kw();toast(e.message)}busy(b,false)};
 
 /* ---------- text tools ---------- */
 function list(arr,f){return(arr||[]).map(f).join("")}
@@ -1212,7 +1245,7 @@ $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.vid
 try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 })();
 </script>
-<script src="/kolabku/i18n.js?v=28" defer></script>
+<script src="/kolabku/i18n.js?v=29" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
