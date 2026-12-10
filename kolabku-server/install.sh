@@ -45,8 +45,10 @@ WantedBy=multi-user.target
 UNIT
 cat > /etc/caddy/Caddyfile <<CADDY
 $HOST {
-  request_body { max_size 120MB }
-  reverse_proxy 127.0.0.1:8080 { flush_interval -1 }
+  request_body {
+    max_size 120MB
+  }
+  reverse_proxy 127.0.0.1:8080
 }
 CADDY
 ufw allow 22/tcp; ufw allow 80/tcp; ufw allow 443/tcp; ufw delete allow 8080/tcp 2>/dev/null || true
