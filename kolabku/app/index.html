@@ -1341,5 +1341,40 @@ function up(){if(!down)return;down=false;b.classList.remove("drag");if(mv)snap()
 b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);
 b.addEventListener("click",function(e){if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true);
 addEventListener("resize",function(){if(b.classList.contains("moved")){var r=b.getBoundingClientRect();put(r.left<innerWidth/2?8:innerWidth-r.width-8,r.top)}})})();</script>
+<script>
+/* stage 8: phone back (swipe / back button) goes to the previous app screen. UI only: records screen changes in history, restores them with existing buttons. */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var sh=$("kkSheet"),ps=document.querySelector('section[data-tab="photo"]'),vs=document.querySelector('section[data-tab="video"]');
+  function st(){var v=document.querySelector("section[data-tab]:not(.hide)"),t=v?v.dataset.tab:"";
+    return{kk:1,t:t,o:(t==="photo"&&ps)?ps.getAttribute("data-only"):null,s:(t==="video"&&vs)?(vs.getAttribute("data-step")||"1"):null,sh:!!(sh&&!sh.classList.contains("hide"))}}
+  function key(x){return [x.t,x.o,x.s,x.sh].join("|")}
+  function shown(){var a=$("app");return a&&!a.classList.contains("hide")}
+  var last=null,busy=false,tm;
+  function rec(){if(busy)return;clearTimeout(tm);tm=setTimeout(function(){if(busy||!shown())return;var x=st();if(!x.t)return;var k=key(x);
+    if(last===null){try{history.replaceState(x,"")}catch(e){}last=k;return}
+    if(k!==last){try{history.pushState(x,"")}catch(e){}last=k}},40)}
+  function kk(k){var b=document.createElement("button");b.type="button";b.setAttribute("data-kk",k);b.style.display="none";document.body.appendChild(b);b.click();b.remove()}
+  function apply(x){
+    var now=st();
+    if(now.t!==x.t){var tb=document.querySelector('#tabs button[data-t="'+x.t+'"]');
+      if(tb)tb.click();else if(x.t==="photo")kk(x.o==="1"?"photo2":"photo1");else kk(x.t)}
+    if(ps&&x.t==="photo"){if(x.o==null)ps.removeAttribute("data-only");else ps.setAttribute("data-only",x.o)}
+    if(vs&&x.t==="video"&&x.s){var want=+x.s,i=0,c=function(){return +vs.getAttribute("data-step")||1};
+      while(c()>want&&i++<3)$("kkBack").click();i=0;while(c()<want&&!$("kkNext").disabled&&i++<3)$("kkNext").click()}
+    if(sh)sh.classList.toggle("hide",!x.sh);
+  }
+  window.addEventListener("popstate",function(e){var x=e.state;if(!x||!x.kk||!shown())return;busy=true;clearTimeout(tm);
+    try{apply(x)}catch(err){}
+    setTimeout(function(){last=key(st());busy=false},120)});
+  var mo=new MutationObserver(rec);
+  document.querySelectorAll("section[data-tab]").forEach(function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})});
+  if(ps)mo.observe(ps,{attributes:true,attributeFilter:["data-only"]});
+  if(vs)mo.observe(vs,{attributes:true,attributeFilter:["data-step"]});
+  if(sh)mo.observe(sh,{attributes:true,attributeFilter:["class"]});
+  if($("app"))mo.observe($("app"),{attributes:true,attributeFilter:["class"]});
+  rec();
+})();
+</script>
 </body>
 </html>
