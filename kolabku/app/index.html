@@ -374,7 +374,7 @@ footer{font-size:13px!important;line-height:1.55!important}
 @keyframes kkSpin{to{transform:rotate(360deg)}}
 .kkSum .kkNone{display:none}.kkSum.z .kkSN{display:none}.kkSum.z .kkNone{display:inline}
 .cSay{display:none}#step2 #cPills .cSay{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--mute)}
-.stage .kkPo{border-radius:14px}#kkMk .kkWt{flex-direction:column;gap:4px}.stage.kkBusy canvas{filter:blur(10px) brightness(.92);transition:filter .3s}.stage.kkBusy #cvPlay{display:none!important}
+.stage .kkPo{border-radius:14px}#kkMk .kkWt{flex-direction:column;gap:4px}.stage.kkBusy .kkPo{background:rgba(31,27,36,.55)}#kkMk .kkWait{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.stage.kkBusy #cvPlay{display:none!important}
 
 @media (prefers-reduced-motion:reduce){.kkRing{animation-duration:2.5s}}
 </style>
@@ -1329,6 +1329,8 @@ new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last)
   document.addEventListener("change",function(e){if(e.target&&ids.indexOf(e.target.id)>=0)setTimeout(sum,0)});
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#plat .pill,#moreOpts label"))setTimeout(sum,30)});
   ids.forEach(function(i){var x=$(i);if(x)new MutationObserver(sum).observe(x,{attributes:true})});
+  [$("vResult"),$("premBox"),document.querySelector("section[data-tab=video]")].forEach(function(x){if(x)new MutationObserver(function(){setTimeout(sum,0)}).observe(x,{attributes:true,attributeFilter:["class","data-step"]})});
+  $("moreOpts").addEventListener("toggle",sum);setInterval(function(){if(!$("vResult").classList.contains("hide"))sum()},1500);
   sum();
 })();
 </script>
