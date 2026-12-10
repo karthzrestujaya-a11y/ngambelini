@@ -1,6 +1,9 @@
 #!/bin/bash
 # KolabKu render server installer (Ubuntu 24.04). Run once as root; safe to run again to update.
 set -e
+exec > >(tee -a /var/log/kk-install.log /dev/console) 2>&1
+trap 'echo INSTALL_FAILED at line $LINENO' ERR
+echo INSTALL_START
 export DEBIAN_FRONTEND=noninteractive
 HOST="${KK_HOST:?set KK_HOST, e.g. 66-42-61-124.sslip.io}"
 BRANCH="${KK_BRANCH:-server-render}"
