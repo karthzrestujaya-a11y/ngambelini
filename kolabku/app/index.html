@@ -1034,6 +1034,8 @@ async function run(record){
   if(IOSD){vid.muted=true;if(vid._gain){try{vid._gain.disconnect()}catch(e){}}vg=ctx.createGain();clog("ios dub path")}
   else{vid.muted=false;if(!vid._src){vid._src=ctx.createMediaElementSource(vid);vid._gain=ctx.createGain();vid._src.connect(vid._gain)}vg=vid._gain}
   var dest=ctx.createMediaStreamDestination(),mon=ctx.createGain();mon.gain.value=record?0:1;
+  /* Server render only (headless Chrome): leave headroom and limit peaks so the voice never hard-clips (crackle) */
+  if(navigator.webdriver&&record){var dest0=dest;dest=ctx.createGain();dest.gain.value=0.7;var cm=ctx.createDynamicsCompressor();cm.threshold.value=-8;cm.knee.value=0;cm.ratio.value=20;cm.attack.value=0.002;cm.release.value=0.12;var og=ctx.createGain();og.gain.value=1.15;dest.connect(cm);cm.connect(og);og.connect(dest0);dest.stream=dest0.stream}
   vg.disconnect();vg.connect(dest);vg.connect(mon);mon.connect(ctx.destination);
   vg.gain.value=P.dub?0.0:1;
   var dubOut=ctx.createGain();dubOut.connect(dest);dubOut.connect(mon);
