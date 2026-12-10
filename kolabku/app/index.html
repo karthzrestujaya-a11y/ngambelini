@@ -372,6 +372,7 @@ footer{font-size:13px!important;line-height:1.55!important}
 .kkPo .kkWt{justify-content:center}.kkPo .kkWs{flex:0 1 auto}
 .kkRing{display:block;width:34px;height:34px;margin:2px auto 10px;border-radius:50%;border:3px solid #F6D3DC;border-top-color:var(--pink);animation:kkSpin .9s linear infinite}
 @keyframes kkSpin{to{transform:rotate(360deg)}}
+.kkVn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}.kkVn>p{margin:2px 0 0}.kkVnR{display:flex;gap:12px;align-items:center;margin-top:10px}.kkMic{width:48px;height:48px;border-radius:50%;border:0;padding:0;background:var(--pink);display:grid;place-items:center;flex:none;cursor:pointer}.kkMic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}.kkMic.rec{animation:kkPulse 1s infinite}@keyframes kkPulse{50%{box-shadow:0 0 0 8px rgba(224,51,95,.18)}}.kkVnX{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.kkLnk{background:none;border:0;padding:0;color:var(--pink);font-weight:600;font-size:13px;cursor:pointer}#kkVnTw{margin-top:10px}#kkVnTw textarea{width:100%;box-sizing:border-box;min-height:64px}.kkVnP{margin-top:10px;background:var(--accSoft);border-radius:12px;padding:10px 12px}.kkVnP ul{margin:6px 0 0;padding-left:18px}
 .kkSum .kkNone{display:none}.kkSum.z .kkSN{display:none}.kkSum.z .kkNone{display:inline}
 .cSay{display:none}#step2 #cPills .cSay{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--mute)}
 .stage .kkPo{border-radius:14px}#kkMk .kkWt{flex-direction:column;gap:4px}.stage.kkBusy .kkPo{background:rgba(31,27,36,.55)}#kkMk .kkWait{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.stage.kkBusy #cvPlay{display:none!important}
@@ -482,6 +483,7 @@ footer{font-size:13px!important;line-height:1.55!important}
         <p class="small mute" style="text-align:center">Tap the picture to watch it first.</p>
         <div class="row hide" id="dubVoice"><div class="pill on" data-v="female">Female voice</div><div class="pill" data-v="male">Male voice</div></div>
         <p class="small hide" id="wmTip" style="background:#fff7e0;color:#3a2a00;border-radius:10px;padding:8px 10px">This video has a TikTok/app logo on it. For a clean result, upload the original video from your phone gallery (not one downloaded from TikTok).</p>
+        <div class="kkVn" id="kkVn"><b>Tell us what you want</b><p class="small mute">Tap the mic and speak in any language. Up to 60 seconds.</p><div class="kkVnR"><button type="button" class="kkMic" id="kkMic" aria-label="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div class="kkVnX"><span class="small mute" id="kkVnS">Example: "30 seconds, female voice"</span><button type="button" class="kkLnk" id="kkVnTy">or type</button></div></div><div class="hide" id="kkVnTw"><textarea id="kkVnT" rows="2" placeholder="Example: &quot;30 seconds, female voice&quot;"></textarea><button type="button" class="btn alt" id="kkVnGo">Use this</button></div><div class="kkVnP hide" id="kkVnP"><b>Your video plan</b><ul id="kkVnL"></ul></div></div>
         <button class="btn alt" id="bPreview">Preview</button>
         <div class="small mute" style="margin-top:12px">Post to</div>
         <div class="pills" id="plat" style="margin-bottom:12px"><div class="pill on" data-p="tt">TikTok</div><div class="pill" data-p="ig">IG Reels</div><div class="pill" data-p="fb">FB Reels</div><div class="pill" data-p="yt">YT Shorts</div></div>
@@ -1302,7 +1304,40 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   new MutationObserver(chk).observe(pr,{attributes:true,attributeFilter:["class"]});
   new MutationObserver(upd).observe(bar,{attributes:true,attributeFilter:["style"]});chk()})();
 </script>
-<script src="/kolabku/i18n.js?v=30" defer></script>
+<script>
+/* KolabKu voice note (UI only): speech-to-text in the browser, then sets the existing Length pill and voice pill. No server, no credits. */
+(function(){
+  function $(i){return document.getElementById(i)}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,txt="",tmr=0;
+  var LC={ms:"ms-MY",id:"id-ID",fil:"fil-PH",tl:"fil-PH",th:"th-TH",vi:"vi-VN",pt:"pt-BR"};
+  function say(t){$("kkVnS").textContent=t}
+  function li(k,v){var l=document.createElement("li");var a=document.createElement("span");a.textContent=k;l.appendChild(a);l.appendChild(document.createTextNode(": "));var b=document.createElement("span");b.textContent=v;l.appendChild(b);return l}
+  function apply(t){
+    t=(t||"").toLowerCase();var L=$("kkVnL");L.innerHTML="";
+    var n=/\b60\b|1 minit|satu minit|1 menit|satu menit|isang minuto|1 minuto|um minuto|1 phút|một phút|one minute|1 minute|หนึ่งนาที|1 นาที/.test(t)?60:/\b30\b/.test(t)?30:/\b15\b/.test(t)?15:/penuh|full|whole|buo|เต็ม|đầy đủ|completo|inteiro/.test(t)?0:-1;
+    var v=/perempuan|wanita|female|woman|girl|babae|ผู้หญิง|giọng nữ|\bnữ\b|feminin|mulher|cewek/.test(t)?"female":/lelaki|laki|pria|\bmale\b|\bman\b|\bguy\b|lalaki|ผู้ชาย|giọng nam|\bnam\b|masculin|homem|cowok/.test(t)?"male":"";
+    if(n>=0){var p=document.querySelector('#cutLen .pill[data-n="'+n+'"]');if(p){p.click();L.appendChild(li("Length",p.textContent.trim()))}}
+    if(v){var d=$("oDub");if(d&&!d.checked)d.click();var q=document.querySelector('#dubVoice .pill[data-v="'+v+'"]');if(q){q.click();var y=document.createElement("li");y.textContent=q.textContent.trim();L.appendChild(y)}}
+    if(!L.children.length){var x=document.createElement("li");x.textContent='Couldn\'t catch the length or voice. Try: "30 seconds, male voice".';L.appendChild(x)}
+    $("kkVnP").classList.remove("hide");
+  }
+  function stop(){if(rec){try{rec.stop()}catch(e){}}}
+  function typeBox(){$("kkVnTw").classList.remove("hide");$("kkVnT").focus()}
+  $("kkVnTy").onclick=typeBox;
+  $("kkVnGo").onclick=function(){apply($("kkVnT").value)};
+  $("kkMic").onclick=function(){
+    if(rec){stop();return}
+    if(!SR){say("Voice input doesn't work in this browser. Type it instead.");typeBox();return}
+    txt="";rec=new SR();rec.lang=LC[(document.documentElement.lang||"en").toLowerCase().split("-")[0]]||"en-US";rec.interimResults=true;rec.continuous=true;
+    rec.onresult=function(e){var a="";for(var i=0;i<e.results.length;i++)a+=e.results[i][0].transcript+" ";txt=a.trim();say("“"+txt+"”")};
+    rec.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed"){say("Voice input doesn't work in this browser. Type it instead.");typeBox()}};
+    rec.onend=function(){clearTimeout(tmr);$("kkMic").classList.remove("rec");rec=null;if(txt){$("kkVnT").value=txt;apply(txt)}};
+    try{rec.start()}catch(e){rec=null;say("Voice input doesn't work in this browser. Type it instead.");typeBox();return}
+    $("kkMic").classList.add("rec");say("Listening… tap again to stop");tmr=setTimeout(stop,60000);
+  };
+})();
+</script>
+<script src="/kolabku/i18n.js?v=31" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
