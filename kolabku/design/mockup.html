@@ -326,6 +326,7 @@ html,body{background:#E9E5E1}body{min-height:100vh;display:flex;flex-direction:c
 .pv3 .pl svg{width:46px;height:46px;fill:#fff;stroke:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
 #s4 .f3{position:static;margin:12px 0 0;padding:0;background:none}
 #s4 .seg.vg{margin-top:10px}
+#pf{margin:0 0 12px}
 .mk3{display:none;margin-top:10px}.mk3.on{display:block}.mk3 .stepn{margin-top:4px}
 .cap3{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .c3h{display:block;font-size:17px}.c3t{font-size:14px;margin:6px 0 10px}.c3s{display:block;margin-top:14px;font-size:15px}
@@ -418,6 +419,7 @@ details.cap3 summary em{font-style:normal;font-weight:600;font-size:14px;color:v
   <div class="seg vg" id="vg" style="display:none"><div class="on">Suara perempuan</div><div>Suara lelaki</div></div>
   <details class="cap3"><summary><div class="c3w"><span>Sari kata &amp; kapsyen</span><small class="c3p">“Weh korang, tudung ni sejuk gila!” dan 3 baris lagi</small></div><em>Semak</em></summary><p class="sub" style="margin:0 0 6px;font-size:13px">Tekan baris untuk ubah. Perubahan tak guna kredit.</p>
   <div class="line"><span class="t">0:00</span><p>Guys, tudung ni gila sih, adem banget!</p><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><div class="line"><span class="t">0:06</span><p>Bahannya lembut, nggak gerah seharian.</p><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><div class="line"><span class="t">0:13</span><p>Ada 12 warna, cocok buat lebaran.</p><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><div class="line"><span class="t">0:20</span><p>Klik keranjang kuning sekarang ya!</p><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><b class="c3s">Kapsyen</b><p class="c3t">Weh, tudung ni sejuk gila, tak panas langsung! #tudung #fyp</p></details>
+  <span class="lbl">Hantar ke</span><div class="seg s2" id="pf"><div class="on">TikTok</div><div>IG Reels</div><div>FB Reels</div><div>YT Shorts</div></div>
   <details class="more2"><summary><span>Pilihan lain</span><small id="optSum">3 dipilih · TikTok</small></summary><div class="o2 on"><i></i><div><b>Sari kata slang</b></div></div><div class="o2 on"><i></i><div><b>Speech bubble</b><span>Ayat muncul di sebelah orang yang bercakap</span></div></div><div class="o2 on"><i></i><div><b>Versi siap edit</b><span>Buang bahagian senyap, tajuk pembuka di awal, ajakan beli di hujung</span></div></div><div class="o2" id="oDub"><i></i><div><b>Tukar suara jadi suara AI slang</b><span>Guna 1 alih suara · tinggal 3</span></div></div><div class="o2" id="oPrem"><i></i><div><b>Suara premium</b><span>Lebih semula jadi · guna 1 kredit premium · tinggal 0</span></div></div><div class="lbl">Panjang video (AI simpan bahagian terbaik)</div><div class="seg s2"><div class="on">Penuh</div><div>60s</div><div>30s</div><div>15s</div></div><div class="lbl">Untuk platform</div><div class="seg s2"><div class="on">TikTok</div><div>IG Reels</div><div>FB Reels</div><div>YT Shorts</div></div><div class="lbl">Latar kalau video tak penuh skrin</div><div class="seg s2"><div class="on">Kabur</div><div>Hitam</div><div>Putih</div><div>Pink</div></div></details>
   <div class="foot"><button class="btn"><span id="mkT">Buat video</span></button><div class="mkL" id="mkL"><b id="mkL1">Menyalin suara anda…</b> <span id="mkL2" class="mono">0%</span><div class="pb"><i id="mkLb"></i></div></div><div class="cost">Sari kata dan salinan disunting percuma.</div></div>
   <button id="bPrev" hidden></button>
@@ -705,4 +707,5 @@ q('#pAgain').onclick=()=>{if(!confirm('Buat video baru guna 1 kredit? Kalau nak 
 q('#pReSay').onclick=()=>{const ls=qa('#pSub .line p').map(p=>p.textContent.trim());qa('#pSub .line').forEach(l=>{l.classList.remove('ed');l.querySelector('p').contentEditable=false});
  q('#pSub').open=false;q('#pSay b').textContent='“'+ls.join(' ')+'”';q('#r10 .vid .sb').textContent=ls[0];
  window.__reSay=1;q('#s10').scrollTop=0;q('#pGo').click()};
-}</script></body></html>
+}document.querySelectorAll('#pf div').forEach(d=>d.onclick=()=>{document.querySelectorAll('#pf div').forEach(x=>x.classList.toggle('on',x===d));const o=document.getElementById('optSum');if(o)o.textContent=o.textContent.replace(/ · .*$/,'')+' · '+d.textContent});
+</script></body></html>
