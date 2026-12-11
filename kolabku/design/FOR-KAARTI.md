@@ -35,6 +35,16 @@ Claude: when Kaarti opens this repo, tell them about any item below that is stil
 - Kaarti's idea is for Susila to answer inside the app. The repo has no web API for Susila, which only works through WhatsApp. If Kaarti shares a Susila web endpoint, the same panel (`#kkHelpBox`) can become a chat.
 
 
+### 8. Voice note should change the slang script (`notes` for `localise`)
+- Live now (11 Dec 2026, commit 641655e): step 3 has a "Tell us what you want" box (`#kkVn`). The user speaks or types; the browser turns speech into text (Web Speech API, no server).
+- Today it only sets things the app already has: video length (`#cutLen`) and female/male voice (`#dubVoice`, ticks `#oDub`). Anything else, like "make it funny" or "say the price RM29", is not used.
+- Needs: a `notes` field on the `localise` action so the slang script follows the request. Once it exists, the UI will send the voice note text (`#kkVnT`) in it. This also covers item 3 (tone style).
+
+### 9. Edit photo ignores the user's note
+- The app sends `api("photo_edit",{path,style,notes})` with the text from `#eNotes`.
+- Example from the owner (11 Dec 2026): style Lifestyle + "Tema stay hydrated" gave a plain lifestyle photo with nothing about water.
+- Needs: on the server, make `notes` the main instruction and the style only the background. The UI now asks users to name visible things ("water drops and ice, lemon slices, gym in the back"), which helps but does not fix it.
+
 ## Changed by the owner's request (for Kaarti to know, 10 Dec 2026)
 
 ### 7. Landing and app routes (commit a07148f)
@@ -43,6 +53,15 @@ Claude: when Kaarti opens this repo, tell them about any item below that is stil
 - `/kolabku/app/` before login is now the sign-in card only (Kaarti's Welcome banner kept), with a link back to `/kolabku/`. Login logic is unchanged.
 - The XXXX price line now shows the Lite price per country = 20 videos, on both the landing and the app. Check it with Jodifun when the price is final.
 - Landing hero: Kaarti's "Welcome / Video goes here" box is hidden (still in the HTML) and replaced by a mosaic of 6 example videos (blender clips + the owner's straightener photo-video `ex_straightener.mp4`). When the Jodifun video is ready, it can replace a tile or bring the box back.
+
+## Changed on 11 Dec 2026 (UI only, for Kaarti to know)
+
+### 10. Video step 3 and text boxes
+- "Post to" (TikTok / IG Reels / FB Reels / YT Shorts, `#plat`) moved out of the closed "More options" to just above "Make video" (commit 900a684). Same ids and handler; `S.plat` still sets the hashtags and your file name.
+- Voice note box `#kkVn` above "Preview" (commit 641655e). See item 8.
+- Mic button inside 9 text boxes (commit 54ebd90): `eNotes`, `pName`, `pNotes`, `sInfo`, `tNiche`, `cTitle`, `rProd`, `rCom`, `plNiche`. Each box is now wrapped in `<span class="kkMw">` with a `button.kkMi` after it. Ids, values and handlers are unchanged, but if your code ever uses the box's `parentNode`, `nextElementSibling` or `previousElementSibling`, it now meets the wrapper or the mic button.
+- Speech is turned into text in the browser only (Chrome, Safari). Inside the TikTok or Instagram app it may not work, and the user is told to type.
+- Edit photo: new example in `#eNotes` and a tip under it (see item 9).
 
 ## Done
 - (Move items here with the date and commit when they are finished.)
