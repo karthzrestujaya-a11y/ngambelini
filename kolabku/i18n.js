@@ -3,11 +3,14 @@
    Translates exact text and placeholders; watches for new text too. */
 (function () {
   var LANG_OF = { MY: "ms", ID: "id", PH: "fil", TH: "th", VN: "vi", BR: "pt" };
-  var NAME = { en: "EN", ms: "BM", id: "ID", fil: "FIL", th: "ไทย", vi: "VI", pt: "PT" };
+  var NAME = { en: "EN", ms: "BM", id: "ID", fil: "FIL", th: "ไทย", vi: "VI", pt: "PT", ta: "தமிழ்" };
   var PRICE_EG = { MY: "RM39", ID: "Rp99.000", PH: "₱399", TH: "฿299", VN: "199.000₫", BR: "R$79" };
 
   // [en, ms, id, fil, th, vi, pt]
   var T = [
+    ["Make my video speak another language", "Buat video saya bercakap bahasa lain", "Buat videoku bicara bahasa lain", "Gawing ibang wika ang boses ng video ko", "ทำให้วิดีโอของฉันพูดภาษาอื่น", "Cho video của tôi nói ngôn ngữ khác", "Fazer meu vídeo falar outro idioma"],
+    ["Turn a photo into a talking video", "Tukar gambar jadi video bercakap", "Ubah foto jadi video bicara", "Gawing nagsasalitang video ang litrato", "เปลี่ยนรูปเป็นวิดีโอที่พูดได้", "Biến ảnh thành video biết nói", "Transformar uma foto em vídeo falado"],
+    ["Continue with LINE", "Teruskan dengan LINE", "Lanjutkan dengan LINE", "Magpatuloy gamit ang LINE", "ดำเนินการต่อด้วย LINE", "Tiếp tục với LINE", "Continuar com LINE"],
     ["Welcome", "Selamat datang", "Selamat datang", "Maligayang pagdating", "ยินดีต้อนรับ", "Chào mừng", "Bem-vindo"],
     ["Welcome, Jodifun!", "Selamat datang, Jodifun!", "Selamat datang, Jodifun!", "Maligayang pagdating, Jodifun!", "ยินดีต้อนรับ Jodifun!", "Chào mừng Jodifun!", "Bem-vindo, Jodifun!"],
     ["Send this code to us on WhatsApp. You'll be logged in here automatically.", "Hantar kod ini kepada kami di WhatsApp. Anda akan log masuk di sini secara automatik.", "Kirim kode ini ke kami lewat WhatsApp. Kamu akan otomatis masuk di sini.", "Ipadala ang code na ito sa amin sa WhatsApp. Awtomatiko kang mala-log in dito.", "ส่งรหัสนี้ให้เราทาง WhatsApp แล้วคุณจะเข้าสู่ระบบที่นี่อัตโนมัติ", "Gửi mã này cho chúng tôi qua WhatsApp. Bạn sẽ tự động đăng nhập tại đây.", "Envie este código para nós no WhatsApp. Você entra aqui automaticamente."],
@@ -318,7 +321,9 @@
   T.push(["Couldn't catch the length or voice. Try: \"30 seconds, male voice\".", "Tak dapat tangkap panjang atau suara. Cuba: \"30 saat, suara lelaki\".", "Durasi atau suara belum tertangkap. Coba: \"30 detik, suara laki-laki\".", "Hindi nakuha ang haba o boses. Subukan: \"30 segundo, boses lalaki\".", "ยังจับความยาวหรือเสียงไม่ได้ ลองพูดว่า \"30 วินาที เสียงผู้ชาย\"", "Chưa nghe rõ độ dài hoặc giọng. Thử: \"30 giây, giọng nam\".", "Não entendi a duração ou a voz. Tente: \"30 segundos, voz masculina\"."]);
   T.push(["Listening… tap again to stop", "Sedang dengar… tekan lagi untuk berhenti", "Mendengarkan… ketuk lagi untuk berhenti", "Nakikinig… i-tap ulit para huminto", "กำลังฟัง… แตะอีกครั้งเพื่อหยุด", "Đang nghe… chạm lần nữa để dừng", "Ouvindo… toque de novo para parar"]);
   T.push(["Voice input doesn't work in this browser. Type it instead.", "Input suara tak jalan dalam browser ini. Taip sahaja.", "Input suara tidak jalan di browser ini. Ketik saja.", "Hindi gumagana ang voice input sa browser na ito. I-type na lang.", "เบราว์เซอร์นี้ใช้เสียงพิมพ์ไม่ได้ พิมพ์แทนนะ", "Trình duyệt này không hỗ trợ nhập giọng nói. Hãy gõ thay.", "A entrada por voz não funciona neste navegador. Digite."]);
-  var IDX = { ms: 1, id: 2, fil: 3, th: 4, vi: 5, pt: 6 };
+  /* Tamil (column 8) comes from i18n-ta.js: English text -> Tamil. Anything missing stays English. */
+  (function () { var TA = window.KK_TA || {}; T.forEach(function (row) { if (TA[row[0]]) row[7] = TA[row[0]]; }); })();
+  var IDX = { ms: 1, id: 2, fil: 3, th: 4, vi: 5, pt: 6, ta: 7 };
   var COMMENTS = {
     ms: "berapa harga?\nada warna lain tak?\ndah order, lambat sampai ",
     id: "harganya berapa kak?\nada warna lain gak?\nudah order, lama banget sampainya ",
@@ -336,7 +341,7 @@
   }
 
   // ad links can carry the country: ?c=TH
-  (function () { try { var q = new URLSearchParams(location.search).get("c"); q = q && q.toUpperCase(); if (LANG_OF[q]) { localStorage.setItem("kk-country", q); localStorage.removeItem("kk-lang"); } } catch (e) {} })();
+  (function () { try { var q = new URLSearchParams(location.search).get("c"); q = q && q.toUpperCase(); if (q === "TN") { localStorage.setItem("kk-lang", "ta"); } else if (LANG_OF[q]) { localStorage.setItem("kk-country", q); localStorage.removeItem("kk-lang"); } } catch (e) {} })();
   function country() { var c = localStorage.getItem("kk-country"); return LANG_OF[c] ? c : null; }
   function pickLang() {
     var s = localStorage.getItem("kk-lang"); if (s && (s === "en" || IDX[s])) return s;
@@ -344,7 +349,7 @@
     var c = country(); if (c) return LANG_OF[c];
     var n = (navigator.language || "en").toLowerCase();
     if (/^(ms|zsm)/.test(n)) return "ms"; if (/^(id|in)\b/.test(n)) return "id"; if (/^(fil|tl)/.test(n)) return "fil";
-    if (/^th/.test(n)) return "th"; if (/^vi/.test(n)) return "vi"; if (/^pt/.test(n)) return "pt"; return "en";
+    if (/^th/.test(n)) return "th"; if (/^vi/.test(n)) return "vi"; if (/^pt/.test(n)) return "pt"; if (/^ta/.test(n)) return "ta"; return "en";
   }
 
   var LANG = "en", busy = false;
@@ -396,8 +401,8 @@
   }
 
   /* language picker sheet (like the mockup): 7 languages, the current one ticked */
-  var FULL = { ms: "Bahasa Melayu", en: "English", id: "Bahasa Indonesia", fil: "Filipino", th: "ไทย", vi: "Tiếng Việt", pt: "Português" };
-  var ORDER = ["ms", "en", "id", "fil", "th", "vi", "pt"];
+  var FULL = { ms: "Bahasa Melayu", en: "English", id: "Bahasa Indonesia", fil: "Filipino", th: "ไทย", vi: "Tiếng Việt", pt: "Português", ta: "தமிழ்" };
+  var ORDER = ["ms", "en", "id", "fil", "th", "vi", "pt", "ta"];
   function markLang(box) { [].forEach.call(box.querySelectorAll("[data-l]"), function (o) { var on = o.getAttribute("data-l") === LANG; o.className = "kl" + (on ? " on" : ""); o.setAttribute("aria-checked", on ? "true" : "false"); }); }
   function openLangSheet() {
     var box = document.getElementById("kkLangSheet");

@@ -7,7 +7,8 @@
 (function(){var q=new URLSearchParams(location.search),h=location.hash||"",app=["pilot","paid","pay","code","error","error_description","token_hash","type"];
 var cc=(q.get("c")||"").toUpperCase(),isC=/^(MY|ID|PH|TH|VN|BR)$/.test(cc);
 var go=app.some(function(k){return q.has(k)})||(q.has("c")&&!isC)||/access_token|refresh_token|error=/.test(h);
-if(isC&&!go){try{localStorage.setItem("kkc",cc);localStorage.setItem("kk-country",cc)}catch(e){}}
+if(isC&&!go){try{localStorage.setItem("kkc",cc);localStorage.setItem("kk-country",cc);localStorage.setItem("kkonly",cc)}catch(e){}}
+if(!q.has("c")){try{localStorage.removeItem("kkonly")}catch(e){}}
 if(go)location.replace("/kolabku/app/"+location.search+h)})();</script>
 
 <meta charset="utf-8">
@@ -202,6 +203,12 @@ function render(){
   $("steps").innerHTML=(ST[L]||ST.en).map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
   $("faq").innerHTML=`<h2>${U[4]}</h2>`+(FQ[L]||FQ.en).map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
   $("rail").querySelectorAll(".clip").forEach(b=>b.setAttribute("aria-current",b.dataset.c===K));
+  /* ad link with ?c=XX: this visitor sees only their own country (no other flags or sample clips) */
+  const ONLY=lsGet("kkonly"),one=!!ONLY&&C.some(x=>x.c===ONLY);
+  if(one){K=ONLY;$("flags").style.display="none";
+    $("rail").querySelectorAll(".clip").forEach(b=>{b.style.display=b.dataset.c===ONLY?"":"none"});
+    [$("pv"),$("nx")].forEach(b=>{if(b)b.style.display="none"});
+    document.querySelectorAll("[data-t=ex2]").forEach(e=>e.style.display="none");}
 }
 $("rail").innerHTML=C.map(x=>`<button class="clip" data-c="${x.c}"><video src="s_${x.c}.mp4" poster="s_${x.c}.jpg" muted loop playsinline preload="metadata"></video><div>${x.f} ${x.n}<small>${x.s}</small></div></button>`).join("");
 $("rail").addEventListener("click",e=>{const b=e.target.closest(".clip");if(!b)return;const v=b.querySelector("video");
