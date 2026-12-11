@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="robots" content="noindex">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam &amp; Brazil</title>
@@ -997,8 +997,8 @@ async function getDub(){
   if(nfix){S.syncC={};$("subList").innerHTML=subsFor(S.country).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("")}
   var bufs=await Promise.all(j.audio.map(function(b64){if(!b64)return null;var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return ac().decodeAudioData(u.buffer).catch(function(){return null})}));
   /* the AI voice arrives at full level and overshoots 0 dB after the browser resamples it (peak +3 dB, ~200 clipped samples per line = crackle): bring every line down to a safe peak first */
-  bufs=bufs.map(function(b){try{if(!b)return b;var pk=0;for(var c=0;c<b.numberOfChannels;c++){var d=b.getChannelData(c);for(var i=0;i<d.length;i++){var v=d[i]<0?-d[i]:d[i];if(v>pk)pk=v}}if(pk>0.6){var g=0.6/pk;for(var c2=0;c2<b.numberOfChannels;c2++){var e=b.getChannelData(c2);for(var j=0;j<e.length;j++)e[j]*=g}}}catch(e){}return b});
-  try{window.__raw=bufs.map(function(b){return b?{sr:b.sampleRate,d:Array.from(b.getChannelData(0))}:null})}catch(e){}
+  bufs=bufs.map(function(b){try{if(!b)return b;var pk=0;for(var c=0;c<b.numberOfChannels;c++){var d=b.getChannelData(c);for(var i=0;i<d.length;i++){var v=d[i]<0?-d[i]:d[i];if(v>pk)pk=v}}if(pk>0.7){var g=0.7/pk;for(var c2=0;c2<b.numberOfChannels;c2++){var e=b.getChannelData(c2);for(var j=0;j<e.length;j++)e[j]*=g}}}catch(e){}return b});
+  
   var LS=subsFor(S.country);bufs=bufs.map(function(b,i){var w=LS[i]&&LS[i].win;return b&&w&&window.KKS&&KKS.stretch?KKS.stretch(ac(),b,Math.min(1.3,b.duration/w)):b});
   /* de-click: every voice line gets a short fade-in and a longer fade-out right in its samples (the speed-up cuts the end of a line off, which clicked) */
   bufs=bufs.map(function(b){try{if(!b)return b;var sr=b.sampleRate,fi=Math.round(sr*0.012),fo=Math.round(sr*0.05);for(var c=0;c<b.numberOfChannels;c++){var d=b.getChannelData(c),n=d.length;for(var i=0;i<fi&&i<n;i++)d[i]*=i/fi;for(var k=0;k<fo&&k<n;k++)d[n-1-k]*=k/fo}}catch(e){}return b});
@@ -1083,7 +1083,7 @@ async function run(record){
   else{vid.muted=false;if(!vid._src){vid._src=ctx.createMediaElementSource(vid);vid._gain=ctx.createGain();vid._src.connect(vid._gain)}vg=vid._gain}
   var dest=ctx.createMediaStreamDestination(),mon=ctx.createGain();mon.gain.value=record?0:1;
   /* Every recorded video (phone, laptop, server): leave headroom and limit peaks so the AI voice never hard-clips (crackle) */
-  if(record){var dest0=dest;dest=ctx.createGain();dest.gain.value=0.7;var cm=ctx.createDynamicsCompressor();cm.threshold.value=-14;cm.knee.value=12;cm.ratio.value=4;cm.attack.value=0.01;cm.release.value=0.25;var og=ctx.createGain();og.gain.value=0.8;dest.connect(cm);cm.connect(og);og.connect(dest0);dest.stream=dest0.stream}
+  if(record){var dest0=dest;dest=ctx.createGain();dest.gain.value=0.7;var cm=ctx.createDynamicsCompressor();cm.threshold.value=-14;cm.knee.value=12;cm.ratio.value=4;cm.attack.value=0.01;cm.release.value=0.25;var og=ctx.createGain();og.gain.value=1.4;dest.connect(cm);cm.connect(og);og.connect(dest0);dest.stream=dest0.stream}
   vg.disconnect();vg.connect(dest);vg.connect(mon);mon.connect(ctx.destination);
   vg.gain.value=P.dub?0.0:1;
   var dubOut=ctx.createGain();dubOut.connect(dest);dubOut.connect(mon);
