@@ -278,5 +278,6 @@ window.KK_TA = {
  "Voice input doesn't work in this browser. Type it instead.": "இந்த உலாவியில் குரல் உள்ளீடு வேலை செய்யாது. தட்டச்சு செய்யுங்கள்.",
  "Make my video speak another language": "என் வீடியோவை வேறு மொழியில் பேச வைக்கவும்",
  "Turn a photo into a talking video": "புகைப்படத்தை பேசும் வீடியோவாக மாற்றுங்கள்",
- "Continue with LINE": "LINE மூலம் தொடருங்கள்"
+ "Continue with LINE": "LINE மூலம் தொடருங்கள்",
+ "Tip: add music when you post. In TikTok tap Add sound. Business accounts must pick from Commercial Sounds.": "குறிப்பு: பதிவிடும்போது இசையைச் சேர்க்கவும். TikTok-ல் ஒலியைச் சேர் என்பதைத் தட்டுங்கள். வணிகக் கணக்குகள் Commercial Sounds-ல் இருந்தே தேர்ந்தெடுக்க வேண்டும்."
 };
