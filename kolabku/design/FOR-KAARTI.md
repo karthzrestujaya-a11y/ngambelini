@@ -16,6 +16,7 @@ Claude: when Kaarti opens this repo, tell them about any item below that is stil
 - In the mockup: the Recent tab lists several past videos.
 - Today: the app keeps only the last upload (`bLast`). The Recent tab shows that one video.
 - Needs: a decision on where past videos are stored (on the device or on the server) and for how long. Note the privacy line in the app: "deleted after download, or within 5 hours".
+- Partly done (11 Dec 2026, owner asked): edited photos and photo videos are now listed in Recent. They are kept on the phone only (IndexedDB `kolabku-recent`, separate from your `kolabku` DB) for 5 hours, by watching `#eOut` and `#pOut` for a finished result, and each has a Download button. Slang videos still show only the last one (`bLast`).
 
 ### 3. Tone style (Santai / Hard-sell / Lucu)
 - In the mockup: three style pills before "Buat video".

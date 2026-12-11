@@ -372,6 +372,7 @@ footer{font-size:13px!important;line-height:1.55!important}
 .kkPo .kkWt{justify-content:center}.kkPo .kkWs{flex:0 1 auto}
 .kkRing{display:block;width:34px;height:34px;margin:2px auto 10px;border-radius:50%;border:3px solid #F6D3DC;border-top-color:var(--pink);animation:kkSpin .9s linear infinite}
 @keyframes kkSpin{to{transform:rotate(360deg)}}
+.kkRcRow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:12px}.kkRcTh{width:56px;height:70px;border-radius:10px;overflow:hidden;flex:none;background:var(--card2)}.kkRcTh img,.kkRcTh video{width:100%;height:100%;object-fit:cover;display:block}.kkRcTx{flex:1;min-width:0}.kkRcTx b{display:block;font-size:15px}.kkRcTx .small{display:block;margin-top:2px}.kkRcDl{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;background:var(--pink);color:#fff;font-weight:700;font-size:14px;text-decoration:none;text-align:center;max-width:42%}
 .kkGrow{min-height:84px;max-height:240px;overflow-y:auto;line-height:1.45;resize:none}
 .kkMw{display:block;position:relative}.kkMw>input{padding-right:50px}.kkMw>textarea{padding-right:50px}.kkMi{position:absolute;right:6px;top:calc(50% + 3px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;padding:0;background:transparent;display:grid;place-items:center;cursor:pointer}.kkMw>textarea+.kkMi{top:auto;bottom:10px;transform:none}.kkMi svg{width:20px;height:20px;stroke:var(--pink);fill:none;stroke-width:2;stroke-linecap:round}.kkMi.rec{background:var(--pink);animation:kkPulse 1s infinite}.kkMi.rec svg{stroke:#fff}
 .kkVn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}.kkVn>p{margin:2px 0 0}.kkVnR{display:flex;gap:12px;align-items:center;margin-top:10px}.kkMic{width:48px;height:48px;border-radius:50%;border:0;padding:0;background:var(--pink);display:grid;place-items:center;flex:none;cursor:pointer}.kkMic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}.kkMic.rec{animation:kkPulse 1s infinite}@keyframes kkPulse{50%{box-shadow:0 0 0 8px rgba(224,51,95,.18)}}.kkVnX{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.kkLnk{background:none;border:0;padding:0;color:var(--pink);font-weight:600;font-size:13px;cursor:pointer}#kkVnTw{margin-top:10px}#kkVnTw textarea{width:100%;box-sizing:border-box;min-height:64px}.kkVnP{margin-top:10px;background:var(--accSoft);border-radius:12px;padding:10px 12px}.kkVnP ul{margin:6px 0 0;padding-left:18px}
@@ -449,7 +450,7 @@ footer{font-size:13px!important;line-height:1.55!important}
     <div class="hTools"><button type="button" class="t3" data-kk="photo2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg></i><span>Photo → video</span></button><button type="button" class="t3" data-kk="photo1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.5)" stroke="none"><rect x="5" y="6" width="32" height="34" rx="7" fill="#E0335F"/><circle cx="15" cy="16" r="4" fill="white"/><path d="M9 34L18 23 25 30 31 22 34 26V35H9Z" fill="white"/><path d="M26 30L38 9Q40 6 43 8L45 10Q47 12 45 15L33 35 24 39Z" fill="#E0335F" stroke="#FCE8EE" stroke-width="2.5"/></g></g></svg></i><span>Photo edit</span></button><button type="button" class="t3" data-kk="ai"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7z M8.5 12l2.5 2.5 5-5"/></g></svg></i><span>AI check</span></button><button type="button" class="t3" data-kk="script"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 13 4-4 M8 16l-1 1a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0 M16 8l1-1a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0" transform="translate(2 2) scale(.83)"/></g></svg></i><span>Link → script</span></button><button type="button" class="t3" data-kk="trends"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 7-7 4 4 7-8 M15 7h6v6"/></g></svg></i><span>Trends</span></button><button type="button" class="t3" data-kk="more0"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18 M7 4l-3 6 M13 4l-3 6 M19 4l-3 6"/></g></svg></i><span>Cover maker</span></button><button type="button" class="t3" data-kk="more1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v13H8l-5 4V5a2 2 0 0 1 1-2z M10 7l-4 4 4 4 M6 11h7a4 4 0 0 1 4 4"/></g></svg></i><span>Comment replies</span></button><button type="button" class="t3" data-kk="more2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="17" rx="2"/><path d="M7 2v6 M17 2v6 M3 11h18 M8 16l3 3 5-5"/></g></svg></i><span>Post planner</span></button><button type="button" class="t3" data-kk="subs"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12 M8.5 15.5 21 3 M15 12l6-6"/></g></svg></i><span>Shorter video</span></button></div>
   </section>
   <section data-tab="contoh" class="hide"><div class="card"><h2>Example videos</h2><p class="small mute">Made with KolabKu, one per country.</p><div class="cGrid"><div class="cxv" id="cxMY"><video controls playsinline preload="none" poster="/kolabku/s_MY.jpg" src="/kolabku/s_MY.mp4"></video><span class="tag">MY</span></div><div class="cxv" id="cxID"><video controls playsinline preload="none" poster="/kolabku/s_ID.jpg" src="/kolabku/s_ID.mp4"></video><span class="tag">ID</span></div><div class="cxv" id="cxPH"><video controls playsinline preload="none" poster="/kolabku/s_PH.jpg" src="/kolabku/s_PH.mp4"></video><span class="tag">PH</span></div><div class="cxv" id="cxTH"><video controls playsinline preload="none" poster="/kolabku/s_TH.jpg" src="/kolabku/s_TH.mp4"></video><span class="tag">TH</span></div><div class="cxv" id="cxVN"><video controls playsinline preload="none" poster="/kolabku/s_VN.jpg" src="/kolabku/s_VN.mp4"></video><span class="tag">VN</span></div><div class="cxv" id="cxBR"><video controls playsinline preload="none" poster="/kolabku/s_BR.jpg" src="/kolabku/s_BR.mp4"></video><span class="tag">BR</span></div></div></div></section>
-  <section data-tab="recent" class="hide"><div class="card"><h2>Recent</h2><p class="small mute">Your last video stays on this phone for 5 hours.</p><div id="rcHas" class="hide"><button type="button" class="rcItem" data-kk="last"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></i><span><b>Last video</b><span class="small mute">Use my last video</span></span></button></div><div id="rcNone"><p class="mute">No videos yet.</p><button type="button" class="btn" data-kk="video">Make a slang video</button></div></div></section>
+  <section data-tab="recent" class="hide"><div class="card"><h2>Recent</h2><p class="small mute">Your last video, edited photos and photo videos stay on this phone for 5 hours.</p><div id="rcHas" class="hide"><button type="button" class="rcItem" data-kk="last"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></i><span><b>Last video</b><span class="small mute">Use my last video</span></span></button></div><div id="kkRcList"></div><div id="rcNone"><p class="mute">No videos yet.</p><button type="button" class="btn" data-kk="video">Make a slang video</button></div></div></section>
   <section data-tab="video" class="hide" data-step="1">
     <div class="kkSteps"><button type="button" class="kkBack hide" id="kkBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><div class="kkBar"><i class="on"></i><i></i><i></i></div></div><p class="kkStepT"><span>Step</span> <span class="mono" id="kkSN">1</span> <span>of 3</span></p>
     <!-- STEP 1 -->
@@ -1368,7 +1369,49 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 /* KolabKu: description boxes are 3 lines and grow with the text (up to ~9 lines). Same ids; .value unchanged. */
 (function(){document.querySelectorAll("textarea.kkGrow").forEach(function(t){function g(){t.style.height="auto";t.style.height=Math.min(240,Math.max(84,t.scrollHeight+2))+"px"}t.addEventListener("input",g);t.addEventListener("focus",g);g()})})();
 </script>
-<script src="/kolabku/i18n.js?v=32" defer></script>
+<script>
+/* KolabKu Recent list (UI only): edited photos and photo videos are kept on this phone (IndexedDB "kolabku-recent") for 5 hours,
+   the same time the server keeps them. Watches #eOut and #pOut for a finished result; no server or credit change. */
+(function(){
+  var H=5*3600e3,DB=null,items=[];
+  function $(i){return document.getElementById(i)}
+  function db(){return DB||(DB=new Promise(function(res,rej){try{var q=indexedDB.open("kolabku-recent",1);q.onupgradeneeded=function(){q.result.createObjectStore("items",{keyPath:"id"})};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}}))}
+  function all(){return db().then(function(d){return new Promise(function(res){var r=d.transaction("items").objectStore("items").getAll();r.onsuccess=function(){res(r.result||[])};r.onerror=function(){res([])}})}).catch(function(){return[]})}
+  function put(x){return db().then(function(d){d.transaction("items","readwrite").objectStore("items").put(x)}).catch(function(){})}
+  function del(id){return db().then(function(d){d.transaction("items","readwrite").objectStore("items").delete(id)}).catch(function(){})}
+  function hm(t){var d=new Date(t);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function render(){
+    var now=Date.now(),L=$("kkRcList");if(!L)return;
+    items=items.filter(function(x){if(now-x.t>H){del(x.id);return false}return true}).sort(function(a,b){return b.t-a.t});
+    L.innerHTML="";
+    items.forEach(function(x){
+      var r=el("div","kkRcRow"),th=el("div","kkRcTh"),m;
+      if(x.kind==="video"){m=document.createElement("video");m.muted=true;m.playsInline=true;m.preload="metadata";m.src=x.src+(x.src.indexOf("#")<0?"#t=0.5":"")}else{m=document.createElement("img");m.alt="";m.src=x.src}
+      th.appendChild(m);r.appendChild(th);
+      var tx=el("div","kkRcTx");tx.appendChild(el("b","",x.kind==="video"?"Photo video":"Edited photo"));
+      var sm=el("span","small mute");sm.appendChild(el("span","","Gone at"));sm.appendChild(document.createTextNode(" "));sm.appendChild(el("span","mono",hm(x.t+H)));tx.appendChild(sm);r.appendChild(tx);
+      var a=el("a","kkRcDl",x.kind==="video"?"Download video":"Download photo");a.href=x.src;a.setAttribute("download",x.kind==="video"?"KolabKu_video.mp4":"KolabKu_photo.png");a.target="_blank";a.rel="noopener";r.appendChild(a);
+      L.appendChild(r);
+    });
+    none();
+  }
+  function none(){var n=$("rcNone");if(n&&items.length&&!n.classList.contains("hide"))n.classList.add("hide")}
+  function save(kind,src){
+    if(!src||items.some(function(x){return x.src===src}))return;
+    var x={id:kind+"_"+Date.now(),kind:kind,src:src,t:Date.now()};items.unshift(x);
+    if(items.length>20){items.slice(20).forEach(function(y){del(y.id)});items=items.slice(0,20)}
+    put(x);render();
+  }
+  function watch(id,find){var o=$(id);if(!o)return;new MutationObserver(function(){var f=find(o);if(f)save(f.k,f.s)}).observe(o,{childList:true,subtree:true})}
+  watch("eOut",function(o){var i=o.querySelector("img.cover");return i&&i.getAttribute("src")?{k:"photo",s:i.getAttribute("src")}:null});
+  watch("pOut",function(o){var v=o.querySelector("video[src]");return v?{k:"video",s:v.getAttribute("src")}:null});
+  var n=$("rcNone");if(n)new MutationObserver(none).observe(n,{attributes:true,attributeFilter:["class"]});
+  all().then(function(a){items=a;render()});
+  setInterval(render,60000);
+})();
+</script>
+<script src="/kolabku/i18n.js?v=33" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
