@@ -706,8 +706,8 @@ async function api(action,body,opt){
 var ua=navigator.userAgent||"";
 if(/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Line\//i.test(ua)) $("inapp").textContent="Tip: Google login doesn't work inside the TikTok/Facebook/Instagram app. Use WhatsApp, or open this page in Chrome/Safari.";
 $("gBtn").onclick=function(){track("kk_google");sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/kolabku/app/"}})};
-/* LINE login for Thailand: button is in place but stays hidden until the LINE sign-in address is set here (needs the Supabase/LINE set-up first). */
-var KK_LINE_URL="";
+/* LINE login for Thailand: shown to Thai visitors; set KK_LINE_URL to "" to hide it. Uses the line-auth function with ?app=kk. */
+var KK_LINE_URL=SB_URL+"/functions/v1/line-auth?start=1&app=kk";
 (function(){var b=$("lineBtn");if(!b)return;var th=false;try{th=localStorage.getItem("kk-country")==="TH"||localStorage.getItem("kk-lang")==="th"||/^th/i.test(navigator.language||"")}catch(e){}
 if(KK_LINE_URL&&th)b.classList.remove("hide");b.onclick=function(){if(KK_LINE_URL){track("kk_line");location.href=KK_LINE_URL}}})();
 function waFn(b){return fetch(SB_URL+"/functions/v1/wa-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
