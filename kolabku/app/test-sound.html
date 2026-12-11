@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam &amp; Brazil</title>
+<meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia, the Philippines, Thailand, Vietnam and Brazil. Turn a product photo into a selling video.">
+<meta property="og:title" content="KolabKu — your TikTok video, in local slang">
+<meta property="og:description" content="AI check, slang subtitles, edited copy, slang voice dub and photo-to-video for TikTok sellers and affiliates.">
+<meta property="og:image" content="https://ngambelini.com/kolabku/og/og-all.jpg">
+<meta name="theme-color" content="#FAF7F4">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&family=Noto+Sans+Thai:wght@600;800&family=Noto+Sans+Arabic:wght@600;800&family=Noto+Sans+Tamil:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F4;--card:#FFFFFF;--card2:#FBF8F6;--line:#ECE6E1;--ink:#1F1B24;--mute:#6E6875;--pink:#E0335F;--accSoft:#FDEBEF;--cyan:#E0335F;--yel:#E8A317;--ok:#14866D;--bad:#D64545;--r:16px;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans","Noto Sans Thai","Noto Sans Arabic",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--cyan)}button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;max-width:560px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pink),#ff7a59);font-style:normal;font-weight:900}
+.logo b{color:var(--cyan)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+h1{font-size:30px;line-height:1.12;margin:6px 0 10px;letter-spacing:-.6px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--pink),var(--yel));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 6px}
+p{margin:6px 0}.mute{color:var(--mute)}.small{font-size:13px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px 16px;font-weight:800;cursor:pointer;background:var(--pink);color:#fff;text-decoration:none;margin-top:10px}
+.btn.alt{background:var(--card2);border:1px solid var(--line);color:var(--ink)}.btn.cy{background:var(--cyan);color:#06201d}.btn.wa{background:#25d366;color:#062b14}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.row{display:flex;gap:10px}.row>*{flex:1}
+input[type=text],input[type=url],textarea,select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:6px;outline:none}
+textarea{min-height:110px;resize:vertical}input:focus,textarea:focus{border-color:var(--cyan)}
+label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
+.pills{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pill{flex:1;min-width:0;white-space:nowrap;font-size:14px;text-align:center;padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer;font-weight:600}
+.pill.on{border-color:var(--pink);background:rgba(255,61,110,.14)}
+#cPills{display:grid;grid-template-columns:repeat(3,1fr)}#cPills .pill{padding:10px 4px}
+body.kkTN #premBox{display:none!important}
+.pill:not([data-c]){white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:flex;align-items:center;justify-content:center}#cPills .pill[data-c=SA]{grid-column:1/-1}
+[dir=rtl]{font-family:"Noto Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}.copy[dir=rtl]{padding:12px 12px 12px 64px;text-align:right}.copy[dir=rtl] button{right:auto;left:8px}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 14px;text-align:center;cursor:pointer;background:var(--card2)}
+.drop b{display:block;font-size:17px;margin-bottom:4px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.demo{margin:14px auto 4px;max-width:300px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative}
+.demo video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;cursor:pointer}
+.demoCap{font-size:12px;color:var(--mute,#aaa);text-align:center;padding:7px 6px;background:var(--card2)}
+.price1{text-align:center;font-size:16px;margin:10px 0 2px}
+.price1 b{color:var(--pink);font-size:20px}
+.feat .ft:first-child{grid-column:1/-1}
+.more{margin-top:10px}
+.more summary{cursor:pointer;color:var(--pink);font-weight:800;font-size:14px;padding:6px 2px}
+.feat .ft{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;cursor:pointer;color:var(--ink)}
+.feat .ft:active{transform:scale(.97);border-color:var(--pink)}
+.feat .ft b{display:block;font-size:14px;margin-bottom:2px}
+.feat .ft .go{display:block;margin-top:6px;color:var(--pink);font-weight:800;font-size:12px}
+.card.flash{animation:fl 1.2s ease 2}@keyframes fl{50%{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,61,110,.35)}}
+.score{display:flex;align-items:center;gap:14px}
+.ring{--v:0;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--cyan)) calc(var(--v)*1%),var(--card2) 0);flex:none}
+.ring span{width:66px;height:66px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:24px}
+ul.l{margin:6px 0;padding-left:18px}ul.l li{margin:4px 0}
+.risk{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.35);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:70vh;margin:10px auto 0}
+.stage canvas,.stage video{width:100%;height:100%;display:block;object-fit:contain}
+#vWork{text-align:center;padding:18px 4px}#vStatus{font-weight:700}#vTip{min-height:2.6em;margin:12px 0 0;transition:opacity .25s}
+.vEye{display:flex;justify-content:center;gap:8px;margin-bottom:12px}.vEye i{width:12px;height:12px;border-radius:50%;background:var(--pink);animation:vB 1.2s ease-in-out infinite}.vEye i:nth-child(2){background:var(--yel);animation-delay:.15s}.vEye i:nth-child(3){background:var(--cyan);animation-delay:.3s}
+@keyframes vB{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1);opacity:1}}
+.vProg{height:10px}.vProg i{position:relative;overflow:hidden;transition:width .25s linear}.vProg i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:vS 1.4s linear infinite}
+@keyframes vS{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.bgRow{display:flex;gap:14px;margin-top:8px}.bgSw{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:12px;color:var(--mute)}.bgSw i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);box-shadow:0 0 0 2px transparent}.bgSw.on i{border-color:#fff;box-shadow:0 0 0 2px var(--pink)}.bgSw.on{color:var(--ink)}
+.prog{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yel));transition:width .3s}
+.opts label.ck{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--card2);cursor:pointer}
+.opts input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
+.copy{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 64px 12px 12px;margin-top:8px;white-space:pre-wrap;font-size:14px}
+.copy button{position:absolute;top:8px;right:8px;background:var(--line);border:0;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(13,11,20,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:9}
+nav.tabs button{flex:1;max-width:112px;background:none;border:0;color:var(--mute);font-size:11px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button span{font-size:20px}nav.tabs button.on{color:var(--ink)}nav.tabs button.on span{filter:drop-shadow(0 0 6px rgba(255,61,110,.8))}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px}@keyframes s{to{transform:rotate(360deg)}}
+.wa-code{font-size:34px;font-weight:800;letter-spacing:4px;text-align:center;margin:10px 0}
+table.plan{width:100%;border-collapse:collapse;font-size:13px}table.plan td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}table.plan td:first-child{font-weight:800;width:44px}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);margin:3px 4px 0 0;font-size:13px}
+.credit{display:flex;gap:8px;flex-wrap:wrap}
+.sub-li{display:flex;gap:8px;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.sub-li span{color:var(--mute);min-width:70px;font-variant-numeric:tabular-nums}
+img.cover{width:100%;border-radius:14px;display:block;margin-top:10px}
+.stepH{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 10px}
+.stepH .num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-weight:900;font-size:18px}
+#vDone{display:none}#bLast{margin-top:12px}
+video.cmpV{display:block;width:100%;max-height:60vh;border-radius:14px;margin-top:6px;background:#000;cursor:pointer}
+#rOut h3{margin:12px 0 2px}#vPick.hide~#vWork.hide~#vDone{display:block}
+#vDone .done1{margin:0;font-weight:800;color:var(--ok)}
+#vResult:not(.hide)~#s3wait{display:none}#vResult.hide~#s3wait{margin:0}
+#step3:has(#vResult.hide) .stepH .num{background:var(--card2);color:var(--mute)}
+#step3 .stage{width:min(100%,calc(46vh*9/16));max-height:none}
+#step3 .btn.big{font-size:18px;padding:16px}
+#cSlot .card{margin:0;padding:0!important;border:0;background:none}#cSlot .cTitle{display:none}
+details.opt{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+details.opt summary{font-size:15px;padding:10px 2px}
+details.opt .sub{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px}
+details.opt .sub .ring span{background:var(--card2)}
+footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px}
+
+/* ===== KolabKu light theme: see /kolabku/design/DESIGN.md (UI only) ===== */
+html,body{font-size:16px}
+.logo img{display:block;height:30px;width:auto}
+header.top{position:sticky;top:0;z-index:8;background:var(--bg)}
+.chip{background:var(--card)}
+h1{font-size:28px;letter-spacing:-.5px}h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--pink)}
+h2{font-size:21px;letter-spacing:-.3px}
+.card{border-radius:16px;box-shadow:0 1px 2px rgba(31,27,36,.04)}
+.btn{min-height:54px;border-radius:16px;font-weight:700;font-size:16px}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--card)}
+label.btn{font-size:16px;font-weight:700;color:var(--ink)}label.btn:not(.alt){color:#fff}
+.row>.btn,.row>label.btn{font-size:15px;padding:10px 8px;min-height:50px}.btn.cy{background:var(--pink);color:#fff}.btn.wa{color:#fff}
+input[type=text],input[type=url],textarea,select{background:var(--card);font-size:16px}
+input:focus,textarea:focus,select:focus{border-color:transparent;outline:2px solid var(--pink)}
+label{font-size:14px;font-weight:600;color:var(--ink)}
+.pill{background:var(--card)}.pill.on{border-color:var(--pink);background:var(--accSoft);color:var(--pink)}
+.drop{background:var(--card)}
+.feat .ft{background:var(--card)}
+.ring{background:conic-gradient(var(--c,var(--pink)) calc(var(--v)*1%),#F1E6E9 0)}
+.ring span,.wa-code,.sub-li span{font-family:var(--mono)}
+.prog{background:#F1E6E9}
+.risk{background:#FFF4F6;border-color:#F6C9D4}
+.copy{background:var(--card)}.copy button{background:var(--accSoft);color:var(--pink);font-weight:600}
+.opts label.ck{background:var(--card);font-weight:500}
+details.opt .sub{background:var(--card)}details.opt .sub .ring span{background:var(--card)}
+.stepH .num{font-family:var(--mono);font-weight:600}
+.bgSw.on i{border-color:var(--card)}
+nav.tabs{background:rgba(255,255,255,.97);backdrop-filter:none}
+nav.tabs button{font-size:12px;font-weight:500}nav.tabs button.on{color:var(--pink)}nav.tabs button.on span{filter:none}
+.toast{background:var(--ink);color:#fff;font-weight:500;border-radius:12px;box-shadow:0 8px 24px rgba(31,27,36,.18)}
+.tag{background:var(--card)}
+.jbanner{background:var(--pink)!important}
+#kkLang{background:var(--card)!important;color:var(--mute)!important;border-color:var(--line)!important;font:600 13px "Plus Jakarta Sans",system-ui,sans-serif!important;padding:6px 12px!important;top:13px!important;right:16px!important;min-width:44px}
+/* colours set inline by other scripts, readable on light */
+[style*="color:#9ad"]{color:var(--pink)!important}
+[style*="#ffcf5a"],[style*="#f5c542"]{color:#9A6B00!important}
+[style*="#7ee0a1"]{color:var(--ok)!important}
+[style*="#3a3547"]{border-color:var(--line)!important}
+
+/* stage 2: icons + AI check card (UI only) */
+nav.tabs button span{display:grid;place-items:center;height:24px}
+nav.tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sub .score{gap:12px}
+.ring{width:64px;height:64px}.ring span{width:52px;height:52px;font-size:19px;font-weight:600}
+.sub .score h2{font-size:16px}.sub .score p{font-size:13.5px;margin:2px 0 0}
+.sub h3{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+#hScore{margin-left:auto;font-family:var(--mono);font-weight:600;color:#B7791F}
+#hComment{font-size:13.5px}
+#hBetter{background:var(--bg);padding:10px 12px;font-size:13.5px}
+h3:has(+#sGood):before,h3:has(+#sFix):before,#sRisks h3:before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
+h3:has(+#sGood):before{background:var(--ok)}h3:has(+#sFix):before{background:var(--yel)}#sRisks h3:before{background:var(--pink)}
+ul.l{font-size:13.5px;line-height:1.5}
+.risk{font-size:13.5px;line-height:1.45}.risk b:last-child{color:var(--ok)}
+
+/* stage 3: plan cards (pay.js markup, look only) + account */
+#kkPlans>div[style*="border"]{border-color:var(--line)!important;border-radius:16px!important;padding:12px 12px 12px 14px!important;background:var(--card);gap:12px!important}
+#kkPlans>div:has([data-plan=starter]){border-color:var(--pink)!important;box-shadow:inset 0 0 0 1px var(--pink)}
+#kkPlans>div b{font-size:16px}
+#kkPlans span[style*="#ff3d6e"]{color:var(--pink)!important;font-weight:800!important;margin-left:2px}
+#kkPlans>div .small.mute{font-size:13px;line-height:1.4;margin-top:2px}
+#kkPlans [data-plan]{min-height:36px!important;padding:0 16px!important;font-size:14px;border-radius:12px;flex:none}
+#kkPlans p[style*="#f5c542"],#kkPlans p[style*="#7ee0a1"]{border-radius:14px;padding:10px 12px;margin:10px 0 0;color:var(--ink)!important;font-size:13.5px;line-height:1.4}
+#kkPlans p[style*="#f5c542"]{background:#FFF7E0;border:1px solid #F3DFA2}
+#kkPlans p[style*="#7ee0a1"]{background:#E8F6F0;border:1px solid #BFE5D4}
+#kkPlans>p:last-child{font-size:12.5px;line-height:1.4;margin-top:12px}
+#mCredits{display:block}
+#mCredits .chip{display:flex;width:100%;margin:6px 0 0;padding:13px 14px;border-radius:12px;font-size:15px;color:var(--ink);background:var(--card)}
+#mCredits p{text-align:center;font-size:13px;margin-top:10px}
+#pCredits .chip,#eCredits .chip{font-family:inherit}
+#bOut{margin-top:14px}
+
+/* stage 4: landing layout like the mockup (order only, same content) */
+#landing{display:flex;flex-direction:column}
+#landing>*{order:10}
+#landing .kkHero{order:0;position:relative;align-self:center;width:120px;height:120px;border-radius:32px;background:var(--accSoft);display:grid;place-items:center;margin:18px 0 16px;animation:kkTap 2.8s cubic-bezier(.3,.7,.4,1) infinite}
+#landing .kkHero:after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--pink);opacity:0;animation:kkRip 2.8s ease-out infinite}
+#landing .kkHero svg{width:52px;height:52px;animation:kkSym 2.8s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes kkTap{0%,62%,100%{transform:scale(1)}68%{transform:scale(.9)}78%{transform:scale(1.05)}88%{transform:scale(.99)}}
+@keyframes kkSym{0%,62%,100%{transform:scale(1)}68%{transform:scale(.86)}78%{transform:scale(1.12) rotate(-4deg)}88%{transform:scale(1)}}
+@keyframes kkRip{0%,66%{opacity:0;transform:scale(1)}70%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){#landing .kkHero,#landing .kkHero:after,#landing .kkHero svg{animation:none}}
+#landing .jbanner{order:1;background:none!important;color:var(--pink)!important;font-size:15px!important;font-weight:700!important;padding:0!important;margin:0 0 4px!important;border-radius:0!important}
+#landing>h1{order:2;text-align:center;font-size:30px;margin:0 0 8px}
+#landing>h1 em{font-size:20px;font-weight:600;display:inline-block;margin-top:4px;letter-spacing:-.2px}
+#landing>p[style*="margin-top:-4px"]{order:3;text-align:center;margin:0 0 10px!important}
+#landing>.chip{order:4;align-self:center;margin-bottom:6px}
+#landing>#startBox{order:5;margin-top:10px}
+#startBox h2{text-align:center}#startBox>p.small{text-align:center}
+#landing>p.mute:not(.small){order:6;text-align:center;font-size:14.5px;margin-top:8px}
+#landing>footer{order:20}
+
+/* stage 5: mockup navigation (Home, Examples, +, Recent, Account) */
+nav.tabs{align-items:flex-end}
+nav.tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kkPlus i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--pink);margin:-14px auto 2px;box-shadow:0 6px 16px rgba(224,51,95,.3)}
+#kkPlus svg{stroke:#fff;width:26px;height:26px}
+#app[data-on=home] #cCard,#app[data-on=contoh] #cCard,#app[data-on=recent] #cCard{display:none}
+.hBal{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ok);margin:4px 0 12px}
+.hBal:before{content:"";width:16px;height:16px;flex:none;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.hPills{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}.hPills::-webkit-scrollbar{display:none}
+.hp{flex:none;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);font:600 15px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+.hp svg{width:24px;height:24px;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hp.main{background:var(--pink);border-color:var(--pink);color:#fff}.hp.main svg{stroke:#fff}
+.hHead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.hHead h3,.hT{margin:0;font-size:18px;font-weight:700}
+.hT{margin:22px 0 12px}
+.lnk{background:none;border:0;padding:0;color:var(--pink);font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.hEx{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.hEx::-webkit-scrollbar{display:none}
+.exv{position:relative;flex:none;width:112px;height:150px;border-radius:16px;overflow:hidden;border:0;padding:0;background:#E9E1DC;cursor:pointer}
+.exv img,.exv video,.cxv video{display:block;width:100%;height:100%;object-fit:cover}
+.exv .tag,.cxv .tag{position:absolute;left:7px;top:7px;margin:0;font:500 11px var(--mono);background:rgba(255,255,255,.92);border:0;border-radius:6px;padding:2px 6px;color:var(--ink)}
+.hTools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;padding-bottom:10px}
+.t3{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;font:500 13.5px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer;text-align:center}
+.ti{width:64px;height:64px;border-radius:18px;background:#FCE8EE;display:grid;place-items:center;font-style:normal;flex:none}
+.ti svg{width:28px;height:28px;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t3:active,.hp:active,.exv:active{transform:scale(.97)}
+.cGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cxv{position:relative;border-radius:14px;overflow:hidden;background:#E9E1DC;aspect-ratio:9/16}
+.rcItem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:12px;cursor:pointer;color:var(--ink);font:inherit}
+.rcItem i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--accSoft);flex:none}.rcItem svg{width:22px;height:22px;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round}
+.rcItem b{display:block}
+#rcNone{text-align:center;padding:10px 0 2px}
+section[data-tab=more]:not(.hide){display:flex;flex-direction:column}
+section[data-tab=more]>.card:has(#mCredits){order:-2}section[data-tab=more]>#kkPlans{order:-1}
+#kkSheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto}
+#kkSheet .shBox{max-width:560px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+#kkSheet .xbar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}#kkSheet .xbar h2{margin:0;font-size:23px}
+#kkSheet .x{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;padding:0}
+#kkSheet .x svg,#kkSheet .ar{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kkSheet .crow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px 12px 12px;margin-top:10px;cursor:pointer;color:var(--ink);font:inherit}
+#kkSheet .crow .ti{width:56px;height:56px;border-radius:16px}#kkSheet .crow .ti svg{width:28px;height:28px}
+#kkSheet .ct{flex:1;min-width:0}#kkSheet .ct b{display:block;font-size:17px;font-weight:600}#kkSheet .ct span{display:block;font-size:14px;color:var(--mute);margin-top:1px}
+#kkSheet .ar{margin-left:auto;flex:none}
+
+/* stage 6: 3-step video flow like the mockup (same elements, shown one step at a time) */
+section[data-tab=video][data-step="1"] #step2,section[data-tab=video][data-step="1"] #step3,
+section[data-tab=video][data-step="2"] #step1,section[data-tab=video][data-step="2"] #step3,
+section[data-tab=video][data-step="3"] #step1,section[data-tab=video][data-step="3"] #step2,
+section[data-tab=video][data-step="3"] #kkFoot{display:none}
+section[data-tab=video] .stepH .num{display:none}
+.kkSteps{display:flex;align-items:center;gap:10px;margin:2px 0 0;min-height:32px}
+.kkBack{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;cursor:pointer;flex:none}
+.kkBack svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kkBar{flex:1;display:flex;gap:6px}.kkBar i{flex:1;height:4px;border-radius:2px;background:var(--line)}.kkBar i.on{background:var(--pink)}
+.kkStepT{font-size:13px;color:var(--mute);margin:6px 0 0}
+.kkFoot{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 8px;z-index:3}
+.kkFoot .btn{margin:0}
+#step1 > .sub{display:none}
+section[data-up="1"] #step1 > .sub{display:block;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+#moreOpts summary{display:flex;align-items:center;gap:8px}
+.kkSum{margin-left:auto;font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap}
+.kkCost{text-align:center;font-size:13px;color:var(--mute);margin:8px 0 0}
+
+/* stage 7: tool screens, result toggle, account card, country cards (UI only) */
+.kkTop{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0 6px;font:600 17px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.kkTop svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section[data-tab=more] .kkTop{display:none}
+#app[data-on=more] #cCard{display:none}
+section #cCard{margin:4px 0 14px}
+h2.kkH{display:flex;align-items:center;gap:12px;font-size:20px}
+h2.kkH .ti{width:48px;height:48px;border-radius:14px}h2.kkH .ti svg{width:24px;height:24px}
+.kkSeg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0 10px}
+.kkSeg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--mute);cursor:pointer}
+.kkSeg button.on{background:var(--accSoft);color:var(--pink)}
+#rOut.kkTog h3{display:none}#rOut.kkTog video.cmpV.kkOff{display:none}
+#rOut .kkVid{position:relative}#rOut .kkVid .tag{position:absolute;left:10px;top:16px;z-index:2;margin:0;font:500 12px var(--mono);background:rgba(255,255,255,.92);border:0;border-radius:8px;padding:3px 8px;color:var(--ink)}
+#shareV{order:-1}
+.kkAcc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0 6px}
+.kkAcc .av{width:44px;height:44px;border-radius:50%;background:var(--accSoft);color:var(--pink);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.kkAcc b{font-size:16px}
+.kkRow{display:flex;align-items:center;gap:8px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:6px 0 0;font:15px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.kkRow span{flex:1}.kkRow svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+header.top #who{display:none!important}
+#step2 #cPills{grid-template-columns:1fr;gap:8px}
+#step2 #cPills .pill{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:14px 16px;border-radius:16px;font-size:16px;text-align:left;border-width:1.5px}
+#step2 #cPills .pill.on{border-color:var(--pink)}
+#step2 #cPills .pill.on:after{content:"";margin-left:auto;width:20px;height:20px;background:var(--pink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* fix 9 Dec: iPhone (big button fonts, overlapping tool labels, cut-off pill, see-through tab bar) */
+button,input,select,textarea{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.hPills{overflow:visible;margin:0;padding:2px 0 4px}
+.hPills .hp{flex:1 1 0;min-width:0;justify-content:center;gap:8px;padding:0 10px;font-size:14px;white-space:normal;line-height:1.2;text-align:left}
+.hPills .hp svg{width:22px;height:22px;flex:none}
+.hPills .hp{justify-content:center;padding:0}.hPills .hp svg{width:28px;height:28px}
+.hPills .hp span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hTools{gap:18px 6px}
+.t3{min-width:0;font-size:13px!important;line-height:1.25!important}
+.t3>span,.t3{overflow-wrap:anywhere}
+nav.tabs{background:var(--card)!important}
+
+/* help button + Susila panel (UI only; opens WhatsApp to Susila) */
+#kkHelp{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 18px rgba(31,27,36,.14);display:grid;place-items:center;cursor:pointer;padding:0}
+#kkHelp svg{width:26px;height:26px;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.kkVidFoot #kkHelp{bottom:calc(150px + env(safe-area-inset-bottom))}
+#kkHelpBox{position:fixed;inset:0;z-index:40}
+#kkHelpBox .hbBg{position:absolute;inset:0;background:rgba(31,27,36,.35)}
+#kkHelpBox .hbCard{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:86vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#kkHelpBox .hbTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+#kkHelpBox h2{margin:0;font-size:21px}#kkHelpBox .hbTop p{margin:4px 0 0}
+#kkHelpBox .x{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+#kkHelpBox .x svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+#kkHelpBox .hq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:8px;padding:0 14px}
+#kkHelpBox .hq summary{list-style:none;display:flex;align-items:center;gap:8px;padding:13px 0;font-weight:600;font-size:15px;cursor:pointer}
+#kkHelpBox .hq summary::-webkit-details-marker{display:none}
+#kkHelpBox .hq summary:after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);flex:none}
+#kkHelpBox .hq[open] summary:after{transform:rotate(-135deg)}
+#kkHelpBox .hq p{margin:0 0 13px;font-size:14px;color:var(--mute);line-height:1.45}
+#kkHelpBox .hbWa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;text-decoration:none}
+#kkHelpBox .hbWa svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kkHelpBox .hbNote{text-align:center;margin:8px 0 0}
+.kkChg{display:block;text-align:center;font-size:14px;font-weight:600;color:var(--pink);margin:8px 0 4px;cursor:pointer}
+#pEdit{margin-top:10px}
+.kkAccEnd{padding:4px 2px 8px}.kkAccEnd .kkNeed{text-align:center;margin:0 0 10px}
+/* 10 Dec: /kolabku/app/ before login = sign-in page only; the full landing lives at /kolabku/ (owner asked) */
+#landing>.chip,#landing>h1,#landing>p,#landing>.demo,#landing>.price1,#landing>.feat,#landing>details.more{display:none!important}
+#landing #startBox{margin-top:8px}
+.kkAbout{display:block;text-align:center;font-size:14px;font-weight:600;color:var(--pink);text-decoration:none;margin:14px 0 6px}
+body.kkLock:after{content:"";position:fixed;inset:0;z-index:70;background:transparent;cursor:progress}
+/* 10 Dec: help button can be dragged anywhere (snaps to the nearest side, position remembered) */
+#kkHelp{touch-action:none;-webkit-user-select:none;user-select:none;transition:left .18s,top .18s}
+#kkHelp.drag{transition:none;box-shadow:0 10px 26px rgba(31,27,36,.24);transform:scale(1.06)}
+#kkHelp.moved{right:auto!important;bottom:auto!important}
+/* result screen (10 Dec): video first, caption card, sticky action bar */
+#rOut .rsHd{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 8px}#rOut .rsHd b{font-size:20px;font-weight:700}
+#rOut .rsSeg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+#rOut .rsSeg button{flex:1;height:38px;border:0;border-radius:10px;background:none;font:600 14px inherit;font-family:inherit;color:var(--mute);cursor:pointer}
+#rOut .rsSeg button.on{background:#FDEBEF;color:#E0335F}
+#rOut .rsCap{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+#rOut .rsCapH{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rOut .rsCopy{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 13.5px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+#rOut .rsCapT{margin:8px 0 0;white-space:pre-wrap;line-height:1.5}
+#rOut .rsTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#rOut .rsTags span{font-size:12.5px;font-weight:600;color:#E0335F;background:#FDEBEF;border-radius:999px;padding:3px 9px}
+#rOut .rsNext{margin:14px 0 6px}#rOut .rsK{display:block;font-size:12.5px;color:var(--mute);margin-bottom:6px}
+#rOut .rsChips{display:flex;gap:8px;flex-wrap:wrap}
+#rOut .rsChips button{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+#rOut svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#rOut .rsBar{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:3;display:flex;gap:8px;align-items:stretch;background:var(--bg);padding:10px 0 8px;margin-top:8px}
+#rOut .rsBar .btn{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px}
+#rOut .rsIb{flex:none;width:60px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);font:500 11px inherit;font-family:inherit;text-decoration:none;cursor:pointer;padding:0}
+/* photo tab: show only the tool that was picked (10 Dec) */
+section[data-tab="photo"][data-only="0"] .kkPvC,section[data-tab="photo"][data-only="0"] #cCard,section[data-tab="photo"][data-only="1"] .kkEdC{display:none}
+.kkHint{display:flex;align-items:flex-start;gap:8px;background:#FDEBEF;color:var(--ink);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14px;line-height:1.45}
+.kkHint svg{width:18px;height:18px;flex:none;margin-top:1px;fill:none;stroke:#E0335F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:min(340px,88vw);padding:10px 14px;border-radius:12px;font-size:14px;font-weight:500;line-height:1.4;text-align:center;color:var(--ink);background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 4px 16px rgba(31,27,36,.08);animation:kkToast .15s ease-out}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast{background:#fff}}
+@keyframes kkToast{from{opacity:0}to{opacity:1}}
+
+/* usability pass: labels on home buttons, readable small text, reason under disabled Next */
+.hPills .hp{flex-direction:column;justify-content:center;height:auto;min-height:92px;padding:12px 8px;gap:6px;text-align:center;font-size:14px;font-weight:700;line-height:1.25}
+.hPills .hp span{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}
+.hBig{display:grid;gap:12px;margin:4px 0 8px}
+.hb{display:flex;align-items:center;gap:14px;min-height:88px;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);font:700 17px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer;width:100%}
+.hb svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hb.main{background:var(--pink);border-color:var(--pink);color:#fff}.hb.main svg{stroke:#fff}.hb:active{transform:scale(.98)}
+#hpLast{width:100%;justify-content:center;height:48px;margin:0 0 6px}
+.hMore{margin:6px 0 10px}.hMore summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 4px;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
+.hMore summary::-webkit-details-marker{display:none}.hMore summary:after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s}
+.hMore[open] summary:after{transform:rotate(-135deg);margin-top:4px}
+:root{--mute:#5C5663}
+.small,.small.mute{font-size:14px;line-height:1.5}
+footer{font-size:13px!important;line-height:1.55!important}
+.kkNeed{display:none;margin:8px 0 0;text-align:center;font-size:14px;color:var(--mute)}
+#kkNext:disabled+.kkNeed{display:block}
+.kkWait{margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kkWt{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.kkWs{flex:1;min-width:0}.kkWn{font:500 13px "Geist Mono",ui-monospace,monospace;color:var(--mute)}
+.kkWb{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.kkWb i{display:block;height:100%;width:6%;background:var(--pink);border-radius:99px;transition:width .5s linear}
+.kkWh{margin:8px 0 0;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.kkWb i{transition:none}}
+.kkPw{position:relative;margin-top:10px}.kkPw>img.cover{margin-top:0;transition:filter .3s}
+.kkPw.on>img.cover{filter:blur(10px) brightness(.92);transform:scale(1.02)}.kkPw{overflow:hidden;border-radius:14px}
+.kkPo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(250,247,244,.25)}
+.kkPo .kkWait{margin:0;width:100%;max-width:320px;text-align:center;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);box-shadow:0 4px 16px rgba(31,27,36,.1)}
+.kkPo .kkWt{justify-content:center}.kkPo .kkWs{flex:0 1 auto}
+.kkRing{display:block;width:34px;height:34px;margin:2px auto 10px;border-radius:50%;border:3px solid #F6D3DC;border-top-color:var(--pink);animation:kkSpin .9s linear infinite}
+@keyframes kkSpin{to{transform:rotate(360deg)}}
+.kkRcRow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:12px}.kkRcTh{width:56px;height:70px;border-radius:10px;overflow:hidden;flex:none;background:var(--card2)}.kkRcTh img,.kkRcTh video{width:100%;height:100%;object-fit:cover;display:block}.kkRcTx{flex:1;min-width:0}.kkRcTx b{display:block;font-size:15px}.kkRcTx .small{display:block;margin-top:2px}.kkRcDl{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;background:var(--pink);color:#fff;font-weight:700;font-size:14px;text-decoration:none;text-align:center;max-width:42%}
+.kkGrow{min-height:84px;max-height:240px;overflow-y:auto;line-height:1.45;resize:none}
+.kkMw{display:block;position:relative}.kkMw>input{padding-right:50px}.kkMw>textarea{padding-right:50px}.kkMi{position:absolute;right:6px;top:calc(50% + 3px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;padding:0;background:transparent;display:grid;place-items:center;cursor:pointer}.kkMw>textarea+.kkMi{top:auto;bottom:10px;transform:none}.kkMi svg{width:20px;height:20px;stroke:var(--pink);fill:none;stroke-width:2;stroke-linecap:round}.kkMi.rec{background:var(--pink);animation:kkPulse 1s infinite}.kkMi.rec svg{stroke:#fff}
+.kkVn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}.kkVn>p{margin:2px 0 0}.kkVnR{display:flex;gap:12px;align-items:center;margin-top:10px}.kkMic{width:48px;height:48px;border-radius:50%;border:0;padding:0;background:var(--pink);display:grid;place-items:center;flex:none;cursor:pointer}.kkMic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}.kkMic.rec{animation:kkPulse 1s infinite}@keyframes kkPulse{50%{box-shadow:0 0 0 8px rgba(224,51,95,.18)}}.kkVnX{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.kkLnk{background:none;border:0;padding:0;color:var(--pink);font-weight:600;font-size:13px;cursor:pointer}#kkVnTw{margin-top:10px}#kkVnTw textarea{width:100%;box-sizing:border-box;min-height:64px}.kkVnP{margin-top:10px;background:var(--accSoft);border-radius:12px;padding:10px 12px}.kkVnP ul{margin:6px 0 0;padding-left:18px}
+.kkSum .kkNone{display:none}.kkSum.z .kkSN{display:none}.kkSum.z .kkNone{display:inline}
+.cSay{display:none}#step2 #cPills .cSay{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--mute)}
+.stage .kkPo{border-radius:14px}#kkMk .kkWt{flex-direction:column;gap:4px}.stage.kkBusy .kkPo{background:rgba(31,27,36,.55)}#kkMk .kkWait{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.stage.kkBusy #cvPlay{display:none!important}
+/* 11 Dec draft: while a video is being made, the progress card covers the whole screen */
+#kkMk.kkPo{position:fixed;inset:0;z-index:80;background:rgba(31,27,36,.78);border-radius:0}
+
+
+@media (prefers-reduced-motion:reduce){.kkRing{animation-duration:2.5s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><img src="logo.svg" alt="KolabKu" width="113" height="30"></div>
+  <div id="who" class="chip hide"></div>
+</header>
+
+<!-- ============ LANDING / LOGIN ============ -->
+<main class="wrap" id="landing">
+  <div class="kkHero" aria-hidden="true"><svg viewBox="0 0 168 164"><path fill="#E0335F" fill-rule="evenodd" d="M0 74 C0 32 29 0 67 0 H101 C140 0 168 28 168 65 C168 102 142 128 104 132 L54 137 C41 139 24 153 13 162 C7 167 0 163 0 156 Z M61 47 C61 41 67 38 72 41 L106 62 C111 65 111 70 106 73 L72 94 C67 98 61 95 61 89 Z"/></svg></div>
+  <div class="jbanner" style="text-align:center;border-radius:22px;padding:22px 16px;margin:6px 0 14px;background:linear-gradient(135deg,#ff3d6e,#ff9f1c);color:#fff;font-weight:800;font-size:26px;line-height:1.2">Welcome</div>
+  <span class="chip">🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries</span>
+  <h1>1 video → 6 countries.<br><em>Record once, sell everywhere.</em></h1>
+  <p class="small mute" style="margin-top:-4px">For TikTok · Instagram Reels · Facebook Reels · YouTube Shorts</p>
+  <p class="mute">Upload a video. In about a minute you get an honest AI check, subtitles in real street slang, a tighter edited copy and a slang AI voice. Or snap a product photo and get a talking selling video.</p>
+  <div class="demo hide" id="lpDemo">
+    <video id="lpVid" muted loop playsinline preload="none"></video>
+    <div class="demoCap"><span>Made from 1 product photo with KolabKu</span> · <span id="lpSnd">Tap for sound</span></div>
+  </div>
+  <p class="price1"><b id="lpPrice">XXXX</b><span> a month = </span><b>XX</b><span> videos · First 3 videos free</span></p>
+  <div class="feat">
+    <button type="button" class="ft" data-go="video"><b>Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="photo"><b>Photo → video</b>A presenter sells your product<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>AI check</b>Score, hook, what to fix<span class="go">Try free ›</span></button>
+  </div>
+  <details class="more"><summary>More tools</summary>
+  <div class="feat">
+    <button type="button" class="ft" data-go="video"><b>Ban check</b>Words that get TikTok Shop videos flagged<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>Slang subtitles</b>KL · Jakarta · Taglish · Thai · Viet · Brasil<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>Edited copy</b>Cuts dead air, adds hook &amp; CTA<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="script"><b>Link → script</b>Paste a product link<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="trends"><b>Trends</b>This week's sounds &amp; hashtags<span class="go">Try free ›</span></button>
+  </div>
+  </details>
+  <div class="card" id="startBox">
+    <h2>Start free</h2>
+    <p class="small mute">Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs, 1 AI photo-video and 1 Premium voice video free.</p>
+    <button class="btn wa" id="waBtn">Continue with WhatsApp</button>
+    <div id="waBox"></div>
+    <button class="btn alt" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button>
+    <button class="btn hide" id="lineBtn" style="background:#06C755;color:#fff;border:0;margin-top:10px">Continue with LINE</button>
+    <p class="small mute" id="inapp" style="margin-top:10px"></p>
+  </div>
+  <a class="kkAbout" href="/kolabku/">What is KolabKu? See prices and how it works ›</a>
+  <footer>KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>AI can make mistakes. Check every video before you post. Label AI-made videos as AI-generated on TikTok.<br><span>We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></footer>
+</main>
+
+<!-- ============ APP ============ -->
+<main class="wrap hide" id="app" data-on="home">
+
+  <!-- Country (shared). In the Video tab JS moves this card into step 2; other tabs show it here at the top. -->
+  <div class="card" id="cCard" style="padding:12px 14px">
+    <div class="small mute cTitle">Target country</div>
+    <div class="pills" id="cPills">
+      <div class="pill" data-c="MY"><span class="cN">🇲🇾 Malaysia<span class="cSay" lang="und">“Weh, best gila!”</span></span></div><div class="pill" data-c="ID"><span class="cN">🇮🇩 Indonesia<span class="cSay" lang="und">“Guys, adem banget!”</span></span></div><div class="pill" data-c="PH"><span class="cN">🇵🇭 Philippines<span class="cSay" lang="und">“Grabe, ang ganda!”</span></span></div>
+      <div class="pill" data-c="TH"><span class="cN">🇹🇭 Thailand<span class="cSay" lang="und">“ดีมากเลยอ่ะ”</span></span></div><div class="pill" data-c="VN"><span class="cN">🇻🇳 Vietnam<span class="cSay" lang="und">“Đẹp xỉu luôn á!”</span></span></div><div class="pill" data-c="BR"><span class="cN">🇧🇷 Brazil<span class="cSay" lang="und">“Gente, que lindo!”</span></span></div><div class="pill hide" data-c="LK" id="lkPill" style="grid-column:1/-1">🇱🇰 Sri Lanka (Tamil)</div><div class="pill hide" data-c="ta-IN" id="tnPill" style="grid-column:1/-1"><span class="cN">🇮🇳 Tamil Nadu<span class="cSay" lang="und">“செம்ம சூப்பர்!”</span></span></div>
+    </div>
+  </div>
+
+  <!-- VIDEO: 3 big steps. Extra settings live in one "More options" block. -->
+  <section data-tab="home">
+    <div class="hBal hide" id="hBal"></div>
+    <div class="hBig"><button type="button" class="hb main" data-kk="video"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg><span>Make my video speak another language</span></button><button type="button" class="hb" data-kk="photo2"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg><span>Turn a photo into a talking video</span></button></div><button type="button" class="hp hide" id="hpLast" data-kk="last"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>Use my last video</span></button>
+    <div class="hHead"><h3>Example videos</h3><button type="button" class="lnk" data-kk="contoh">See all</button></div>
+    <div class="hEx"><button type="button" class="exv" data-kk="contoh" data-c="MY"><img src="/kolabku/s_MY.jpg" alt="" loading="lazy"><span class="tag">MY</span></button><button type="button" class="exv" data-kk="contoh" data-c="ID"><img src="/kolabku/s_ID.jpg" alt="" loading="lazy"><span class="tag">ID</span></button><button type="button" class="exv" data-kk="contoh" data-c="PH"><img src="/kolabku/s_PH.jpg" alt="" loading="lazy"><span class="tag">PH</span></button><button type="button" class="exv" data-kk="contoh" data-c="TH"><img src="/kolabku/s_TH.jpg" alt="" loading="lazy"><span class="tag">TH</span></button><button type="button" class="exv" data-kk="contoh" data-c="VN"><img src="/kolabku/s_VN.jpg" alt="" loading="lazy"><span class="tag">VN</span></button><button type="button" class="exv" data-kk="contoh" data-c="BR"><img src="/kolabku/s_BR.jpg" alt="" loading="lazy"><span class="tag">BR</span></button></div>
+    <details class="hMore"><summary>More tools</summary>
+    <div class="hTools"><button type="button" class="t3" data-kk="photo2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg></i><span>Photo → video</span></button><button type="button" class="t3" data-kk="photo1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.5)" stroke="none"><rect x="5" y="6" width="32" height="34" rx="7" fill="#E0335F"/><circle cx="15" cy="16" r="4" fill="white"/><path d="M9 34L18 23 25 30 31 22 34 26V35H9Z" fill="white"/><path d="M26 30L38 9Q40 6 43 8L45 10Q47 12 45 15L33 35 24 39Z" fill="#E0335F" stroke="#FCE8EE" stroke-width="2.5"/></g></g></svg></i><span>Photo edit</span></button><button type="button" class="t3" data-kk="ai"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7z M8.5 12l2.5 2.5 5-5"/></g></svg></i><span>AI check</span></button><button type="button" class="t3" data-kk="script"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 13 4-4 M8 16l-1 1a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0 M16 8l1-1a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0" transform="translate(2 2) scale(.83)"/></g></svg></i><span>Link → script</span></button><button type="button" class="t3" data-kk="slides"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h14v14"/><circle cx="8" cy="10" r="1.5"/></g></svg></i><span>Photos → slideshow</span></button><button type="button" class="t3" data-kk="trends"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 7-7 4 4 7-8 M15 7h6v6"/></g></svg></i><span>Trends</span></button><button type="button" class="t3" data-kk="more0"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18 M7 4l-3 6 M13 4l-3 6 M19 4l-3 6"/></g></svg></i><span>Cover maker</span></button><button type="button" class="t3" data-kk="more1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v13H8l-5 4V5a2 2 0 0 1 1-2z M10 7l-4 4 4 4 M6 11h7a4 4 0 0 1 4 4"/></g></svg></i><span>Comment replies</span></button><button type="button" class="t3" data-kk="more2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="17" rx="2"/><path d="M7 2v6 M17 2v6 M3 11h18 M8 16l3 3 5-5"/></g></svg></i><span>Post planner</span></button><button type="button" class="t3" data-kk="subs"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12 M8.5 15.5 21 3 M15 12l6-6"/></g></svg></i><span>Shorter video</span></button></div>
+    </details>
+  </section>
+  <section data-tab="contoh" class="hide"><div class="card"><h2>Example videos</h2><p class="small mute">Made with KolabKu, one per country.</p><div class="cGrid"><div class="cxv" id="cxMY"><video controls playsinline preload="none" poster="/kolabku/s_MY.jpg" src="/kolabku/s_MY.mp4"></video><span class="tag">MY</span></div><div class="cxv" id="cxID"><video controls playsinline preload="none" poster="/kolabku/s_ID.jpg" src="/kolabku/s_ID.mp4"></video><span class="tag">ID</span></div><div class="cxv" id="cxPH"><video controls playsinline preload="none" poster="/kolabku/s_PH.jpg" src="/kolabku/s_PH.mp4"></video><span class="tag">PH</span></div><div class="cxv" id="cxTH"><video controls playsinline preload="none" poster="/kolabku/s_TH.jpg" src="/kolabku/s_TH.mp4"></video><span class="tag">TH</span></div><div class="cxv" id="cxVN"><video controls playsinline preload="none" poster="/kolabku/s_VN.jpg" src="/kolabku/s_VN.mp4"></video><span class="tag">VN</span></div><div class="cxv" id="cxBR"><video controls playsinline preload="none" poster="/kolabku/s_BR.jpg" src="/kolabku/s_BR.mp4"></video><span class="tag">BR</span></div></div></div></section>
+  <section data-tab="recent" class="hide"><div class="card"><h2>Recent</h2><p class="small mute">Your last video, edited photos and photo videos stay on this phone for 5 hours.</p><div id="rcHas" class="hide"><button type="button" class="rcItem" data-kk="last"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></i><span><b>Last video</b><span class="small mute">Use my last video</span></span></button></div><div id="kkRcList"></div><div id="rcNone"><p class="mute">No videos yet.</p><button type="button" class="btn" data-kk="video">Make a slang video</button></div></div></section>
+  <section data-tab="video" class="hide" data-step="1">
+    <div class="kkSteps"><button type="button" class="kkBack hide" id="kkBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><div class="kkBar"><i class="on"></i><i></i><i></i></div></div><p class="kkStepT"><span>Step</span> <span class="mono" id="kkSN">1</span> <span>of 3</span></p>
+    <!-- STEP 1 -->
+    <div class="card step" id="step1">
+      <h2 class="stepH"><span class="num">1</span><span>Upload your video</span></h2>
+      <div id="vPick">
+        <label class="drop" for="vFile"><b>Tap to choose a video</b><span class="small mute">or drop it here</span></label>
+        <input type="file" id="vFile" accept="video/mp4,video/quicktime,video/webm,video/*" class="hide">
+        <button type="button" class="btn alt hide" id="bLast">↺ Use my last video</button>
+        <p class="small mute">MP4 or MOV, up to 60 seconds. Your video stays private.</p>
+        <p class="small mute">We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</p>
+      </div>
+      <div class="hide" id="vWork"><div class="vEye" aria-hidden="true"><i></i><i></i><i></i></div><div id="vStatus"></div><div class="prog vProg"><i id="vBar"></i></div><p class="small mute" id="vTip"></p></div>
+      <div id="vDone">
+        <p class="done1">Video uploaded</p>
+        <button type="button" class="small" id="bOrig" style="background:none;border:0;color:#9ad;text-decoration:underline;margin:4px 0 0;padding:4px 0;cursor:pointer"><span id="bOrigT">Watch my original video</span></button>
+        <button class="btn alt" id="bNew">Check another video</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="card step" id="step2">
+      <h2 class="stepH"><span class="num">2</span><span>Pick the country</span></h2>
+      <p class="small mute" style="margin-top:0">The AI voice and subtitles will speak this country's slang.</p>
+      <div id="cSlot"></div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="card step" id="step3">
+      <h2 class="stepH"><span class="num">3</span><span>Check and make video</span></h2>
+      <div id="vResult" class="hide">
+        <div class="stage" style="position:relative"><canvas id="cv" width="720" height="1280" style="cursor:pointer"></canvas><div id="cvPlay" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;pointer-events:none">▶</div></div>
+        <p class="small mute" style="text-align:center">Tap the picture to watch it first.</p>
+        <div class="row hide" id="dubVoice"><div class="pill on" data-v="female">Female voice</div><div class="pill" data-v="male">Male voice</div></div>
+        <p class="small hide" id="wmTip" style="background:#fff7e0;color:#3a2a00;border-radius:10px;padding:8px 10px">This video has a TikTok/app logo on it. For a clean result, upload the original video from your phone gallery (not one downloaded from TikTok).</p>
+        <div class="kkVn" id="kkVn"><b>Tell us what you want</b><p class="small mute">Tap the mic and speak in any language. Up to 60 seconds.</p><div class="kkVnR"><button type="button" class="kkMic" id="kkMic" aria-label="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div class="kkVnX"><span class="small mute" id="kkVnS">Example: "30 seconds, female voice"</span><button type="button" class="kkLnk" id="kkVnTy">or type</button></div></div><div class="hide" id="kkVnTw"><textarea id="kkVnT" rows="2" placeholder="Example: &quot;30 seconds, female voice&quot;"></textarea><button type="button" class="btn alt" id="kkVnGo">Use this</button></div><div class="kkVnP hide" id="kkVnP"><b>Your video plan</b><ul id="kkVnL"></ul></div></div>
+        <button class="btn alt" id="bPreview">Preview</button>
+        <div class="small mute" style="margin-top:12px">Post to</div>
+        <div class="pills" id="plat" style="margin-bottom:12px"><div class="pill on" data-p="tt">TikTok</div><div class="pill" data-p="ig">IG Reels</div><div class="pill" data-p="fb">FB Reels</div><div class="pill" data-p="yt">YT Shorts</div></div>
+        <button class="btn big" id="bRender">Make video</button>
+        <p class="kkCost" id="kkCost"><span data-c="free">Subtitles and edited copy are free.</span><span data-c="dub" class="hide">Uses 1 voice dub.</span><span data-c="prem" class="hide">Uses 1 voice dub + 1 premium credit.</span></p>
+        <p class="small mute">Keep this screen open while it makes the video (about as long as the video).</p>
+        <p class="small hide" id="freeNote" style="color:#9ad;margin:6px 0"></p><div class="prog hide" id="rProg"><i id="rBar"></i></div><p class="small hide" id="rNote" style="color:#ffcf5a;margin:6px 0 0"><span id="rNoteT"></span></p>
+        <div id="rOut"></div>
+        <p class="small" id="syncNote"></p>
+
+        <details class="more opt" id="moreOpts"><summary><span>More options</span><span class="kkSum"><span class="kkSN"><span class="mono" id="kkSumN">0</span> <span>selected</span></span><span class="kkNone">None</span> · <span id="kkSumP">TikTok</span></span></summary>
+          <div class="opts">
+            <label class="ck"><input type="checkbox" id="oDub"> Replace voice with slang AI voice <span class="small mute" id="dubLeft"></span></label>
+            <label class="ck hide" id="premBox"><input type="checkbox" id="oPrem"> Premium voice (ElevenLabs) — uses 1 premium credit <span class="small mute" id="premLeft"></span></label>
+            <label class="ck"><input type="checkbox" id="oSubs"> Slang subtitles</label>
+            <label class="ck"><input type="checkbox" id="oBub" checked> Show them as speech bubbles beside the speaker</label>
+            <label class="ck"><input type="checkbox" id="oEdit" checked> Edited copy (cut dead air, hook title, CTA end)</label>
+            <div class="small mute" style="margin-top:12px">Video length (AI keeps the best parts)</div>
+            <div class="pills" id="cutLen"><div class="pill on" data-n="0">Full</div><div class="pill" data-n="60">60s</div><div class="pill" data-n="30">30s</div><div class="pill" data-n="15">15s</div></div>
+            <div class="hide" id="bgWrap"><div class="small mute" style="margin-top:12px">Background for wide video</div>
+            <div class="bgRow" id="bgRow"><div class="bgSw on" data-bg="blur"><i style="background:linear-gradient(135deg,#6b5a8a,#2b3f5c,#8a6a4a);filter:blur(1.5px)"></i><span>Blurred</span></div><div class="bgSw" data-bg="black"><i style="background:#000"></i><span>Black</span></div><div class="bgSw" data-bg="white"><i style="background:#fff"></i><span>White</span></div><div class="bgSw" data-bg="pink"><i style="background:#ff3d6e"></i><span>Pink</span></div></div></div>
+          </div>
+          <div class="sub">
+            <div class="score"><div class="ring" id="sRing"><span id="sNum">0</span></div><div><h2 style="margin:0">AI check</h2><p id="sVerdict" class="mute"></p></div></div>
+            <h3>Hook (first 3 seconds): <span id="hScore"></span></h3><p id="hComment" class="small"></p>
+            <div class="copy" id="hBetter"></div>
+            <h3>What works</h3><ul class="l" id="sGood"></ul>
+            <h3>Fix these</h3><ul class="l" id="sFix"></ul>
+            <div id="sRisks"></div>
+          </div>
+          <div class="sub">
+            <h2>Caption &amp; subtitles</h2>
+            <div class="copy" id="capBox"></div>
+            <button class="btn alt" id="bSrt">Download subtitle file (.srt)</button>
+            <h3>Subtitle lines</h3><div id="subList"></div>
+          </div>
+        </details>
+      </div>
+      <p class="small mute" id="s3wait">Upload your video first (step 1).</p>
+    </div>
+    <div class="kkFoot" id="kkFoot"><button type="button" class="btn" id="kkNext" disabled>Next</button><p class="kkNeed">Choose a video first</p></div>
+  </section>
+
+  <!-- PHOTO -> VIDEO -->
+  <section data-tab="photo" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
+    <div class="card">
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.5)" stroke="none"><rect x="5" y="6" width="32" height="34" rx="7" fill="#E0335F"/><circle cx="15" cy="16" r="4" fill="white"/><path d="M9 34L18 23 25 30 31 22 34 26V35H9Z" fill="white"/><path d="M26 30L38 9Q40 6 43 8L45 10Q47 12 45 15L33 35 24 39Z" fill="#E0335F" stroke="#FCE8EE" stroke-width="2.5"/></g></g></svg></i><span>Photo edit</span></h2>
+      <p class="small mute">Make your product photo look professional: clean studio shot, lifestyle scene or bold colour background.</p>
+      <div class="credit" id="eCredits"></div>
+      <label class="drop" for="eFile" id="eDrop"><b>Tap to add a product photo</b><span class="small mute">Any phone photo is fine</span></label>
+      <input type="file" id="eFile" accept="image/jpeg,image/png,image/webp" class="hide">
+      <img id="ePrev" class="cover hide" alt="">
+      <label>Style</label>
+      <div class="pills" id="eStyle"><div class="pill on" data-s="studio">Studio</div><div class="pill" data-s="scene">Lifestyle</div><div class="pill" data-s="bg">Colour</div></div>
+      <label>Anything special? (optional)</label><textarea id="eNotes" class="kkGrow" rows="3" placeholder="e.g. water drops and ice, lemon slices, gym in the back"></textarea><p class="small mute" style="margin:6px 0 0">Name the things you want to see in the photo. The AI follows objects better than ideas.</p>
+      <button class="btn" id="eGo">Edit photo (1 credit)</button>
+      <div id="eOut"></div>
+    </div>
+    <div class="card">
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg></i><span>Photo → selling video</span></h2>
+      <p class="small mute">Snap your product. AI makes an 8-second vertical video with a presenter speaking local slang. Great for affiliate posts.</p>
+      <div class="credit" id="pCredits"></div>
+      <label class="drop" for="pFile" id="pDrop"><b>Tap to add a product photo</b><span class="small mute">Clear photo, product in the middle</span></label>
+      <input type="file" id="pFile" accept="image/jpeg,image/png,image/webp" class="hide">
+      <img id="pPrev" class="cover hide" alt=""><label for="pFile" id="pChg" class="kkChg hide">Change photo</label>
+      <label>Product name</label><input type="text" id="pName" placeholder="e.g. Matte lipstick, shade Chilli Red">
+      <label>Anything to mention? (optional)</label><textarea id="pNotes" class="kkGrow" rows="3" placeholder="e.g. long-lasting, 3 shades, free gift"></textarea>
+      <label>Style</label>
+      <div class="pills" id="pStyle"><div class="pill on" data-s="presenter">Presenter holds it</div><div class="pill" data-s="product">Product showcase</div></div>
+      <button class="btn" id="pGo">Make my video (1 credit)</button>
+      <div id="pOut"></div>
+    </div>
+  </section>
+
+  <!-- SCRIPT -->
+  <section data-tab="script" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
+    <div class="card">
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 13 4-4 M8 16l-1 1a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0 M16 8l1-1a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0" transform="translate(2 2) scale(.83)"/></g></svg></i><span>Product link → script</span></h2>
+      <p class="small mute">Paste a TikTok Shop, Shopee, Lazada or Mercado Livre link (or describe the product). Get 3 ready 15-second scripts with hooks.</p>
+      <label>Product link</label><input type="url" id="sLink" placeholder="https://…">
+      <label>Or describe it</label><textarea id="sInfo" class="kkGrow" rows="3" placeholder="e.g. Portable blender 380ml, USB-C, RM39"></textarea>
+      <button class="btn" id="sGo">Write scripts</button>
+      <div id="sOut"></div>
+    </div>
+  </section>
+
+  <!-- TRENDS -->
+  <section data-tab="slides" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
+    <div class="card">
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h14v14"/><circle cx="8" cy="10" r="1.5"/></g></svg></i><span>Photos to slideshow video</span></h2>
+      <p class="small mute">Pick 2 to 6 photos of your product. We join them into one short video you can post. Made on your phone, nothing is uploaded.</p>
+      <input type="file" id="slFile" accept="image/*" multiple>
+      <div id="slThumbs" class="small mute" style="margin:8px 0"></div>
+      <label>Seconds per photo</label>
+      <select id="slSec"><option value="2">2 seconds</option><option value="3" selected>3 seconds</option><option value="4">4 seconds</option></select>
+      <label>Text on the video (optional)</label>
+      <input type="text" id="slTxt" maxlength="40" placeholder="e.g. Promo this week">
+      <button class="btn" id="slGo">Make slideshow video</button>
+      <div class="prog hide" id="slProg"><i id="slBar"></i></div>
+      <div id="slOut"></div>
+    </div>
+  </section>
+
+  <section data-tab="trends" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
+    <div class="card">
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 7-7 4 4 7-8 M15 7h6v6"/></g></svg></i><span>Trend finder</span></h2>
+      <p class="small mute">Sounds, hashtags and formats trending this week in your country, searched live.</p>
+      <label>Your niche (optional)</label><input type="text" id="tNiche" placeholder="e.g. skincare, kitchen, baju raya">
+      <button class="btn" id="tGo">Find trends</button>
+      <div id="tOut"></div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section data-tab="more" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
+    <div class="card">
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18 M7 4l-3 6 M13 4l-3 6 M19 4l-3 6"/></g></svg></i><span>Cover maker</span></h2>
+      <p class="small mute">A scroll-stopping cover from your video or a photo.</p>
+      <div class="row"><button class="btn alt" id="cFromVid">Use my video</button><label class="btn alt" for="cFile" style="margin-top:10px">Use a photo</label></div>
+      <input type="file" id="cFile" accept="image/*" class="hide">
+      <label>Cover title</label><input type="text" id="cTitle" dir="auto" placeholder="e.g. Murah gila weh!">
+      <button class="btn" id="cGo">Make cover</button>
+      <div id="cOut"></div>
+    </div>
+    <div class="card">
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v13H8l-5 4V5a2 2 0 0 1 1-2z M10 7l-4 4 4 4 M6 11h7a4 4 0 0 1 4 4"/></g></svg></i><span>Comment replies</span></h2>
+      <p class="small mute">Paste comments from your video (one per line). Get friendly replies in slang.</p>
+      <label>Product (optional)</label><input type="text" id="rProd">
+      <label>Comments</label><textarea id="rCom" placeholder="berapa harga?&#10;ada warna lain tak?&#10;dah order, lambat sampai "></textarea>
+      <button class="btn" id="rGo">Write replies</button>
+      <div id="rOut2"></div>
+    </div>
+    <div class="card">
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="17" rx="2"/><path d="M7 2v6 M17 2v6 M3 11h18 M8 16l3 3 5-5"/></g></svg></i><span>Post planner</span></h2>
+      <p class="small mute">A 7-day posting plan with the best times for your country.</p>
+      <label>Niche</label><input type="text" id="plNiche" placeholder="e.g. home & kitchen affiliate">
+      <label>Posts per day</label><div class="pills" id="plPer"><div class="pill on" data-n="1">1</div><div class="pill" data-n="2">2</div><div class="pill" data-n="3">3</div></div>
+      <button class="btn" id="plGo">Plan my week</button>
+      <div id="plOut"></div>
+    </div>
+    <div class="card">
+      <h2>Account</h2>
+      <div class="kkAcc"><div class="av" id="kkAv">K</div><div><b id="kkName"></b></div></div>
+      <button type="button" class="kkRow" id="kkLangRow"><span>App language</span><b id="kkLangV"></b><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="credit" id="mCredits"></div>
+    </div>
+    <div class="kkAccEnd" id="kkAccEnd"><button class="btn alt" id="bOut">Log out</button></div>
+  </section>
+</main>
+
+<nav class="tabs hide" id="tabs">
+  <button data-t="home" class="on"><span><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></span>Home</button>
+  <button data-t="contoh"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Examples</button>
+  <button type="button" id="kkPlus" class="plus" aria-label="+"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></button>
+  <button data-t="recent"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>Recent</button>
+  <button data-t="more"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span>Account</button>
+</nav>
+<div id="kkSheet" class="hide"><div class="shBox"><div class="xbar"><h2>What do you want to make?</h2><button type="button" class="x" data-kk="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" class="crow" data-kk="video"><i class="ti"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg></i><span class="ct"><b>Slang video</b><span>Upload a video, pick a country</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="photo2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg></i><span class="ct"><b>Photo → video</b><span>From one product photo</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="photo1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.5)" stroke="none"><rect x="5" y="6" width="32" height="34" rx="7" fill="#E0335F"/><circle cx="15" cy="16" r="4" fill="white"/><path d="M9 34L18 23 25 30 31 22 34 26V35H9Z" fill="white"/><path d="M26 30L38 9Q40 6 43 8L45 10Q47 12 45 15L33 35 24 39Z" fill="#E0335F" stroke="#FCE8EE" stroke-width="2.5"/></g></g></svg></i><span class="ct"><b>Photo edit</b><span>Make product photos look neat</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="video"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12 M8.5 15.5 21 3 M15 12l6-6"/></g></svg></i><span class="ct"><b>Shorter video</b><span>Keeps the best part</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="more0"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18 M7 4l-3 6 M13 4l-3 6 M19 4l-3 6"/></g></svg></i><span class="ct"><b>Cover maker</b><span>A cover that stops the scroll</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+
+<script src="/vendor/supabase.js"></script>
+<script src="/kolabku/sync.js?v=6"></script>
+<script>
+(function(){
+"use strict";
+var SB_URL="https://okotkpoagvnrktpsftap.supabase.co", SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
+var FN=SB_URL+"/functions/v1/kolabku";
+var sb=window.supabase.createClient(SB_URL,SB_KEY);
+// owner dashboard: after sign-in, go back to /kolabku/admin/ if the admin page sent us here (flag valid 30 min)
+(function(){function back(){try{var v=JSON.parse(localStorage.getItem("kk_after_login")||"null");if(!v)return;localStorage.removeItem("kk_after_login");if(v.p==="/kolabku/admin/"&&Date.now()-v.t<18e5)location.replace(v.p)}catch(e){try{localStorage.removeItem("kk_after_login")}catch(_){}}}sb.auth.onAuthStateChange(function(ev,s){if(s&&ev==="SIGNED_IN")back()});sb.auth.getSession().then(function(r){if(r.data.session)back()})})();
+var $=function(id){return document.getElementById(id)};
+var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic",LK:"Sri Lankan Tamil","ta-IN":"Tamil Nadu Tamil"};
+var LK_USERS=["wa601151280203@wa.ngambelini.com","kaarthigeyen.ramachandren.85@gmail.com"];
+try{var _qc=(new URLSearchParams(location.search).get("c")||"").toUpperCase();if(/^(MY|ID|PH|TH|VN|BR)$/.test(_qc)){localStorage.setItem("kk-country",_qc);localStorage.removeItem("kk-lang")}}catch(e){}
+var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK|ta-IN)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},Math.min(9000,Math.max(3500,String(m).length*60)))}
+function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true;kkLock(btn,true)}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false;kkLock(btn,false)}}
+/* 10 Dec: while AI is working, block taps on the rest of the screen (no blur); keyboard closes. Safety: unlock after 3 min. */
+var KKL=0,KKT=null;function kkLock(btn,on){if(on){if(btn.dataset.lk)return;btn.dataset.lk="1";KKL++;try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}else{if(!btn.dataset.lk)return;delete btn.dataset.lk;KKL=Math.max(0,KKL-1)}document.body.classList.toggle("kkLock",KKL>0);clearTimeout(KKT);if(KKL>0)KKT=setTimeout(function(){KKL=0;document.body.classList.remove("kkLock")},9e5)}
+function rtlAttr(){return S.country==="SA"?' dir="rtl"':""}
+function copyBox(text){return '<div class="copy"'+rtlAttr()+'>'+esc(text)+'<button type="button" onclick="navigator.clipboard.writeText(this.parentNode.firstChild.textContent).then(function(){})">Copy</button></div>'}
+function track(ev){try{sb.from("events").insert({ev:"visit",src:"kolabku",sid:sid(),detail:(ev+":"+S.country).slice(0,60)}).then(function(){},function(){})}catch(e){}}
+function sid(){var k="kk-sid",v=localStorage.getItem(k);if(!v){v="kk"+Math.random().toString(36).slice(2,12);localStorage.setItem(k,v)}return v}
+
+var INAPP=/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Line\//i.test(navigator.userAgent||"");
+function kkDownloaded(out,src,delay){if(!out)return;setTimeout(function(){api("downloaded",{path:out,src:src||""}).then(function(){},function(e){clog("downloaded: "+(e&&e.message))})},delay||0)}
+var DL5='<p class="small mute">Download your video within 5 hours — we delete it after that for your privacy.</p>';
+function clog(m){try{if(S.session)api("client_log",{msg:String(m).slice(0,580)}).catch(function(){})}catch(e){}}
+window.addEventListener("error",function(e){clog("err: "+(e.message||"")+" @"+(e.lineno||""))});
+async function api(action,body,opt){
+  var s=(await sb.auth.getSession()).data.session; if(!s){showLanding();throw new Error("Please log in first.")}
+  var r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:SB_KEY},body:JSON.stringify(Object.assign({action:action},body||{}))});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok||j.error){var e=new Error(j.message||("Error "+r.status));e.code=j.error;if(e.code==="no_credits"&&!/premium/i.test(e.message||"")){setTimeout(function(){try{if(window.kkOpenPlans)window.kkOpenPlans()}catch(x){}},1800)}throw e}
+  return j;
+}
+
+/* ---------- login ---------- */
+var ua=navigator.userAgent||"";
+if(/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Line\//i.test(ua)) $("inapp").textContent="Tip: Google login doesn't work inside the TikTok/Facebook/Instagram app. Use WhatsApp, or open this page in Chrome/Safari.";
+$("gBtn").onclick=function(){track("kk_google");sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/kolabku/app/"}})};
+/* LINE login for Thailand: shown to Thai visitors; set KK_LINE_URL to "" to hide it. Uses the line-auth function with ?app=kk. */
+var KK_LINE_URL=SB_URL+"/functions/v1/line-auth?start=1&app=kk";
+(function(){var b=$("lineBtn");if(!b)return;var th=false;try{th=localStorage.getItem("kk-country")==="TH"||localStorage.getItem("kk-lang")==="th"||/^th/i.test(navigator.language||"")}catch(e){}
+if(KK_LINE_URL&&th)b.classList.remove("hide");b.onclick=function(){if(KK_LINE_URL){track("kk_line");location.href=KK_LINE_URL}}})();
+function waFn(b){return fetch(SB_URL+"/functions/v1/wa-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+var waT=null;
+function waPoll(){
+  clearTimeout(waT);var p=JSON.parse(localStorage.getItem("kk-wa")||"null");
+  if(!p||Date.now()-p.at>600000){localStorage.removeItem("kk-wa");return}
+  waFn({action:"check",nonce:p.nonce}).then(function(j){
+    if(j&&j.status==="ok"&&j.token_hash){localStorage.removeItem("kk-wa");sb.auth.verifyOtp({token_hash:j.token_hash,type:"magiclink"}).then(function(r){if(r.error)toast("Login failed. Try again.");else{track("kk_login_wa")}});return}
+    if(j&&(j.status==="expired"||j.status==="gone")){localStorage.removeItem("kk-wa");$("waBtn").style.display="";$("waBox").innerHTML='<p class="small mute">Code expired. Tap WhatsApp again.</p>';return}
+    waT=setTimeout(waPoll,2500)
+  },function(){waT=setTimeout(waPoll,4000)})
+}
+$("waBtn").onclick=function(){
+  $("waBox").innerHTML='<p class="small mute"><span class="spin"></span> Getting your code… (up to 10 seconds)</p>';track("kk_wa_start");
+  waFn({action:"start"}).then(function(j){
+    if(!j||!j.code){$("waBtn").style.display="";$("waBox").innerHTML='<p class="small mute">Busy. Try again in a minute.</p>';return}
+    localStorage.setItem("kk-wa",JSON.stringify({nonce:j.nonce,at:Date.now()}));
+    var href="https://wa.me/"+(j.wa||"60164413310")+"?text="+encodeURIComponent("LOGIN "+j.code+" KolabKu");
+    $("waBtn").style.display="none";
+    $("waBox").innerHTML='<p class="small">Send this code to us on WhatsApp. You\'ll be logged in here automatically.</p><div class="wa-code">'+j.code.slice(0,3)+" "+j.code.slice(3)+'</div><a class="btn wa" target="_blank" rel="noopener" href="'+href+'">Open WhatsApp &amp; send</a><p class="small mute">Waiting for your message…</p>';
+    waPoll();
+  },function(){$("waBtn").style.display="";$("waBox").innerHTML='<p class="small mute">Busy. Try again.</p>'})
+};
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&localStorage.getItem("kk-wa"))waPoll()});
+if(localStorage.getItem("kk-wa"))waPoll();
+
+document.querySelectorAll(".ft").forEach(function(b){b.onclick=function(){try{sessionStorage.setItem("kk-go",b.dataset.go)}catch(e){}if(S.session){openTab(b.dataset.go);return}var x=$("startBox");x.scrollIntoView({behavior:"smooth",block:"center"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash");toast("Log in free first (WhatsApp or Google), then it opens.")}});
+function showLanding(){SHOWN=null;$("landing").classList.remove("hide");$("app").classList.add("hide");$("tabs").classList.add("hide");$("who").classList.add("hide")}
+var SHOWN=null;
+function showApp(s){
+  var uid=(s.user||{}).id;if(SHOWN===uid){return}SHOWN=uid;
+  $("landing").classList.add("hide");$("app").classList.remove("hide");$("tabs").classList.remove("hide");
+  var u=s.user||{},m=u.user_metadata||{};var nm=m.full_name||m.name||(m.phone)||(u.email||"").split("@")[0];
+  $("who").textContent=""+String(nm).slice(0,18);$("who").classList.remove("hide");loadMe();redeemPilot();try{kkCheckLast()}catch(e){}
+  var go=null;try{go=sessionStorage.getItem("kk-go");sessionStorage.removeItem("kk-go")}catch(e){}if(go)openTab(go);
+}
+sb.auth.onAuthStateChange(function(ev,s){S.session=s;try{var lk=$("lkPill"),ok=!!(s&&s.user&&LK_USERS.indexOf(s.user.email)>=0);if(lk)lk.classList.toggle("hide",!ok);if(!ok&&S.country==="LK")setCountry("MY")}catch(e){}if(s)showApp(s);else showLanding();if(ev==="SIGNED_IN"&&location.hash)history.replaceState(null,"",location.pathname)});
+sb.auth.getSession().then(function(r){S.session=r.data.session;if(r.data.session)showApp(r.data.session);else{showLanding();track("kk_view")}});
+function kkSignOut(){var done=false;function local(){if(done)return;done=true;sb.auth.signOut({scope:"local"}).catch(function(){}).then(function(){try{Object.keys(localStorage).forEach(function(k){if(/^sb-.*-auth-token$/.test(k))localStorage.removeItem(k)})}catch(e){}showLanding()})}var t=setTimeout(local,6000);sb.auth.signOut().then(function(r){clearTimeout(t);if(r&&r.error)local();else{done=true;showLanding()}},function(){clearTimeout(t);local()})}$("bOut").onclick=kkSignOut;
+(function(){var w=$("who");if(!w)return;w.style.cursor="pointer";w.title="Account";
+ w.onclick=function(e){e.stopPropagation();var m=$("whoMenu");if(m){m.remove();return}
+  var u=(S.session&&S.session.user)||{},id=u.email||"";var ph=(id.match(/^wa(\d+)@/)||[])[1];var lbl=ph?("WhatsApp +"+ph):id;
+  m=document.createElement("div");m.id="whoMenu";m.setAttribute("style","position:fixed;top:54px;right:10px;z-index:60;background:#1d1a26;border:1px solid #3a3547;border-radius:14px;padding:12px;min-width:220px;box-shadow:0 8px 30px rgba(0,0,0,.5);font:14px system-ui;color:#fff");
+  var t=document.createElement("div");t.textContent=lbl;t.setAttribute("style","color:#aaa;font-size:12px;margin-bottom:10px;word-break:break-all");m.appendChild(t);
+  var b=document.createElement("button");b.id="whoOut";b.className="btn alt";b.textContent="Log out";b.style.width="100%";b.onclick=function(){m.remove();kkSignOut()};m.appendChild(b);
+  document.body.appendChild(m);setTimeout(function(){document.addEventListener("click",function c(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener("click",c)}})},0)}})();
+
+var ME=null;
+try{var pq=new URLSearchParams(location.search).get("pilot");if(pq){localStorage.setItem("kk-pilot",pq.toUpperCase());history.replaceState(null,"",location.pathname)}}catch(e){}
+function redeemPilot(){var code=null;try{code=localStorage.getItem("kk-pilot")}catch(e){}if(!code)return;
+  api("redeem",{code:code}).then(function(j){localStorage.removeItem("kk-pilot");if(j.added){toast("Pilot credits added: +"+j.added.video+" AI video, +"+j.added.photo+" photo edits");loadMe()}},function(e){if(e.code!=="retry")localStorage.removeItem("kk-pilot");toast(e.message)})}
+function loadMe(){api("me").then(function(j){ME=j;try{kkFreeUI()}catch(e){}kkIndiaUI();var c=j.credits,a=j.admin;
+  var t=a?'<span class="chip">Unlimited (admin)</span>':'<span class="chip">Voice dubs: '+c.dub_credits+'</span><span class="chip">AI videos: '+c.video_credits+'</span><span class="chip">Photo edits: '+(c.photo_credits||0)+'</span>'+(c.lipsync_credits>0?'<span class="chip">Premium voice: '+c.lipsync_credits+'</span>':'');
+  $("pCredits").innerHTML=t;$("eCredits").innerHTML=t;$("mCredits").innerHTML=t+'<p class="small mute" style="width:100%">Need more? WhatsApp us at <a href="https://wa.me/60164413310?text=KolabKu%20top%20up" target="_blank">016-441 3310</a>.</p>';
+  $("dubLeft").innerHTML=a?"":"("+(+c.dub_credits)+" <span>left</span>)";premUI();
+}).catch(function(){})}
+
+/* ---------- tabs & country ---------- */
+function placeCountry(t){var c=$("cCard");if(!c)return;if(t==="video"){if(c.parentNode!==$("cSlot"))$("cSlot").appendChild(c)}else if(c.parentNode!==$("app")){$("app").insertBefore(c,$("app").firstChild)}}
+placeCountry("video");
+function openTab(t){placeCountry(t);document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===t)});document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==t)});window.scrollTo(0,0)}
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){openTab(b.dataset.t)}});
+function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);kkTN(c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
+/* Tamil Nadu: TikTok is not available in India, so videos are for Instagram / YouTube / Facebook Reels; no Premium voice (English/other-language voice only). */
+function kkTN(c){try{var tn=c==="ta-IN";document.body.classList.toggle("kkTN",tn);var t=document.querySelector('#plat .pill[data-p="tt"]');if(t)t.classList.toggle("hide",tn);if(tn&&S.plat==="tt"){S.plat="ig";document.querySelectorAll("#plat .pill").forEach(function(x){x.classList.toggle("on",x.dataset.p==="ig")})}}catch(e){}}
+function kkIndiaUI(){try{var ok=!!(ME&&ME.india&&ME.india.open&&ME.india.open.indexOf("ta-IN")>=0);var p=$("tnPill");if(p)p.classList.toggle("hide",!ok);if(!ok&&S.country==="ta-IN")setCountry("MY")}catch(e){}}
+function loadFonts(c){try{if(document.fonts&&c==="ta-IN")document.fonts.load("800 52px 'Noto Sans Tamil'","தமிழ்").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="TH")document.fonts.load("800 52px 'Noto Sans Thai'","ไทยค่ะ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="VN")document.fonts.load("800 52px 'Plus Jakarta Sans'","ệ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="SA")arFont().then(function(){if(S.res)drawStill()})}catch(e){}}
+function arFont(){try{return document.fonts?Promise.all([document.fonts.load("800 52px 'Noto Sans Arabic'","يا جماعة"),document.fonts.load("600 22px 'Noto Sans Arabic'","الرابط")]).catch(function(){}):Promise.resolve()}catch(e){return Promise.resolve()}}
+/* TH/VN/BR/SA copy comes from a 2nd light AI call, cached in S.res */
+function ensureLoc(c){
+  var r=S.res;if(!r||!EXTRA[c])return Promise.resolve();
+  if(r.subs&&r.subs[c]&&r.subs[c].length)return Promise.resolve();
+  if(S.loc[c])return S.loc[c];
+  if(S.country===c)$("subList").innerHTML='<p class="small mute"><span class="spin"></span> Writing '+EXTRA[c]+' slang subtitles… (about 15 seconds)</p>';
+  var p=api("localise",{country:c,duration:S.duration||r.duration_s||0,transcript:r.transcript||[],lines:(r.subs&&r.subs.MY)||[],kind:r.kind||"",title:(r.title||{}).MY||"",hook:(r.hook&&r.hook.better&&r.hook.better.MY)||""}).then(function(j){
+    if(S.res!==r)return;var x=j.result||{};
+    ["subs","title","cta","caption","hashtags"].forEach(function(k){r[k]=r[k]||{};r[k][c]=x[k]});
+    r.hook=r.hook||{};r.hook.better=r.hook.better||{};r.hook.better[c]=x.hook_better||"";
+    delete S.loc[c];track("kk_localise");if(S.country===c){fillCountry();drawStill()}
+  },function(e){delete S.loc[c];if(S.res===r&&S.country===c)$("subList").innerHTML='<p class="small" style="color:var(--bad)">Could not write '+EXTRA[c]+' subtitles. Tap the country again to retry.</p>';throw e});
+  S.loc[c]=p;return p;
+}
+document.querySelectorAll("#cPills .pill").forEach(function(p){p.onclick=function(){setCountry(p.dataset.c)}});setCountry(S.country);
+function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(function(p){p.onclick=function(){document.querySelectorAll("#"+id+" .pill").forEach(function(x){x.classList.toggle("on",x===p)});cb(p)}})}
+pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;S.dubBufs=null;kkStopRun()});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
+S.bg="blur";document.querySelectorAll("#bgRow .bgSw").forEach(function(b){b.addEventListener("click",function(){S.bg=b.dataset.bg;document.querySelectorAll("#bgRow .bgSw").forEach(function(x){x.classList.toggle("on",x===b)});if(S.res&&!RUN)drawStill()})});
+$("oDub").onchange=function(){$("dubVoice").classList.toggle("hide",!this.checked);premUI()};
+function premOK(){if(!S.session)return false;if(!ME||!ME.credits)return true;if(ME.admin)return true;var n=ME.credits.lipsync_credits;return n===undefined||n===null||n>0}
+function premUI(){var ok=premOK();if(!ok)$("oPrem").checked=false;$("premBox").classList.toggle("hide",!ok||!$("oDub").checked);var n=ME&&ME.credits&&ME.credits.lipsync_credits;$("premLeft").innerHTML=(ME&&!ME.admin&&typeof n==="number")?"("+n+" <span>left</span>)":""}
+
+/* ---------- upload helper ---------- */
+async function upload(file){
+  var u=await api("upload_url",{mime:file.type||"video/mp4"});
+  var r=await sb.storage.from("kolabku").uploadToSignedUrl(u.path,u.token,file,{contentType:file.type});
+  if(r.error)throw new Error("Upload failed. Check your internet and try again.");
+  return u.path;
+}
+
+/* ---------- VIDEO ---------- */
+var vid=document.createElement("video");vid.playsInline=true;vid.preload="auto";vid.crossOrigin="anonymous";
+/* phones (iPhone Safari, many Androids) do not paint frames of a video that is not on the page: keep it on the page, tiny and invisible, so the canvas never goes black */
+vid.setAttribute("playsinline","");vid.setAttribute("webkit-playsinline","");vid.muted=false;vid.style.cssText="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1";document.body.appendChild(vid);
+var cv=$("cv"),cx=cv.getContext("2d");
+$("vFile").onchange=function(){if(this.files[0])startVideo(this.files[0]);this.value=""};
+var drop=document.querySelector("#vPick .drop");
+drop.addEventListener("dragover",function(e){e.preventDefault()});drop.addEventListener("drop",function(e){e.preventDefault();if(e.dataTransfer.files[0])startVideo(e.dataTransfer.files[0])});
+function vStat(t,p){$("vStatus").innerHTML=t;$("vBar").style.width=(p||0)+"%"}
+var VTIPS=["Videos under 30 seconds finish faster","Portrait video works best for TikTok","A strong first 3 seconds keeps people watching","Clear voice gives better subtitles","After this you can switch to another country's slang"];
+/* KolabKu converter: phone video the browser can't draw (iPhone HEVC/.mov) -> H.264 MP4. Free for all plans. Returns an MP4 File, or null on failure/timeout. */
+var KK_CONVERT_URL="https://66-42-61-124.sslip.io";
+async function kkIsHevc(f){try{var n=f.size,a=new Uint8Array(await f.slice(0,Math.min(n,262144)).arrayBuffer()),b=n>262144?new Uint8Array(await f.slice(Math.max(262144,n-262144)).arrayBuffer()):new Uint8Array(0),t=function(u){for(var i=0;i<u.length-3;i++)if(u[i]===104&&(u[i+1]===118&&u[i+2]===99&&u[i+3]===49||u[i+1]===101&&u[i+2]===118&&u[i+3]===49))return true;return false};return t(a)||t(b)}catch(e){return false}}
+async function kkConvert(f){
+  var s=(await sb.auth.getSession()).data.session;if(!s)return null;
+  var ac=new AbortController(),to=setTimeout(function(){ac.abort()},90000);
+  $("vPick").classList.add("hide");$("vWork").classList.remove("hide");vStat("Converting your video so it works on any phone…",15);
+  try{var r=await fetch(KK_CONVERT_URL+"/convert?return=file",{method:"POST",signal:ac.signal,headers:{Authorization:"Bearer "+s.access_token,"Content-Type":/^video\//.test(f.type)?f.type:"video/quicktime","x-file-name":encodeURIComponent(f.name||"video")},body:f});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    var b=await r.blob();if(!b.size)throw new Error("empty");
+    return new File([b],(f.name||"video").replace(/\.[^.]+$/,"")+".mp4",{type:"video/mp4"});
+  }catch(e){clog("convert: "+(e&&(e.name+" "+e.message)));return null}
+  finally{clearTimeout(to);$("vWork").classList.add("hide");$("vPick").classList.remove("hide");vStat("",0)}}
+async function kkLoad(f){if(S.url)URL.revokeObjectURL(S.url);S.file=f;S.url=URL.createObjectURL(f);vid.src=S.url;
+  await new Promise(function(res){vid.onloadedmetadata=res;vid.onerror=res});
+  if(!vid.videoWidth){await new Promise(function(r){vid.onloadeddata=r;setTimeout(r,2500)})}return !!vid.videoWidth}
+async function startVideo(f){
+  if(!/^video\//.test(f.type)&&!/\.(mp4|mov|webm)$/i.test(f.name)){toast("Please choose a video file.");return}
+  if(f.size>100*1024*1024){toast("Video is over 100 MB. Please use a shorter one.");return}
+  S.dubBufs=null;S.loc={};
+  // Fast path (8 Dec): play the phone's own file first; only send it to the converter if this phone can't show the picture.
+  var ok=await kkLoad(f);
+  if(!ok){clog("no video frames, converting: "+(f.type||f.name));var cf2=await kkConvert(f);if(cf2&&await kkLoad(cf2)){f=cf2;ok=true}}
+  if(!ok){clog("no video frames: "+(f.type||f.name));toast("This phone can't show the picture of this video (often iPhone HEVC/.mov). Please export or save it as MP4 (H.264, 'Most Compatible') and upload again.");return}
+  S.duration=vid.duration||0;S.vad=null;S.scans=null;S.syncC={};
+  S.vadP=window.KKS?KKS.voice(f).then(function(v){S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;
+  if(S.duration>75){toast("Video is longer than 60 seconds. Please trim it first.");return}
+  $("vPick").classList.add("hide");$("vResult").classList.add("hide");$("vWork").classList.remove("hide");
+  track("kk_upload");
+  /* waiting bar: fills over ~40 s (never 100% until the AI is done) + rotating tips */
+  var t0w=Date.now(),tipN=0,tick=setInterval(function(){var e=(Date.now()-t0w)/1000;$("vBar").style.width=Math.min(95,5+90*(1-Math.exp(-e/16)))+"%";
+    if(e>=tipN*4.5){var tp=$("vTip"),tl=VTIPS[tipN%VTIPS.length];tipN++;tp.style.opacity=0;setTimeout(function(){tp.textContent=tl;tp.style.opacity=1},250)}},250);
+  try{
+    vStat("Uploading your video…",5);var path=await upload(f);S.srcPath=path;
+    vStat("AI is watching your video… (about 1 minute)",30);
+    var j=await api("analyse",{path:path});
+    S.res=j.result;clearInterval(tick);vStat("Done",100);
+    showResult();track("kk_analysed");kkSaveLast(f);
+  }catch(e){clearInterval(tick);$("vWork").classList.add("hide");$("vPick").classList.remove("hide");toast(e.message)}
+}
+/* "Use my last video": keep the last analysed video + AI result on this phone (IndexedDB) for 5 hours, so it can be reopened with no upload and no credits */
+var LAST_MS=5*3600e3;function kkUid(){return (S.session&&S.session.user&&S.session.user.id)||""}
+function kkDB(){return new Promise(function(res,rej){try{var q=indexedDB.open("kolabku",1);q.onupgradeneeded=function(){q.result.createObjectStore("last")};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}})}
+function kkIdb(mode,fn){return kkDB().then(function(db){return new Promise(function(res,rej){var tx=db.transaction("last",mode),st=tx.objectStore("last"),r=fn(st);tx.oncomplete=function(){db.close();res(r&&r.result)};tx.onerror=tx.onabort=function(){db.close();rej(tx.error)}})})}
+function kkSaveLast(f){try{if(!f||f.size>200*1024*1024||!S.res)return;var rec={at:Date.now(),uid:kkUid(),file:f,name:f.name||"video.mp4",type:f.type||"video/mp4",res:JSON.parse(JSON.stringify(S.res)),duration:S.duration,srcPath:S.srcPath||""};
+  kkIdb("readwrite",function(st){return st.put(rec,"v")}).catch(function(e){clog("save last: "+(e&&e.message))})}catch(e){clog("save last: "+(e&&e.message))}}
+function kkGetLast(){try{return kkIdb("readonly",function(st){return st.get("v")}).then(function(r){if(r&&r.uid!==kkUid())return null;if(r&&Date.now()-r.at>LAST_MS){kkIdb("readwrite",function(st){return st.delete("v")}).catch(function(){});return null}return r||null}).catch(function(){return null})}catch(e){return Promise.resolve(null)}}
+function kkCheckLast(){kkGetLast().then(function(r){$("bLast").classList.toggle("hide",!r)})}
+async function kkRestoreLast(){var b=$("bLast");var r=await kkGetLast();if(!r){b.classList.add("hide");toast("Your last video has expired. Please upload it again.");return}
+  try{busy(b,true);var f=r.file instanceof File?r.file:new File([r.file],r.name,{type:r.type});S.dubBufs=null;S.loc={};
+    var ok=await kkLoad(f);if(!ok){toast("Could not open your last video. Please upload it again.");return}
+    S.duration=vid.duration||r.duration||0;S.vad=null;S.scans=null;S.syncC={};
+    S.vadP=window.KKS?KKS.voice(f).then(function(v){S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;
+    S.srcPath=r.srcPath||"";S.res=r.res;$("vPick").classList.add("hide");$("vWork").classList.add("hide");
+    clog("restore last video");track("kk_restore");showResult();
+  }catch(e){clog("restore fail: "+(e&&e.message));toast("Could not open your last video. Please upload it again.")}finally{busy(b,false)}}
+$("bLast").onclick=kkRestoreLast;
+function fillList(id,arr){$(id).innerHTML=(arr||[]).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")||"<li class='mute'>—</li>"}
+function showResult(){
+  var r=S.res;$("vWork").classList.add("hide");$("vResult").classList.remove("hide");
+  var sc=Math.round(+r.score||0);$("sNum").textContent=sc;$("sRing").style.setProperty("--v",sc);$("sRing").style.setProperty("--c",sc>=75?"var(--ok)":sc>=50?"var(--yel)":"var(--bad)");
+  $("sVerdict").textContent=r.verdict||"";
+  $("hScore").textContent=(r.hook&&r.hook.score!=null?Math.round(r.hook.score)+"/100":"");$("hComment").textContent=(r.hook&&r.hook.comment)||"";
+  fillList("sGood",r.good);fillList("sFix",r.fix);
+  var risks=r.ban_risks||[];
+  $("sRisks").innerHTML=risks.length?"<h3>Ban risks found</h3>"+risks.map(function(x){return'<div class="risk"><b>"'+esc(x.said)+'"</b><br>'+esc(x.why)+'<br>Say instead: <b>'+esc(x.safer)+"</b></div>"}).join(""):'<h3>Ban check</h3><p class="small" style="color:var(--ok)">No risky words found.</p>';
+  // keep list sanity
+  var D=S.duration||r.duration_s||0, k=(r.keep||[]).map(function(x){return{start:Math.max(0,+x.start||0),end:Math.min(D,+x.end||0)}}).filter(function(x){return x.end-x.start>=0.4}).sort(function(a,b){return a.start-b.start});
+  var merged=[];k.forEach(function(x){var l=merged[merged.length-1];if(l&&x.start<=l.end+0.15)l.end=Math.max(l.end,x.end);else merged.push(x)});
+  var tot=merged.reduce(function(a,x){return a+x.end-x.start},0);
+  S.keep=(merged.length&&tot>=D*0.4)?merged:[{start:0,end:D}];
+  S.syncC={};S.scans=null;$("wmTip").classList.toggle("hide",!r.has_watermark);$("bgWrap").classList.toggle("hide",!(vid.videoWidth>vid.videoHeight));
+  if(window.KKS){var tms=[];(r.transcript||[]).concat((r.subs&&r.subs.MY)||[]).forEach(function(x){var a=+x.start||0,b=+x.end||a;[a+0.25,(a+b)/2].forEach(function(t){if(t<D&&!tms.some(function(u){return Math.abs(u-t)<0.45}))tms.push(t)})});tms.sort(function(a,b){return a-b});
+    KKS.faces(S.url,tms.slice(0,40)).then(function(sc){S.scans=sc;clog("faces "+sc.filter(function(x){return x.faces.length}).length+"/"+sc.length);drawStill()}).catch(function(e){clog("faces: "+(e&&e.message))})}
+  fillCountry();if(EXTRA[S.country])ensureLoc(S.country).catch(function(e){toast(e.message)});vid.currentTime=Math.min(1,D/3);vid.onseeked=function(){vid.onseeked=null;drawStill()};
+  $("rOut").innerHTML="";
+  // voice replacement ON by default (unless the seller has no dub credits left)
+  var dc=ME&&ME.credits&&ME.credits.dub_credits;$("oDub").checked=!(ME&&!ME.admin&&typeof dc==="number"&&dc<=0);$("dubVoice").classList.toggle("hide",!$("oDub").checked);premUI();
+  window.scrollTo({top:$("step2").getBoundingClientRect().top+window.pageYOffset-10,behavior:"smooth"});
+}
+var PCTA={ig:{MY:"Link kat bio tau! ",ID:"Link ada di bio ya! ",PH:"Link nasa bio! ",TH:"ลิงก์อยู่ในไบโอนะคะ! ",VN:"Link ở bio nha mấy bà! ",BR:"Link na bio, gente! ",SA:"الرابط في البايو يا جماعة! ","ta-IN":"லிங்க் பயோல இருக்கு! "},fb:{MY:"Link dalam komen! ",ID:"Link ada di komen! ",PH:"Link nasa comments! ",TH:"ลิงก์อยู่ในคอมเมนต์เลย! ",VN:"Link ở bình luận nha! ",BR:"Link nos comentários! ",SA:"الرابط في التعليقات! ","ta-IN":"லிங்க் கமெண்ட்ல இருக்கு! "},yt:{MY:"Link kat description! ",ID:"Link di deskripsi! ",PH:"Link nasa description! ",TH:"ลิงก์อยู่ในคำอธิบายนะ! ",VN:"Link ở phần mô tả nha! ",BR:"Link na descrição! ",SA:"الرابط في الوصف تحت! ","ta-IN":"லிங்க் டிஸ்கிரிப்ஷன்ல இருக்கு! "}};
+var PTAGS={tt:[],ig:["#reels","#reelsinstagram"],fb:["#fbreels","#reels"],yt:["#shorts","#youtubeshorts"]};
+function ctaFor(c){return S.plat==="tt"?((S.res.cta||{})[c]||""):(PCTA[S.plat][c]||(S.res&&S.res.cta||{})[c]||"")}
+function subsRaw(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x,i){return{oi:i,start:+x.start||0,end:+x.end||0,text:String(x.text||""),g:x.g==="m"||x.g==="f"?x.g:"",sx:x.sx==null?null:+x.sx}}).filter(function(x){return x.text&&x.end>x.start})}
+/* timing check: snap each line to when the actor really starts talking (S.vad), give it a time window */
+function subsFor(c){var raw=subsRaw(c);if(!raw.length||!window.KKS)return raw;S.syncC=S.syncC||{};
+  var k=(S.vad?1:0)+"|"+raw.map(function(x){return x.start+x.text}).join("|");if(S.syncC[c]&&S.syncC[c].k===k)return S.syncC[c].v;
+  var tr=S.res.transcript||[];raw.forEach(function(x){if(x.sx==null||!x.g){var b=null,bo=0;tr.forEach(function(t){var o=Math.min(x.end,+t.end)-Math.max(x.start,+t.start);if(o>bo){bo=o;b=t}});if(b){if(x.sx==null&&b.sx!=null)x.sx=+b.sx;if(!x.g&&(b.g==="m"||b.g==="f"))x.g=b.g}}});
+  var v=KKS.align(raw,S.vad,S.duration||S.res.duration_s||60,+S.res.outro_start||0);S.syncC[c]={k:k,v:v};return v}
+function fillCountry(){
+  var c=S.country,r=S.res;
+  var hb=esc((r.hook&&r.hook.better&&r.hook.better[c])||"");$("hBetter").innerHTML="<b>Try this hook:</b> "+(c==="SA"?'<span dir="rtl" style="display:block">'+hb+"</span>":hb);
+  ["capBox","subList"].forEach(function(id){if(c==="SA")$(id).setAttribute("dir","rtl");else $(id).removeAttribute("dir")});
+  var capTxt=((r.caption||{})[c]||"");if(S.plat!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link").replace(/ตะกร้า(สี)?(เหลือง|ส้ม)?/g,"ลิงก์").replace(/giỏ\s*(hàng)?\s*(màu)?\s*(vàng|cam)?/gi,"link").replace(/(carrinho|cestinha|sacolinha)(\s+(laranja|amarel[oa]))?/gi,"link").replace(/(ال)?(سلة|سله)(\s+(ال)?(صفراء|صفرا))?/g,"الرابط");
+  var cap=capTxt+"\n\n"+((r.hashtags||{})[c]||[]).map(function(h){return h.charAt(0)==="#"?h:"#"+h}).concat(PTAGS[S.plat]).join(" ");
+  $("capBox").innerHTML=esc(cap)+'<button type="button" id="capCopy">Copy</button>';$("capCopy").onclick=function(){navigator.clipboard.writeText(cap);toast("Copied")};
+  $("subList").innerHTML=subsFor(c).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("");
+  $("cTitle").value=(r.title||{})[c]||"";S.dubBufs=null;
+}
+function fmt(t){var m=Math.floor(t/60),s=(t%60).toFixed(1);return m+":"+(s<10?"0":"")+s}
+$("bNew").onclick=function(){S.res=null;S.loc={};$("vResult").classList.add("hide");$("vPick").classList.remove("hide");$("rOut").innerHTML="";window.scrollTo(0,0)};
+$("bSrt").onclick=function(){
+  var p=function(n,w){return String(n).padStart(w,"0")},ts=function(t){var ms=Math.round(t*1000);return p(Math.floor(ms/3600000),2)+":"+p(Math.floor(ms/60000)%60,2)+":"+p(Math.floor(ms/1000)%60,2)+","+p(ms%1000,3)};
+  if(!subsFor(S.country).length){toast("Subtitles are still being written. Try again in a moment.");return}
+  var srt=subsFor(S.country).map(function(x,i){return(i+1)+"\n"+ts(x.start)+" --> "+ts(x.end)+"\n"+x.text+"\n"}).join("\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([srt],{type:"text/plain"}));a.download="KolabKu_"+S.country+".srt";a.click();
+};
+
+/* ---------- drawing ---------- */
+var SEG=null;try{if(window.Intl&&Intl.Segmenter)SEG=new Intl.Segmenter("th",{granularity:"word"})}catch(e){}
+/* words for wrapping/karaoke: Thai has no spaces, so split it with Intl.Segmenter */
+function toks(text){text=String(text||"").trim();if(!text)return[];var out=[];text.split(/\s+/).forEach(function(w,i,a){var sp=i<a.length-1?" ":"";
+  if(SEG&&/[\u0E00-\u0E7F]/.test(w)){var m=[];Array.from(SEG.segment(w)).forEach(function(s){var p=s.segment;if(m.length&&(/^[\u0E30-\u0E3A\u0E45-\u0E4E!?.,…~]+$/.test(p)||/^[\u0E00-\u0E7F]$/.test(p)))m[m.length-1]+=p;else m.push(p)});m[m.length-1]+=sp;out=out.concat(m)}else out.push(w+sp)});return out}
+var AR_RE=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+function isAr(s){return AR_RE.test(String(s||""))}
+/* Arabic: Noto Sans Arabic first so letters shape and join; direction rtl for bidi */
+function fnt(w,px,s){return w+" "+px+"px "+(isAr(s)?"'Noto Sans Arabic','Plus Jakarta Sans',Arial":"'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial")}
+function setDir(s){try{cx.direction=isAr(s)?"rtl":"ltr"}catch(e){}}
+function wrap(ctx,text,maxW){var w=toks(text),lines=[],cur="";w.forEach(function(x){var t=cur+x;if(ctx.measureText(t.trim()).width>maxW&&cur){lines.push(cur.trim());cur=x}else cur=t});if(cur.trim())lines.push(cur.trim());return lines}
+var BGC={black:"#000",white:"#fff",pink:"#ff3d6e"};
+function drawFrame(o){
+  var W=cv.width,H=cv.height,vw=vid.videoWidth||9,vh=vid.videoHeight||16;
+  cx.fillStyle="#000";cx.fillRect(0,0,W,H);
+  var z=o.zoom||1,sc=Math.max(W/vw,H/vh)*z,dw=vw*sc,dh=vh*sc;
+  if(vw/vh>0.7){ // landscape/square: background (blurred by default, or the seller's colour for wide video) + fit
+    var bg=(vw>vh&&BGC[S.bg])||null;
+    if(bg){cx.fillStyle=bg;cx.fillRect(0,0,W,H)}else{var bs=Math.max(W/vw,H/vh)*1.1;cx.filter="blur(24px) brightness(.55)";cx.drawImage(vid,(W-vw*bs)/2,(H-vh*bs)/2,vw*bs,vh*bs);cx.filter="none"}
+    sc=(W/vw)*z;dw=vw*sc;dh=vh*sc;
+  }
+  cx.drawImage(vid,(W-dw)/2,(H-dh)/2,dw,dh);var R={x:(W-dw)/2,y:(H-dh)/2,w:dw,h:dh};
+  if(o.dim){cx.fillStyle="rgba(0,0,0,"+o.dim+")";cx.fillRect(0,0,W,H)}
+  cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";
+  if(o.title){ // hook title
+    cx.font=fnt(800,58,o.title);setDir(o.title);var tl=wrap(cx,o.title.toUpperCase(),W-120),ty=H*0.17,a=Math.min(1,o.titleT*4);
+    cx.save();cx.globalAlpha=a;cx.translate(W/2,ty);cx.scale(0.85+0.15*a,0.85+0.15*a);
+    tl.forEach(function(l,i){var y=(i-(tl.length-1)/2)*70,w=cx.measureText(l).width+36;cx.fillStyle="#ff3d6e";roundRect(-w/2,y-36,w,72,14);cx.fillStyle="#fff";cx.fillText(l,0,y+2)});cx.restore();setDir("");
+  }
+  var sp=(o.sub&&o.bub&&o.sub.line&&window.KKS&&!isAr(o.sub.text))?KKS.speaker(S.scans,o.sub.line):null;
+  if(sp){KKS.bubble(cx,R,W,H,o.sub.text,sp,o.sub.t,wrap,fnt)}
+  else if(o.sub){
+    var ar=isAr(o.sub.text);cx.font=fnt(800,46,o.sub.text);setDir(o.sub.text);var sl=wrap(cx,o.sub.text,W-110),sy=H*0.79,pop=Math.min(1,o.sub.t*8);
+    var words=toks(o.sub.text),act=Math.min(words.length-1,Math.floor(o.sub.p*words.length)),idx=0;
+    cx.save();cx.translate(W/2,sy);cx.scale(0.9+0.1*pop,0.9+0.1*pop);
+    sl.forEach(function(l,i){var y=(i-(sl.length-1)/2)*56,lw=toks(l),full=cx.measureText(l).width,x=ar?full/2:-full/2;
+      /* RTL: words go right-to-left, so the karaoke highlight moves right-to-left too */
+      cx.textAlign=ar?"right":"left";lw.forEach(function(wd){var ww=cx.measureText(wd).width;wd=wd.trim();cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(wd,x,y);cx.fillStyle=idx===act?"#ffd23f":"#fff";cx.fillText(wd,x,y);x+=ar?-ww:ww;idx++})});
+    cx.restore();cx.textAlign="center";setDir("");
+  }
+  if(window.kkTag)window.kkTag(cx,W,H);
+  if(o.ai&&!o.cta){cx.save();cx.font="700 22px 'Plus Jakarta Sans',Arial";var at="Edited by AI",aw=cx.measureText(at).width+26;cx.fillStyle="rgba(0,0,0,.45)";roundRect(18,22,aw,36,18);cx.fillStyle="#fff";cx.textAlign="left";cx.fillText(at,31,41);cx.restore();cx.textAlign="center";cx.textBaseline="middle"}
+  if(o.cta){
+    var a2=Math.min(1,o.ctaT*3);cx.save();cx.globalAlpha=a2;
+    cx.font=fnt(800,60,o.cta);setDir(o.cta);var cl=wrap(cx,o.cta,W-120);
+    cl.forEach(function(l,i){var y=H*0.42+(i-(cl.length-1)/2)*72;cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(l,W/2,y);cx.fillStyle="#fff";cx.fillText(l,W/2,y)});
+    setDir("");
+    cx.restore();
+  }
+  if(!ME||kkFree()){cx.font="600 22px 'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial";cx.fillStyle="rgba(255,255,255,.55)";cx.textAlign="right";cx.fillText("KolabKu",W-24,40);cx.textAlign="center"}
+}
+function roundRect(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();cx.fill()}
+function subAt(subs,t){for(var i=0;i<subs.length;i++){var s=subs[i];if(t>=s.start&&t<s.end)return{text:s.text,t:t-s.start,p:(t-s.start)/(s.end-s.start),line:s}}return null}
+function drawStill(){if(!S.res)return;var c=S.country,t=vid.currentTime||0;drawFrame({sub:$("oSubs").checked?(subAt(subsFor(c),t)||(subsFor(c)[0]?{text:subsFor(c)[0].text,t:1,p:0}:null)):null,title:($("oEdit").checked&&!S.res.has_top_text)?(S.res.title||{})[c]:"",titleT:1,bub:$("oBub").checked,ai:false})}
+["oSubs","oEdit"].forEach(function(id){$(id).addEventListener("change",drawStill)});
+
+/* ---------- dub audio ---------- */
+var AC=null;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();return AC}
+async function getDub(){
+  var prem=!!($("oPrem").checked&&!$("premBox").classList.contains("hide"))&&S.country!=="ta-IN";
+  var k=S.country+S.voice+(prem?"|P":"");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
+  var subs=subsFor(S.country);var j=await api("dub",{country:S.country,voice:S.voice,premium:prem,lines:subs.map(function(x){return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})});
+  for(var rt=0;rt<2&&(j.audio||[]).some(function(a){return !a});rt++){await new Promise(function(r){setTimeout(r,3000)});var miss=[];j.audio.forEach(function(a,i){if(!a)miss.push(i)});
+    var j2=await api("dub",{country:S.country,voice:S.voice,premium:prem&&!j.premium_fallback,lines:miss.map(function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})}).catch(function(){return{}});
+    miss.forEach(function(i,n){if(j2.audio&&j2.audio[n]){j.audio[i]=j2.audio[n];if(j2.texts&&j2.texts[n]){j.texts=j.texts||[];j.texts[i]=j2.texts[n]}}})}
+  if(prem&&j.premium_fallback)toast("Premium voice busy — used standard voice, your premium credit was returned.");
+  if((j.audio||[]).some(function(a){return !a}))throw new Error("The voice engine is busy. Please tap Make video again in a minute.");
+  var nfix=0;(j.texts||[]).forEach(function(t,i){if(t&&subs[i]&&S.res.subs[S.country][subs[i].oi]){S.res.subs[S.country][subs[i].oi].text=t;nfix++}});
+  if(nfix){S.syncC={};$("subList").innerHTML=subsFor(S.country).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("")}
+  var bufs=await Promise.all(j.audio.map(function(b64){if(!b64)return null;var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return ac().decodeAudioData(u.buffer).catch(function(){return null})}));
+  var LS=subsFor(S.country);bufs=bufs.map(function(b,i){var w=LS[i]&&LS[i].win;return b&&w&&window.KKS&&KKS.stretch?KKS.stretch(ac(),b,Math.min(1.3,b.duration/w)):b});
+  S.dubBufs=bufs;S.dubKey=k;S.dubRaw=j;loadMe();
+  var L2=subsFor(S.country),fit=0,syn=L2.filter(function(x){return x.synced}).length;L2.forEach(function(x,i){if(bufs[i]&&bufs[i].duration<=x.win*1.15+0.1)fit++});
+  $("syncNote").innerHTML="<span>Timing check:</span> <b>"+fit+"/"+L2.length+"</b> <span>voice lines fit the speaker</span>"+(syn?" · "+syn+" <span>matched to the actor's lips</span>":"")+(nfix?" · "+nfix+" <span>shortened to fit</span>":"");
+  clog("dub sync fit "+fit+"/"+L2.length+" syn "+syn+" fix "+nfix);
+  return bufs;
+}
+
+/* ---------- render / preview engine ---------- */
+var RUN=null;
+function plan(){
+  var c=S.country,edit=$("oEdit").checked;
+  var cutN=kkFree()?15:S.cutN;
+  var cta=(edit||cutN)?ctaFor(c):"",keep=edit?S.keep:[{start:0,end:S.duration}];
+  var oe=+S.res.outro_start;if(oe>1){keep=keep.map(function(k){return{start:k.start,end:Math.min(k.end,oe)}}).filter(function(k){return k.end-k.start>0.3})}
+  if(cutN&&window.KKS)keep=KKS.cut(oe>1?S.keep.map(function(k){return{start:k.start,end:Math.min(k.end,oe)}}).filter(function(k){return k.end-k.start>0.3}):S.keep,S.res.moments,cutN-(cta?2.2:0),oe>1?oe:S.duration);
+  var kt=keep.reduce(function(a,x){return a+x.end-x.start},0);
+  return{keep:keep,subs:$("oSubs").checked?subsFor(c):[],lines:subsFor(c),title:((edit||cutN)&&!S.res.has_top_text)?((S.res.title||{})[c]||""):"",cta:cta,dub:$("oDub").checked,bub:$("oBub").checked,ai:kt<(S.duration||0)-0.5};
+}
+/* ---------- make the video on our server (for old phones / Safari). Falls back to this phone if anything fails ---------- */
+function kkSrvOn(){var c=window.KK_SRV;if(!c||!c.url||!S.file)return false;
+  try{if(/[?&]srv=0/.test(location.search)){localStorage.removeItem("kk-srv");return false}if(/[?&]srv=1/.test(location.search))localStorage.setItem("kk-srv","1");if(localStorage.getItem("kk-srv")==="1")return true}catch(e){}
+  if(c.mode==="all")return true;
+  if(c.mode==="weak"){var iosS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);return !window.MediaRecorder||iosS||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3}
+  return false}
+function kkSrvState(){var skip={file:1,url:1,dubBufs:1,dubRaw:1,syncC:1,loc:1,coverFrame:1,session:1,dubKey:1},o={};
+  Object.keys(S).forEach(function(k){if(skip[k])return;var v=S[k];if(typeof v==="function")return;try{o[k]=JSON.parse(JSON.stringify(v))}catch(e){}});return o}
+async function kkSrvRender(P,btn){
+  var c=window.KK_SRV,t0=Date.now(),id=null,tok="";
+  try{
+    var ss=(await sb.auth.getSession()).data.session;if(!ss)return null;tok=ss.access_token;
+    var job={clipType:S.file.type||"video/mp4",S:kkSrvState(),checks:{},vals:{},dub:(P.dub&&S.dubRaw)?S.dubRaw:null};
+    document.querySelectorAll("input[type=checkbox]").forEach(function(e){if(e.id)job.checks[e.id]=e.checked});
+    document.querySelectorAll("select").forEach(function(e){if(e.id)job.vals[e.id]=e.value});
+    var fd=new FormData();fd.append("clip",S.file,"clip.bin");fd.append("job",JSON.stringify(job));
+    btn.innerHTML="Sending your video… ";$("rProg").classList.remove("hide");$("rNote").classList.remove("hide");
+    var r=await fetch(c.url+"/render",{method:"POST",headers:{Authorization:"Bearer "+tok},body:fd});
+    var j=await r.json().catch(function(){return{}});
+    if(!r.ok||!j.id){clog("srv start "+r.status+" "+(j.error||""));return null}
+    id=j.id;var est=Math.max(20,(S.duration||20)*1.3);
+    for(;;){
+      await new Promise(function(x){setTimeout(x,2000)});
+      if(RUN&&RUN.stop){return null}
+      var el=(Date.now()-t0)/1000;if(el>420){clog("srv timeout");return null}
+      btn.innerHTML=kkTxt("making",Math.min(95,Math.round(el/est*100)));$("rBar").style.width=Math.min(95,el/est*100)+"%";
+      var sr=await fetch(c.url+"/render/"+id+"/status",{headers:{Authorization:"Bearer "+tok}});var sj=await sr.json().catch(function(){return{}});
+      if(sj.status==="done")break;if(sj.status==="error"||!sr.ok){clog("srv status "+sr.status+" "+(sj.status||""));return null}
+    }
+    var fr=await fetch(c.url+"/render/"+id+"/file",{headers:{Authorization:"Bearer "+tok}});if(!fr.ok)return null;
+    var blob=await fr.blob();if(!blob.size)return null;
+    fetch(c.url+"/render/"+id,{method:"DELETE",headers:{Authorization:"Bearer "+tok}}).catch(function(){});
+    clog("srv ok "+Math.round((Date.now()-t0)/1000)+"s "+Math.round(blob.size/1024)+"KB");
+    return{blob:blob}
+  }catch(e){clog("srv fail "+(e&&e.message));return null}
+}
+
+async function run(record){
+  if(!RUN)clog("run "+(record?"render":"preview")+" dub="+$("oDub").checked);
+  if(RUN){if(RUN.rec)return;if(RUN.prep){if(record){RUN.rec=true;RUN.upg=1;var bb=$("bRender");bb.innerHTML=kkTxt("making",0)}return}if(record){RUN.then=1;RUN.stop=true;return}RUN.stop=true;return}
+  RUN={stop:false,rec:!!record,prep:true};
+  try{
+  var btn=record?$("bRender"):$("bPreview");
+  if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);RUN=null;return}busy(btn,false)}
+  if(S.country==="SA")await arFont();
+  if(S.vadP){busy(btn,true,"Checking timing…");try{await S.vadP}catch(e){}busy(btn,false)}
+  var P=plan();
+  var bufs=null;
+  if(P.dub){busy(btn,true,"Making slang voice…");try{bufs=await getDub()}catch(e){busy(btn,false);if(e.code==="no_credits"&&$("oPrem").checked&&/premium/i.test(e.message||"")){$("oPrem").checked=false;loadMe()}toast(e.message);RUN=null;return}busy(btn,false)}
+  }catch(e){RUN=null;throw e}
+  if(RUN&&RUN.upg&&!record){RUN=null;return run(true)}
+  var SRV=null;if(record&&kkSrvOn()){SRV=await kkSrvRender(P,btn)}
+  var ctx=ac();if(ctx.state==="suspended")await ctx.resume();
+  if(!ctx._lg){ctx._lg=1;ctx.addEventListener("statechange",function(){if(RUN)clog("audio state "+ctx.state)})}
+  if(!vid._lg){vid._lg=1;["waiting","stalled","pause","seeking"].forEach(function(ev){vid.addEventListener(ev,function(){if(RUN&&ev!=="seeking"&&ev!=="pause")clog("video "+ev+" t="+vid.currentTime.toFixed(2))})})}
+  // iPhone Safari crackles/stops when the video's own sound is routed through Web Audio. When dubbing on iPhone,
+  // mute the video element and play only the dub through Web Audio (the original voice is replaced anyway).
+  var IOSD=(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&P.dub;
+  var vg;
+  if(IOSD){vid.muted=true;if(vid._gain){try{vid._gain.disconnect()}catch(e){}}vg=ctx.createGain();clog("ios dub path")}
+  else{vid.muted=false;if(!vid._src){vid._src=ctx.createMediaElementSource(vid);vid._gain=ctx.createGain();vid._src.connect(vid._gain)}vg=vid._gain}
+  var dest=ctx.createMediaStreamDestination(),mon=ctx.createGain();mon.gain.value=record?0:1;
+  /* Every recorded video (phone, laptop, server): leave headroom and limit peaks so the AI voice never hard-clips (crackle) */
+  if(record){var dest0=dest;dest=ctx.createGain();dest.gain.value=0.7;var cm=ctx.createDynamicsCompressor();cm.threshold.value=-14;cm.knee.value=12;cm.ratio.value=4;cm.attack.value=0.01;cm.release.value=0.25;var og=ctx.createGain();og.gain.value=0.8;dest.connect(cm);cm.connect(og);og.connect(dest0);dest.stream=dest0.stream}
+  vg.disconnect();vg.connect(dest);vg.connect(mon);mon.connect(ctx.destination);
+  vg.gain.value=P.dub?0.0:1;
+  var dubOut=ctx.createGain();dubOut.connect(dest);dubOut.connect(mon);
+  var rec=null,chunks=[],mime="";
+  var MIX=(record&&!SRV&&(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||window.__kkForceMix))?{lines:[],segs:[],rt0:0,pz:0,pAt:0}:null;function recClock(){return MIX?((MIX.pAt||performance.now())-MIX.rt0-MIX.pz)/1000:0}
+  if(SRV){rec={state:"inactive"};chunks=[SRV.blob];mime="video/mp4;codecs=avc1.42E01E,mp4a.40.2";$("rProg").classList.remove("hide")}
+  else if(record){
+    var st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(function(t){st.addTrack(t)});
+    ["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].some(function(m){if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)){mime=m;return true}});
+    if(!mime){toast("This browser can't make videos. Please use Chrome.");RUN=null;return}
+    rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:8e6,audioBitsPerSecond:160000});rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+    $("rProg").classList.remove("hide");
+  }
+  RUN.prep=false;btn.innerHTML=record?kkTxt("making",0):"⏹ Stop preview";if(record){$("rNote").classList.remove("hide")}
+  var total=P.keep.reduce(function(a,x){return a+x.end-x.start},0)+(P.cta?2.2:0),done=0,outT=0,started={};
+  var srcs=[];
+  function startDubFor(t){if(!bufs)return;P.lines.forEach(function(s,i){if(started[i]||!bufs[i])return;if(t>=s.start-0.03&&t<s.end){started[i]=1;P.lines.forEach(function(L,j){if(j<i&&L._dend&&L._dend>t+0.15)clog("voice line "+j+" cut by line "+i+" ("+(L._dend-t).toFixed(2)+"s left)")});srcs.forEach(function(q){try{if(q._g){var t0=ctx.currentTime;q._g.gain.cancelScheduledValues(t0);q._g.gain.setValueAtTime(q._g.gain.value,t0);q._g.gain.linearRampToValueAtTime(0,t0+0.06)}q.stop(ctx.currentTime+0.075)}catch(e){}});var n=ctx.createBufferSource();var gn=ctx.createGain();n._g=gn;var tg=ctx.currentTime;gn.gain.setValueAtTime(0,tg);gn.gain.linearRampToValueAtTime(1,tg+0.02);n.buffer=bufs[i];var slot=s.win||Math.max(0.6,s.end-s.start+0.35),rate=Math.min(1.03,Math.max(1,bufs[i].duration/slot));n.playbackRate.value=rate;s._dend=s.start+bufs[i].duration/rate;try{var dd=bufs[i].duration/rate-Math.max(0,(t-s.start));if(dd>0.1){gn.gain.setValueAtTime(1,tg+dd-0.05);gn.gain.linearRampToValueAtTime(0,tg+dd)}}catch(e){}n.connect(gn);gn.connect(dubOut);var off=Math.max(0,(t-s.start))*rate;if(off<bufs[i].duration-0.1){n.start(0,off);srcs.push(n);if(MIX)MIX.lines.push({o:recClock(),buf:bufs[i],rate:rate,off:off,i:i})}}})}
+  try{
+    for(var si=0;si<P.keep.length&&!RUN.stop&&!SRV;si++){
+      var seg=P.keep[si];
+      vid.currentTime=seg.start;await new Promise(function(r){var f=function(){vid.removeEventListener("seeked",f);r()};vid.addEventListener("seeked",f);setTimeout(r,1500)});
+      P.lines.forEach(function(s,i){if(s.start>=seg.start-0.05)delete started[i]});
+      if(rec){if(rec.state==="inactive"){rec.start(250);if(MIX)MIX.rt0=performance.now();var w0=performance.now();await new Promise(function(r){(function wl(){if(performance.now()-w0>600){r();return}drawFrame({zoom:1,title:"",titleT:0,sub:""});requestAnimationFrame(wl)})()})}else{rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}}
+      await Promise.race([vid.play(),new Promise(function(_,rj){setTimeout(function(){rj(new Error("This phone did not start the video. Tap the button again."))},4000)})]);
+      if(MIX)MIX.segs.push({o:recClock()-(vid.currentTime-seg.start),s:seg.start,e:seg.end});
+      var zoom=(si%2)?1.06:1.0;
+      await new Promise(function(res){
+        (function loop(){
+          if(RUN.stop||vid.currentTime>=seg.end-0.02||vid.ended){vid.pause();res();return}
+          var t=vid.currentTime,o=outT+(t-seg.start);startDubFor(t);if(P.dub&&bufs){var inL=P.lines.some(function(L){return t>=L.start-0.15&&t<Math.max(L.end,L._dend||0)+0.15});vg.gain.setTargetAtTime(inL?0:1,ctx.currentTime,0.05)}
+          drawFrame({zoom:zoom,title:P.title&&o<2.6?P.title:"",titleT:o,sub:subAt(P.subs,t),bub:P.bub,ai:P.ai&&o<2.5});
+          var pr=(done+(t-seg.start))/total;if(record){$("rBar").style.width=Math.min(99,pr*100)+"%";if(!RUN.ask)btn.innerHTML=kkTxt("making",Math.min(99,Math.round(pr*100)))}
+          requestAnimationFrame(loop);
+        })();
+      });
+      if(rec&&rec.state==="recording"){rec.pause();if(MIX)MIX.pAt=performance.now()}
+      done+=seg.end-seg.start;outT+=seg.end-seg.start;
+    }
+    if(P.cta&&!RUN.stop&&!SRV){
+      if(rec){rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}var t0=performance.now();
+      await new Promise(function(res){(function loop(){var e=(performance.now()-t0)/1000;if(RUN.stop||e>2.2){res();return}drawFrame({dim:.45,cta:P.cta,ctaT:e});if(record)$("rBar").style.width=Math.min(99,(done+e)/total*100)+"%";requestAnimationFrame(loop)})()});
+    }
+  }catch(err){clog('render fail: '+(err&&(err.name+' '+err.message)));toast('Video making stopped: '+((err&&err.message)||'error')+'. Try again in Chrome or Safari.')}finally{
+    srcs.forEach(function(n){try{n.stop()}catch(e){}});vid.pause();
+    var stopped=RUN.stop,thenRec=RUN.then;RUN=null;if(thenRec)setTimeout(function(){run(true)},250);btn.innerHTML=record?"Make video":"Preview";
+    try{vg.disconnect();mon.disconnect();dubOut.disconnect()}catch(e){}
+    if(rec){
+      // iPhone Safari: a paused recorder may never fire onstop. Resume first, and never wait more than 4 s.
+      clog("render stop state="+rec.state+" chunks="+chunks.length+" stopped="+stopped);
+      if(rec.state==="paused"){try{rec.resume()}catch(e){}}
+      if(rec.state!=="inactive"){await Promise.race([new Promise(function(r){rec.onstop=r;try{rec.requestData()}catch(e){}rec.stop()}),new Promise(function(r){setTimeout(r,4000)})]);await new Promise(function(r){setTimeout(r,300)})}
+      clog("render stopped chunks="+chunks.length);
+      $("rProg").classList.add("hide");$("rNote").classList.add("hide");$("rBar").style.width="0";
+      if(!stopped&&!chunks.length){clog('render empty mime='+mime);toast('Could not make the video on this browser. Try Chrome or Safari.')}
+      if(!stopped&&chunks.length){
+        var ext=mime.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:mime.split(";")[0]});if(window.kkFixMp4Blob&&!SRV){var raw=blob;try{blob=await Promise.race([window.kkFixMp4Blob(blob),new Promise(function(r){setTimeout(function(){clog("mp4fix timeout");r(raw)},6000)})])}catch(e){clog("mp4fix fail "+(e&&e.message));blob=raw}}if(MIX){try{busy(btn,true,kkTxt("sound"));var mb=await kkIosMux(blob,MIX,P);if(mb){blob=mb;ext="mp4"}}catch(e){clog("mux fail "+(e&&e.message));toast(kkTxt("nosound"))}busy(btn,false)}var url=URL.createObjectURL(blob),name="KolabKu_"+S.country+"_"+S.plat+"_"+Date.now()+"."+ext;
+        var file=new File([blob],name,{type:blob.type});
+        var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+        var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+        var capP=(($("capBox").firstChild&&$("capBox").firstChild.nodeValue)||"").split("\n\n"),capT=capP[0]||"",capH=(capP[1]||"").split(/\s+/).filter(Boolean);
+        $("rOut").innerHTML=(S.url?'<div style="height:14px"></div>':'<div class="rsHd"><b>New video</b></div>')+
+          (S.url?'<div class="rsSeg" role="tablist"><button type="button" class="on" data-rs="newV">New video</button><button type="button" data-rs="origV">Original video</button></div>':'')+
+          '<div class="kkVid" id="rsNewW"><video class="cmpV" id="newV" src="'+url+'" controls playsinline preload="metadata"></video><span class="tag">'+esc(S.country||"")+'</span></div>'+
+          (S.url?'<video class="cmpV hide" id="origV" src="'+S.url+'" controls playsinline preload="metadata"></video>':'')+
+          '<p class="small mute" style="margin:6px 0 0;text-align:center">Tap a video to watch it full screen.</p>'+
+          (capT||capH.length?'<div class="rsCap"><div class="rsCapH"><b>Caption &amp; hashtags</b><button type="button" class="rsCopy" id="rsCapCopy">Copy</button></div><p class="rsCapT"></p><div class="rsTags"></div></div>':'')+
+          '<div class="rsNext"><span class="rsK">Make again</span><div class="rsChips"><button type="button" id="rsOther"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Other country</span></button></div></div>'+
+          '<div id="srvLink"><p class="small mute"><span class="spin"></span> <span>Making a backup download link…</span></p></div>'+DL5+
+          (ios?'<p class="small mute">iPhone: tap Save to phone, then Save Video to put it in Photos.</p>':'')+
+          (ext==="webm"?'<p class="small mute">Saved as WebM. For MP4, use Chrome on Android or Safari on iPhone.</p>':'')+
+          '<p class="small mute">Posting AI voice or AI edits? Turn on the "AI-generated" label.</p>'+
+          '<p class="small mute">Want your own cloned voice? <a href="https://try.elevenlabs.io/s78khpszisjx" target="_blank" rel="sponsored noopener">Try ElevenLabs →</a></p>'+
+          '<div class="rsBar">'+(can?'<button class="btn" id="shareV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg><span>Save / share</span></button><a class="rsIb" id="dlV" href="'+url+'" download="'+name+'" aria-label="Download video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Video</span></a>':'<a class="btn" id="dlV" href="'+url+'" download="'+name+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download video</span></a>')+
+          '<button type="button" class="rsIb" id="rsSrt" aria-label="Download subtitle file (.srt)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M13 11h4M7 15h8"/></svg><span>.srt</span></button></div>';
+        (function(){var ct=$("rOut").querySelector(".rsCapT"),tg=$("rOut").querySelector(".rsTags");if(ct)ct.textContent=capT;if(tg)capH.forEach(function(h){var x=document.createElement("span");x.textContent=h;tg.appendChild(x)});
+          var cc=$("rsCapCopy");if(cc)cc.onclick=function(){navigator.clipboard.writeText(capT+(capH.length?"\n\n"+capH.join(" "):""));toast("Copied")};
+          $("rsSrt").onclick=function(){$("bSrt").click()};$("rsOther").onclick=function(){var k=$("kkBack");if(k)k.click()};
+          [].forEach.call($("rOut").querySelectorAll(".rsSeg button"),function(b){b.onclick=function(){[].forEach.call($("rOut").querySelectorAll(".rsSeg button"),function(o){o.classList.toggle("on",o===b)});var on=b.getAttribute("data-rs");["newV","origV"].forEach(function(i){var v=$(i);if(v){var w=i==="newV"?$("rsNewW"):v;w.classList.toggle("hide",i!==on);if(i!==on)v.pause()}})}})})();
+        var R={out:null,done:false,sent:false,src:S.srcPath||""};
+        var savedOne=function(delay,keep){R.done=true;if(!R.out||R.sent)return;R.sent=true;kkDownloaded(R.out,R.src,delay);if(!keep&&$("srvLink"))$("srvLink").innerHTML='<p class="small mute">Saved. We deleted the server copy for your privacy.</p>'};
+        $("dlV").addEventListener("click",function(){if(!INAPP)savedOne(0)});
+        if(can)$("shareV").onclick=function(){navigator.share({files:[file]}).then(function(){savedOne(0)}).catch(function(e){if(e&&e.name!=="AbortError"){clog("share: "+e.name+" "+e.message);toast("Use the Download button instead.")}})};
+        $("rOut").querySelectorAll("video.cmpV").forEach(function(v){v.addEventListener("click",function(){kkFull(v)})});
+        clog("render ok "+ext+" "+Math.round(blob.size/1024)+"KB "+(can?"share":"noshare"));
+        try{$("rOut").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
+        (async function(){try{
+          var u=await api("upload_url",{mime:ext==="mp4"?"video/mp4":"video/webm",kind:"out"});
+          var up=await sb.storage.from("kolabku").uploadToSignedUrl(u.path,u.token,file,{contentType:file.type});
+          if(up.error)throw up.error;
+          var sg=await api("sign",{path:u.path,name:name});
+          R.out=u.path;if(R.done){savedOne(0);return}
+          $("srvLink").innerHTML='<a class="btn alt" id="dlLink" href="'+sg.url+'" target="_blank" rel="noopener">Download link (works on any phone, 5 hours)</a>';
+          $("dlLink").addEventListener("click",function(){savedOne(8000,true)});
+        }catch(e){clog("backup link: "+(e&&e.message));$("srvLink").innerHTML=""}})();
+        track("kk_render");
+      }
+    }
+    drawStill();
+  }
+}
+// Changing voice/country/premium while a preview plays: stop it cleanly so the next tap starts fresh with the new voice.
+function kkTxt(k,n){var L=(document.documentElement.lang||"en").slice(0,3);var T={
+ en:{sound:"Adding sound…",nosound:"Could not add the sound. Please try again.",making:"Making video… {n}%",note:"Please wait. Keep this screen open, don't tap the button."},
+ ms:{sound:"Sedang masukkan suara…",nosound:"Suara tak dapat dimasukkan. Sila cuba lagi.",making:"Sedang buat video… {n}%",note:"Sila tunggu. Biarkan skrin ini terbuka, jangan tekan butang."},
+ id:{sound:"Menambahkan suara…",nosound:"Suara gagal ditambahkan. Coba lagi.",making:"Membuat video… {n}%",again:"Ketuk lagi untuk berhenti",note:"Tunggu ya. Biarkan layar ini terbuka, jangan ketuk tombol."},
+ fil:{sound:"Nilalagyan ng tunog…",nosound:"Hindi nailagay ang tunog. Subukan ulit.",making:"Ginagawa ang video… {n}%",again:"I-tap ulit para huminto",note:"Maghintay. Huwag isara ang screen at huwag pindutin ang button."},
+ th:{sound:"กำลังใส่เสียง…",nosound:"ใส่เสียงไม่สำเร็จ ลองอีกครั้ง",making:"กำลังทำวิดีโอ… {n}%",again:"แตะอีกครั้งเพื่อหยุด",note:"กรุณารอ เปิดหน้าจอนี้ไว้ อย่าแตะปุ่ม"},
+ vi:{sound:"Đang thêm âm thanh…",nosound:"Không thêm được âm thanh. Thử lại.",making:"Đang tạo video… {n}%",again:"Chạm lần nữa để dừng",note:"Vui lòng chờ. Giữ màn hình này mở, đừng chạm nút."},
+ pt:{sound:"Adicionando som…",nosound:"Não foi possível adicionar o som. Tente de novo.",making:"Criando vídeo… {n}%",again:"Toque de novo para parar",note:"Aguarde. Mantenha esta tela aberta e não toque no botão."}};
+ var d=T[L]||T[L.slice(0,2)]||T.en;if(k==="making"){var e=$("rNoteT");if(e)e.textContent=d.note}return (d[k]||"").replace("{n}",n==null?0:n)}
+function kkOrig(){if(!S.url)return;kkStopRun();var L=(document.documentElement.lang||"en").slice(0,2),cl={ms:"Tutup",id:"Tutup",fi:"Isara",th:"ปิด",vi:"Đóng",pt:"Fechar"}[L]||"Close";
+ var m=document.createElement("div");m.id="origM";m.setAttribute("style","position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px");
+ m.innerHTML='<video src="'+S.url+'" controls playsinline autoplay style="max-width:100%;max-height:80vh;border-radius:12px;background:#000"></video><button class="btn alt" style="margin-top:14px;max-width:240px">'+cl+'</button>';
+ m.querySelector("button").onclick=function(){var v=m.querySelector("video");try{v.pause()}catch(e){}m.remove()};document.body.appendChild(m);clog("watch original")}
+/* tap a result video: full screen (iPhone Safari only has webkitEnterFullscreen on <video>) */
+function kkFull(v){try{if(document.fullscreenElement||document.webkitFullscreenElement)return;var f=v.requestFullscreen||v.webkitRequestFullscreen;if(f){var p=f.call(v);if(p&&p.catch)p.catch(function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()})}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();var q=v.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}
+// iPhone Safari records silent audio from Web Audio, so we build the sound track ourselves and the server joins it to the video.
+async function kkIosMux(vblob,MIX,P){
+  var t0=performance.now(),sr=44100,dur=0;
+  var vd=document.createElement("video");vd.preload="metadata";vd.src=URL.createObjectURL(vblob);
+  dur=await new Promise(function(r){vd.onloadedmetadata=function(){r(vd.duration)};vd.onerror=function(){r(0)};setTimeout(function(){r(0)},4000)});
+  if(!isFinite(dur)||dur<=0){var last=MIX.segs.length?MIX.segs[MIX.segs.length-1]:null;dur=(last?last.o+(last.e-last.s):5)+(P.cta?2.2:0)+0.5}
+  var oc=new OfflineAudioContext(2,Math.ceil(dur*sr),sr);
+  // original sound, ducked while a new voice line plays
+  var orig=null;try{if(S.file){var ab=await S.file.arrayBuffer();orig=await oc.decodeAudioData(ab)}}catch(e){clog("orig decode fail "+(e&&e.message))}
+  if(orig){MIX.segs.forEach(function(g){var src=oc.createBufferSource();src.buffer=orig;var gn=oc.createGain();src.connect(gn);gn.connect(oc.destination);
+    var st=Math.max(0,g.o);gn.gain.setValueAtTime(1,0);
+    if(P.dub){P.lines.forEach(function(L){var a=Math.max(L.start-0.15,g.s),b=Math.min(Math.max(L.end,L._dend||0)+0.15,g.e);if(b>a){gn.gain.setTargetAtTime(0,st+(a-g.s),0.05);gn.gain.setTargetAtTime(1,st+(b-g.s),0.05)}})}
+    try{src.start(st,g.s,Math.max(0.05,g.e-g.s))}catch(e){}})}
+  // new voice lines; each stops when the next one starts (same as the preview)
+  MIX.lines.sort(function(a,b){return a.o-b.o});
+  MIX.lines.forEach(function(l,k){var src=oc.createBufferSource();src.buffer=l.buf;src.playbackRate.value=l.rate;var gn=oc.createGain();gn.gain.value=0.9;src.connect(gn);gn.connect(oc.destination);
+    var st=Math.max(0,l.o);try{src.start(st,l.off);var nx=MIX.lines[k+1];if(nx)src.stop(Math.max(st+0.05,nx.o+0.04))}catch(e){}});
+  var buf=await oc.startRendering();
+  // 16-bit WAV
+  var n=buf.length,ch=2,dv=new DataView(new ArrayBuffer(44+n*ch*2)),w=function(o,str){for(var i=0;i<str.length;i++)dv.setUint8(o+i,str.charCodeAt(i))};
+  w(0,"RIFF");dv.setUint32(4,36+n*ch*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,n*ch*2,true);
+  var L0=buf.getChannelData(0),R0=buf.getChannelData(1),o=44;for(var i=0;i<n;i++){var a=Math.max(-1,Math.min(1,L0[i])),b=Math.max(-1,Math.min(1,R0[i]));dv.setInt16(o,a*32767,true);dv.setInt16(o+2,b*32767,true);o+=4}
+  var wav=new Uint8Array(dv.buffer),vb=new Uint8Array(await vblob.arrayBuffer()),body=new Uint8Array(vb.length+wav.length);body.set(vb,0);body.set(wav,vb.length);
+  var tok=S.session&&S.session.access_token;
+  var r=await fetch(KK_CONVERT_URL.replace(/\/$/,"")+"/mux?return=file",{method:"POST",headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/octet-stream","x-video-bytes":String(vb.length)},body:body});
+  if(!r.ok)throw new Error("server "+r.status);
+  var out=await r.blob();clog("ios mux ok lines="+MIX.lines.length+" segs="+MIX.segs.length+" orig="+(orig?1:0)+" "+Math.round((performance.now()-t0)/100)/10+"s");
+  return new Blob([out],{type:"video/mp4"});
+}
+function kkFree(){return !!(ME&&ME.paid===false&&!ME.admin)}
+function kkFreeUI(){var n=$("freeNote");if(!n)return;var f=kkFree();n.classList.toggle("hide",!f);if(!f)return;var L=(document.documentElement.lang||"en").slice(0,2);
+ n.textContent={ms:"Percuma: 3 video 15 saat dengan logo KolabKu. Langgan untuk video penuh.",id:"Gratis: 3 video 15 detik dengan logo KolabKu. Berlangganan untuk video penuh.",fi:"Libre: 3 video na 15 segundo na may logo ng KolabKu. Mag-subscribe para sa buong video.",th:"ฟรี: วิดีโอ 15 วินาที 3 คลิป มีโลโก้ KolabKu สมัครแพ็กเกจเพื่อทำวิดีโอเต็ม",vi:"Miễn phí: 3 video 15 giây có logo KolabKu. Đăng ký để làm video đầy đủ.",pt:"Grátis: 3 vídeos de 15 s com o logo KolabKu. Assine para vídeos completos."}[L]||"Free: 3 videos of 15 seconds with the KolabKu logo. Subscribe for full-length videos."}
+function kkStopRun(){if(RUN&&!RUN.rec){RUN.stop=true;clog("run stopped by option change")}}
+$("bOrig").onclick=kkOrig;function kkOrigLbl(){var _L=(document.documentElement.lang||"en").slice(0,2);$("bOrigT").textContent={ms:"Tonton video asal saya",id:"Tonton video asli saya",fi:"Panoorin ang orihinal kong video",th:"ดูวิดีโอต้นฉบับของฉัน",vi:"Xem video gốc của tôi",pt:"Ver meu vídeo original"}[_L]||"Watch my original video"}kkOrigLbl();try{new MutationObserver(kkOrigLbl).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
+document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub"||e.target.id==="oPrem"))kkStopRun()});
+document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("#cPills .pill"))kkStopRun()},true);
+// iPhone/Safari only lets video+audio start inside the tap itself. run() waits for dubbing first, so unlock both here, synchronously.
+function kkUnlock(){try{var c=ac();if(c.state==="suspended")c.resume()}catch(e){}try{if(!vid._unl&&vid.src){var m=vid.muted;vid.muted=true;var pp=vid.play();vid.pause();vid.muted=m;vid._unl=1;if(pp&&pp.catch)pp.catch(function(){})}}catch(e){}}
+$("bPreview").onclick=function(){if(!RUN)kkUnlock();run(false)};if(location.hostname==="localhost")window.__kk={S:S,subsFor:subsFor,plan:plan,drawStill:drawStill,vid:vid};$("bRender").onclick=function(){if(!RUN)kkUnlock();run(true)};cv.addEventListener("click",function(){if(!S.res)return;if(RUN&&RUN.rec)return;if(!RUN)kkUnlock();clog("tap preview");run(false)});setInterval(function(){var b=$("cvPlay");if(b){var on=!!RUN;b.style.display=(RUN&&RUN.rec)?"none":"flex";b.textContent=on?"⏸":"▶";b.style.opacity=on?"0.35":"1"}},300);
+
+/* ---------- PHOTO -> VIDEO ---------- */
+$("pFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;var h=$("pHint");if(h)h.remove();await kkUsePhoto(f)};
+$("pGo").addEventListener("click",function(){var h=$("pHint");if(h)h.remove()});
+async function kkUsePhoto(f){
+  if(f.size>7e6){f=await shrink(f)}
+  $("pPrev").src=URL.createObjectURL(f);$("pPrev").classList.remove("hide");$("pDrop").classList.add("hide");$("pChg").classList.remove("hide");
+  S.photoFile=f;S.photoPath=null;try{S.photoPath=await upload(f)}catch(e){toast(e.message)}}
+function shrink(f){return new Promise(function(res){var im=new Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){res(new File([b],"photo.jpg",{type:"image/jpeg"}))},"image/jpeg",.9)};im.src=URL.createObjectURL(f)})}
+$("pGo").onclick=async function(){
+  /* photo already deleted after download: upload the same photo again (kept on this phone), no need to pick it again */
+  if(!S.photoPath&&S.photoFile){var b0=this;busy(b0,true,"Starting…");try{S.photoPath=await upload(S.photoFile)}catch(e){busy(b0,false);toast(e.message);return}busy(b0,false)}
+  if(!S.photoPath){toast("Add a product photo first.");return}
+  var b=this;busy(b,true,"Starting…");$("pOut").innerHTML="";var kw=kkWait($("pOut"),["Sending your photo…","AI is writing what the presenter will say…","Getting the video ready…"],25,$("pPrev"));
+  try{var j=await api("photo_video",{path:S.photoPath,product:$("pName").value,notes:$("pNotes").value,style:S.style,country:S.country});loadMe();track("kk_photo_video");
+    $("pOut").innerHTML='<p class="small">Presenter will say: <b>'+esc(j.said)+'</b></p><p class="small mute">Making your video… usually 1–3 minutes. You can use other tools meanwhile.</p>';
+    kkWait($("pOut"),["The presenter is reading the lines…","Recording the video…","Adding the voice…","Almost done…"],120,$("pPrev"));
+    busy(b,false);pollJob(j.job,S.photoPath);
+  }catch(e){kw();busy(b,false);toast(e.message)}
+};
+function pollJob(id,src){api("job",{id:id}).then(function(j){
+  if(j.status==="running"){setTimeout(function(){pollJob(id,src)},6000);return}
+  if(j.status==="failed"){$("pOut").innerHTML='<p class="small" style="color:var(--bad)">The video engine couldn\'t make this one. Your credit was returned. Try a clearer photo.</p>';loadMe();return}
+  $("pOut").innerHTML='<video src="'+j.url+'" controls playsinline autoplay style="width:100%;border-radius:14px;margin-top:12px;background:#000"></video><a class="btn cy" href="'+j.url+'" download id="pDl">Download video</a>'+DL5+'<button type="button" class="btn alt" id="pEdit">Edit and make again</button><p class="small mute">AI-made video: turn on TikTok\'s "AI-generated content" label when posting.</p>';
+  $("pEdit").onclick=function(){$("pName").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{$("pNotes").focus({preventScroll:true})}catch(e){}},400);toast("Change the text or style, then tap Make my video. Same photo, 1 credit.")};
+  var uid=S.session&&S.session.user&&S.session.user.id;
+  if(uid)$("pDl").addEventListener("click",function(){var me=this;if(me.dataset.sent)return;me.dataset.sent="1";kkDownloaded(uid+"/out/"+id+".mp4",src,8000);if(src&&S.photoPath===src)S.photoPath=null},{once:true});
+}).catch(function(){setTimeout(function(){pollJob(id,src)},8000)})}
+
+/* ---------- photo edit ---------- */
+pillGroup("eStyle",function(p){S.eStyle=p.dataset.s});
+pillGroup("plat",function(p){S.plat=p.dataset.p;if(S.res){fillCountry();drawStill()}});
+$("eFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>4e6)f=await shrink(f);
+  $("ePrev").src=URL.createObjectURL(f);$("ePrev").classList.remove("hide");$("eDrop").classList.add("hide");$("eOut").innerHTML="";
+  S.editPath=null;try{S.editPath=await upload(f)}catch(e){toast(e.message)}};
+/* waiting: the product photo blurs with a moving bar and what is happening now on top, so a long wait never looks stuck. UI only. */
+function kkWait(out,steps,secs,img){if(!out)return function(){};var t0=Date.now();
+  out.insertAdjacentHTML("beforeend",'<i class="kkWm" hidden></i>');var mk=out.lastElementChild,box,wrap=null;
+  var html='<div class="kkWt"><span class="kkWs"></span><span class="kkWn"></span></div><div class="kkWb"><i></i></div><p class="kkWh">You can stay on this page. Please don\'t close the app.</p>';
+  if(img&&!img.classList.contains("hide")&&img.getAttribute("src")){
+    wrap=img.parentNode.classList&&img.parentNode.classList.contains("kkPw")?img.parentNode:null;
+    if(!wrap){wrap=document.createElement("div");wrap.className="kkPw";img.parentNode.insertBefore(wrap,img);wrap.appendChild(img)}
+    var o=wrap.querySelector(".kkPo");if(o)o.remove();
+    wrap.insertAdjacentHTML("beforeend",'<div class="kkPo"><div class="kkWait"><span class="kkRing"></span>'+html+'</div></div>');wrap.classList.add("on");box=wrap.lastElementChild;
+    try{wrap.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
+  }else{out.insertAdjacentHTML("beforeend",'<div class="kkWait">'+html+'</div>');box=out.lastElementChild}
+  var st=box.querySelector(".kkWs"),nm=box.querySelector(".kkWn"),bar=box.querySelector(".kkWb i"),cur=-1;
+  function stop(){clearInterval(iv);if(box.isConnected)box.remove();if(wrap&&!wrap.querySelector(".kkPo"))wrap.classList.remove("on")}
+  function tick(){if(!mk.isConnected||!box.isConnected){stop();return}var e=(Date.now()-t0)/1000,f=Math.min(.94,1-Math.exp(-e/(secs*.55)));
+    bar.style.width=(6+f*94).toFixed(1)+"%";var i=Math.min(steps.length-1,Math.floor(e/(secs/steps.length)));if(i!==cur){cur=i;st.textContent=steps[i]}nm.textContent=Math.floor(e)+"s"}
+  var iv=setInterval(tick,500);tick();
+  return stop}
+$("eGo").onclick=async function(){if(!S.editPath){toast("Add a product photo first.");return}var b=this;busy(b,true,"Editing photo… (about 20 seconds)");$("eOut").innerHTML="";var kw=kkWait($("eOut"),["Sending your photo…","AI is cleaning up the background…","Adding light and colour…","Almost done…"],20,$("ePrev"));
+  try{var r=await api("photo_edit",{path:S.editPath,style:S.eStyle,notes:$("eNotes").value});track("kk_photo_edit");loadMe();
+    $("eOut").innerHTML='<img class="cover" src="'+r.image+'"><a class="btn cy" href="'+r.image+'" download="KolabKu_photo.png">Download photo</a>';
+    $("eOut").insertAdjacentHTML("beforeend",'<button type="button" class="btn alt" id="eToVid">Make it a video</button>');
+    $("eToVid").onclick=async function(){var b2=this;busy(b2,true,"Starting…");
+      try{var bl=await (await fetch(r.image)).blob();await kkUsePhoto(new File([bl],"KolabKu_photo."+((bl.type||"").indexOf("png")>=0?"png":"jpg"),{type:bl.type||"image/png"}));busy(b2,false);
+        var sec=document.querySelector('section[data-tab="photo"]');sec.setAttribute("data-only","1");var c=$("pPrev").closest(".card");window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-70);
+        var oh=$("pHint");if(oh)oh.remove();var lb=$("pName").previousElementSibling;if(lb&&lb.tagName==="LABEL")lb.insertAdjacentHTML("beforebegin",'<p class="kkHint" id="pHint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Photo added. Add the product name, then tap Make my video.</span></p>')}
+      catch(e){busy(b2,false);toast("Could not load the photo. Download it, then add it in Photo to video.")}};
+  }catch(e){kw();toast(e.message)}busy(b,false)};
+
+/* ---------- text tools ---------- */
+function list(arr,f){return(arr||[]).map(f).join("")}
+$("sGo").onclick=async function(){var b=this;if(!$("sLink").value.trim()&&!$("sInfo").value.trim()){toast("Paste a link or describe the product.");return}busy(b,true,"Writing scripts…");
+  try{var r=(await api("script",{link:$("sLink").value.trim(),info:$("sInfo").value.trim(),country:S.country})).result;track("kk_script");
+    $("sOut").innerHTML='<h3>'+esc(r.product||"")+'</h3>'+list(r.scripts,function(s,i){
+      var txt="HOOK: "+s.hook+"\n\n"+(s.lines||[]).map(function(l){return"["+l.t+"] "+l.say+(l.show?"\n   "+l.show:"")}).join("\n")+"\n\nCTA: "+s.cta+"\n\n"+s.caption+"\n"+(s.hashtags||[]).join(" ");
+      return'<h3>Script '+(i+1)+" · "+esc(s.style)+"</h3>"+copyBox(txt)});
+  }catch(e){toast(e.message)}busy(b,false)};
+$("tGo").onclick=async function(){var b=this;busy(b,true,"Searching this week's trends…");
+  try{var r=(await Promise.race([api("trends",{country:S.country,niche:$("tNiche").value}),new Promise(function(_,no){setTimeout(function(){no(new Error("This is taking too long. Please try again."))},9e4)})])).result;track("kk_trends");
+    $("tOut").innerHTML='<p class="small mute">As of '+esc(r.as_of||"today")+"</p><h3>Sounds</h3>"+list(r.sounds,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small mute'>"+esc(x.why)+"</span></p>"})+
+    "<h3>Hashtags</h3>"+list(r.hashtags,function(x){return'<span class="tag" title="'+esc(x.why)+'">'+esc(x.tag)+"</span>"})+
+    "<h3>Formats</h3>"+list(r.formats,function(x){return"<p><b>"+esc(x.name)+"</b> — <span class='small'>"+esc(x.how)+"</span></p>"})+
+    "<h3>Products moving</h3>"+list(r.products,function(x){return"<p><b>"+esc(x.name)+"</b> — <span class='small mute'>"+esc(x.why)+"</span></p>"})+
+    (r.idea?"<h3>Try this</h3>"+copyBox(r.idea.hook+"\n\n"+r.idea.plan):"");
+  }catch(e){toast(e.message)}busy(b,false)};
+$("rGo").onclick=async function(){var b=this;busy(b,true,"Writing replies…");
+  try{var r=(await api("replies",{comments:$("rCom").value,product:$("rProd").value,country:S.country})).result;track("kk_replies");
+    $("rOut2").innerHTML=list(r.replies,function(x){return'<p class="small mute" style="margin-top:12px">'+esc(x.comment)+"</p>"+copyBox(x.reply)})+(r.pin?"<h3>Pin this</h3>"+copyBox(r.pin):"");
+  }catch(e){toast(e.message)}busy(b,false)};
+$("plGo").onclick=async function(){var b=this;busy(b,true,"Planning your week…");
+  try{var r=(await api("planner",{niche:$("plNiche").value,per_day:S.per,country:S.country})).result;track("kk_planner");
+    $("plOut").innerHTML='<table class="plan">'+list(r.days,function(d){return"<tr><td>"+esc(d.day)+"</td><td>"+list(d.posts,function(p){return"<div style='margin-bottom:6px'><b>"+esc(p.time)+"</b> · "+(p.platform?"<span class='tag'>"+esc(p.platform)+"</span> ":"")+esc(p.format)+"<br>"+esc(p.hook)+"<br><span class='mute'>"+esc(p.idea)+"</span></div>"})+"</td></tr>"})+"</table><h3>Tips</h3><ul class='l'>"+list(r.tips,function(t){return"<li>"+esc(t)+"</li>"})+"</ul>";
+  }catch(e){toast(e.message)}busy(b,false)};
+
+/* ---------- cover ---------- */
+function frameFromVideo(){var c=document.createElement("canvas"),k=Math.min(1,1080/Math.max(vid.videoWidth,vid.videoHeight));c.width=vid.videoWidth*k;c.height=vid.videoHeight*k;c.getContext("2d").drawImage(vid,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.88)}
+$("cFromVid").onclick=function(){if(!S.url||!vid.videoWidth){toast("Upload a video in the Video tab first.");return}S.coverFrame=frameFromVideo();$("cOut").innerHTML='<img class="cover" src="'+S.coverFrame+'"><p class="small mute">Using this frame. Tip: in the Video tab, preview and stop at your best moment, then come back.</p>'};
+$("cFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;f=await shrink(f);var r=new FileReader();r.onload=function(){S.coverFrame=r.result;$("cOut").innerHTML='<img class="cover" src="'+S.coverFrame+'">'};r.readAsDataURL(f)};
+$("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.videoWidth)S.coverFrame=frameFromVideo();else{toast("Choose your video or a photo first.");return}}busy(b,true,"Designing cover…");
+  try{var r=await api("cover",{frame:S.coverFrame,title:$("cTitle").value,country:S.country});track("kk_cover");
+    $("cOut").innerHTML='<img class="cover" src="'+r.image+'"><a class="btn cy" href="'+r.image+'" download="KolabKu_cover.png">Download cover</a>';
+  }catch(e){toast(e.message)}busy(b,false)};
+try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
+})();
+</script>
+<script>
+/* while a video is being made: the preview blurs, with what is happening and the % on top. Watches #rProg/#rBar only; the render code is untouched. UI only. */
+(function(){var pr=document.getElementById("rProg"),bar=document.getElementById("rBar"),cv=document.getElementById("cv");if(!pr||!bar||!cv)return;
+  var st=cv.parentNode,box=null,cur=-1,S=[[0,"Getting started…"],[20,"Putting your video together…"],[55,"Adding the finishing touches…"],[85,"Almost done…"]];
+  function on(){if(box)return;st.classList.add("kkBusy");st.insertAdjacentHTML("beforeend",'<div class="kkPo" id="kkMk"><div class="kkWait"><span class="kkRing"></span><div class="kkWt"><span class="kkWs"></span><span class="kkWn">0%</span></div><div class="kkWb"><i></i></div><p class="kkWh">Keep this screen open and don\'t tap other buttons until it\'s done.</p></div></div>');box=st.lastElementChild;cur=-1;upd();try{st.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
+  function off(){st.classList.remove("kkBusy");if(box){box.remove();box=null}}
+  function upd(){if(!box)return;var n=Math.max(0,Math.min(99,Math.round(parseFloat(bar.style.width)||0))),i=0;S.forEach(function(s,k){if(n>=s[0])i=k});
+    if(i!==cur){cur=i;box.querySelector(".kkWs").textContent=S[i][1]}box.querySelector(".kkWn").textContent=n+"%";box.querySelector(".kkWb i").style.width=Math.max(6,n)+"%"}
+  function chk(){if(pr.classList.contains("hide"))off();else on()}
+  new MutationObserver(chk).observe(pr,{attributes:true,attributeFilter:["class"]});
+  new MutationObserver(upd).observe(bar,{attributes:true,attributeFilter:["style"]});chk()})();
+</script>
+<script>
+/* KolabKu voice note (UI only): speech-to-text in the browser, then sets the existing Length pill and voice pill. No server, no credits. */
+(function(){
+  function $(i){return document.getElementById(i)}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,txt="",tmr=0;
+  var LC={ms:"ms-MY",id:"id-ID",fil:"fil-PH",tl:"fil-PH",th:"th-TH",vi:"vi-VN",pt:"pt-BR"};
+  function say(t){$("kkVnS").textContent=t}
+  function li(k,v){var l=document.createElement("li");var a=document.createElement("span");a.textContent=k;l.appendChild(a);l.appendChild(document.createTextNode(": "));var b=document.createElement("span");b.textContent=v;l.appendChild(b);return l}
+  function apply(t){
+    t=(t||"").toLowerCase();var L=$("kkVnL");L.innerHTML="";
+    var n=/\b60\b|1 minit|satu minit|1 menit|satu menit|isang minuto|1 minuto|um minuto|1 phút|một phút|one minute|1 minute|หนึ่งนาที|1 นาที/.test(t)?60:/\b30\b/.test(t)?30:/\b15\b/.test(t)?15:/penuh|full|whole|buo|เต็ม|đầy đủ|completo|inteiro/.test(t)?0:-1;
+    var v=/perempuan|wanita|female|woman|girl|babae|ผู้หญิง|giọng nữ|\bnữ\b|feminin|mulher|cewek/.test(t)?"female":/lelaki|laki|pria|\bmale\b|\bman\b|\bguy\b|lalaki|ผู้ชาย|giọng nam|\bnam\b|masculin|homem|cowok/.test(t)?"male":"";
+    if(n>=0){var p=document.querySelector('#cutLen .pill[data-n="'+n+'"]');if(p){p.click();L.appendChild(li("Length",p.textContent.trim()))}}
+    if(v){var d=$("oDub");if(d&&!d.checked)d.click();var q=document.querySelector('#dubVoice .pill[data-v="'+v+'"]');if(q){q.click();var y=document.createElement("li");y.textContent=q.textContent.trim();L.appendChild(y)}}
+    if(!L.children.length){var x=document.createElement("li");x.textContent='Couldn\'t catch the length or voice. Try: "30 seconds, male voice".';L.appendChild(x)}
+    $("kkVnP").classList.remove("hide");
+  }
+  function stop(){if(rec){try{rec.stop()}catch(e){}}}
+  function typeBox(){$("kkVnTw").classList.remove("hide");$("kkVnT").focus()}
+  $("kkVnTy").onclick=typeBox;
+  $("kkVnGo").onclick=function(){apply($("kkVnT").value)};
+  $("kkMic").onclick=function(){
+    if(rec){stop();return}
+    if(!SR){say("Voice input doesn't work in this browser. Type it instead.");typeBox();return}
+    txt="";rec=new SR();rec.lang=LC[(document.documentElement.lang||"en").toLowerCase().split("-")[0]]||"en-US";rec.interimResults=true;rec.continuous=true;
+    rec.onresult=function(e){var a="";for(var i=0;i<e.results.length;i++)a+=e.results[i][0].transcript+" ";txt=a.trim();say("“"+txt+"”")};
+    rec.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed"){say("Voice input doesn't work in this browser. Type it instead.");typeBox()}};
+    rec.onend=function(){clearTimeout(tmr);$("kkMic").classList.remove("rec");rec=null;if(txt){$("kkVnT").value=txt;apply(txt)}};
+    try{rec.start()}catch(e){rec=null;say("Voice input doesn't work in this browser. Type it instead.");typeBox();return}
+    $("kkMic").classList.add("rec");say("Listening… tap again to stop");tmr=setTimeout(stop,60000);
+  };
+})();
+</script>
+<script>
+/* KolabKu mic on text boxes (UI only): browser speech-to-text adds the words to the box. Same ids and handlers; no server change. */
+(function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,cur=null;
+  function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3500)}
+  var LC={ms:"ms-MY",id:"id-ID",fil:"fil-PH",tl:"fil-PH",th:"th-TH",vi:"vi-VN",pt:"pt-BR"};
+  var MIC='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  ["eNotes","pName","pNotes","sInfo","tNiche","cTitle","rProd","rCom","plNiche"].forEach(function(id){
+    var f=document.getElementById(id);if(!f||!f.parentNode)return;
+    var w=document.createElement("span");w.className="kkMw";f.parentNode.insertBefore(w,f);w.appendChild(f);
+    var b=document.createElement("button");b.type="button";b.className="kkMi";b.setAttribute("aria-label","Voice note");b.innerHTML=MIC;w.appendChild(b);
+    b.onclick=function(){
+      if(cur){var was=cur.b;try{cur.r.stop()}catch(e){}if(was===b)return}
+      if(!SR){toast("Voice input doesn't work in this browser. Type it instead.");f.focus();return}
+      var r=new SR(),base=f.value,said="";r.lang=LC[(document.documentElement.lang||"en").toLowerCase().split("-")[0]]||"en-US";r.interimResults=true;r.continuous=true;
+      var sep=f.id==="rCom"?"\n":" ";
+      r.onresult=function(e){said="";for(var i=0;i<e.results.length;i++)said+=e.results[i][0].transcript;said=said.trim();f.value=(base&&said?base.replace(/\s+$/,"")+sep:base)+said;f.dispatchEvent(new Event("input",{bubbles:true}))};
+      r.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("Voice input doesn't work in this browser. Type it instead.")};
+      r.onend=function(){b.classList.remove("rec");if(cur&&cur.r===r)cur=null};
+      try{r.start()}catch(e){toast("Voice input doesn't work in this browser. Type it instead.");return}
+      cur={r:r,b:b};b.classList.add("rec");toast("Listening… tap again to stop");setTimeout(function(){try{r.stop()}catch(e){}},60000);
+    };
+  });
+})();
+</script>
+<script>
+/* KolabKu: description boxes are 3 lines and grow with the text (up to ~9 lines). Same ids; .value unchanged. */
+(function(){document.querySelectorAll("textarea.kkGrow").forEach(function(t){function g(){t.style.height="auto";t.style.height=Math.min(240,Math.max(84,t.scrollHeight+2))+"px"}t.addEventListener("input",g);t.addEventListener("focus",g);g()})})();
+</script>
+<script>
+/* KolabKu Recent list (UI only): edited photos and photo videos are kept on this phone (IndexedDB "kolabku-recent") for 5 hours,
+   the same time the server keeps them. Watches #eOut and #pOut for a finished result; no server or credit change. */
+(function(){
+  var H=5*3600e3,DB=null,items=[];
+  function $(i){return document.getElementById(i)}
+  function db(){return DB||(DB=new Promise(function(res,rej){try{var q=indexedDB.open("kolabku-recent",1);q.onupgradeneeded=function(){q.result.createObjectStore("items",{keyPath:"id"})};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}}))}
+  function all(){return db().then(function(d){return new Promise(function(res){var r=d.transaction("items").objectStore("items").getAll();r.onsuccess=function(){res(r.result||[])};r.onerror=function(){res([])}})}).catch(function(){return[]})}
+  function put(x){return db().then(function(d){d.transaction("items","readwrite").objectStore("items").put(x)}).catch(function(){})}
+  function del(id){return db().then(function(d){d.transaction("items","readwrite").objectStore("items").delete(id)}).catch(function(){})}
+  function hm(t){var d=new Date(t);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function render(){
+    var now=Date.now(),L=$("kkRcList");if(!L)return;
+    items=items.filter(function(x){if(now-x.t>H){del(x.id);return false}return true}).sort(function(a,b){return b.t-a.t});
+    L.innerHTML="";
+    items.forEach(function(x){
+      var r=el("div","kkRcRow"),th=el("div","kkRcTh"),m;
+      if(x.kind==="video"){m=document.createElement("video");m.muted=true;m.playsInline=true;m.preload="metadata";m.src=x.src+(x.src.indexOf("#")<0?"#t=0.5":"")}else{m=document.createElement("img");m.alt="";m.src=x.src}
+      th.appendChild(m);r.appendChild(th);
+      var tx=el("div","kkRcTx");tx.appendChild(el("b","",x.kind==="video"?"Photo video":"Edited photo"));
+      var sm=el("span","small mute");sm.appendChild(el("span","","Gone at"));sm.appendChild(document.createTextNode(" "));sm.appendChild(el("span","mono",hm(x.t+H)));tx.appendChild(sm);r.appendChild(tx);
+      var a=el("a","kkRcDl",x.kind==="video"?"Download video":"Download photo");a.href=x.src;a.setAttribute("download",x.kind==="video"?"KolabKu_video.mp4":"KolabKu_photo.png");a.target="_blank";a.rel="noopener";r.appendChild(a);
+      L.appendChild(r);
+    });
+    none();
+  }
+  function none(){var n=$("rcNone");if(n&&items.length&&!n.classList.contains("hide"))n.classList.add("hide")}
+  function save(kind,src){
+    if(!src||items.some(function(x){return x.src===src}))return;
+    var x={id:kind+"_"+Date.now(),kind:kind,src:src,t:Date.now()};items.unshift(x);
+    if(items.length>20){items.slice(20).forEach(function(y){del(y.id)});items=items.slice(0,20)}
+    put(x);render();
+  }
+  function watch(id,find){var o=$(id);if(!o)return;new MutationObserver(function(){var f=find(o);if(f)save(f.k,f.s)}).observe(o,{childList:true,subtree:true})}
+  watch("eOut",function(o){var i=o.querySelector("img.cover");return i&&i.getAttribute("src")?{k:"photo",s:i.getAttribute("src")}:null});
+  watch("pOut",function(o){var v=o.querySelector("video[src]");return v?{k:"video",s:v.getAttribute("src")}:null});
+  var n=$("rcNone");if(n)new MutationObserver(none).observe(n,{attributes:true,attributeFilter:["class"]});
+  all().then(function(a){items=a;render()});
+  setInterval(render,60000);
+})();
+</script>
+<script>
+/* 11 Dec draft: Photos -> slideshow video, made on the phone with a canvas (no server, no credits). Free users get a KolabKu logo. */
+(function(){
+  var f=document.getElementById("slFile"),go=document.getElementById("slGo");if(!f||!go)return;
+  var W=720,H=1280,FPS=30,FADE=0.5;
+  function $(i){return document.getElementById(i)}
+  f.onchange=function(){var n=f.files.length;$("slThumbs").textContent=n?n+" photo"+(n>1?"s":"")+" chosen"+(n>6?" (only the first 6 are used)":""):""};
+  function load(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){res({im:im,u:u})};im.onerror=function(){rej(new Error("Could not read one photo."))};im.src=u})}
+  function cover(c,im,z){var r=Math.max(W/im.width,H/im.height)*z,w=im.width*r,h=im.height*r;c.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+  function free(){try{return typeof kkFree==="function"?kkFree():true}catch(e){return true}}
+  go.onclick=async function(){
+    var files=[].slice.call(f.files).slice(0,6);
+    if(files.length<2){try{toast("Choose at least 2 photos.")}catch(e){alert("Choose at least 2 photos.")}return}
+    if(typeof MediaRecorder==="undefined"){try{toast("This browser cannot make videos. Try Chrome or Safari.")}catch(e){}return}
+    var sec=+$("slSec").value||3,txt=$("slTxt").value.trim(),logo=free();
+    go.disabled=true;$("slOut").innerHTML="";$("slProg").classList.remove("hide");$("slBar").style.width="2%";
+    try{
+      var imgs=[];for(var i=0;i<files.length;i++)imgs.push(await load(files[i]));
+      var cv=document.createElement("canvas");cv.width=W;cv.height=H;var c=cv.getContext("2d");
+      var mimes=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm"],mime="";
+      for(var m=0;m<mimes.length;m++){if(MediaRecorder.isTypeSupported(mimes[m])){mime=mimes[m];break}}
+      var st=cv.captureStream(FPS),rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:4e6}:{}),chunks=[];
+      rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+      var done=new Promise(function(r){rec.onstop=r});
+      var total=imgs.length*sec,t0=0;
+      function frame(t){
+        var k=Math.min(imgs.length-1,Math.floor(t/sec)),lt=t-k*sec;
+        c.fillStyle="#000";c.fillRect(0,0,W,H);
+        c.globalAlpha=1;cover(c,imgs[k].im,1+0.06*(lt/sec));
+        if(lt<FADE&&k>0){c.globalAlpha=1-lt/FADE;cover(c,imgs[k-1].im,1.06);c.globalAlpha=1}
+        if(txt){c.font="700 56px sans-serif";c.textAlign="center";c.lineWidth=8;c.strokeStyle="rgba(0,0,0,.7)";c.fillStyle="#fff";c.strokeText(txt,W/2,H-170);c.fillText(txt,W/2,H-170)}
+        if(logo){c.font="800 44px sans-serif";c.textAlign="right";c.lineWidth=7;c.strokeStyle="rgba(0,0,0,.6)";c.fillStyle="#fff";c.strokeText("KolabKu",W-30,80);c.fillText("KolabKu",W-30,80)}
+      }
+      frame(0);rec.start(200);t0=performance.now();
+      await new Promise(function(res){(function loop(){var t=(performance.now()-t0)/1000;if(t>=total){res();return}frame(t);$("slBar").style.width=Math.min(98,t/total*100)+"%";requestAnimationFrame(loop)})()});
+      rec.stop();await done;
+      var blob=new Blob(chunks,{type:(mime||"video/webm").split(";")[0]}),ext=blob.type.indexOf("mp4")>=0?"mp4":"webm",url=URL.createObjectURL(blob);
+      $("slOut").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;margin-top:12px;background:#000"></video><a class="btn cy" href="'+url+'" download="KolabKu_slideshow.'+ext+'">Download video</a><p class="small mute">Tip: add music when you post. In TikTok tap Add sound. Business accounts must pick from Commercial Sounds.</p>'+(ext==="webm"?'<p class="small mute">This phone saved it as WebM. If your app will not take it, use Chrome on Android or Safari on iPhone.</p>':'');
+      imgs.forEach(function(x){URL.revokeObjectURL(x.u)});
+    }catch(e){try{toast(e.message||"Could not make the video.")}catch(x){}}
+    $("slProg").classList.add("hide");go.disabled=false;
+  };
+})();
+</script>
+<script src="/kolabku/i18n-ta.js?v=4" defer></script>
+<script src="/kolabku/i18n.js?v=37" defer></script>
+<script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
+(function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
+function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
+function last(){if(sec.lastElementChild!==end)sec.appendChild(end)}
+new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last).observe(sec,{childList:true});wa();last()})();</script>
+<script>window.KK_EARLY_BIRD=true</script><script src="/kolabku/pay.js?v=3" defer></script>
+<script src="/kolabku/wm.js?v=2" defer></script>
+<script>window.KK_SRV={url:"https://66-42-61-124.sslip.io",mode:"test"}</script>
+<script src="/kolabku/mp4fix.js?v=1" defer></script>
+<script src="/attrib.js?v=2612041230"></script>
+<script>
+/* stage 5: mockup navigation. UI only: reuses openTab and existing buttons. */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var app=$("app");
+  /* same steps as the app's own openTab (inside its closure) */
+  function openTab(t){var c=$("cCard");if(c){if(t==="video"){if(c.parentNode!==$("cSlot"))$("cSlot").appendChild(c)}else if(c.parentNode!==app){app.insertBefore(c,app.firstChild)}}
+    document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===t)});
+    document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==t)});window.scrollTo(0,0)}
+  function syncOn(){var v=document.querySelector("section[data-tab]:not(.hide)");if(v)app.setAttribute("data-on",v.dataset.tab)}
+  var mo=new MutationObserver(syncOn);document.querySelectorAll("section[data-tab]").forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:["class"]})});
+  function card(tab,n){var s=document.querySelector('section[data-tab="'+tab+'"]');return s?s.querySelectorAll(":scope > .card")[n]:null}
+  (function(){var a=$("eFile"),b=$("pFile");if(a)a.closest(".card").classList.add("kkEdC");if(b)b.closest(".card").classList.add("kkPvC")})();
+  function go(tab,n){var ps=document.querySelector('section[data-tab="photo"]');if(ps){if(tab==="photo"&&n!=null)ps.setAttribute("data-only",String(n));else if(tab==="photo")ps.removeAttribute("data-only")}openTab(tab);if(n==null)return;var c=card(tab,n);if(c)setTimeout(function(){window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-70)},60)}
+  var MAP={home:["home"],video:["video"],ai:["video"],subs:["video"],photo1:["photo",0],photo2:["photo",1],script:["script"],trends:["trends"],slides:["slides"],more0:["more",0],more1:["more",1],more2:["more",2],contoh:["contoh"]};
+  function sheet(on){$("kkSheet").classList.toggle("hide",!on)}
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("[data-kk]");if(!b)return;var k=b.getAttribute("data-kk");
+    if(k==="close"){sheet(false);return}
+    sheet(false);
+    if(k==="last"){openTab("video");var l=$("bLast");if(l)l.click();return}
+    if(k==="contoh"){openTab("contoh");var c=b.getAttribute("data-c"),v=c&&$("cx"+c);if(v)setTimeout(function(){v.scrollIntoView({block:"center"});var x=v.querySelector("video");try{x.play()}catch(_){}},60);return}
+    var m=MAP[k];if(m)go(m[0],m[1]);
+  });
+  $("kkPlus").onclick=function(){sheet(true)};
+  function syncLast(){var has=$("bLast")&&!$("bLast").classList.contains("hide");$("hpLast").classList.toggle("hide",!has);$("rcHas").classList.toggle("hide",!has);$("rcNone").classList.toggle("hide",has)}
+  if($("bLast"))new MutationObserver(syncLast).observe($("bLast"),{attributes:true,attributeFilter:["class"]});syncLast();
+  function bal(){var ch=[].map.call(document.querySelectorAll("#mCredits .chip"),function(x){return x.textContent.trim()});var h=$("hBal");h.textContent=ch.join(" · ");h.classList.toggle("hide",!ch.length)}
+  if($("mCredits"))new MutationObserver(bal).observe($("mCredits"),{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script>
+/* stage 6: video flow in 3 steps. UI only: shows one existing step card at a time. */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var sec=document.querySelector('section[data-tab="video"]');if(!sec)return;
+  var res=$("vResult"),pick=$("vPick"),next=$("kkNext");
+  var sub=$("sRing")&&$("sRing").closest(".sub");if(sub)$("step1").appendChild(sub);
+  function ready(){return res&&!res.classList.contains("hide")}
+  function setStep(n){sec.setAttribute("data-step",n);$("kkSN").textContent=n;
+    [].forEach.call(document.querySelectorAll(".kkBar i"),function(x,i){x.classList.toggle("on",i<n)});
+    $("kkBack").classList.toggle("hide",n<2);next.disabled=(n===1&&!ready());window.scrollTo(0,0)}
+  function cur(){return +sec.getAttribute("data-step")||1}
+  function sync(){sec.setAttribute("data-up",ready()?"1":"0");if(!ready()&&cur()!==1)setStep(1);else next.disabled=(cur()===1&&!ready())}
+  if(res)new MutationObserver(sync).observe(res,{attributes:true,attributeFilter:["class"]});
+  if(pick)new MutationObserver(function(){if(!pick.classList.contains("hide"))setStep(1)}).observe(pick,{attributes:true,attributeFilter:["class"]});
+  next.onclick=function(){if(cur()<3)setStep(cur()+1)};
+  $("kkBack").onclick=function(){if(cur()>1)setStep(cur()-1)};
+  sync();
+  /* folded options summary + cost line */
+  var ids=["oDub","oPrem","oSubs","oBub","oEdit"];
+  function sum(){var n=0;ids.forEach(function(i){var x=$(i);if(x&&x.checked&&!(x.closest(".hide")))n++});$("kkSumN").textContent=n;$("kkSumN").closest(".kkSum").classList.toggle("z",!n);
+    var p=document.querySelector("#plat .pill.on");if(p)$("kkSumP").textContent=p.textContent.trim();
+    var d=$("oDub")&&$("oDub").checked,pr=$("oPrem")&&$("oPrem").checked&&!$("premBox").classList.contains("hide");
+    [].forEach.call(document.querySelectorAll("#kkCost span"),function(x){var c=x.getAttribute("data-c");x.classList.toggle("hide",c!==(pr&&d?"prem":d?"dub":"free"))})}
+  document.addEventListener("change",function(e){if(e.target&&ids.indexOf(e.target.id)>=0)setTimeout(sum,0)});
+  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#plat .pill,#moreOpts label"))setTimeout(sum,30)});
+  ids.forEach(function(i){var x=$(i);if(x)new MutationObserver(sum).observe(x,{attributes:true})});
+  [$("vResult"),$("premBox"),document.querySelector("section[data-tab=video]")].forEach(function(x){if(x)new MutationObserver(function(){setTimeout(sum,0)}).observe(x,{attributes:true,attributeFilter:["class","data-step"]})});
+  $("moreOpts").addEventListener("toggle",sum);setInterval(function(){if(!$("vResult").classList.contains("hide"))sum()},1500);
+  sum();
+})();
+</script>
+<script>
+/* stage 7: result Original/New toggle, account card. UI only. */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var out=$("rOut");
+  function tog(){var v=out.querySelectorAll("video.cmpV");if(v.length<2||out.querySelector(".kkSeg")||out.querySelector(".rsBar"))return;
+    out.classList.add("kkTog");var sg=document.createElement("div");sg.className="kkSeg";
+    sg.innerHTML='<button type="button" data-i="0">Original video</button><button type="button" data-i="1" class="on">New video</button>';
+    v[0].parentNode.insertBefore(sg,out.querySelector("h3")||v[0]);
+    var w=document.createElement("div");w.className="kkVid";v[1].parentNode.insertBefore(w,v[1]);w.appendChild(v[1]);
+    var c=document.querySelector("#cPills .pill.on");if(c&&c.dataset.c){var t=document.createElement("span");t.className="tag";t.textContent=c.dataset.c;w.appendChild(t)}
+    var w0=document.createElement("div");w0.className="kkVid";v[0].parentNode.insertBefore(w0,v[0]);w0.appendChild(v[0]);
+    function show(i){[w0,w].forEach(function(x,j){x.style.display=j===i?"":"none"});[].forEach.call(sg.children,function(b,j){b.classList.toggle("on",j===i)})}
+    sg.onclick=function(e){var b=e.target.closest("button");if(b)show(+b.dataset.i)};show(1);
+    var sh=$("shareV"),dl=$("dlV");if(sh)w.parentNode.insertBefore(sh,w.nextSibling);if(dl)(sh||w).parentNode.insertBefore(dl,(sh||w).nextSibling)}
+  if(out)new MutationObserver(tog).observe(out,{childList:true});
+  function acc(){var n=($("who")&&$("who").textContent||"").trim();$("kkName").textContent=n;$("kkAv").textContent=(n.charAt(0)||"K").toUpperCase();
+    var l=$("kkLang");$("kkLangV").textContent=l?(l.getAttribute("title")||l.textContent):""}
+  if($("who"))new MutationObserver(acc).observe($("who"),{childList:true,characterData:true,subtree:true});
+  var lo=new MutationObserver(acc);(function w(){var l=$("kkLang");if(l){lo.observe(l,{childList:true,attributes:true,subtree:true});acc()}else setTimeout(w,300)})();
+  /* tools: put the shared country card under the back bar, like the mockup */
+  var app=$("app");function place(){var t=app.getAttribute("data-on"),c=$("cCard");if(!c||["photo","script","trends"].indexOf(t)<0)return;
+    var top=document.querySelector('section[data-tab="'+t+'"] > .kkTop');if(top&&c.previousElementSibling!==top)top.parentNode.insertBefore(c,top.nextSibling)}
+  new MutationObserver(function(){setTimeout(place,0)}).observe(app,{attributes:true,attributeFilter:["data-on"]});
+  $("kkLangRow").onclick=function(){var l=$("kkLang");if(l)l.click()};
+  acc();
+})();
+</script>
+<button type="button" id="kkHelp" class="hide" aria-label="Help"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/><path d="M8.5 10h7M8.5 13h4"/></svg></button>
+<div id="kkHelpBox" class="hide" role="dialog" aria-modal="true" aria-labelledby="kkHelpT"><div class="hbBg" data-hb="x"></div><div class="hbCard"><div class="hbTop"><div><h2 id="kkHelpT">Need help?</h2><p class="small mute">Quick answers. Still stuck? Ask Susila.</p></div><button type="button" class="x" data-hb="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><details class="hq"><summary><span>How do I make a slang video?</span></summary><p>Tap +, choose Slang video, upload your video (MP4 or MOV, up to 60 seconds), pick the country, then tap Make video.</p></details><details class="hq"><summary><span>What uses a credit?</span></summary><p>A slang AI voice uses 1 voice dub. Subtitles and the edited copy are free. Your balance is in Account.</p></details><details class="hq"><summary><span>My video won't upload or make</span></summary><p>Use the original video from your phone gallery (MP4 or MOV, under 60 seconds), not one downloaded from TikTok. Keep the screen open while it makes the video.</p></details><details class="hq"><summary><span>How do I save my video?</span></summary><p>When it is ready, tap Save to phone / share, or Download video.</p></details><details class="hq"><summary><span>How do I change the language?</span></summary><p>Go to Account, then App language.</p></details><a class="btn hbWa" id="kkHelpWa" href="https://wa.me/60164413310" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg><span>Ask Susila AI on WhatsApp</span></a><p class="small mute hbNote">Susila is our AI assistant. It replies in your language. 016-441 3310</p></div></div>
+<script>
+/* help button: shows only inside the app (after sign-in), opens a sheet; "Ask Susila" opens WhatsApp with a KolabKu message in the app language */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var app=$("app"),btn=$("kkHelp"),box=$("kkHelpBox"),wa=$("kkHelpWa");if(!app||!btn)return;
+  var MSG={en:"Hi Susila, I need help with KolabKu.",ms:"Hai Susila, saya perlukan bantuan dengan KolabKu.",id:"Hai Susila, saya butuh bantuan soal KolabKu.",fil:"Hi Susila, kailangan ko ng tulong sa KolabKu.",th:"สวัสดี Susila ขอความช่วยเหลือเรื่อง KolabKu",vi:"Chào Susila, mình cần giúp về KolabKu.",pt:"Oi Susila, preciso de ajuda com o KolabKu."};
+  function lang(){var l=(document.documentElement.lang||"en").toLowerCase().slice(0,3).replace(/-.*/,"");if(l==="tl")l="fil";return MSG[l]?l:(MSG[l.slice(0,2)]?l.slice(0,2):"en")}
+  function sync(){btn.classList.toggle("hide",app.classList.contains("hide")||!box.classList.contains("hide"));
+    document.body.classList.toggle("kkVidFoot",app.getAttribute("data-on")==="video")}
+  new MutationObserver(sync).observe(app,{attributes:true,attributeFilter:["class","data-on"]});
+  btn.onclick=function(){wa.href="https://wa.me/60164413310?text="+encodeURIComponent(MSG[lang()]);box.classList.remove("hide");sync()};
+  box.addEventListener("click",function(e){if(e.target.closest("[data-hb=x]")){box.classList.add("hide");sync()}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.classList.contains("hide")){box.classList.add("hide");sync()}});
+  sync();
+})();
+</script>
+<script>/* draggable help button: drag to move, tap to open */
+(function(){var b=document.getElementById("kkHelp");if(!b)return;var K="kk-help-pos",sx,sy,ox,oy,mv=false,down=false;
+function clamp(x,y){var w=b.offsetWidth,h=b.offsetHeight,W=innerWidth,H=innerHeight;return[Math.min(Math.max(8,x),W-w-8),Math.min(Math.max(60,y),H-h-90)]}
+function put(x,y){var c=clamp(x,y);b.classList.add("moved");b.style.left=c[0]+"px";b.style.top=c[1]+"px"}
+function snap(){var r=b.getBoundingClientRect(),x=(r.left+r.width/2<innerWidth/2)?8:innerWidth-r.width-8;put(x,r.top);try{localStorage.setItem(K,JSON.stringify({s:x<20?"l":"r",y:r.top/innerHeight}))}catch(e){}}
+try{var v=JSON.parse(localStorage.getItem(K)||"null");if(v){var w0=b.offsetWidth||52;put(v.s==="l"?8:innerWidth-w0-8,v.y*innerHeight)}}catch(e){}
+b.addEventListener("pointerdown",function(e){down=true;mv=false;var r=b.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;try{b.setPointerCapture(e.pointerId)}catch(x){}});
+b.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.abs(dx)+Math.abs(dy)<8)return;mv=true;b.classList.add("drag");put(ox+dx,oy+dy)});
+function up(){if(!down)return;down=false;b.classList.remove("drag");if(mv)snap()}
+b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);
+b.addEventListener("click",function(e){if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true);
+addEventListener("resize",function(){if(b.classList.contains("moved")){var r=b.getBoundingClientRect();put(r.left<innerWidth/2?8:innerWidth-r.width-8,r.top)}})})();</script>
+<script>
+/* stage 8: phone back (swipe / back button) goes to the previous app screen. UI only: records screen changes in history, restores them with existing buttons. */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var sh=$("kkSheet"),ps=document.querySelector('section[data-tab="photo"]'),vs=document.querySelector('section[data-tab="video"]');
+  function st(){var v=document.querySelector("section[data-tab]:not(.hide)"),t=v?v.dataset.tab:"";
+    return{kk:1,t:t,o:(t==="photo"&&ps)?ps.getAttribute("data-only"):null,s:(t==="video"&&vs)?(vs.getAttribute("data-step")||"1"):null,sh:!!(sh&&!sh.classList.contains("hide"))}}
+  function key(x){return [x.t,x.o,x.s,x.sh].join("|")}
+  function shown(){var a=$("app");return a&&!a.classList.contains("hide")}
+  var last=null,busy=false,tm;
+  function rec(){if(busy)return;clearTimeout(tm);tm=setTimeout(function(){if(busy||!shown())return;var x=st();if(!x.t)return;var k=key(x);
+    if(last===null){try{history.replaceState(x,"")}catch(e){}last=k;return}
+    if(k!==last){try{history.pushState(x,"")}catch(e){}last=k}},40)}
+  function kk(k){var b=document.createElement("button");b.type="button";b.setAttribute("data-kk",k);b.style.display="none";document.body.appendChild(b);b.click();b.remove()}
+  function apply(x){
+    var now=st();
+    if(now.t!==x.t){var tb=document.querySelector('#tabs button[data-t="'+x.t+'"]');
+      if(tb)tb.click();else if(x.t==="photo")kk(x.o==="1"?"photo2":"photo1");else kk(x.t)}
+    if(ps&&x.t==="photo"){if(x.o==null)ps.removeAttribute("data-only");else ps.setAttribute("data-only",x.o)}
+    if(vs&&x.t==="video"&&x.s){var want=+x.s,i=0,c=function(){return +vs.getAttribute("data-step")||1};
+      while(c()>want&&i++<3)$("kkBack").click();i=0;while(c()<want&&!$("kkNext").disabled&&i++<3)$("kkNext").click()}
+    if(sh)sh.classList.toggle("hide",!x.sh);
+  }
+  window.addEventListener("popstate",function(e){var x=e.state;if(!x||!x.kk||!shown())return;busy=true;clearTimeout(tm);
+    try{apply(x)}catch(err){}
+    setTimeout(function(){last=key(st());busy=false},120)});
+  var mo=new MutationObserver(rec);
+  document.querySelectorAll("section[data-tab]").forEach(function(x){mo.observe(x,{attributes:true,attributeFilter:["class"]})});
+  if(ps)mo.observe(ps,{attributes:true,attributeFilter:["data-only"]});
+  if(vs)mo.observe(vs,{attributes:true,attributeFilter:["data-step"]});
+  if(sh)mo.observe(sh,{attributes:true,attributeFilter:["class"]});
+  if($("app"))mo.observe($("app"),{attributes:true,attributeFilter:["class"]});
+  rec();
+})();
+</script>
+</body>
+</html>
