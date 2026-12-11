@@ -379,6 +379,9 @@ footer{font-size:13px!important;line-height:1.55!important}
 .kkSum .kkNone{display:none}.kkSum.z .kkSN{display:none}.kkSum.z .kkNone{display:inline}
 .cSay{display:none}#step2 #cPills .cSay{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--mute)}
 .stage .kkPo{border-radius:14px}#kkMk .kkWt{flex-direction:column;gap:4px}.stage.kkBusy .kkPo{background:rgba(31,27,36,.55)}#kkMk .kkWait{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.stage.kkBusy #cvPlay{display:none!important}
+/* 11 Dec draft: while a video is being made, the progress card covers the whole screen */
+#kkMk.kkPo{position:fixed;inset:0;z-index:80;background:rgba(31,27,36,.78);border-radius:0}
+
 
 @media (prefers-reduced-motion:reduce){.kkRing{animation-duration:2.5s}}
 </style>
@@ -653,7 +656,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},Math.min(9000,Math.max(3500,String(m).length*60)))}
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true;kkLock(btn,true)}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false;kkLock(btn,false)}}
 /* 10 Dec: while AI is working, block taps on the rest of the screen (no blur); keyboard closes. Safety: unlock after 3 min. */
-var KKL=0,KKT=null;function kkLock(btn,on){if(on){if(btn.dataset.lk)return;btn.dataset.lk="1";KKL++;try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}else{if(!btn.dataset.lk)return;delete btn.dataset.lk;KKL=Math.max(0,KKL-1)}document.body.classList.toggle("kkLock",KKL>0);clearTimeout(KKT);if(KKL>0)KKT=setTimeout(function(){KKL=0;document.body.classList.remove("kkLock")},18e4)}
+var KKL=0,KKT=null;function kkLock(btn,on){if(on){if(btn.dataset.lk)return;btn.dataset.lk="1";KKL++;try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}else{if(!btn.dataset.lk)return;delete btn.dataset.lk;KKL=Math.max(0,KKL-1)}document.body.classList.toggle("kkLock",KKL>0);clearTimeout(KKT);if(KKL>0)KKT=setTimeout(function(){KKL=0;document.body.classList.remove("kkLock")},9e5)}
 function rtlAttr(){return S.country==="SA"?' dir="rtl"':""}
 function copyBox(text){return '<div class="copy"'+rtlAttr()+'>'+esc(text)+'<button type="button" onclick="navigator.clipboard.writeText(this.parentNode.firstChild.textContent).then(function(){})">Copy</button></div>'}
 function track(ev){try{sb.from("events").insert({ev:"visit",src:"kolabku",sid:sid(),detail:(ev+":"+S.country).slice(0,60)}).then(function(){},function(){})}catch(e){}}
