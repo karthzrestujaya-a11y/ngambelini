@@ -222,6 +222,7 @@
     ["Getting started…", "Sedang bermula…", "Memulai…", "Nagsisimula…", "กำลังเริ่ม…", "Đang bắt đầu…", "Começando…"],
     ["Putting your video together…", "Menyusun video anda…", "Menyusun videomu…", "Binubuo ang video mo…", "กำลังประกอบวิดีโอ…", "Đang ghép video của bạn…", "Montando seu vídeo…"],
     ["Adding the finishing touches…", "Menambah sentuhan akhir…", "Menambahkan sentuhan akhir…", "Inaayos ang mga huling detalye…", "กำลังเก็บรายละเอียด…", "Đang hoàn thiện…", "Dando os toques finais…"],
+    ["Keep this screen open and don't tap other buttons until it's done.", "Biarkan skrin ini terbuka dan jangan tekan butang lain sehingga siap.", "Biarkan layar ini terbuka dan jangan ketuk tombol lain sampai selesai.", "Huwag isara ang screen at huwag pindutin ang ibang button hanggang matapos.", "เปิดหน้าจอนี้ไว้ และอย่ากดปุ่มอื่นจนกว่าจะเสร็จ", "Giữ màn hình này mở và đừng bấm nút khác cho đến khi xong.", "Mantenha esta tela aberta e não toque em outros botões até terminar."],
     ["Keep this screen open until it's done.", "Biarkan skrin ini terbuka sampai siap.", "Biarkan layar ini terbuka sampai selesai.", "Huwag isara ang screen hanggang matapos.", "เปิดหน้าจอนี้ไว้จนเสร็จ", "Giữ màn hình này mở đến khi xong.", "Mantenha esta tela aberta até terminar."],
   ];
   T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 países"]);
