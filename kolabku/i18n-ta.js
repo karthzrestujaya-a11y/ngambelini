@@ -35,7 +35,6 @@ window.KK_TA = {
  "Trends": "டிரெண்டுகள்",
  "This week's sounds & hashtags": "இந்த வாரத்தின் ஒலிகளும் ஹேஷ்டேக்குகளும்",
  "Start free": "இலவசமாகத் தொடங்குங்கள்",
- "Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs and 1 AI photo-video free.": "இலவசம்: AI சோதனைகள், வசனங்கள், திருத்திய பிரதிகள், ஸ்கிரிப்ட்கள், டிரெண்டுகள், பதில்கள், திட்டமிடல். புதிய கணக்குகளுக்கு 3 பேச்சு வழக்கு குரல் டப்களும் 1 AI புகைப்பட வீடியோவும் இலவசம்.",
  "Continue with WhatsApp": "WhatsApp மூலம் தொடருங்கள்",
  "Continue with Google": "Google மூலம் தொடருங்கள்",
  "Privacy": "தனியுரிமை",
@@ -279,5 +278,6 @@ window.KK_TA = {
  "Make my video speak another language": "என் வீடியோவை வேறு மொழியில் பேச வைக்கவும்",
  "Turn a photo into a talking video": "புகைப்படத்தை பேசும் வீடியோவாக மாற்றுங்கள்",
  "Continue with LINE": "LINE மூலம் தொடருங்கள்",
- "Tip: add music when you post. In TikTok tap Add sound. Business accounts must pick from Commercial Sounds.": "குறிப்பு: பதிவிடும்போது இசையைச் சேர்க்கவும். TikTok-ல் ஒலியைச் சேர் என்பதைத் தட்டுங்கள். வணிகக் கணக்குகள் Commercial Sounds-ல் இருந்தே தேர்ந்தெடுக்க வேண்டும்."
+ "Tip: add music when you post. In TikTok tap Add sound. Business accounts must pick from Commercial Sounds.": "குறிப்பு: பதிவிடும்போது இசையைச் சேர்க்கவும். TikTok-ல் ஒலியைச் சேர் என்பதைத் தட்டுங்கள். வணிகக் கணக்குகள் Commercial Sounds-ல் இருந்தே தேர்ந்தெடுக்க வேண்டும்.",
+ "Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs, 1 AI photo-video and 1 Premium voice video free.": "இலவசம்: AI சோதனைகள், வசனங்கள், திருத்திய பிரதிகள், ஸ்கிரிப்ட்கள், டிரெண்டுகள், பதில்கள், திட்டமிடல். புதிய கணக்குகளுக்கு 3 பேச்சு வழக்கு குரல் டப்கள், 1 AI புகைப்பட வீடியோ, 1 பிரீமியம் குரல் வீடியோ இலவசம்."
 };
