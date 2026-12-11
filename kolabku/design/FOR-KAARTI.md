@@ -62,6 +62,7 @@ Claude: when Kaarti opens this repo, tell them about any item below that is stil
 - Mic button inside 9 text boxes (commit 54ebd90): `eNotes`, `pName`, `pNotes`, `sInfo`, `tNiche`, `cTitle`, `rProd`, `rCom`, `plNiche`. Each box is now wrapped in `<span class="kkMw">` with a `button.kkMi` after it. Ids, values and handlers are unchanged, but if your code ever uses the box's `parentNode`, `nextElementSibling` or `previousElementSibling`, it now meets the wrapper or the mic button.
 - Speech is turned into text in the browser only (Chrome, Safari). Inside the TikTok or Instagram app it may not work, and the user is told to type.
 - Edit photo: new example in `#eNotes` and a tip under it (see item 9).
+- `eNotes`, `pNotes` and `sInfo` are now `<textarea class="kkGrow">` (3 lines, grow with the text) instead of `<input type="text">`, because the owner found them too small. Same ids; `.value` works the same.
 
 ## Done
 - (Move items here with the date and commit when they are finished.)
