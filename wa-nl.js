@@ -61,7 +61,7 @@
     // 12 Dec 2026: Entry Exam page (/n3/) - new parents see "Sign up free / Log in", and the page uses more of a laptop screen.
     if (/^\/n3(\/|$)/.test(path)) {
       var n3css = document.createElement("style");
-      n3css.textContent = "@media(min-width:900px){.wrap{max-width:760px!important}}";
+      n3css.textContent = "@media(min-width:900px){.wrap{max-width:760px!important}#s-exam .opts{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}#s-exam .opts .opt{margin:0!important}}";
       document.head.appendChild(n3css);
       var fixLogin = function () {
         var links = document.querySelectorAll('a[href*="join=login"]');
