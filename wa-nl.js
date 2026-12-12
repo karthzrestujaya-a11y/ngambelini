@@ -58,6 +58,30 @@
       var q = document.getElementById("waQR");
       if (hide && q) q.remove();
     }, 300);
+    // 12 Dec 2026: simpler sign-up box - Google first; the email form is folded under "Sign up with email instead".
+    var suOpen = false;
+    function simplifySignup() {
+      var f = document.getElementById("auForm"), g = document.getElementById("auG");
+      var tab = document.querySelector('button[data-m="signup"]');
+      if (!f || !g || !tab) return;
+      var signup = tab.classList.contains("on");
+      var link = document.getElementById("nlEmailInstead");
+      var extras = g.querySelectorAll(".auor,.auem");
+      var fold = signup && !suOpen;
+      f.style.display = fold ? "none" : "";
+      for (var i = 0; i < extras.length; i++) extras[i].style.display = fold ? "none" : "";
+      if (fold && !link) {
+        link = document.createElement("button");
+        link.type = "button";
+        link.id = "nlEmailInstead";
+        link.textContent = "Sign up with email instead";
+        link.style.cssText = "display:block;margin:14px auto 4px;background:none;border:0;color:#2b6cff;font:700 15px Nunito,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:8px";
+        link.onclick = function () { suOpen = true; simplifySignup(); };
+        g.parentNode.insertBefore(link, g.nextSibling);
+      }
+      if (!fold && link) link.remove();
+    }
+    setInterval(simplifySignup, 250);
     // 12 Dec 2026: Entry Exam page (/n3/) - new parents see "Sign up free / Log in", and the page uses more of a laptop screen.
     if (/^\/n3(\/|$)/.test(path)) {
       var n3css = document.createElement("style");
