@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cambridge Entry Exam · NestLearn.One</title>
+<meta name="description" content="Temporary Cambridge Primary entry exam (beta) for NestLearn.One: 15 questions in Maths, English and Science for Stage 1 to 6.">
+<link rel="icon" href="assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eaf5ff;--ink:#1c2b4a;--soft:#4a5a78;--card:#fff;--or:#f39233;--navy:#1c2b4a;--ok:#2f9e5a;--no:#d64545;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:12px 16px 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header img{width:140px;height:auto}
+.lang{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 8px #1c2b4a14}
+.lang button{border:0;background:none;font:700 14px Nunito,sans-serif;color:var(--soft);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button.sel{background:var(--navy);color:#fff}
+h1{font:800 clamp(28px,7vw,40px)/1.05 "Baloo 2",sans-serif;margin:8px 0 4px}h1 span{color:var(--or)}
+.intro{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.intro img{width:96px;height:96px;flex:none;transition:transform .25s}
+.intro img.pop{transform:scale(1.08)}
+.intro p{margin:0;color:var(--soft);font-size:15px}
+.free{display:inline-block;background:var(--or);color:#fff;font-weight:700;padding:3px 12px;border-radius:999px;font-size:13px;margin-bottom:2px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--or);color:#fff;font:700 19px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer;margin-top:14px;text-align:center;padding:8px 18px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.green{background:var(--wa);font-size:20px;min-height:62px;box-shadow:0 6px 18px #25d36655}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid #cfe0f5}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2b6cff;outline-offset:3px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 6px 20px #1c2b4a14}
+.lbl{font:700 19px "Baloo 2",sans-serif;margin:2px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{min-height:54px;border-radius:14px;border:2px solid #cfe0f5;background:var(--bg);color:var(--ink);font:700 17px/1.25 Nunito,sans-serif;cursor:pointer;padding:8px 10px;overflow-wrap:anywhere}
+.opts button:hover{border-color:var(--or)}
+.opts button.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.opts small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ans button{display:flex;align-items:center;gap:10px;text-align:left;min-height:62px}
+.ans b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--navy);font:800 15px "Baloo 2",sans-serif;border:2px solid #cfe0f5}
+.ans button.sel b{border-color:#fff}
+input[type=text]{width:100%;font:700 20px Nunito,sans-serif;padding:12px 16px;border-radius:14px;border:2px solid #cfe0f5;background:var(--bg);color:var(--ink)}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
+.err{color:var(--no);font-size:14px;min-height:1.2em;margin:6px 0 0}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--soft);font-weight:700;margin-bottom:6px}
+.tag{background:var(--bg);border-radius:999px;padding:1px 10px}
+.bar{height:10px;border-radius:9px;background:#dbe8f7;overflow:hidden;margin-bottom:10px}.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.q{font:700 22px/1.25 "Baloo 2",sans-serif;margin:2px 0 14px}
+.score{text-align:center}
+.score .big{font:800 46px/1 "Baloo 2",sans-serif;margin:4px 0}
+.medal{display:inline-flex;align-items:center;gap:8px;font:800 20px "Baloo 2",sans-serif;padding:6px 16px;border-radius:999px;margin:6px 0}
+.medal.gold{background:#fff3c4;color:#8a6200;border:2px solid #f0c33c}
+.medal.silver{background:#eef1f5;color:#4b5563;border:2px solid #b8c0cc}
+.medal.bronze{background:#fbe6d6;color:#8a4a1c;border:2px solid #d99a6c}
+.msg{font:700 19px/1.3 "Baloo 2",sans-serif;margin:10px 0 0;text-align:center}
+.hint{font-size:14px;color:var(--soft);text-align:center;margin:8px 0 0}
+.topics{margin:10px 0 0;padding-left:20px}.topics li{margin:2px 0}
+.review{margin-top:16px}
+.rv{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #e3edf8;padding:10px 0}
+.rv img{width:36px;height:36px;flex:none}
+.rv .t{font-weight:700;line-height:1.3}
+.rv .a{font-size:14px;color:var(--soft)}
+.rv .a .y{color:var(--no);font-weight:700}.rv .a .y.okc{color:var(--ok)}.rv .a .c{color:var(--ok);font-weight:700}
+footer{font-size:12px;color:var(--soft);text-align:center;margin-top:14px}
+@media(min-width:900px){
+ main{max-width:1100px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:36px;row-gap:12px;align-items:start;padding:16px 28px 20px}
+ header,footer{grid-column:1/-1}
+ .side{position:sticky;top:16px}
+ .intro{flex-direction:column;align-items:flex-start}
+ .intro img{width:190px;height:190px}
+ .intro p{font-size:17px}
+ h1{font-size:44px}
+ .card{padding:22px 26px}
+ .q{font-size:26px}
+ .ans button{min-height:74px;font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<header><img src="assets/logo.png" alt="NestLearn.One" width="140" height="41">
+<div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" class="sel">English</button><button data-l="ms">BM</button></div></header>
+<div class="side">
+<h1 id="h1"></h1>
+<div class="intro"><img id="nesti" src="assets/wave.webp" alt="Nesti the bird" width="190" height="190"><div><span class="free" id="free"></span><p id="sub"></p></div></div>
+</div>
+<section class="card" aria-live="polite">
+ <div id="s-stage">
+  <div class="lbl" id="l-stage"></div>
+  <div class="opts stages" id="stages"></div>
+  <button class="btn" id="b-stage" disabled></button>
+ </div>
+ <div id="s-name" hidden>
+  <div class="lbl" id="l-name"></div>
+  <input type="text" id="name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false">
+  <p class="err" id="name-err"></p>
+  <button class="btn" id="b-start"></button>
+  <button class="btn ghost" id="b-back"></button>
+ </div>
+ <div id="s-quiz" hidden>
+  <div class="meta"><span id="qof"></span><span class="tag" id="qsub"></span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="q" id="q"></div>
+  <div class="opts ans" id="opts"></div>
+  <button class="btn" id="b-next" disabled></button>
+ </div>
+ <div id="s-result" hidden>
+  <p class="note" id="r-already" hidden style="margin:0 0 8px"></p>
+  <div class="score">
+   <div id="r-who" class="lbl" style="margin:0"></div>
+   <div class="big" id="r-score"></div>
+   <div id="r-medal"></div>
+  </div>
+  <div id="r-pass" hidden>
+   <p class="msg" id="r-pass-msg"></p>
+   <a class="btn green" id="r-claim" target="_blank" rel="noopener"></a>
+   <p class="hint" id="r-claim-hint"></p>
+   <button class="btn" id="r-share" type="button"></button>
+   <p class="hint" id="r-share-hint"></p>
+  </div>
+  <div id="r-fail" hidden>
+   <p class="msg" id="r-fail-msg"></p>
+   <div class="lbl" style="margin-top:12px" id="r-topics-lbl"></div>
+   <ul class="topics" id="r-topics"></ul>
+   <p class="hint" id="r-tomorrow"></p>
+   <a class="btn" id="r-week" href="https://nestlearn.one/?join=signup" target="_blank" rel="noopener"></a>
+  </div>
+  <div class="review"><div class="lbl" id="r-rev-lbl"></div><div id="r-rev"></div></div>
+  <button class="btn ghost" id="b-again"></button>
+ </div>
+</section>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="qdata">[{"stage":1,"subject":"Maths","strand":"Halves","q":"What is half of 10?","o":["10","5","2","4"],"a":1},{"stage":1,"subject":"Science","strand":"Animals","q":"Which animal has feathers?","o":["a hen","a frog","a cat","a fish"],"a":0},{"stage":1,"subject":"English","strand":"Spelling simple words","q":"A pet that says 'meow' is a c_t. Which letter is missing?","o":["u","a","e","o"],"a":1},{"stage":1,"subject":"Maths","strand":"Subtraction within 20","q":"What is 10 − 4?","o":["5","7","4","6"],"a":3},{"stage":1,"subject":"English","strand":"Phonics (sh sound)","q":"Which word starts with the 'sh' sound?","o":["chip","hip","ship","sip"],"a":2},{"stage":1,"subject":"Maths","strand":"2D shapes","q":"How many sides does a triangle have?","o":["3","4","5","2"],"a":0},{"stage":1,"subject":"Science","strand":"Senses and body parts","q":"Which body part do you use to hear?","o":["ears","tongue","nose","eyes"],"a":0},{"stage":1,"subject":"Maths","strand":"Addition within 20","q":"What is 8 + 5?","o":["13","15","12","14"],"a":0},{"stage":1,"subject":"Science","strand":"Pushes and pulls","q":"To open a drawer, you ___ it.","o":["stretch","squash","pull","push"],"a":2},{"stage":1,"subject":"English","strand":"Capital letters and full stops","q":"Which sentence is written correctly?","o":["The dog is big","the Dog is big.","the dog is big.","The dog is big."],"a":3},{"stage":1,"subject":"Maths","strand":"Comparing numbers","q":"Which number is the biggest?","o":["9","15","12","17"],"a":3},{"stage":1,"subject":"Science","strand":"Materials","q":"Which material can you see through?","o":["wood","glass","brick","metal"],"a":1},{"stage":1,"subject":"English","strand":"Rhyming words","q":"Which word rhymes with 'cat'?","o":["sun","cup","dog","hat"],"a":3},{"stage":1,"subject":"Science","strand":"Living things","q":"Which of these is a living thing?","o":["a spoon","a rock","a tree","a chair"],"a":2},{"stage":1,"subject":"English","strand":"Plurals","q":"One cup, two ___","o":["cup","cupes","cups","cupps"],"a":2},{"stage":2,"subject":"English","strand":"Past tense (-ed)","q":"Yesterday I ___ football.","o":["play","playing","played","plays"],"a":2},{"stage":2,"subject":"Science","strand":"Habitats","q":"Which habitat suits a fish?","o":["a field","a desert","a tree","a pond"],"a":3},{"stage":2,"subject":"English","strand":"Plurals (-es)","q":"What is the plural of 'box'?","o":["boxies","boxs","boxen","boxes"],"a":3},{"stage":2,"subject":"Science","strand":"Light sources","q":"Which of these gives out its own light?","o":["a mirror","a spoon","the Moon","the Sun"],"a":3},{"stage":2,"subject":"English","strand":"Spelling","q":"Which word is spelt correctly?","o":["becuase","because","becos","beecause"],"a":1},{"stage":2,"subject":"Maths","strand":"Place value","q":"In the number 63, what is the value of the 6?","o":["60","3","600","6"],"a":0},{"stage":2,"subject":"Science","strand":"What plants need","q":"What do plants need to grow well?","o":["Only plastic","Noise and wind","Salt and darkness","Water and light"],"a":3},{"stage":2,"subject":"Maths","strand":"Telling the time","q":"Which time is 'half past 3'?","o":["3:30","3:00","4:30","2:30"],"a":0},{"stage":2,"subject":"Science","strand":"Life cycles","q":"A caterpillar grows into a ___","o":["spider","bee","butterfly","worm"],"a":2},{"stage":2,"subject":"English","strand":"Question marks","q":"Which sentence needs a question mark?","o":["I like cake","Where is my bag","We went home","The sun is hot"],"a":1},{"stage":2,"subject":"Maths","strand":"Times tables (2, 5, 10)","q":"What is 5 × 4?","o":["25","9","20","15"],"a":2},{"stage":2,"subject":"Science","strand":"Properties of materials","q":"Which material is best for a raincoat?","o":["cotton wool","plastic","card","paper"],"a":1},{"stage":2,"subject":"Maths","strand":"Addition to 100","q":"What is 47 + 25?","o":["72","73","82","62"],"a":0},{"stage":2,"subject":"English","strand":"Verbs","q":"Which word is a verb? 'The girl jumps high.'","o":["girl","jumps","high","The"],"a":1},{"stage":2,"subject":"Maths","strand":"3D shapes","q":"Which 3D shape has 6 square faces?","o":["cube","sphere","cylinder","cone"],"a":0},{"stage":3,"subject":"English","strand":"Irregular past tense","q":"What is the past tense of 'run'?","o":["ran","runs","running","runned"],"a":0},{"stage":3,"subject":"Maths","strand":"Times tables","q":"What is 8 × 3?","o":["11","24","27","21"],"a":1},{"stage":3,"subject":"Science","strand":"Parts of a plant","q":"Which part of a plant takes in water from the soil?","o":["roots","flower","petals","leaves"],"a":0},{"stage":3,"subject":"English","strand":"Adjectives","q":"Which word is an adjective? 'The tall boy ran.'","o":["ran","tall","boy","The"],"a":1},{"stage":3,"subject":"Maths","strand":"Addition (3-digit)","q":"What is 345 + 278?","o":["523","623","633","613"],"a":1},{"stage":3,"subject":"Science","strand":"Forces (friction)","q":"A ball rolling on grass slows down. Which force slows it?","o":["magnetism","electricity","friction","light"],"a":2},{"stage":3,"subject":"Maths","strand":"Fractions of amounts","q":"What is 1/4 of 20?","o":["5","10","80","4"],"a":0},{"stage":3,"subject":"English","strand":"Apostrophes (possession)","q":"The bone belongs to one dog. Which is correct?","o":["the dog,s bone","the dogs' bone","the dog's bone","the dogs bone"],"a":2},{"stage":3,"subject":"Science","strand":"Healthy food","q":"Which food is a good source of protein?","o":["cooking oil","sweets","butter","fish"],"a":3},{"stage":3,"subject":"English","strand":"Prefixes (un-)","q":"Which word means 'not happy'?","o":["nothappy","rehappy","dishappy","unhappy"],"a":3},{"stage":3,"subject":"Science","strand":"Magnets","q":"Which object will a magnet pick up?","o":["a plastic ruler","a glass marble","an iron nail","a wooden pencil"],"a":2},{"stage":3,"subject":"English","strand":"Synonyms","q":"Which word means the same as 'big'?","o":["large","thin","short","tiny"],"a":0},{"stage":3,"subject":"Maths","strand":"Time intervals","q":"A film starts at 2:15 pm and lasts 30 minutes. When does it end?","o":["2:30 pm","2:45 pm","3:15 pm","2:35 pm"],"a":1},{"stage":3,"subject":"Science","strand":"Skeleton","q":"What does your skeleton do?","o":["Pumps your blood","Digests your food","Helps you smell","Supports and protects your body"],"a":3},{"stage":3,"subject":"Maths","strand":"Rounding to 10","q":"Round 67 to the nearest 10.","o":["60","100","70","67"],"a":2},{"stage":4,"subject":"English","strand":"Adverbs","q":"Which word is an adverb? 'The cat slept quietly.'","o":["slept","The","quietly","cat"],"a":2},{"stage":4,"subject":"Maths","strand":"Equivalent fractions","q":"Which fraction is equal to 1/2?","o":["3/4","4/8","2/6","1/4"],"a":1},{"stage":4,"subject":"Science","strand":"Sound","q":"Sounds are made when objects ___","o":["melt","shine","vibrate","freeze"],"a":2},{"stage":4,"subject":"Maths","strand":"Subtraction (4-digit)","q":"What is 4,506 − 1,238?","o":["3,268","3,278","3,378","3,368"],"a":0},{"stage":4,"subject":"English","strand":"Homophones","q":"Choose the correct word: 'They left ___ bags here.'","o":["their","they're","there","thier"],"a":0},{"stage":4,"subject":"Science","strand":"States of matter","q":"Water turning into ice is called ___","o":["freezing","melting","evaporating","boiling"],"a":0},{"stage":4,"subject":"English","strand":"Suffixes","q":"Which word has a suffix?","o":["help","helpful","under","table"],"a":1},{"stage":4,"subject":"Maths","strand":"Times tables to 10 x 10","q":"What is 7 × 9?","o":["72","64","56","63"],"a":3},{"stage":4,"subject":"Science","strand":"Solids, liquids and gases","q":"Which of these is a gas?","o":["milk","oxygen","sand","ice"],"a":1},{"stage":4,"subject":"Maths","strand":"Decimals (tenths)","q":"Which fraction is the same as 0.7?","o":["1/7","7/10","70/10","7/100"],"a":1},{"stage":4,"subject":"English","strand":"Speech marks","q":"Which sentence uses speech marks correctly?","o":["Sam \"said, I am hungry.\"","Sam said, I am \"hungry.\"","\"Sam said, I am hungry.\"","Sam said, \"I am hungry.\""],"a":3},{"stage":4,"subject":"Science","strand":"Skeleton and muscles","q":"Which bones protect your brain?","o":["the skull","the leg bones","the ribs","the pelvis"],"a":0},{"stage":4,"subject":"Maths","strand":"Area","q":"A rectangle is 6 cm long and 4 cm wide. What is its area?","o":["12 cm²","10 cm²","20 cm²","24 cm²"],"a":3},{"stage":4,"subject":"Science","strand":"Electrical conductors","q":"Which material lets electricity flow through it?","o":["plastic","wood","copper","rubber"],"a":2},{"stage":4,"subject":"English","strand":"Synonyms","q":"Which word means the same as 'brave'?","o":["weak","lazy","courageous","scared"],"a":2},{"stage":5,"subject":"English","strand":"Similes","q":"Which sentence contains a simile?","o":["Her smile was as bright as the sun.","Her smile was bright.","She smiled at me.","The sun is hot today."],"a":0},{"stage":5,"subject":"Science","strand":"Light (reflection)","q":"A mirror is very good at ___ light.","o":["making","absorbing","storing","reflecting"],"a":3},{"stage":5,"subject":"Maths","strand":"Percentages","q":"What is 25% of 80?","o":["20","40","25","16"],"a":0},{"stage":5,"subject":"Science","strand":"Condensation","q":"Water vapour cooling into liquid water is called ___","o":["evaporation","condensation","melting","freezing"],"a":1},{"stage":5,"subject":"Maths","strand":"Angles","q":"Angles on a straight line add up to ___","o":["360°","100°","180°","90°"],"a":2},{"stage":5,"subject":"English","strand":"Relative clauses","q":"Which sentence has a relative clause?","o":["The boy is kind.","The kind boy smiled.","The boy who lives next door is kind.","He lives next door."],"a":2},{"stage":5,"subject":"Science","strand":"Plant reproduction","q":"What is pollination?","o":["Roots taking in water","Leaves making food","Seeds falling to the ground","Pollen moving to the stigma of a flower"],"a":3},{"stage":5,"subject":"Maths","strand":"Adding decimals","q":"What is 3.6 + 2.75?","o":["5.35","6.45","6.35","6.81"],"a":2},{"stage":5,"subject":"English","strand":"Pronouns","q":"Which word is a pronoun? 'Mia lost the key, so she looked everywhere.'","o":["key","lost","looked","she"],"a":3},{"stage":5,"subject":"Maths","strand":"Negative numbers","q":"It is −3 °C. The temperature rises by 7 degrees. What is it now?","o":["10 °C","4 °C","−10 °C","−4 °C"],"a":1},{"stage":5,"subject":"Science","strand":"Earth and Sun","q":"What causes day and night on Earth?","o":["The Earth spinning on its axis","The Moon covering the Sun","The Earth moving around the Sun","Clouds blocking the Sun"],"a":0},{"stage":5,"subject":"English","strand":"Prefixes (mis-)","q":"What does 'mis-' mean in 'misread'?","o":["very","again","before","wrongly"],"a":3},{"stage":5,"subject":"Science","strand":"Evaporation","q":"When water evaporates, it turns into ___","o":["ice","water vapour (a gas)","snow","salt"],"a":1},{"stage":5,"subject":"Maths","strand":"Prime numbers","q":"Which number is a prime number?","o":["21","9","13","15"],"a":2},{"stage":5,"subject":"English","strand":"Apostrophes (plural possession)","q":"The toys belong to many children. Which is correct?","o":["the childrens' toys","the children's toys","the children toys'","the childrens toys"],"a":1},{"stage":6,"subject":"Science","strand":"Food chains","q":"In 'grass → rabbit → fox', which is the producer?","o":["grass","fox","rabbit","all of them"],"a":0},{"stage":6,"subject":"Maths","strand":"Angles in a triangle","q":"A triangle has angles of 50° and 60°. What is the third angle?","o":["80°","90°","110°","70°"],"a":3},{"stage":6,"subject":"English","strand":"Formal language","q":"Which sentence is the most formal?","o":["I would be grateful if you could reply soon.","Hey, write back soon!","Reply quick pls.","Can't wait to hear back!"],"a":0},{"stage":6,"subject":"Maths","strand":"Simple equations","q":"If 3n + 5 = 20, what is n?","o":["15","4","5","6"],"a":2},{"stage":6,"subject":"Science","strand":"Reversible and irreversible changes","q":"Which change cannot be reversed?","o":["Dissolving salt in water","Melting ice","Freezing water","Baking a cake"],"a":3},{"stage":6,"subject":"English","strand":"Passive voice","q":"Which sentence is in the passive voice?","o":["The dog ate the cake.","The dog is eating the cake.","The dog will eat the cake.","The cake was eaten by the dog."],"a":3},{"stage":6,"subject":"Science","strand":"Classification (vertebrates)","q":"Which animal is a vertebrate?","o":["frog","snail","worm","jellyfish"],"a":0},{"stage":6,"subject":"English","strand":"Metaphors","q":"Which sentence contains a metaphor?","o":["The classroom was like a zoo.","We visited the zoo.","The classroom was a zoo.","The classroom was noisy."],"a":2},{"stage":6,"subject":"Maths","strand":"Ratio","q":"Write the ratio 12 : 18 in its simplest form.","o":["3 : 4","2 : 3","2 : 5","3 : 2"],"a":1},{"stage":6,"subject":"Science","strand":"Circulatory system","q":"Which organ pumps blood around the body?","o":["lungs","heart","kidneys","stomach"],"a":1},{"stage":6,"subject":"English","strand":"Personification","q":"Which sentence uses personification?","o":["The wind was strong.","The trees were tall.","The wind whispered through the trees.","It was a windy day."],"a":2},{"stage":6,"subject":"Science","strand":"Gravity and weight","q":"Weight is the force caused by ___","o":["air resistance","magnetism","friction","gravity"],"a":3},{"stage":6,"subject":"Maths","strand":"Mean (average)","q":"What is the mean of 4, 7, 9 and 12?","o":["8","7","9","32"],"a":0},{"stage":6,"subject":"English","strand":"Antonyms","q":"Which word is the opposite of 'generous'?","o":["friendly","giving","selfish","kind"],"a":2},{"stage":6,"subject":"Maths","strand":"Order of operations","q":"What is 3 + 4 × 5?","o":["60","23","35","27"],"a":1}]</script>
+<script>(function(){
+"use strict";
+var QS=JSON.parse(document.getElementById("qdata").textContent);
+var WA="60164413310";
+var T={
+en:{h1:'Cambridge <span>Entry Exam</span>',free:"Free · about 10 minutes",
+sub:"15 questions in Maths, English and Science. Score 70% or more and your family gets 1 month free.",
+lStage:"1. Which Cambridge Primary stage?",stage:"Stage",age:function(n){return "Age "+(n+4)+"-"+(n+5);},next1:"Next",
+lName:"2. Child's first name (nickname)",ph:"e.g. Aisyah",nameErr:"Please type a first name (letters only).",start:"Start exam",back:"Back",
+qof:function(i,n){return "Question "+i+" of "+n;},next:"Next",finish:"Finish exam",
+subj:{Maths:"Maths",English:"English",Science:"Science"},
+who:function(n,s){return n+" · Stage "+s;},
+medal:{Gold:"Gold medal",Silver:"Silver medal",Bronze:"Bronze medal"},
+pass:function(n){return "Well done, "+n+"! Your family qualifies for 1 month free.";},
+claim:"Claim free month on WhatsApp",claimHint:"Type your NestLearn email at the end of the message, then send.",
+fail:function(n){return "Good try, "+n+"! Keep practising and you will get there.";},
+topics:"Topics to practise",tomorrow:"Try again tomorrow: one try per stage each day.",week:"Start free week on NestLearn",
+rev:"Check your answers",you:"Your answer",right:"Correct answer",
+already:function(n,s){return n+" already took the Stage "+s+" exam today. Here is the result. Try again tomorrow.";},
+again:"Choose another stage",
+foot:"Temporary Cambridge Primary entry exam (beta). Free month is confirmed by the NestLearn team.",
+nesti:"Nesti the bird"},
+ms:{h1:'Ujian Kemasukan <span>Cambridge</span>',free:"Percuma · kira-kira 10 minit",
+sub:"15 soalan Matematik, Bahasa Inggeris dan Sains. Dapat 70% ke atas, keluarga anda dapat 1 bulan percuma.",
+lStage:"1. Peringkat Cambridge Primary yang mana?",stage:"Stage",age:function(n){return "Umur "+(n+4)+"-"+(n+5);},next1:"Seterusnya",
+lName:"2. Nama pertama anak (nama panggilan)",ph:"cth. Aisyah",nameErr:"Sila taip nama pertama (huruf sahaja).",start:"Mula ujian",back:"Kembali",
+qof:function(i,n){return "Soalan "+i+" daripada "+n;},next:"Seterusnya",finish:"Tamat ujian",
+subj:{Maths:"Matematik",English:"Bahasa Inggeris",Science:"Sains"},
+who:function(n,s){return n+" · Stage "+s;},
+medal:{Gold:"Pingat Emas",Silver:"Pingat Perak",Bronze:"Pingat Gangsa"},
+pass:function(n){return "Syabas, "+n+"! Keluarga anda layak untuk 1 bulan percuma.";},
+claim:"Tuntut bulan percuma di WhatsApp",claimHint:"Taip e-mel NestLearn anda di hujung mesej, kemudian hantar.",
+fail:function(n){return "Cubaan yang bagus, "+n+"! Teruskan berlatih, pasti boleh.";},
+topics:"Topik untuk dilatih",tomorrow:"Cuba lagi esok: satu cubaan bagi setiap peringkat sehari.",week:"Mula minggu percuma di NestLearn",
+rev:"Semak jawapan anda",you:"Jawapan anda",right:"Jawapan betul",
+already:function(n,s){return n+" sudah mengambil ujian Stage "+s+" hari ini. Ini keputusannya. Cuba lagi esok.";},
+again:"Pilih peringkat lain",
+foot:"Ujian kemasukan Cambridge Primary sementara (beta). Bulan percuma disahkan oleh pasukan NestLearn.",
+nesti:"Nesti si burung"}};
+
+var L="en",stage=0,nick="",Q=[],ans=[],cur=0,view="stage",fromStore=false;
+function $(id){return document.getElementById(id);}
+function store(){try{return window.localStorage;}catch(e){return null;}}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function key(){return "nlCamExam:"+nick.toLowerCase()+":"+stage;}
+function load(){try{var s=store();if(!s)return null;var r=JSON.parse(s.getItem(key())||"null");return r&&r.date===today()&&Array.isArray(r.ans)?r:null;}catch(e){return null;}}
+function save(done){try{var s=store();if(s)s.setItem(key(),JSON.stringify({date:today(),ans:ans,done:!!done}));}catch(e){}}
+function setNesti(m){var n=$("nesti");n.src="assets/"+m+".webp";n.classList.add("pop");setTimeout(function(){n.classList.remove("pop");},250);}
+function show(v){view=v;["stage","name","quiz","result"].forEach(function(x){$("s-"+x).hidden=x!==v;});}
+function score(){var s=0;for(var k=0;k<Q.length;k++)if(ans[k]===Q[k].a)s++;return s;}
+function medalOf(p){return p>=90?"Gold":p>=80?"Silver":p>=70?"Bronze":"";}
+
+function paint(){
+ var t=T[L];document.documentElement.lang=L;
+ $("h1").innerHTML=t.h1;$("free").textContent=t.free;$("sub").textContent=t.sub;$("nesti").alt=t.nesti;
+ $("l-stage").textContent=t.lStage;$("b-stage").textContent=t.next1;
+ [].forEach.call($("stages").children,function(b){var n=+b.dataset.s;b.innerHTML=t.stage+" "+n+"<small>"+t.age(n)+"</small>";});
+ $("l-name").textContent=t.lName;$("name").placeholder=t.ph;$("b-start").textContent=t.start;$("b-back").textContent=t.back;
+ if($("name-err").textContent)$("name-err").textContent=t.nameErr;
+ $("foot").textContent=t.foot;$("b-again").textContent=t.again;
+ if(view==="quiz")paintQ();
+ if(view==="result")paintResult();
+}
+function buildStages(){var h="";for(var n=1;n<=6;n++)h+='<button type="button" data-s="'+n+'"></button>';$("stages").innerHTML=h;}
+
+function paintQ(){
+ var t=T[L],x=Q[cur];
+ $("qof").textContent=t.qof(cur+1,Q.length);$("qsub").textContent=t.subj[x.subject];
+ $("bar").style.width=(cur/Q.length*100)+"%";
+ $("q").textContent=x.q;
+ $("b-next").textContent=cur===Q.length-1?t.finish:t.next;$("b-next").disabled=ans[cur]==null;
+}
+function renderQ(){
+ var x=Q[cur],h="";
+ for(var k=0;k<4;k++)h+='<button type="button" data-k="'+k+'"'+(ans[cur]===k?' class="sel" aria-pressed="true"':' aria-pressed="false"')+'><b>'+"ABCD"[k]+'</b><span></span></button>';
+ $("opts").innerHTML=h;
+ [].forEach.call($("opts").children,function(b,k){b.querySelector("span").textContent=x.o[k];});
+ setNesti("wave");paintQ();
+}
+
+function paintResult(){
+ var t=T[L],s=score(),n=Q.length,p=Math.round(s/n*100),m=medalOf(p);
+ $("r-already").hidden=!fromStore;$("r-already").textContent=t.already(nick,stage);
+ $("r-who").textContent=t.who(nick,stage);
+ $("r-score").textContent=s+"/"+n+" ("+p+"%)";
+ $("r-medal").innerHTML=m?'<span class="medal '+m.toLowerCase()+'">'+(m==="Gold"?"🥇":m==="Silver"?"🥈":"🥉")+' '+t.medal[m]+'</span>':"";
+ $("r-pass").hidden=!m;$("r-fail").hidden=!!m;
+ if(m){
+  $("r-pass-msg").textContent=t.pass(nick);$("r-claim").textContent=t.claim;$("r-claim-hint").textContent=t.claimHint;
+  var msg="Hi Susila.ai, Cambridge Entry Exam result: "+nick+", Stage "+stage+", score "+s+"/"+n+" ("+p+"%), "+m+". Please activate my free month. My NestLearn email: ";
+  $("r-claim").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+ }else{
+  $("r-fail-msg").textContent=t.fail(nick);$("r-topics-lbl").textContent=t.topics;$("r-tomorrow").textContent=t.tomorrow;$("r-week").textContent=t.week;
+  var ul=$("r-topics");ul.innerHTML="";var seen={};
+  Q.forEach(function(x,k){if(ans[k]!==x.a){var lab=t.subj[x.subject]+": "+x.strand;if(!seen[lab]){seen[lab]=1;var li=document.createElement("li");li.textContent=lab;ul.appendChild(li);}}});
+ }
+ $("r-rev-lbl").textContent=t.rev;
+ var box=$("r-rev");box.innerHTML="";
+ Q.forEach(function(x,k){
+  var ok=ans[k]===x.a,row=document.createElement("div");row.className="rv";
+  var img=document.createElement("img");img.src="assets/"+(ok?"happy":"sad")+".webp";img.alt=ok?"✓":"✗";img.width=36;img.height=36;img.loading="lazy";
+  var d=document.createElement("div");
+  var q=document.createElement("div");q.className="t";q.textContent=(k+1)+". "+x.q;
+  var a=document.createElement("div");a.className="a";
+  var y=document.createElement("span");y.className="y"+(ok?" okc":"");y.textContent=(ans[k]!=null?"ABCD"[ans[k]]+". "+x.o[ans[k]]:"-")+(ok?" ✓":" ✗");
+  a.appendChild(document.createTextNode(t.you+": "));a.appendChild(y);
+  if(!ok){a.appendChild(document.createElement("br"));var c=document.createElement("span");c.className="c";c.textContent="ABCD"[x.a]+". "+x.o[x.a];a.appendChild(document.createTextNode(t.right+": "));a.appendChild(c);}
+  d.appendChild(q);d.appendChild(a);row.appendChild(img);row.appendChild(d);box.appendChild(row);
+ });
+ setNesti(m?"happy":"sad");
+ if(m){
+  $("r-share").textContent=L==="ms"?"Kongsi lencana (Instagram, WhatsApp, Facebook)":"Share the badge (Instagram, WhatsApp, Facebook)";
+  $("r-share-hint").textContent=L==="ms"?"Hanya nama pertama, pingat dan markah ditunjukkan.":"Only first name, medal and score are shown.";
+  $("r-share").onclick=function(){shareBadge(nick,stage,s,n,p,m);};
+ }
+}
+function badgeCanvas(nick,stage,s,n,p,m){
+ var c=document.createElement("canvas");c.width=1080;c.height=1080;var x=c.getContext("2d");
+ var col={Gold:["#fff3c4","#f0c33c","#8a6200"],Silver:["#eef1f5","#b8c0cc","#4b5563"],Bronze:["#fbe6d6","#d99a6c","#8a4a1c"]}[m];
+ var g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,"#eaf5ff");g.addColorStop(1,"#cfe6ff");x.fillStyle=g;x.fillRect(0,0,1080,1080);
+ x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(80,80,920,920,60):x.rect(80,80,920,920);x.fill();
+ x.textAlign="center";x.fillStyle="#1c2b4a";x.font="800 64px 'Baloo 2',sans-serif";x.fillText("Cambridge Entry Exam",540,200);
+ x.fillStyle=col[0];x.strokeStyle=col[1];x.lineWidth=14;x.beginPath();x.arc(540,440,170,0,Math.PI*2);x.fill();x.stroke();
+ x.font="160px serif";x.fillText(m==="Gold"?"🥇":m==="Silver"?"🥈":"🥉",540,500);
+ x.fillStyle=col[2];x.font="800 72px 'Baloo 2',sans-serif";x.fillText(m+" medal",540,700);
+ x.fillStyle="#1c2b4a";x.font="800 60px 'Baloo 2',sans-serif";x.fillText(nick+" · Stage "+stage,540,790);
+ x.fillStyle="#f39233";x.font="800 56px 'Baloo 2',sans-serif";x.fillText(s+"/"+n+" ("+p+"%)",540,870);
+ x.fillStyle="#4a5a78";x.font="700 40px Nunito,sans-serif";x.fillText("NestLearn.One",540,950);
+ return c;
+}
+function shareBadge(nick,stage,s,n,p,m){
+ var c=badgeCanvas(nick,stage,s,n,p,m);
+ var text=nick+" got a "+m+" medal ("+p+"%) in the NestLearn Cambridge Entry Exam! Try it: https://nestlearn.one";
+ c.toBlob(function(b){
+  try{var f=new File([b],"nestlearn-badge.png",{type:"image/png"});
+   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:text}).catch(function(){});return;}
+  }catch(e){}
+  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="nestlearn-badge.png";document.body.appendChild(a);a.click();a.remove();
+ },"image/png");
+}
+function finish(){save(true);$("bar").style.width="100%";show("result");paintResult();window.scrollTo(0,0);}
+
+$("lang").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call($("lang").children,function(x){x.classList.toggle("sel",x===b);});L=b.dataset.l;paint();});
+$("stages").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;stage=+b.dataset.s;[].forEach.call($("stages").children,function(x){x.classList.toggle("sel",x===b);x.setAttribute("aria-pressed",x===b);});$("b-stage").disabled=false;});
+$("b-stage").addEventListener("click",function(){if(!stage)return;show("name");$("name-err").textContent="";setTimeout(function(){$("name").focus();},30);});
+$("b-back").addEventListener("click",function(){show("stage");});
+function start(){
+ var v=($("name").value||"").trim().replace(/\s+/g," ");
+ if(!/^[A-Za-zÀ-ɏ' .-]{1,20}$/.test(v)||!/[A-Za-zÀ-ɏ]/.test(v)){$("name-err").textContent=T[L].nameErr;return;}
+ $("name-err").textContent="";
+ nick=v.charAt(0).toUpperCase()+v.slice(1);
+ Q=QS.filter(function(x){return x.stage===stage;});
+ var r=load();ans=[];
+ if(r){ans=r.ans.slice(0,Q.length);}
+ if(r&&r.done){fromStore=true;show("result");paintResult();return;}
+ fromStore=false;
+ cur=0;while(cur<Q.length-1&&ans[cur]!=null)cur++;
+ save(false);show("quiz");renderQ();
+}
+$("b-start").addEventListener("click",start);
+$("name").addEventListener("keydown",function(e){if(e.key==="Enter")start();});
+$("opts").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;ans[cur]=+b.dataset.k;
+ [].forEach.call($("opts").children,function(x){var on=x===b;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on);});
+ save(false);setNesti("wave");$("b-next").disabled=false;});
+$("b-next").addEventListener("click",function(){if(ans[cur]==null)return;if(cur<Q.length-1){cur++;renderQ();}else finish();});
+$("b-again").addEventListener("click",function(){stage=0;[].forEach.call($("stages").children,function(x){x.classList.remove("sel");});$("b-stage").disabled=true;setNesti("wave");show("stage");window.scrollTo(0,0);});
+
+buildStages();paint();
+})();</script>
+</body></html>
