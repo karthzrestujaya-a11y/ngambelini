@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NestLearn Challenge – 1 month free</title>
+<meta name="claude:search" content="Short landing page for NestLearn.One that works on phone and laptop, in English or Bahasa Melayu. The parent picks Government (KPM) or International (Cambridge) and primary or secondary, then the child answers three tap questions with Nesti the bird mascot. Bright sky-blue and orange kids' learning style.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eaf5ff;--ink:#1c2b4a;--soft:#4a5a78;--card:#fff;--or:#f39233;--navy:#1c2b4a;--ok:#2f9e5a;--no:#d64545}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:12px 16px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lang{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 8px #1c2b4a14}
+.lang button{border:0;background:none;font:700 14px Nunito,sans-serif;color:var(--soft);padding:8px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button.sel{background:var(--navy);color:#fff}
+h1{font:800 clamp(30px,6vw,46px)/1.05 "Baloo 2",sans-serif;margin:10px 0 8px;text-align:center}h1 span{color:var(--or)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--or);color:#fff;font:700 19px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer;margin-top:14px;text-align:center}
+.btn:disabled{opacity:.45}button:focus-visible,a:focus-visible{outline:3px solid #2b6cff;outline-offset:3px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 6px 20px #1c2b4a14}
+.lbl{font:700 19px "Baloo 2",sans-serif;margin:4px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{min-height:52px;border-radius:14px;border:2px solid #cfe0f5;background:var(--bg);color:var(--ink);font:700 17px Nunito,sans-serif;cursor:pointer}
+.opts button:hover{border-color:var(--or)}
+.opts button.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opts button.bad{background:var(--no);border-color:var(--no);color:#fff}
+.opts small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.opts button:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.top img{width:110px;height:110px;flex:none}
+.top p{margin:0;color:var(--soft);font-size:16px}
+.free{display:inline-block;background:var(--or);color:#fff;font-weight:700;padding:4px 12px;border-radius:999px;font-size:14px;margin-bottom:4px}
+.bar{height:10px;border-radius:9px;background:#dbe8f7;overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.q{font:700 22px/1.2 "Baloo 2",sans-serif;margin:4px 0 14px}
+.res{font:700 18px "Baloo 2",sans-serif;margin-top:12px;min-height:1.3em;text-align:center}
+.susila{position:fixed;left:14px;bottom:14px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px #0003;min-height:44px}
+@media(min-width:760px){
+main{max-width:1060px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center;padding:28px 28px 90px;min-height:100vh}
+header{grid-column:1/-1}
+.intro h1{text-align:left;font-size:clamp(32px,4.2vw,52px)}.intro .top{flex-direction:column;align-items:flex-start}.intro .top img{width:clamp(130px,15vw,220px);height:auto}
+.intro .top p{font-size:19px}.note{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<header><img src="assets/logo.png" alt="NestLearn.One" width="160" height="46">
+<div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" class="sel">English</button><button data-l="ms">BM</button></div></header>
+<div class="intro">
+<h1 id="h1"></h1>
+<div class="top"><img id="nesti" src="assets/wave.webp" alt="Nesti the bird"><div><span class="free" id="free"></span><p id="sub"></p></div></div>
+</div>
+<section class="card">
+<div id="pick">
+<div class="lbl" id="l1"></div>
+<div class="opts" id="syl"><button data-v="KPM"></button><button data-v="CAM"></button></div>
+<div id="lvlbox" hidden><div class="lbl" style="margin-top:16px" id="l2"></div>
+<div class="opts" id="lvl"><button data-v="P"></button><button data-v="S"></button></div></div>
+<button class="btn" id="begin" disabled></button>
+</div>
+<div id="play" hidden>
+<div class="note" id="who" style="margin:0 0 6px"></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="q" id="q"></div>
+<div class="opts" id="opts"></div>
+<div class="res" id="res"></div>
+<div id="go" hidden><a class="btn" id="cta" href="https://nestlearn.one/?join=signup&amp;next=%2Fn3%2F"></a></div>
+</div>
+</section>
+<p class="note" id="note"></p>
+</main>
+<a class="susila" id="susila" href="https://wa.me/60164413310">💬 Chat with Susila.ai</a>
+
+<script>{
+const T={
+en:{h1:'Pass the <span>NestLearn Challenge</span>, get 1 month free',free:"Free · 3 minutes",sub:"Pick your child's school. Answer 3 quick questions with Nesti.",
+l1:"1. Which school?",kpm:"Government<small>KPM syllabus</small>",cam:"International<small>Cambridge syllabus</small>",
+l2:"2. Primary or secondary?",pri:"Primary<small>Sekolah rendah</small>",sec:"Secondary<small>Sekolah menengah</small>",soon:"Secondary<small>Coming soon</small>",
+start:"Start",ok:"Correct!",bad:"Nearly! The green one is right.",got:(s,n)=>"You got "+s+" of "+n+"!",ready:"Interested? Take the real Entry Exam.",cta:"Sign up free & take the Entry Exam",
+note:"Preschool to Form 5, plus Cambridge Primary. More coming soon.",wa:"Hi Susila.ai, I want to know about NestLearn",
+who:{KPMP:"Government · Primary",KPMS:"Government · Secondary",CAMP:"International Cambridge · Primary"}},
+ms:{h1:'Lulus <span>Cabaran NestLearn</span>, dapat 1 bulan percuma',free:"Percuma · 3 minit",sub:"Pilih sekolah anak anda. Jawab 3 soalan ringkas bersama Nesti.",
+l1:"1. Sekolah apa?",kpm:"Kerajaan<small>Sukatan KPM</small>",cam:"Antarabangsa<small>Sukatan Cambridge</small>",
+l2:"2. Rendah atau menengah?",pri:"Rendah<small>Primary</small>",sec:"Menengah<small>Secondary</small>",soon:"Menengah<small>Akan datang</small>",
+start:"Mula",ok:"Betul!",bad:"Hampir! Yang hijau jawapan betul.",got:(s,n)=>"Anda dapat "+s+" daripada "+n+"!",ready:"Berminat? Ambil Ujian Kemasukan sebenar.",cta:"Daftar percuma & ambil Ujian Kemasukan",
+note:"Prasekolah hingga Tingkatan 5, serta Cambridge Primary. Lagi akan datang.",wa:"Hai Susila.ai, saya nak tahu tentang NestLearn",
+who:{KPMP:"Kerajaan · Rendah",KPMS:"Kerajaan · Menengah",CAMP:"Antarabangsa Cambridge · Rendah"}}};
+const SETS={
+en:{KPMP:[{q:"7 + 5 = ?",o:["11","12","13","10"],a:1},{q:"Which word is a fruit?",o:["Chair","Mango","Pencil","Shoe"],a:1},{q:"Which animal can fly?",o:["Cat","Fish","Bird","Cow"],a:2}],
+KPMS:[{q:"Solve: 3x = 12, x = ?",o:["3","4","9","36"],a:1},{q:"Which gas do plants take in?",o:["Oxygen","Carbon dioxide","Nitrogen","Helium"],a:1},{q:"Opposite of \"ancient\":",o:["old","modern","huge","quiet"],a:1}]},
+ms:{KPMP:[{q:"7 + 5 = ?",o:["11","12","13","10"],a:1},{q:"Perkataan mana buah?",o:["Kerusi","Mangga","Pensel","Kasut"],a:1},{q:"Haiwan mana boleh terbang?",o:["Kucing","Ikan","Burung","Lembu"],a:2}],
+KPMS:[{q:"Selesaikan: 3x = 12, x = ?",o:["3","4","9","36"],a:1},{q:"Gas apa yang diserap oleh tumbuhan?",o:["Oksigen","Karbon dioksida","Nitrogen","Helium"],a:1},{q:"Sinonim \"gembira\":",o:["sedih","marah","suka","takut"],a:2}]},
+CAMP:[{q:"What is half of 18?",o:["8","9","6","12"],a:1},{q:"Which is a noun? \"The cat sleeps.\"",o:["The","cat","sleeps","none"],a:1},{q:"Plants need ____ to make food.",o:["sunlight","sand","plastic","noise"],a:0}]};
+let L="en",syl="",lvl="",sch="",Q=[],i=0,s=0;const $=id=>document.getElementById(id);
+function mark(box,b){[...$(box).children].forEach(x=>x.classList.toggle("sel",x===b));}
+function paint(){const t=T[L];document.documentElement.lang=L;
+$("h1").innerHTML=t.h1;$("free").textContent=t.free;$("sub").textContent=t.sub;$("l1").textContent=t.l1;$("l2").textContent=t.l2;
+$("syl").children[0].innerHTML=t.kpm;$("syl").children[1].innerHTML=t.cam;$("lvl").children[0].innerHTML=t.pri;
+$("lvl").children[1].innerHTML=syl==="CAM"?t.soon:t.sec;$("begin").textContent=t.start;$("cta").textContent=t.cta;$("note").textContent=t.note;
+$("susila").href="https://wa.me/60164413310?text="+encodeURIComponent(t.wa);if(sch)$("who").textContent=t.who[sch];
+if(!$("go").hidden){$("q").textContent=t.got(s,Q.length);$("res").textContent=t.ready;}
+if(sch==="CAMP"){$("cta").href="https://ngambelini.com/nl/cambridge-exam/";$("cta").textContent=L==="ms"?"Ambil Ujian Kemasukan Cambridge":"Take the Cambridge Entry Exam";}else{$("cta").href="https://nestlearn.one/?join=signup&next=%2Fn3%2F";}}
+$("lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mark("lang",b);L=b.dataset.l;paint();if(!$("play").hidden&&$("go").hidden){Q=qs();show();}});
+$("syl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mark("syl",b);syl=b.dataset.v;lvl="";mark("lvl",null);
+$("lvl").children[1].disabled=syl==="CAM";$("lvlbox").hidden=false;$("begin").disabled=true;paint();});
+$("lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;mark("lvl",b);lvl=b.dataset.v;sch=syl+lvl;$("begin").disabled=false;});
+function qs(){return sch==="CAMP"?SETS.CAMP:SETS[L][sch];}
+$("begin").addEventListener("click",()=>{Q=qs();i=0;s=0;$("pick").hidden=true;$("play").hidden=false;paint();show();});
+function show(){const x=Q[i];$("bar").style.width=(i/Q.length*100)+"%";$("q").textContent=(i+1)+". "+x.q;
+$("opts").innerHTML=x.o.map((t,k)=>'<button data-k="'+k+'">'+t+'</button>').join("");$("res").textContent="";$("nesti").src="assets/wave.webp";}
+$("opts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||$("opts").dataset.lock)return;$("opts").dataset.lock=1;
+const t=T[L],k=+b.dataset.k,ok=k===Q[i].a;if(ok)s++;b.classList.add(ok?"ok":"bad");if(!ok)$("opts").children[Q[i].a].classList.add("ok");
+$("res").textContent=ok?t.ok:t.bad;$("nesti").src=ok?"assets/happy.webp":"assets/sad.webp";
+setTimeout(()=>{delete $("opts").dataset.lock;i++;if(i<Q.length)show();else{$("bar").style.width="100%";$("opts").innerHTML="";$("nesti").src="assets/happy.webp";$("go").hidden=false;paint();}},1100);});
+paint();
+}</script>
+</body></html>
