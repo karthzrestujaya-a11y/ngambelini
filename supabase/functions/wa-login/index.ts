@@ -51,6 +51,29 @@ Deno.serve(async (req) => {
     return json({ error: "busy" }, 503);
   }
 
+  // NestLearn.One (13 Dec 2026): same code flow, but the NestLearn server makes its own account.
+  // "claim" hands back the sender's number once (no NBN account is created).
+  if (body.action === "claim") {
+    const nonce = String(body.nonce || "");
+    if (!/^[0-9a-f]{48}$/.test(nonce)) return json({ error: "bad_input" }, 400);
+    const nonce_hash = await sha(nonce);
+    const { data: row } = await sb.from("wa_login").select("id, code, phone, wa_name, status, expires_at, created_at").eq("nonce_hash", nonce_hash).maybeSingle();
+    if (!row || row.status === "used") return json({ status: "gone" });
+    if (row.status === "pending" && Date.parse(row.expires_at) >= Date.now()) {
+      const { data: echo } = await sb.from("core_wa_log").select("id").eq("direction", "echo").eq("phone", OWN_LINE)
+        .ilike("body", `%${row.code}%`).gte("at", row.created_at).limit(1);
+      if (echo?.length) {
+        await sb.from("wa_login").update({ phone: OWN_LINE, wa_name: null, status: "ok" }).eq("id", row.id).eq("status", "pending");
+        row.status = "ok"; row.phone = OWN_LINE; row.wa_name = null;
+      }
+    }
+    if (row.status === "pending") return json({ status: Date.parse(row.expires_at) < Date.now() ? "expired" : "pending" });
+    if (row.status !== "ok" || !row.phone) return json({ status: "gone" });
+    const { data: claimed } = await sb.from("wa_login").update({ status: "used" }).eq("id", row.id).eq("status", "ok").select("id");
+    if (!claimed?.length) return json({ status: "gone" });
+    return json({ status: "ok", phone: String(row.phone).replace(/\D/g, ""), name: row.wa_name ? String(row.wa_name).slice(0, 80) : "" });
+  }
+
   if (body.action === "check") {
     const nonce = String(body.nonce || "");
     if (!/^[0-9a-f]{48}$/.test(nonce)) return json({ error: "bad_input" }, 400);
