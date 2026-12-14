@@ -9,6 +9,8 @@
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
     trip: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',
     map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.9.9-2.9 2.1 0 2.8 5.8 1.5 5.8 4.3 0 1.2-1.3 2.1-2.9 2.1-1.3 0-2.4-.6-2.9-1.5"/><path d="M12 6v1.8M12 16.2V18"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     menu: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
     x: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>'
   };
@@ -19,12 +21,12 @@
 
   var community = "#community";
   // tab -> routes that light it up
-  var TABS = [
-    { k: "home", icon: "home", ms: "Utama", en: "Home", also: ["country", "popular", "place"] },
+  var TABS = [ /* 14 Dec 2026 (Kaarti): 5 tabs = Utama · Tempah · Duit Balik · Makan · Saya. Map, Community, Border etc. stay in the Menu. */
+    { k: "home", icon: "home", ms: "Utama", en: "Home", also: ["country", "popular", "place", "plan", "group", "talk", "help", "map", "guide", "kids", "cal", "events", "cross", "safe", "queue", "customs", "entry", "road", "alerts"] },
+    { k: "deals", icon: "trip", ms: "Tempah", en: "Book", also: ["shop", "docs"] },
+    { k: "cashback", icon: "coin", ms: "Duit Balik", en: "Cash Back", also: [], centre: 1 },
     { k: "eat", icon: "eat", ms: "Makan", en: "Eat", also: ["scan", "jumaat", "ramadan"] },
-    { k: "community", icon: "users", ms: "Komuniti", en: "Community", also: ["forum", "hunter", "stories", "challenges", "post", "convoy", "share", "invite", "profile"], centre: 1, href: community },
-    { k: "plan", icon: "trip", ms: "Trip", en: "Trip", also: ["group", "docs", "shop", "talk"] },
-    { k: "map", icon: "map", ms: "Peta", en: "Map", also: [] }
+    { k: "hunter", icon: "user", ms: "Saya", en: "Me", also: ["profile", "community", "forum", "stories", "challenges", "post", "convoy", "share", "invite", "pass", "paid", "merchant", "legal"] }
   ];
 
   // Menu drawer: "Semua fungsi" grouped like Figma. Only routes that exist for this country.
@@ -98,7 +100,7 @@
   // run after the app's own route() has toggled .on (it only knows exact names)
   window.addEventListener("hashchange", function () { var m = document.getElementById("modal"); if (m) m.hidden = true; close(); setTimeout(mark, 0); }); // a popup must not stay open over the next page
   // Figma inner-page header: back button before the page title (not on the 5 main tabs)
-  var MAIN = ["home", "eat", "community", "plan", "map", ""];
+  var MAIN = ["home", "deals", "cashback", "eat", "hunter", ""];
   function addBack() {
     var name = (location.hash || "#home").slice(1).split("?")[0];
     var v = document.getElementById("view"); if (!v || MAIN.indexOf(name) >= 0) return;

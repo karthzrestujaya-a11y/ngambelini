@@ -104,7 +104,7 @@
     var towns = (x.towns || []).map(function (t) { return '<option value="' + esc(t.name) + '">'; }).join("");
     return '<section class="ex exf">' +
       '<div class="exf-hero" style="background-image:linear-gradient(180deg,#09122466 0%,#14254bd9 100%),url(' + BASE + HERO[C] + '.jpg)">' +
-        '<a class="nbn-switch rev" href="/" aria-label="' + esc(L("Tukar ke Shop", "Switch to Shop")) + '"><i></i><span>Explore</span></a>' +
+        "" +
         '<p class="exf-hi">' + esc(nm ? L("Hai, ", "Hello, ") + nm + "!" : L("Hai!", "Hello!")) + "</p>" +
         '<p class="exf-sub">' + esc(L("Cari trip seterusnya", "Find your next trip")) + "</p>" +
         '<h1 class="exf-title">' + esc(L("Jelajah Travel", "Explore Travel")) + "</h1>" +
