@@ -120,6 +120,10 @@ body:not(.on-home) .hero .pagetitle{font-size:19px!important;margin:6px 0 0!impo
 #admin .gr-kpi small{font-size:12px;font-weight:600}
 #admin .gr-kpi.warn{background:linear-gradient(160deg,#fff,#ffd9d9)}
 #admin h1{font-family:var(--display);color:#0A2A66}
+#admin .seg.adm4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px;flex-wrap:nowrap}
+#admin .seg.adm4 button{min-width:0!important;width:auto!important;font-size:12.5px;padding:9px 2px;white-space:normal;line-height:1.15}
+body:has(#admin:not([hidden])) #waSusila{display:none!important}
+#admin .a4n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#E8463A;color:#fff;font-size:11px;line-height:18px;margin-left:2px}
 .fn-list{display:flex;flex-direction:column;gap:10px}.fn-row .fn-lab{display:flex;justify-content:space-between;font-size:13.5px;color:#0A2A66;margin-bottom:4px;font-weight:600}.fn-row .fn-lab b{font-family:var(--display)}.fn-bar{height:14px;border-radius:99px;background:#efe7cc;overflow:hidden}.fn-bar i{display:block;height:100%;border-radius:99px}.fn-bar .c0{background:#7A8CA5}.fn-bar .c1{background:#FFC400}.fn-bar .c2{background:#1E4A8A}.fn-bar .c3{background:#2e9d5b}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -986,20 +990,24 @@ body.on-cats .tabbar{z-index:70!important}
   <section id="admin" class="view" hidden style="flex-direction:column;gap:14px">
     <button class="back" type="button" data-go="me">‹ Back</button>
     <h1 style="font-size:24px">Admin</h1>
-    <div class="seg admseg" role="tablist"><button type="button" id="segGrowth" class="on">📈 Growth</button><button type="button" id="segPrices">Prices</button><button type="button" id="segCash">Cash back</button><button type="button" id="segRep">Reported</button><button type="button" id="segStats">Stats</button><button type="button" id="segSnap">Snaps</button><button type="button" id="segUsers">👥 Users</button></div>
+    <div class="seg admseg adm4" role="tablist"><button type="button" data-a4="today" class="on">📊 Today</button><button type="button" data-a4="money">💰 Money</button><button type="button" data-a4="members">👥 Members</button><button type="button" data-a4="approve">✅ To approve <span class="a4n" id="a4n" hidden></span></button></div>
+    <div class="seg admseg" hidden role="tablist"><button type="button" id="segGrowth" class="on">📈 Growth</button><button type="button" id="segPrices">Prices</button><button type="button" id="segCash">Cash back</button><button type="button" id="segRep">Reported</button><button type="button" id="segStats">Stats</button><button type="button" id="segSnap">Snaps</button><button type="button" id="segUsers">👥 Users</button></div>
     <div id="admGrowth" style="display:flex;flex-direction:column;gap:10px">
       <div id="grAlarm" class="gr-alarm" hidden></div>
-      <div class="card"><b>🏺 NBN money jars (our 60% share)</b><div class="jars" id="jars" style="margin-top:8px"></div><p class="fine" style="margin:6px 0 0">Target RM10,000 each. Top jar fills when you confirm an order; the bottom jar is the estimate for orders still waiting (4% of listed price × 60%).</p></div>
       <div class="card" id="aiCard"><b>🤖 AI ads overview</b> <select id="aiDays" style="float:right;font-size:13px"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="365">All</option></select><div class="gr-kpis" id="aiKpis" style="margin-top:8px"></div><div id="aiCamp" style="display:flex;flex-direction:column;gap:4px;margin-top:8px"></div><div id="aiUsers" style="display:flex;flex-direction:column;gap:2px;margin-top:8px"></div><p class="fine" style="margin:4px 0 0">People who came from our AI ads (links with utm_source=ai_…). They stay marked even if they sign up later.</p></div>
       <div class="gr-kpis" id="grKpis"></div>
       <div class="card" id="grTargets"></div>
       <div class="card" id="fnCard"><b>🚦 Visitor funnel (last 7 days)</b><div class="gr-kpis" id="fnKpis" style="margin-top:8px"></div><div id="fnSrc" style="display:flex;flex-direction:column;gap:4px;margin-top:8px"></div><p class="fine" style="margin:4px 0 0">Unique browsers at each step. Tracking started 20 Oct 2026.</p></div>
       <div class="card"><b>Last 7 days</b><div id="grChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#7A8CA5">■</span> visitors &nbsp; <span style="color:#1E4A8A">■</span> new sign-ups &nbsp; <span style="color:#C9A227">■</span> photo searches &nbsp; <span style="color:#EE4D2D">■</span> Buy taps (all visitors)</p></div>
-      <div class="card"><b>💰 Earnings (last 30 days)</b><div class="gr-kpis" id="erKpis" style="margin-top:8px"></div><div id="erChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#1E4A8A">■</span> commission confirmed (Shopee report) &nbsp; <span style="color:#C9A227">■</span> money received</p><p class="fine" style="margin:2px 0 0">NBN keeps 60%, members get 40% cash back. Shopee confirms orders 1–2 months after purchase.</p></div>
       <div class="card" id="moSocial"><b>📣 Facebook &amp; TikTok</b><div class="gr-kpis" id="moSoKpis" style="margin-top:8px"></div><div id="moSoChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#1877F2">■</span> Facebook followers &nbsp; <span style="color:#111">■</span> TikTok followers</p>
         <details style="margin-top:6px"><summary class="fine">Update today's numbers</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input id="moFbF" type="number" placeholder="FB followers"><input id="moFbV" type="number" placeholder="FB views (total)"><input id="moTtF" type="number" placeholder="TikTok followers"><input id="moTtV" type="number" placeholder="TikTok views (total)"></div><button type="button" class="sbtn" id="moSave" style="margin-top:6px">Save</button></details></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sbtn" id="grRefresh">↻ Refresh</button><button type="button" class="sbtn ghost" id="a4Stats">📈 Detailed stats</button></div>
+    </div>
+    <div id="admMoney" hidden style="display:flex;flex-direction:column;gap:10px">
+      <div class="card"><b>🏺 NBN money jars (our 60% share)</b><div class="jars" id="jars" style="margin-top:8px"></div><p class="fine" style="margin:6px 0 0">Target RM10,000 each. Top jar fills when you confirm an order; the bottom jar is the estimate for orders still waiting (4% of listed price × 60%).</p></div>
+      <div class="card"><b>💰 Earnings (last 30 days)</b><div class="gr-kpis" id="erKpis" style="margin-top:8px"></div><div id="erChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#1E4A8A">■</span> commission confirmed (Shopee report) &nbsp; <span style="color:#C9A227">■</span> money received</p><p class="fine" style="margin:2px 0 0">NBN keeps 60%, members get 40% cash back. Shopee confirms orders 1–2 months after purchase.</p></div>
       <div class="card" id="moMoney"><b>💵 Money pipeline</b><div id="moPipe" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div><div id="moBatches" style="margin-top:8px"></div><p class="fine" style="margin:4px 0 0">Expected pay dates are estimates (confirmed date + <span id="moPd">45</span> days). Check the Shopee Affiliate dashboard for the exact date.</p></div>
-      <button type="button" class="sbtn" id="grRefresh">↻ Refresh</button>
+      <h2 style="font-size:17px;margin:6px 0 0">Cash back to members</h2>
     </div>
     <div id="admUsers" hidden style="display:flex;flex-direction:column;gap:10px">
       <div class="card"><b>👥 Members &amp; payments</b> <select id="usDays" style="float:right;font-size:13px"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="3650">All</option></select>
@@ -1011,6 +1019,7 @@ body.on-cats .tabbar{z-index:70!important}
       <button type="button" class="sbtn" id="usRefresh">↻ Refresh</button>
     </div>
     <div id="admPrices" hidden style="display:flex;flex-direction:column;gap:12px">
+      <h2 style="font-size:17px;margin:6px 0 0">Upload price sheet</h2>
       <div class="filebox">
         <b>Upload the price sheet (Excel)</b>
         <span class="fine">Use the NBN price sheet. Only rows with a price and a product link update the app.</span>
@@ -1020,6 +1029,7 @@ body.on-cats .tabbar{z-index:70!important}
       <div id="sheetPreview" class="card" hidden></div>
     </div>
     <div id="admRep" hidden style="display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-size:17px;margin:0">Prices members reported</h2>
       <p class="fine">Prices members shared from Shopee / Lazada screenshots. Check the price looks right (not a voucher-only price), pick a category, then Approve. Approved items appear in the app.</p>
       <div id="repList" style="display:flex;flex-direction:column;gap:8px"></div>
       <h2 style="font-size:16px;margin-top:6px">Links members shared</h2>
@@ -1045,6 +1055,10 @@ body.on-cats .tabbar{z-index:70!important}
       <h2 style="font-size:16px">Monthly payout (pay by the 14th)</h2>
       <div style="display:flex;gap:6px"><input type="month" id="snapMonth"><button type="button" class="sbtn" id="snapPayBuild">Build list</button></div>
       <div id="snapPayList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+    <div id="admTravel" hidden style="display:flex;flex-direction:column;gap:8px">
+      <h2 style="font-size:17px;margin:6px 0 0">NBN Travel: halal certificates &amp; featured shops</h2>
+      <iframe id="a4TravelFrame" title="NBN Travel approvals" style="width:100%;border:0;min-height:420px;border-radius:12px;background:#f4f6f8"></iframe>
     </div>
     <div id="admStats" class="viz" hidden style="display:flex;flex-direction:column;gap:12px">
       <div class="seg" id="period" role="group" aria-label="Period"><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="on">30 days</button><button type="button" data-days="60">60 days</button><button type="button" data-days="90">90 days</button></div>
@@ -2009,6 +2023,38 @@ document.querySelectorAll('[data-usf]').forEach(b => b.onclick = () => { usFilte
 $('segUsers').onclick = () => seg('users');
 $('adminBtn').onclick = () => { show('admin'); seg('growth'); };
 $('segGrowth').onclick = () => seg('growth'); $('segPrices').onclick = () => seg('prices'); $('segCash').onclick = () => seg('cash'); $('segRep').onclick = () => seg('rep'); $('segStats').onclick = () => seg('stats'); $('segSnap').onclick = () => seg('snap');
+
+// ===== Admin: 4 simple tabs (14 Dec 2026) =====
+const A4_PANELS = ['admGrowth','admMoney','admCash','admUsers','admRep','admSnap','admTravel','admPrices','admStats'];
+const A4_ORDER = { approve: ['admRep','admSnap','admTravel','admPrices'] };
+function adm4(t){
+  document.querySelectorAll('[data-a4]').forEach(b => b.classList.toggle('on', b.dataset.a4 === t));
+  A4_PANELS.forEach(id => { if($(id)) $(id).hidden = true; });
+  const sec = $('admin');
+  const safe = f => { try { const r = f(); if(r && r.catch) r.catch(e => console.warn(e)); } catch(e){ console.warn(e); } };
+  if(t === 'today'){ $('admGrowth').hidden = false; [loadGrowth, loadMonitor, loadFunnel, loadAiAds].forEach(safe); }
+  if(t === 'money'){ $('admMoney').hidden = false; $('admCash').hidden = false; [loadJars, loadEarnings, loadMonitor, loadCash].forEach(safe); }
+  if(t === 'members'){ $('admUsers').hidden = false; safe(loadUsers); }
+  if(t === 'approve'){
+    A4_ORDER.approve.forEach(id => { $(id).hidden = false; sec.appendChild($(id)); });
+    [loadReported, loadLinks, loadSnapAdmin].forEach(safe);
+    const f = $('a4TravelFrame'); if(!f.src) f.src = '/travel/admin.html?embed=1';
+  }
+  try { localStorage.setItem('nbn-adm4', t); } catch(e){}
+}
+document.querySelectorAll('[data-a4]').forEach(b => b.onclick = () => adm4(b.dataset.a4));
+$('a4Stats').onclick = () => { const s = $('admStats'); s.hidden = !s.hidden; if(!s.hidden){ $('admin').appendChild(s); safe4(loadStats); s.scrollIntoView({behavior:'smooth'}); } };
+function safe4(f){ try { const r = f(); if(r && r.catch) r.catch(e => console.warn(e)); } catch(e){ console.warn(e); } }
+$('a4TravelFrame').addEventListener('load', function(){ const f = this; const fit = () => { try { f.style.height = Math.max(420, f.contentDocument.documentElement.scrollHeight) + 'px'; } catch(e){} }; fit(); setInterval(fit, 1500); });
+async function a4Count(){
+  try {
+    const r = await Promise.all([sb.rpc('admin_reported', { p_review: 'new' }), sb.rpc('admin_links', { p_review: 'new' }), sb.rpc('admin_snaps', { p_status: 'review' })]);
+    const n = r.reduce((a, x) => a + ((x && x.data && x.data.length) || 0), 0);
+    $('a4n').textContent = n; $('a4n').hidden = !n;
+  } catch(e){}
+}
+$('adminBtn').onclick = () => { show('admin'); let t = 'today'; try { t = localStorage.getItem('nbn-adm4') || 'today'; } catch(e){} adm4(t); a4Count(); };
+
 function loadXLSX(){ return window.XLSX ? Promise.resolve(window.XLSX) : new Promise((ok, bad) => { const sc = document.createElement('script');
   sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload = () => ok(window.XLSX); sc.onerror = () => bad(new Error('Could not load the Excel reader. Check your internet.')); document.head.appendChild(sc); }); }
 let SHEET = null;
@@ -2042,7 +2088,8 @@ function platLabel(t){ const m=/^shopsearch:([^:]+)/i.exec(String(t.product||'')
 const REP_CATS = ['Milk & Formula','Baby & Diapers','Laundry & Cleaning','Drinks','Groceries & Pantry','Personal Care','Household','Toys & Kids'];
 async function loadReported(){
   const box = $('repList'); box.innerHTML = '<span class="fine">Loading…</span>';
-  const { data, error } = await sb.rpc('admin_reported', { p_review: 'new' });
+  let data, error; try { ({ data, error } = await sb.rpc('admin_reported', { p_review: 'new' })); } catch(e){ error = e; }
+  data = data || [];
   if(error){ box.innerHTML = '<div class="note bad">' + esc(error.message) + '</div>'; return; }
   box.innerHTML = data.length ? '' : '<span class="fine">No new reported prices. They appear here when members search with a Shopee or Lazada screenshot.</span>';
   data.forEach(r => { const c = document.createElement('div'); c.className = 'card'; const P = r.platform==='shopee' ? 'Shopee' : 'Lazada';
@@ -2064,7 +2111,8 @@ async function loadReported(){
 }
 async function loadLinks(){
   const box = $('linkList'); box.innerHTML = '<span class="fine">Loading…</span>';
-  const { data, error } = await sb.rpc('admin_links', { p_review: 'new' });
+  let data, error; try { ({ data, error } = await sb.rpc('admin_links', { p_review: 'new' })); } catch(e){ error = e; }
+  data = data || [];
   if(error){ box.innerHTML = '<div class="note bad">' + esc(error.message) + '</div>'; return; }
   box.innerHTML = data.length ? '' : '<span class="fine">No new links. They appear here when members paste a Shopee or Lazada link.</span>';
   data.forEach(r => { const c = document.createElement('div'); c.className = 'card'; const P = r.platform==='lazada' ? 'Lazada' : 'Shopee';
