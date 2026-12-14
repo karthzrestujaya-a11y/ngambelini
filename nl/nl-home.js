@@ -85,7 +85,16 @@
       card.querySelector("#nlxGo").onclick = function () { log("nl_try_cta_y" + yr); };
     }
   }
+  /* 14 Dec 2026 (Kaarti): Back to School promo is for Malaysia only. Country from Cloudflare (/cdn-cgi/trace loc=MY); if that fails, Malaysian time zone. */
   function announce() {
+    var tzMY = false; try { tzMY = /^Asia\/(Kuala_Lumpur|Kuching)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
+    try {
+      fetch("/cdn-cgi/trace", { cache: "no-store" }).then(function (r) { return r.text(); })
+        .then(function (t) { var m = /(^|\n)loc=([A-Z]{2})/.exec(t || ""); if (m ? m[2] === "MY" : tzMY) showAnnounce(); })
+        .catch(function () { if (tzMY) showAnnounce(); });
+    } catch (e) { if (tzMY) showAnnounce(); }
+  }
+  function showAnnounce() {
     var K = "nlx-bts-x";
     try { var t = +localStorage.getItem(K); if (t && Date.now() - t < 30 * 864e5) return; } catch (e) {}
     if (document.getElementById("nlxAn")) return;
