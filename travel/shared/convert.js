@@ -263,6 +263,26 @@
   window.NBN_CONV = { login: login, canTryFree: canTryFree, freeDone: freeDone, afterFreePlan: afterFreePlan, freeHint: freeHint,
     planPayload: planPayload, track: track, t: t, waHref: waHref, _onSession: onSession };
 
+  /* 14 Dec 2026: ad landing page (/cuti/) sends ?go=wa (WhatsApp) or ?go=g (Google).
+     Logged in -> straight to the free trip plan. Not logged in -> open the sign-up sheet and start that method. */
+  (function () {
+    var m = /[?&]go=(wa|g)\b/.exec(location.search); if (!m) return;
+    var how = m[1], tries = 0;
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])go=(wa|g)&?/, "$1").replace(/[?&]$/, "") + (location.hash || "#plan")); } catch (e) {}
+    function goPlan() { if (location.hash !== "#plan") location.hash = "#plan"; }
+    function run() {
+      if (typeof window.askLogin !== "function" || !document.querySelector("#modal")) { if (++tries < 40) return setTimeout(run, 250); return; }
+      var s = window.NBN_SB;
+      var open = function () {
+        window.askLogin(goPlan, "");
+        setTimeout(function () { var b = document.querySelector(how === "wa" ? "#waLogin" : "#gLogin"); if (b) b.click(); }, 150);
+      };
+      if (!s) return open();
+      s.auth.getSession().then(function (r) { if (r && r.data && r.data.session) goPlan(); else open(); }, open);
+    }
+    setTimeout(run, 400);
+  })();
+
   var sb = window.NBN_SB;
   if (sb) {
     sb.auth.getSession().then(function (r) { var s = r && r.data && r.data.session; if (s) { wr("nbn-has-account", 1); onSession(s); } }, function () {});
