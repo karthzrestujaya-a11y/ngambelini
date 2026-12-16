@@ -984,6 +984,10 @@ function drawStill(){if(!S.res)return;var c=S.country,t=vid.currentTime||0;drawF
 
 /* ---------- dub audio ---------- */
 var AC=null;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();return AC}
+/* Google's voice engine now adds a "C2PA" label (AI content credentials) after the sound inside each voice line. The server passes it on as if it were sound, so it played as a loud 0.16 s hiss at the end of every line. Cut any trailing labelled chunk off and fix the WAV sizes. */
+function kkStripMeta(u){try{if(u.length<52||u[0]!==82||u[1]!==73||u[2]!==70||u[3]!==70)return u;var dv=new DataView(u.buffer,u.byteOffset,u.length),L=u.length,cut=0;
+for(var p=44;p+8<=L;p+=2){var a=u[p],b=u[p+1],c=u[p+2],d=u[p+3];if(!(a>64&&a<91||a>96&&a<123))continue;if(!((b>47&&b<58||b>64&&b<91||b>96&&b<123)&&(c>47&&c<58||c>64&&c<91||c>96&&c<123||c===32)&&(d>47&&d<58||d>64&&d<91||d>96&&d<123||d===32)))continue;var sz=dv.getUint32(p+4,true),rest=L-(p+8);if(sz===rest||sz+1===rest){cut=p;break}}
+if(!cut)return u;cut-=(cut-44)%2;var o=u.slice(0,cut),od=new DataView(o.buffer);od.setUint32(4,cut-8,true);od.setUint32(40,cut-44,true);return o}catch(e){return u}}
 async function getDub(){
   var prem=!!($("oPrem").checked&&!$("premBox").classList.contains("hide"))&&S.country!=="ta-IN";
   var k=S.country+S.voice+(prem?"|P":"");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
@@ -995,7 +999,7 @@ async function getDub(){
   if((j.audio||[]).some(function(a){return !a}))throw new Error("The voice engine is busy. Please tap Make video again in a minute.");
   var nfix=0;(j.texts||[]).forEach(function(t,i){if(t&&subs[i]&&S.res.subs[S.country][subs[i].oi]){S.res.subs[S.country][subs[i].oi].text=t;nfix++}});
   if(nfix){S.syncC={};$("subList").innerHTML=subsFor(S.country).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("")}
-  var bufs=await Promise.all(j.audio.map(function(b64){if(!b64)return null;var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return ac().decodeAudioData(u.buffer).catch(function(){return null})}));
+  var bufs=await Promise.all(j.audio.map(function(b64){if(!b64)return null;var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);u=kkStripMeta(u);return ac().decodeAudioData(u.buffer).catch(function(){return null})}));
   /* the AI voice arrives at full level and overshoots 0 dB after the browser resamples it (peak +3 dB, ~200 clipped samples per line = crackle): bring every line down to a safe peak first */
   bufs=bufs.map(function(b){try{if(!b)return b;var pk=0;for(var c=0;c<b.numberOfChannels;c++){var d=b.getChannelData(c);for(var i=0;i<d.length;i++){var v=d[i]<0?-d[i]:d[i];if(v>pk)pk=v}}if(pk>0.7){var g=0.7/pk;for(var c2=0;c2<b.numberOfChannels;c2++){var e=b.getChannelData(c2);for(var j=0;j<e.length;j++)e[j]*=g}}}catch(e){}return b});
   
