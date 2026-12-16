@@ -1088,7 +1088,7 @@ async function run(record){
   vg.gain.value=P.dub?0.0:1;
   var dubOut=ctx.createGain();dubOut.connect(dest);dubOut.connect(mon);
   var rec=null,chunks=[],mime="";
-  var MIX=(record&&!SRV&&(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||window.__kkForceMix))?{lines:[],segs:[],rt0:0,pz:0,pAt:0}:null;function recClock(){return MIX?((MIX.pAt||performance.now())-MIX.rt0-MIX.pz)/1000:0}
+  /* 17 Dec 2026: every device builds the sound track offline (no live mixing = no dropouts/thumps); the server joins it to the video */var MIX=(record&&!SRV&&!window.__kkLiveMix)?{lines:[],segs:[],rt0:0,pz:0,pAt:0}:null;function recClock(){return MIX?((MIX.pAt||performance.now())-MIX.rt0-MIX.pz)/1000:0}
   if(SRV){rec={state:"inactive"};chunks=[SRV.blob];mime="video/mp4;codecs=avc1.42E01E,mp4a.40.2";$("rProg").classList.remove("hide")}
   else if(record){
     var st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(function(t){st.addTrack(t)});
@@ -1215,9 +1215,11 @@ async function kkIosMux(vblob,MIX,P){
     try{src.start(st,g.s,Math.max(0.05,g.e-g.s))}catch(e){}})}
   // new voice lines; each stops when the next one starts (same as the preview)
   MIX.lines.sort(function(a,b){return a.o-b.o});
-  MIX.lines.forEach(function(l,k){var src=oc.createBufferSource();src.buffer=l.buf;src.playbackRate.value=l.rate;var gn=oc.createGain();gn.gain.value=0.9;src.connect(gn);gn.connect(oc.destination);
-    var st=Math.max(0,l.o);try{src.start(st,l.off);var nx=MIX.lines[k+1];if(nx)src.stop(Math.max(st+0.05,nx.o+0.04))}catch(e){}});
+  MIX.lines.forEach(function(l,k){var src=oc.createBufferSource();src.buffer=l.buf;src.playbackRate.value=l.rate;var gn=oc.createGain();src.connect(gn);gn.connect(oc.destination);
+    var st=Math.max(0,l.o);gn.gain.setValueAtTime(0,st);gn.gain.linearRampToValueAtTime(0.9,st+0.015);try{src.start(st,l.off);var nx=MIX.lines[k+1];if(nx){var end=Math.max(st+0.06,nx.o+0.04);gn.gain.setValueAtTime(0.9,end-0.05);gn.gain.linearRampToValueAtTime(0,end);src.stop(end+0.01)}}catch(e){}});
   var buf=await oc.startRendering();
+  /* never clip: scale the whole mix down if any peak is above 0.89 (a hard clamp = crackle) */
+  (function(){var pk=0;for(var ch2=0;ch2<buf.numberOfChannels;ch2++){var d=buf.getChannelData(ch2);for(var i=0;i<d.length;i++){var v=d[i]<0?-d[i]:d[i];if(v>pk)pk=v}}if(pk>0.89){var g=0.89/pk;for(var ch3=0;ch3<buf.numberOfChannels;ch3++){var e=buf.getChannelData(ch3);for(var j=0;j<e.length;j++)e[j]*=g}}clog("mix peak "+pk.toFixed(2))})();
   // 16-bit WAV
   var n=buf.length,ch=2,dv=new DataView(new ArrayBuffer(44+n*ch*2)),w=function(o,str){for(var i=0;i<str.length;i++)dv.setUint8(o+i,str.charCodeAt(i))};
   w(0,"RIFF");dv.setUint32(4,36+n*ch*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,n*ch*2,true);
