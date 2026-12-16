@@ -52,7 +52,7 @@ def user_id():
 def guard():
     if request.path == "/health" or request.method == "OPTIONS":
         return None
-    if request.path.startswith("/render"):
+    if request.path.startswith("/render") or request.path == "/mux":
         uid = user_id()
         if not uid:
             abort(401)
@@ -66,7 +66,7 @@ def cors(resp):
     o = request.headers.get("Origin", "")
     if o in ORIGINS:
         resp.headers["Access-Control-Allow-Origin"] = o
-        resp.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type"
+        resp.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type, X-Video-Bytes"
         resp.headers["Access-Control-Allow-Methods"] = "GET, POST, DELETE, OPTIONS"
         resp.headers["Vary"] = "Origin"
     return resp
@@ -104,6 +104,46 @@ def do_convert():
         return jsonify(error="conversion failed"), 500
     os.remove(src)  # original not kept
     return jsonify(job=job, files=out, deleted_after_hours=5)
+
+MUX_SLOTS = threading.Semaphore(2)
+
+@app.post("/mux")
+def mux():
+    """Join a clean sound track (WAV, built on the phone) to the recorded video.
+    Body = <video bytes><wav bytes>; header X-Video-Bytes = length of the video part.
+    Video is copied as is; only the sound is replaced."""
+    try:
+        vb = int(request.headers.get("X-Video-Bytes", "0"))
+    except ValueError:
+        vb = 0
+    body = request.get_data(cache=False)
+    if vb <= 0 or vb >= len(body) or body[vb:vb + 4] != b"RIFF":
+        return jsonify(ok=False, error="bad body"), 400
+    folder = os.path.join(DATA, "mux_" + uuid.uuid4().hex[:16])
+    os.makedirs(folder)
+    vf, af, of = (os.path.join(folder, n) for n in ("v.mp4", "a.wav", "out.mp4"))
+    try:
+        with open(vf, "wb") as f:
+            f.write(body[:vb])
+        with open(af, "wb") as f:
+            f.write(body[vb:])
+        del body
+        with MUX_SLOTS:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vf, "-i", af,
+                            "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+                            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
+                            "-shortest", "-movflags", "+faststart", of],
+                           check=True, capture_output=True, timeout=300)
+        with open(of, "rb") as f:
+            data = f.read()
+        resp = make_response(data)
+        resp.headers["Content-Type"] = "video/mp4"
+        return resp
+    except Exception as e:
+        print("mux failed", repr(e)[:300], file=sys.stderr, flush=True)
+        return jsonify(ok=False, error="mux failed"), 500
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
 
 @app.get("/files/<job>/<name>")
 def get_file(job, name):
