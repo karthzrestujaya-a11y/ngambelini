@@ -1213,7 +1213,8 @@ async function kkIosMux(vblob,MIX,P){
   var oc=new OfflineAudioContext(2,Math.ceil(dur*sr),sr);
   // original sound, ducked while a new voice line plays
   var orig=null;try{if(S.file){var ab=await S.file.arrayBuffer();orig=await oc.decodeAudioData(ab)}}catch(e){clog("orig decode fail "+(e&&e.message))}
-  if(orig){MIX.segs.forEach(function(g){var src=oc.createBufferSource();src.buffer=orig;var gn=oc.createGain();src.connect(gn);gn.connect(oc.destination);
+  /* 17 Dec 2026: dubbed video = original sound fully off (it was only muted under each new line, so the original voice came back in the gaps) */
+  if(orig&&!P.dub){MIX.segs.forEach(function(g){var src=oc.createBufferSource();src.buffer=orig;var gn=oc.createGain();src.connect(gn);gn.connect(oc.destination);
     var st=Math.max(0,g.o);gn.gain.setValueAtTime(1,0);
     if(P.dub){P.lines.forEach(function(L){var a=Math.max(L.start-0.15,g.s),b=Math.min(Math.max(L.end,L._dend||0)+0.15,g.e);if(b>a){gn.gain.setTargetAtTime(0,st+(a-g.s),0.05);gn.gain.setTargetAtTime(1,st+(b-g.s),0.05)}})}
     try{src.start(st,g.s,Math.max(0.05,g.e-g.s))}catch(e){}})}
