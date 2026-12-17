@@ -343,5 +343,15 @@ window.KK_TA = {
  "Thank you. We will check this result.": "நன்றி. இந்த முடிவை நாங்கள் சரிபார்ப்போம்.",
  "I own this video or have the right to use it.": "இந்த வீடியோ என்னுடையது அல்லது இதைப் பயன்படுத்த எனக்கு உரிமை உண்டு.",
  "I own this photo or have the right to use it.": "இந்தப் புகைப்படம் என்னுடையது அல்லது இதைப் பயன்படுத்த எனக்கு உரிமை உண்டு.",
- "Tick the box first: you own it or have the right to use it.": "முதலில் பெட்டியைத் தேர்வு செய்யவும்: இது உங்களுடையது அல்லது பயன்படுத்த உரிமை உண்டு."
+ "Tick the box first: you own it or have the right to use it.": "முதலில் பெட்டியைத் தேர்வு செய்யவும்: இது உங்களுடையது அல்லது பயன்படுத்த உரிமை உண்டு.",
+ "Your product / affiliate link (optional)": "உங்கள் பொருள் / அஃபிலியேட் லிங்க் (விருப்பம்)",
+ "Shopee, Lazada, TikTok Shop, Mercado Livre, or any link": "Shopee, Lazada, TikTok Shop, Mercado Livre அல்லது எந்த லிங்க்கும்",
+ "TikTok hides links in captions — add your product in TikTok Shop when posting.": "TikTok கேப்ஷனில் லிங்க்குகளை மறைக்கிறது — பதிவிடும்போது உங்கள் பொருளை TikTok Shop-ல் சேர்க்கவும்.",
+ "Please enter a valid link (starting with https://).": "சரியான லிங்க்கை உள்ளிடவும் (https:// என்று தொடங்க வேண்டும்).",
+ "Clear link": "லிங்க்கை அழி",
+ "Snap your product → pick style → get your selling video": "உங்கள் பொருளைப் படம் எடுங்கள் → ஸ்டைலைத் தேர்ந்தெடுங்கள் → விற்பனை வீடியோ தயார்",
+ "Making your selling video now…": "உங்கள் விற்பனை வீடியோ இப்போது உருவாகிறது…",
+ "Here's your video! Copy the caption with your link 👇": "இதோ உங்கள் வீடியோ! உங்கள் லிங்க்குடன் கேப்ஷனை நகலெடுங்கள் 👇",
+ "Here's your video! Save it and post it 👇": "இதோ உங்கள் வீடியோ! சேமித்து பதிவிடுங்கள் 👇",
+ "Caption": "கேப்ஷன்"
 };

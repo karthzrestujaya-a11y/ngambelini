@@ -902,7 +902,11 @@ function showResult(){
 }
 var PCTA={ig:{MY:"Link kat bio tau! ",ID:"Link ada di bio ya! ",PH:"Link nasa bio! ",TH:"ลิงก์อยู่ในไบโอนะคะ! ",VN:"Link ở bio nha mấy bà! ",BR:"Link na bio, gente! ",SA:"الرابط في البايو يا جماعة! ","ta-IN":"லிங்க் பயோல இருக்கு! "},fb:{MY:"Link dalam komen! ",ID:"Link ada di komen! ",PH:"Link nasa comments! ",TH:"ลิงก์อยู่ในคอมเมนต์เลย! ",VN:"Link ở bình luận nha! ",BR:"Link nos comentários! ",SA:"الرابط في التعليقات! ","ta-IN":"லிங்க் கமெண்ட்ல இருக்கு! "},yt:{MY:"Link kat description! ",ID:"Link di deskripsi! ",PH:"Link nasa description! ",TH:"ลิงก์อยู่ในคำอธิบายนะ! ",VN:"Link ở phần mô tả nha! ",BR:"Link na descrição! ",SA:"الرابط في الوصف تحت! ","ta-IN":"லிங்க் டிஸ்கிரிப்ஷன்ல இருக்கு! "}};
 var PTAGS={tt:[],ig:["#reels","#reelsinstagram"],fb:["#fbreels","#reels"],yt:["#shorts","#youtubeshorts"]};
-function ctaFor(c){return S.plat==="tt"?((S.res.cta||{})[c]||""):(PCTA[S.plat][c]||(S.res&&S.res.cta||{})[c]||"")}
+function ctaFor(c){if(S.plat!=="tt"&&S.plat!=="yt"&&window.kkAffLink&&kkAffLink()&&KKLCTA[c])return KKLCTA[c];return S.plat==="tt"?((S.res.cta||{})[c]||""):(PCTA[S.plat][c]||(S.res&&S.res.cta||{})[c]||"")}
+/* product / affiliate link (test app, Dec 2026): line after the caption + CTA pointing to the caption */
+var KKPLINK={MY:"Link sini: ",ID:"Cek di sini: ",PH:"Dito ang link: ",TH:"กดลิงก์นี้เลย: ",VN:"Link đây nha: ",BR:"Link aqui: ",SA:"الرابط هنا: ","ta-IN":"லிங்க் இதோ: "};
+var KKLCTA={MY:"Link dalam caption! ",ID:"Link ada di caption! ",PH:"Link nasa caption! ",TH:"ลิงก์อยู่ในแคปชันนะ! ",VN:"Link ở caption nha! ",BR:"Link na legenda! ",SA:"الرابط في الوصف! ","ta-IN":"லிங்க் கேப்ஷன்ல இருக்கு! "};
+function kkAffLine(c){var l=window.kkAffLink&&kkAffLink();return l?"\n"+(KKPLINK[c]||"Link: ")+l:""}
 function subsRaw(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x,i){return{oi:i,start:+x.start||0,end:+x.end||0,text:String(x.text||""),g:x.g==="m"||x.g==="f"?x.g:"",sx:x.sx==null?null:+x.sx}}).filter(function(x){return x.text&&x.end>x.start})}
 /* timing check: snap each line to when the actor really starts talking (S.vad), give it a time window */
 function subsFor(c){var raw=subsRaw(c);if(!raw.length||!window.KKS)return raw;S.syncC=S.syncC||{};
@@ -914,11 +918,12 @@ function fillCountry(){
   var hb=esc((r.hook&&r.hook.better&&r.hook.better[c])||"");$("hBetter").innerHTML="<b>Try this hook:</b> "+(c==="SA"?'<span dir="rtl" style="display:block">'+hb+"</span>":hb);
   ["capBox","subList"].forEach(function(id){if(c==="SA")$(id).setAttribute("dir","rtl");else $(id).removeAttribute("dir")});
   var capTxt=((r.caption||{})[c]||"");if(S.plat!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link").replace(/ตะกร้า(สี)?(เหลือง|ส้ม)?/g,"ลิงก์").replace(/giỏ\s*(hàng)?\s*(màu)?\s*(vàng|cam)?/gi,"link").replace(/(carrinho|cestinha|sacolinha)(\s+(laranja|amarel[oa]))?/gi,"link").replace(/(ال)?(سلة|سله)(\s+(ال)?(صفراء|صفرا))?/g,"الرابط");
-  var cap=capTxt+"\n\n"+((r.hashtags||{})[c]||[]).map(function(h){return h.charAt(0)==="#"?h:"#"+h}).concat(PTAGS[S.plat]).join(" ");
+  var cap=(capTxt+kkAffLine(c)).replace(/^\n/,"")+"\n\n"+((r.hashtags||{})[c]||[]).map(function(h){return h.charAt(0)==="#"?h:"#"+h}).concat(PTAGS[S.plat]).join(" ");
   $("capBox").innerHTML=esc(cap)+'<button type="button" id="capCopy">Copy</button>';$("capCopy").onclick=function(){navigator.clipboard.writeText(cap);toast("Copied")};
   $("subList").innerHTML=subsFor(c).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("");
   $("cTitle").value=(r.title||{})[c]||"";S.dubBufs=null;
 }
+window.kkAff={S:S,fill:function(){fillCountry()},line:kkAffLine,cta:ctaFor,toast:function(m){toast(m)}};
 function fmt(t){var m=Math.floor(t/60),s=(t%60).toFixed(1);return m+":"+(s<10?"0":"")+s}
 $("bNew").onclick=function(){S.res=null;S.loc={};$("vResult").classList.add("hide");$("vPick").classList.remove("hide");$("rOut").innerHTML="";window.scrollTo(0,0)};
 $("bSrt").onclick=function(){
@@ -1518,8 +1523,8 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta-test.js?v=8" defer></script>
-<script src="/kolabku/i18n-test.js?v=41" defer></script>
+<script src="/kolabku/i18n-ta-test.js?v=9" defer></script>
+<script src="/kolabku/i18n-test.js?v=42" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
@@ -1887,6 +1892,76 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   new MutationObserver(mkSync).observe(rp,{attributes:true,attributeFilter:["class"]});
   new MutationObserver(mkSync).observe($("rBar"),{attributes:true,attributeFilter:["style"]});mkSync();
   perSync();
+})();
+</script>
+<style id="kkAffCss">
+/* product / affiliate link box + photo page Susila.ai (test app, Dec 2026). UI only. */
+.kkAff{margin:12px 0 4px}
+.kkAff label{display:block;font-weight:700;font-size:14px;margin:0 0 4px}
+.kkAffR{position:relative}
+.kkAffR input{width:100%;box-sizing:border-box;padding-right:44px}
+.kkAffX{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:16px;cursor:pointer}
+.kkAffH{font-size:12px;color:var(--mute);margin:4px 0 0}
+.kkAffE{font-size:12px;color:var(--bad);margin:4px 0 0}
+.kkAffT{font-size:12px;background:#FFF7E0;color:#3a2a00;border-radius:10px;padding:6px 10px;margin:6px 0 0}
+.kkPCap{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kkPCap .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kkPCap button{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 13.5px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.kkPCap p{margin:8px 0 0;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
+#pGo{background:linear-gradient(90deg,var(--pink),#ff7a59);box-shadow:0 8px 20px rgba(224,51,95,.3);font-size:16px}
+</style>
+<script id="kkAffJs">
+(function(){
+  var $=function(i){return document.getElementById(i)},K="kk-aff-link";
+  function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+  function su(txt,id){return el('<div class="kkSu"'+(id?' id="'+id+'"':'')+'><img src="susila.jpg" alt="Susila.ai" width="44" height="44"><p><span class="kkSuT"></span><button type="button" class="kkSuX" aria-label="Hide Susila.ai">✕</button></p></div>')}
+  function setSu(n,t){var x=n.querySelector(".kkSuT");if(x.getAttribute("data-k")!==t){x.setAttribute("data-k",t);x.textContent=t}}
+  function clean(v){v=String(v||"").trim();if(!v)return "";if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v="https://"+v.replace(/^\/+/,"");
+    try{var u=new URL(v);if(!/^https?:$/.test(u.protocol)||u.hostname.indexOf(".")<1||/\s/.test(v))return null;return u.href}catch(e){return null}}
+  var cur="";try{cur=clean(localStorage.getItem(K))||""}catch(e){}
+  window.kkAffLink=function(){return cur};
+  var boxes=[];
+  function mk(id){var b=el('<div class="kkAff"><label for="'+id+'">Your product / affiliate link (optional)</label><div class="kkAffR"><input type="url" id="'+id+'" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"><button type="button" class="kkAffX hide" aria-label="Clear link">✕</button></div><p class="kkAffH">Shopee, Lazada, TikTok Shop, Mercado Livre, or any link</p><p class="kkAffE hide">Please enter a valid link (starting with https://).</p><p class="kkAffT hide">TikTok hides links in captions — add your product in TikTok Shop when posting.</p></div>');
+    var inp=b.querySelector("input");inp.value=cur;
+    inp.addEventListener("change",function(){save(inp.value,b)});inp.addEventListener("blur",function(){save(inp.value,b)});
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();inp.blur()}});
+    b.querySelector(".kkAffX").onclick=function(){save("",b);inp.focus()};
+    boxes.push(b);return b}
+  var A=window.kkAff||{};
+  function refresh(){if(A.S&&A.S.res&&A.fill)try{A.fill()}catch(e){}}
+  function save(v,from){var c=clean(v);
+    if(c===null){from.querySelector(".kkAffE").classList.remove("hide");return}
+    from.querySelector(".kkAffE").classList.add("hide");
+    var changed=c!==cur;cur=c;try{if(c)localStorage.setItem(K,c);else localStorage.removeItem(K)}catch(e){}
+    sync();if(changed)refresh()}
+  function sync(){var tt=!A.S||!A.S.plat||A.S.plat==="tt";boxes.forEach(function(b){var i=b.querySelector("input");if(document.activeElement!==i)i.value=cur;
+    b.querySelector(".kkAffX").classList.toggle("hide",!i.value);b.querySelector(".kkAffT").classList.toggle("hide",!tt)})}
+  document.addEventListener("input",function(e){var b=e.target.closest&&e.target.closest(".kkAff");if(b){b.querySelector(".kkAffX").classList.toggle("hide",!e.target.value);b.querySelector(".kkAffE").classList.add("hide")}});
+  /* video screen: in step 3 "Post to" section (new layout), else before Make video */
+  var vb=mk("kkAffV"),post=$("kkPostN");
+  if(post&&post.parentNode)post.parentNode.insertBefore(vb,post.nextSibling);else if($("bRender"))$("bRender").parentNode.insertBefore(vb,$("bRender"));
+  var plat=$("plat");if(plat)new MutationObserver(sync).observe(plat,{attributes:true,subtree:true,attributeFilter:["class"]});
+  /* photo -> video: link box + Susila.ai (top, making, result) */
+  var pGo=$("pGo"),pOut=$("pOut");
+  if(pGo&&pOut){
+    var card=pGo.closest(".card");pGo.parentNode.insertBefore(mk("kkAffP"),pGo);
+    var top=su("","kkPSu1");setSu(top,"Snap your product → pick style → get your selling video");
+    var show=el('<button type="button" class="kkSuShow">Show Susila.ai</button>');
+    var h2=card.querySelector("h2");h2.parentNode.insertBefore(show,h2.nextSibling);h2.parentNode.insertBefore(top,show.nextSibling);
+    var st=su("","kkPSu2");st.classList.add("hide");pOut.parentNode.insertBefore(st,pOut);
+    var said="";
+    function pState(){var v=pOut.querySelector("video[src]"),b=pOut.querySelector("p b");if(b&&!v)said=b.textContent.trim();
+      var making=!v&&(pOut.querySelector(".kkWt,.spin")||/\S/.test(pOut.textContent))&&!pOut.querySelector('[style*="--bad"]');
+      if(v){setSu(st,cur?"Here's your video! Copy the caption with your link 👇":"Here's your video! Save it and post it 👇");st.classList.remove("hide");
+        if(cur&&!pOut.querySelector(".kkPCap")){var capT=(said||($("pName")&&$("pName").value.trim())||"")+(A.line?A.line((A.S&&A.S.country)||"MY"):"");capT=capT.replace(/^\n/,"");
+          var c=el('<div class="kkPCap"><div class="h"><b>Caption</b><button type="button">Copy</button></div><p></p></div>');c.querySelector("p").textContent=capT;
+          c.querySelector("button").onclick=function(){try{navigator.clipboard.writeText(capT)}catch(e){}if(A.toast)A.toast("Copied")};
+          var dl=pOut.querySelector("#pDl");if(dl)pOut.insertBefore(c,dl);else pOut.appendChild(c)}}
+      else if(making){setSu(st,"Making your selling video now…");st.classList.remove("hide")}
+      else st.classList.add("hide")}
+    new MutationObserver(pState).observe(pOut,{childList:true,subtree:true});pState();
+  }
+  sync();
 })();
 </script>
 </body>
