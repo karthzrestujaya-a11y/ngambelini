@@ -8,7 +8,7 @@ Follow it for every new screen, button or feature, so the app keeps one look.
 
 ## 1. Concept
 
-**"Rakam sekali, jual di mana-mana."** One video becomes 6 countries (MY, ID, PH, TH, VN, BR).
+**"Rakam sekali, jual di mana-mana."** One video becomes 7 countries (MY, ID, PH, TH, VN, BR, IN).
 
 The users are small sellers and TikTok affiliates, using a phone, often inside the TikTok in-app browser.
 
