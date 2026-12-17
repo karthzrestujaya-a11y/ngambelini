@@ -39,6 +39,12 @@ label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
 .pill.on{border-color:var(--pink);background:rgba(255,61,110,.14)}
 #cPills{display:grid;grid-template-columns:repeat(3,1fr)}#cPills .pill{padding:10px 4px}
 body.kkTN #premBox{display:none!important}
+#tnSlang{margin-top:12px}body:not(.kkTN) #tnSlang{display:none!important}
+.tsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.tsP{min-height:52px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.tsP b{font-size:14px;line-height:1.2;overflow-wrap:anywhere}.tsP span{font-size:11.5px;color:var(--mute);line-height:1.2;overflow-wrap:anywhere}
+.tsP.on{border-color:var(--pink);background:var(--accSoft);color:var(--pink)}
+@media (min-width:700px){.tsGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .pill:not([data-c]){white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:flex;align-items:center;justify-content:center}#cPills .pill[data-c=SA]{grid-column:1/-1}
 [dir=rtl]{font-family:"Noto Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}.copy[dir=rtl]{padding:12px 12px 12px 64px;text-align:right}.copy[dir=rtl] button{right:auto;left:8px}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 14px;text-align:center;cursor:pointer;background:var(--card2)}
@@ -453,6 +459,7 @@ footer{font-size:13px!important;line-height:1.55!important}
       <div class="pill" data-c="MY"><span class="cN">🇲🇾 Malaysia<span class="cSay" lang="und">“Weh, best gila!”</span></span></div><div class="pill" data-c="ID"><span class="cN">🇮🇩 Indonesia<span class="cSay" lang="und">“Guys, adem banget!”</span></span></div><div class="pill" data-c="PH"><span class="cN">🇵🇭 Philippines<span class="cSay" lang="und">“Grabe, ang ganda!”</span></span></div>
       <div class="pill" data-c="TH"><span class="cN">🇹🇭 Thailand<span class="cSay" lang="und">“ดีมากเลยอ่ะ”</span></span></div><div class="pill" data-c="VN"><span class="cN">🇻🇳 Vietnam<span class="cSay" lang="und">“Đẹp xỉu luôn á!”</span></span></div><div class="pill" data-c="BR"><span class="cN">🇧🇷 Brazil<span class="cSay" lang="und">“Gente, que lindo!”</span></span></div><div class="pill hide" data-c="LK" id="lkPill" style="grid-column:1/-1">🇱🇰 Sri Lanka (Tamil)</div><div class="pill hide" data-c="ta-IN" id="tnPill" style="grid-column:1/-1"><span class="cN">🇮🇳 Tamil Nadu<span class="cSay" lang="und">“செம்ம சூப்பர்!”</span></span></div>
     </div>
+    <div id="tnSlang" class="hide" role="group" aria-labelledby="tnSlangT"><div class="small mute" id="tnSlangT">Tamil slang style</div><div class="tsGrid"><button type="button" class="tsP" data-sl="tanglish" aria-pressed="false"><b lang="ta">சென்னை Tanglish</b><span>Chennai + English</span></button><button type="button" class="tsP" data-sl="madras" aria-pressed="false"><b lang="ta">மெட்ராஸ் பாஷை</b><span>Madras Bashai</span></button><button type="button" class="tsP" data-sl="madurai" aria-pressed="false"><b lang="ta">மதுரை</b><span>Madurai</span></button><button type="button" class="tsP" data-sl="kongu" aria-pressed="false"><b lang="ta">கொங்கு</b><span>Kongu · Coimbatore</span></button><button type="button" class="tsP" data-sl="nellai" aria-pressed="false"><b lang="ta">நெல்லை</b><span>Nellai · Tirunelveli</span></button></div></div>
   </div>
 
   <!-- VIDEO: 3 big steps. Extra settings live in one "More options" block. -->
@@ -776,7 +783,7 @@ function openTab(t){placeCountry(t);document.querySelectorAll("#tabs button").fo
 document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){openTab(b.dataset.t)}});
 function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);kkTN(c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
 /* Tamil Nadu: TikTok is not available in India, so videos are for Instagram / YouTube / Facebook Reels; no Premium voice (English/other-language voice only). */
-function kkTN(c){try{var tn=c==="ta-IN";document.body.classList.toggle("kkTN",tn);var t=document.querySelector('#plat .pill[data-p="tt"]');if(t)t.classList.toggle("hide",tn);if(tn&&S.plat==="tt"){S.plat="ig";document.querySelectorAll("#plat .pill").forEach(function(x){x.classList.toggle("on",x.dataset.p==="ig")})}}catch(e){}}
+function kkTN(c){try{var tn=c==="ta-IN";document.body.classList.toggle("kkTN",tn);var sr=$("tnSlang");if(sr)sr.classList.toggle("hide",!tn);var t=document.querySelector('#plat .pill[data-p="tt"]');if(t)t.classList.toggle("hide",tn);if(tn&&S.plat==="tt"){S.plat="ig";document.querySelectorAll("#plat .pill").forEach(function(x){x.classList.toggle("on",x.dataset.p==="ig")})}}catch(e){}}
 function kkIndiaUI(){try{var ok=!!(ME&&ME.india&&ME.india.open&&ME.india.open.indexOf("ta-IN")>=0);var p=$("tnPill");if(p)p.classList.toggle("hide",!ok);if(!ok&&S.country==="ta-IN")setCountry("MY")}catch(e){}}
 function loadFonts(c){try{if(document.fonts&&c==="ta-IN")document.fonts.load("800 52px 'Noto Sans Tamil'","தமிழ்").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="TH")document.fonts.load("800 52px 'Noto Sans Thai'","ไทยค่ะ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="VN")document.fonts.load("800 52px 'Plus Jakarta Sans'","ệ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="SA")arFont().then(function(){if(S.res)drawStill()})}catch(e){}}
 function arFont(){try{return document.fonts?Promise.all([document.fonts.load("800 52px 'Noto Sans Arabic'","يا جماعة"),document.fonts.load("600 22px 'Noto Sans Arabic'","الرابط")]).catch(function(){}):Promise.resolve()}catch(e){return Promise.resolve()}}
@@ -786,14 +793,19 @@ function ensureLoc(c){
   if(r.subs&&r.subs[c]&&r.subs[c].length)return Promise.resolve();
   if(S.loc[c])return S.loc[c];
   if(S.country===c)$("subList").innerHTML='<p class="small mute"><span class="spin"></span> Writing '+EXTRA[c]+' slang subtitles… (about 15 seconds)</p>';
-  var p=api("localise",{country:c,duration:S.duration||r.duration_s||0,transcript:r.transcript||[],lines:(r.subs&&r.subs.MY)||[],kind:r.kind||"",title:(r.title||{}).MY||"",hook:(r.hook&&r.hook.better&&r.hook.better.MY)||""}).then(function(j){
-    if(S.res!==r)return;var x=j.result||{};
+  var sl=c==="ta-IN"?S.slang:undefined;var p=api("localise",{country:c,slang:sl,duration:S.duration||r.duration_s||0,transcript:r.transcript||[],lines:(r.subs&&r.subs.MY)||[],kind:r.kind||"",title:(r.title||{}).MY||"",hook:(r.hook&&r.hook.better&&r.hook.better.MY)||""}).then(function(j){
+    if(S.res!==r)return;if(c==="ta-IN"&&sl!==S.slang){delete S.loc[c];if(S.country===c)ensureLoc(c).catch(function(){});return}var x=j.result||{};if(c==="ta-IN")r.taSlang=sl;
     ["subs","title","cta","caption","hashtags"].forEach(function(k){r[k]=r[k]||{};r[k][c]=x[k]});
     r.hook=r.hook||{};r.hook.better=r.hook.better||{};r.hook.better[c]=x.hook_better||"";
     delete S.loc[c];track("kk_localise");if(S.country===c){fillCountry();drawStill()}
   },function(e){delete S.loc[c];if(S.res===r&&S.country===c)$("subList").innerHTML='<p class="small" style="color:var(--bad)">Could not write '+EXTRA[c]+' subtitles. Tap the country again to retry.</p>';throw e});
   S.loc[c]=p;return p;
 }
+/* Tamil Nadu slang choice (test app, Dec 2026): 5 styles, sent to the server as "slang" in the dub request */
+var TA_SLANGS=["tanglish","madras","madurai","kongu","nellai"];S.slang=(function(v){return TA_SLANGS.indexOf(v)>=0?v:"tanglish"})(localStorage.getItem("kk-ta-slang"));
+function kkSlangUI(){document.querySelectorAll("#tnSlang .tsP").forEach(function(b){var on=b.dataset.sl===S.slang;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})}
+document.querySelectorAll("#tnSlang .tsP").forEach(function(b){b.onclick=function(){if(S.slang===b.dataset.sl)return;S.slang=b.dataset.sl;try{localStorage.setItem("kk-ta-slang",S.slang)}catch(e){}kkSlangUI();S.dubBufs=null;kkStopRun();var r=S.res;if(r&&r.subs&&r.subs["ta-IN"]&&r.taSlang!==S.slang){["subs","title","cta","caption","hashtags"].forEach(function(k){if(r[k])delete r[k]["ta-IN"]});if(r.hook&&r.hook.better)delete r.hook.better["ta-IN"];if(S.country==="ta-IN")ensureLoc("ta-IN").catch(function(){})}}});kkSlangUI();
+function kkSlangFor(c){return c==="ta-IN"?S.slang:undefined}
 document.querySelectorAll("#cPills .pill").forEach(function(p){p.onclick=function(){setCountry(p.dataset.c)}});setCountry(S.country);
 function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(function(p){p.onclick=function(){document.querySelectorAll("#"+id+" .pill").forEach(function(x){x.classList.toggle("on",x===p)});cb(p)}})}
 pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;S.dubBufs=null;kkStopRun()});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
@@ -997,10 +1009,10 @@ for(var p=44;p+8<=L;p+=2){var a=u[p],b=u[p+1],c=u[p+2],d=u[p+3];if(!(a>64&&a<91|
 if(!cut)return u;cut-=(cut-44)%2;var o=u.slice(0,cut),od=new DataView(o.buffer);od.setUint32(4,cut-8,true);od.setUint32(40,cut-44,true);return o}catch(e){return u}}
 async function getDub(){
   var prem=!!($("oPrem").checked&&!$("premBox").classList.contains("hide"))&&S.country!=="ta-IN";
-  var k=S.country+S.voice+(prem?"|P":"");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
-  var subs=subsFor(S.country);var j=await api("dub",{country:S.country,voice:S.voice,premium:prem,lines:subs.map(function(x){return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})});
+  var k=S.country+S.voice+(prem?"|P":"")+(S.country==="ta-IN"?"|"+S.slang:"");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
+  var subs=subsFor(S.country);var j=await api("dub",{country:S.country,voice:S.voice,slang:kkSlangFor(S.country),premium:prem,lines:subs.map(function(x){return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})});
   for(var rt=0;rt<2&&(j.audio||[]).some(function(a){return !a});rt++){await new Promise(function(r){setTimeout(r,3000)});var miss=[];j.audio.forEach(function(a,i){if(!a)miss.push(i)});
-    var j2=await api("dub",{country:S.country,voice:S.voice,premium:prem&&!j.premium_fallback,lines:miss.map(function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})}).catch(function(){return{}});
+    var j2=await api("dub",{country:S.country,voice:S.voice,slang:kkSlangFor(S.country),premium:prem&&!j.premium_fallback,lines:miss.map(function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})}).catch(function(){return{}});
     miss.forEach(function(i,n){if(j2.audio&&j2.audio[n]){j.audio[i]=j2.audio[n];if(j2.texts&&j2.texts[n]){j.texts=j.texts||[];j.texts[i]=j2.texts[n]}}})}
   if(prem&&j.premium_fallback)toast("Premium voice busy — used standard voice, your premium credit was returned.");
   if((j.audio||[]).some(function(a){return !a}))throw new Error("The voice engine is busy. Please tap Make video again in a minute.");
@@ -1523,8 +1535,8 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta-test.js?v=9" defer></script>
-<script src="/kolabku/i18n-test.js?v=42" defer></script>
+<script src="/kolabku/i18n-ta-test.js?v=10" defer></script>
+<script src="/kolabku/i18n-test.js?v=43" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
