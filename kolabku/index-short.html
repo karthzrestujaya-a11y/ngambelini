@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- TEST COPY (17 Dec 2026): shorter phone layout, owner asked. Live page is index.html; do not link to this file. -->
+<script>/* old app links → /kolabku/app/ (pilot codes, payments, Google/WhatsApp login returns).
+   10 Dec 2026 (owner asked): everyone else, returning users too, sees this landing page; "Log in" / "Try" open the app.
+   ?c=MY etc. (country pages) now opens this landing in that country instead of the app. */
+(function(){var q=new URLSearchParams(location.search),h=location.hash||"",app=["pilot","paid","pay","code","error","error_description","token_hash","type"];
+var cc=(q.get("c")||"").toUpperCase(),isC=/^(MY|ID|PH|TH|VN|BR)$/.test(cc);
+if(cc==="IN"){q.delete("c");var r=q.toString();location.replace("/kolabku/in/index-short.html"+(r?"?"+r:"")+h);return}
+var go=app.some(function(k){return q.has(k)})||(q.has("c")&&!isC)||/access_token|refresh_token|error=/.test(h);
+if(isC&&!go){try{localStorage.setItem("kkc",cc);localStorage.setItem("kk-country",cc);localStorage.setItem("kkonly",cc);localStorage.setItem("kkl",{MY:"ms",ID:"id",PH:"tl",TH:"th",VN:"vi",BR:"pt"}[cc])}catch(e){}}
+if(!q.has("c")){try{localStorage.removeItem("kkonly")}catch(e){}}
+if(go)location.replace("/kolabku/app/"+location.search+h)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KolabKu — your product video in local slang, 7 countries</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/kolabku/favicon-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/kolabku/icon-192.png"><link rel="apple-touch-icon" href="/kolabku/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAF7F4;--card:#fff;--line:#ECE6E1;--ink:#1F1B24;--mute:#6E6875;--acc:#E0335F;--soft:#FDEBEF;--ok:#14866D}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans", system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.top{background:rgba(250,247,244,.94);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;max-width:1120px}
+.logo{display:flex;align-items:center;min-height:44px}.logo img{display:block;height:28px;width:auto}
+.sp{flex:1}
+.lang{background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:999px;min-height:40px;padding:0 10px;font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.login{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.place{font:500 12px "Geist Mono",ui-monospace,monospace;color:var(--acc);background:var(--soft);border-radius:8px;padding:4px 8px}
+.flags{display:flex;gap:6px;width:100%}.flags button{flex:1;min-height:36px;font:500 12px "Geist Mono",ui-monospace,monospace;color:var(--mute);border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;padding:0}
+.flags button[aria-pressed=true]{color:var(--acc);border-color:var(--acc);background:var(--soft)}
+@media(min-width:700px){.flags{width:auto}.flags button{min-width:40px}}
+.hero{text-align:center;padding:14px 0 6px}
+h1{margin:0;font-size:clamp(26px,7.2vw,40px);line-height:1.12;font-weight:800;text-wrap:balance}
+h1 .b{display:block;color:var(--acc);font-size:.62em;margin-top:4px;font-weight:700}
+h1 .en,h2 .en{display:block;color:var(--mute);font-size:14px;font-weight:600;margin-top:3px}
+.vid{position:relative;margin:12px auto 12px;height:min(46vh,420px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#E9E1DC;box-shadow:0 14px 36px rgba(224,51,95,.20)}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;right:8px;bottom:8px;min-height:40px;padding:0 12px;border-radius:99px;border:0;background:rgba(0,0,0,.62);color:#fff;font:600 13px "Plus Jakarta Sans", sans-serif;cursor:pointer}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:400px;margin:0 auto;min-height:52px;padding:8px 18px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;text-decoration:none;border:0;font-family:inherit;text-align:center}
+.btn small{font-weight:600;font-size:12.5px;opacity:.92}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:44px;font-size:15px;font-weight:700}
+.btn.soon{background:#F1ECE8;color:var(--mute);cursor:default}
+.sec{padding:18px 0 4px}
+h2{margin:0 0 10px;font-size:20px;line-height:1.2}
+.ctag{font:500 12px "Geist Mono",ui-monospace,monospace;background:var(--soft);color:var(--acc);border-radius:6px;padding:2px 6px;vertical-align:3px}
+.how{display:flex;align-items:flex-start;justify-content:space-between;gap:4px}
+.how .s{flex:1;text-align:center;font-size:13px;font-weight:700;line-height:1.25}
+.how .s i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:14px;background:var(--soft);color:var(--acc)}
+.how .s .en{display:block;color:var(--mute);font-weight:600;font-size:11.5px}
+.how .ar{color:var(--mute);font-size:22px;line-height:46px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#F1ECE8;border-radius:14px;padding:4px}
+.seg button{position:relative;border:0;background:transparent;border-radius:11px;min-height:52px;padding:6px 2px;cursor:pointer;font:700 14px "Plus Jakarta Sans", sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.seg button b{font:600 13px "Geist Mono",ui-monospace,monospace;color:var(--acc);white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--card);box-shadow:0 2px 8px rgba(31,27,36,.10)}
+.seg .tg{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;background:var(--acc);color:#fff;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px 12px;margin-top:8px}
+.panel ul{list-style:none;padding:0;margin:0 0 10px}
+.panel li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:15px}
+.panel li:before{content:"";flex:none;width:17px;height:17px;margin-top:3px;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat}
+.panel li .en{display:block;color:var(--mute);font-size:12.5px}
+.panel .pm{font:600 22px "Geist Mono",ui-monospace,monospace;color:var(--acc)}.panel .pm small{font:600 13px "Plus Jakarta Sans",sans-serif;color:var(--mute)}
+.line{font-size:13px;color:var(--mute);margin:8px 0 0}.line b{color:var(--ink)}.line b.p{color:var(--acc);font-family:"Geist Mono",ui-monospace,monospace}
+.eb{font-size:13px;margin:6px 0 0;padding:7px 10px;border-radius:10px;background:var(--soft);color:var(--ink)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:6px}
+summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px;min-height:24px}summary::-webkit-details-marker{display:none}
+summary:after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}details[open] summary:after{transform:rotate(-135deg)}
+summary .en{display:block;color:var(--mute);font-size:13px;font-weight:600}
+details p{margin:8px 0 0;color:var(--mute);font-size:14.5px}
+.end{padding:18px 0 14px;text-align:center}.end .small{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+footer{border-top:1px solid var(--line);text-align:center;font-size:12px;line-height:1.45;color:var(--mute);padding:12px 0 22px}
+footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/kolabku/" aria-label="KolabKu"><img src="/kolabku/logo-head.png" alt="KolabKu" width="105" height="28"></a><div class="sp"></div>
+  <select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="ms">BM</option><option value="id">ID</option><option value="tl">PH</option><option value="th">ไทย</option><option value="vi">VI</option><option value="pt">PT</option></select>
+  <a class="login" href="/kolabku/app/" data-t="login">Log in</a>
+  <nav class="flags" id="flags" aria-label="Country"></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1><span data-t="h1a">1 video → 7 countries.</span><span class="b" data-t="h1b">Record once, sell everywhere.</span></h1>
+  <div class="vid"><video id="hv" muted loop playsinline autoplay preload="metadata"></video><button class="snd" id="hs" type="button" data-t="snd">Sound on</button></div>
+  <a class="btn" href="/kolabku/app/" data-t="try">Try 3 videos free</a>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2 data-t="hh">How it works</h2>
+  <div class="how"><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></i><span data-t="s1">Upload</span></div><span class="ar" aria-hidden="true">›</span><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></i><span data-t="s2">Pick country</span></div><span class="ar" aria-hidden="true">›</span><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></i><span data-t="s3">Download</span></div></div>
+</div></section>
+<section class="sec" id="price"><div class="wrap">
+  <h2 id="ph">Prices</h2>
+  <div class="seg" id="seg" role="tablist" aria-label="Plans"></div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+  <p class="line" id="xl"></p>
+  <p class="eb" data-t="eb">Early bird (first 100 payers): price locked 12 months + 10 bonus dubs + 1 Premium video.</p>
+  <p class="line" data-t="pay">Pay inside the app with card (Stripe). Cancel anytime.</p>
+</div></section>
+<section class="sec"><div class="wrap" id="faq"></div></section>
+<section class="end"><div class="wrap"><a class="btn" href="/kolabku/app/" data-t="try">Try 3 videos free</a><p class="small" data-t="c1">No card needed</p></div></section>
+</main>
+<footer><div class="wrap">KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="https://ngambelini.com/privacy.html">Privacy</a> · <a href="https://ngambelini.com/terms.html">Terms</a> · <a href="/kolabku/grants/">Grant finder</a><br><span data-t="ai">AI can make mistakes. Check every video before posting. Label AI videos as AI-generated on TikTok.</span><br><span data-t="pv">We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></div></footer>
+<script>
+{
+const C=[
+ {c:"MY",n:"Malaysia",p:["RM9.50","RM18.50","RM49.10"],x:"RM13.10"},
+ {c:"ID",n:"Indonesia",p:["Rp32.000","Rp68.000","Rp167.000"],x:"Rp41.000"},
+ {c:"PH",n:"Philippines",p:["₱131","₱248","₱653"],x:"₱159"},
+ {c:"TH",n:"Thailand",p:["฿77","฿149","฿347"],x:"฿99"},
+ {c:"VN",n:"Vietnam",p:["59.000₫","122.000₫","248.000₫"],x:"69.000₫"},
+ {c:"BR",n:"Brazil",p:["R$13,10","R$24,80","R$59,90"],x:"R$16,90"},
+ {c:"IN",n:"India",p:["₹77","₹149","₹599"],x:"₹239"}];
+const T={
+ms:{mzp:"Gambar → video",ex1:"Tengok dulu",ex2:"Video sama, 7 negara. Tekan untuk main dengan bunyi.",login:"Log masuk",h1a:"1 video → 7 negara.",h1b:"Rakam sekali, jual di mana-mana.",lead:"Upload TikTok atau Reel korang. KolabKu tulis semula dalam slanga jalanan betul, suarakan dalam loghat tempatan, ikut masa korang bercakap, dan bagi semua saiz: TikTok, Reels, Shorts.",try:"Cuba 3 video percuma",see:"Tengok 7 negara",c1:"Tak perlu kad",c2:"Voice note apa korang nak",c3:"Semua saiz percuma",sound:"Tekan untuk bunyi",pl:"<b class=\"pp\">XXXX</b> sebulan = <b class=\"pp\">XX</b> video<br><span style=\"font-size:15px;font-weight:600\">3 video pertama percuma</span>",sh:"Selamat datang",vg:"Video di sini",ss:"Rakan KolabKu pertama kami. Video mereka dalam 7 bahasa akan datang tak lama lagi.",hh:"Macam mana nak guna",eb:"Early bird, 100 pelanggan pertama: harga dikunci 12 bulan + 10 dub percuma + 1 video suara Premium percuma.",free:"<b>Mula percuma:</b> semakan AI, sari kata, salinan disunting, skrip dan perancang. Akaun baru dapat 3 dub slanga dan 1 video gambar AI. Semua saiz (TikTok, Reels, Shorts) dan \"Muat turun semua\" percuma untuk semua pelan.",pay:"Bayar dalam app dengan kad (Stripe). Boleh cancel bila-bila masa.",fh:"Soalan",eh:"Video korang yang seterusnya boleh jual di 7 negara.",ai:"AI boleh silap. Semak setiap video sebelum post. Labelkan video AI sebagai AI-generated di TikTok.",pv:"Kami simpan teks skrip sahaja untuk tambah baik hasil. Video dan gambar anda dipadam selepas dimuat turun, atau dalam masa 5 jam."},
+id:{mzp:"Foto → video",ex1:"Lihat dulu",ex2:"Video sama, 7 negara. Ketuk untuk putar dengan suara.",login:"Masuk",h1a:"1 video → 7 negara.",h1b:"Rekam sekali, jualan di mana-mana.",lead:"Upload TikTok atau Reels kamu. KolabKu tulis ulang pakai bahasa gaul lokal, kasih suara logat setempat yang pas sama waktu bicara, plus semua ukuran: TikTok, Reels, Shorts.",try:"Coba 3 video gratis",see:"Lihat 7 negara",c1:"Nggak perlu kartu",c2:"Kirim voice note maunya apa",c3:"Semua ukuran gratis",sound:"Ketuk untuk suara",pl:"<b class=\"pp\">XXXX</b> sebulan = <b class=\"pp\">XX</b> video<br><span style=\"font-size:15px;font-weight:600\">3 video pertama gratis</span>",sh:"Selamat datang",vg:"Video di sini",ss:"Partner KolabKu pertama kami. Video mereka dalam 7 bahasa segera hadir.",hh:"Cara pakainya",eb:"Early bird, 100 pelanggan pertama: harga dikunci 12 bulan + 10 dub bonus + 1 video suara Premium gratis.",free:"<b>Mulai gratis:</b> cek AI, subtitle, versi editan, skrip dan planner. Akun baru dapat 3 dub bahasa gaul dan 1 video foto AI. Semua ukuran (TikTok, Reels, Shorts) dan \"Download semua\" gratis di semua paket.",pay:"Bayar di dalam aplikasi pakai kartu (Stripe). Bisa batal kapan aja.",fh:"Pertanyaan",eh:"Video kamu berikutnya bisa laku di 7 negara.",ai:"AI bisa salah. Cek setiap video sebelum posting. Tandai video AI sebagai AI-generated di TikTok.",pv:"Kami cuma simpan teks skrip untuk memperbaiki hasil. Video dan foto kamu dihapus setelah di-download, atau paling lama 5 jam."},
+tl:{mzp:"Litrato → video",ex1:"Tingnan muna",ex2:"Parehong video, 7 na bansa. Pindutin para i-play na may tunog.",login:"Mag-log in",h1a:"1 video → 7 na bansa.",h1b:"Isang record lang, benta kahit saan.",lead:"I-upload ang TikTok o Reel mo. Isusulat ulit ng KolabKu sa totoong street slang, lalagyan ng local na boses na sakto sa timing ng pagsasalita, at bibigyan ka ng lahat ng size: TikTok, Reels, Shorts.",try:"Subukan ang 3 video nang libre",see:"Tingnan ang 7 na bansa",c1:"Walang card na kailangan",c2:"I-voice note lang ang gusto mo",c3:"Libre lahat ng size",sound:"Pindutin para sa tunog",pl:"<b class=\"pp\">XXXX</b> kada buwan = <b class=\"pp\">XX</b> na video<br><span style=\"font-size:15px;font-weight:600\">Libre ang unang 3 video</span>",sh:"Maligayang pagdating",vg:"Dito ang video",ss:"Ang aming unang KolabKu partner. Malapit na ang video nila sa 7 na wika.",hh:"Paano gamitin",eb:"Early bird, unang 100 na magbabayad: naka-lock ang presyo mo nang 12 buwan + 10 bonus dubs + 1 libreng Premium voice video.",free:"<b>Libre para magsimula:</b> AI check, subtitles, edited copy, scripts at planner. May 3 slang dubs at 1 AI photo video ang bagong account. Lahat ng size (TikTok, Reels, Shorts) at \"I-download lahat\" ay libre sa bawat plan.",pay:"Magbayad sa loob ng app gamit ang card (Stripe). Pwedeng i-cancel kahit kailan.",fh:"Mga tanong",eh:"Pwedeng mabenta sa 7 na bansa ang susunod mong video.",ai:"Pwedeng magkamali ang AI. I-check ang bawat video bago i-post. Lagyan ng AI-generated label ang AI videos sa TikTok.",pv:"Script text lang ang tinatago namin para gumanda ang resulta. Binubura ang videos at photos mo pagka-download, o sa loob ng 5 oras."},
+th:{mzp:"รูป → วิดีโอ",ex1:"ดูก่อน",ex2:"วิดีโอเดียวกัน 7 ประเทศ แตะเพื่อเล่นพร้อมเสียง",login:"เข้าสู่ระบบ",h1a:"1 คลิป → 7 ประเทศ",h1b:"ถ่ายครั้งเดียว ขายได้ทุกที่",lead:"อัปโหลด TikTok หรือ Reels ของคุณ KolabKu จะเขียนใหม่เป็นภาษาพูดแบบคนท้องถิ่น พากย์เสียงสำเนียงท้องถิ่นให้ตรงจังหวะการพูด และได้ทุกขนาด: TikTok, Reels, Shorts",try:"ลองฟรี 3 คลิป",see:"ดู 7 ประเทศ",c1:"ไม่ต้องใช้บัตร",c2:"ส่งวอยซ์บอกสิ่งที่อยากได้",c3:"ทุกขนาดฟรี",sound:"แตะเพื่อเปิดเสียง",pl:"<b class=\"pp\">XXXX</b> ต่อเดือน = <b class=\"pp\">XX</b> คลิป<br><span style=\"font-size:15px;font-weight:600\">3 คลิปแรกฟรี</span>",sh:"ยินดีต้อนรับ",vg:"วิดีโออยู่ตรงนี้",ss:"พาร์ทเนอร์ KolabKu รายแรกของเรา วิดีโอของพวกเขาใน 7 ภาษากำลังจะมาเร็ว ๆ นี้",hh:"ใช้งานยังไง",eb:"Early bird สำหรับ 100 คนแรกที่ชำระเงิน: ล็อกราคา 12 เดือน + โบนัส 10 พากย์ + วิดีโอเสียง Premium ฟรี 1 คลิป",free:"<b>เริ่มต้นฟรี:</b> ตรวจด้วย AI, ซับไตเติล, ฉบับตัดต่อ, สคริปต์ และตัววางแผน บัญชีใหม่ได้พากย์ภาษาพูด 3 ครั้ง และวิดีโอรูป AI 1 คลิป ทุกขนาด (TikTok, Reels, Shorts) และ \"ดาวน์โหลดทั้งหมด\" ฟรีทุกแพ็กเกจ",pay:"ชำระในแอปด้วยบัตร (Stripe) ยกเลิกได้ทุกเมื่อ",fh:"คำถาม",eh:"คลิปถัดไปของคุณขายได้ใน 7 ประเทศ",ai:"AI อาจผิดพลาดได้ ตรวจทุกคลิปก่อนโพสต์ และติดป้าย AI-generated บน TikTok",pv:"เราเก็บเฉพาะข้อความสคริปต์เพื่อปรับปรุงผลลัพธ์ วิดีโอและรูปของคุณจะถูกลบหลังดาวน์โหลด หรือภายใน 5 ชั่วโมง"},
+vi:{mzp:"Ảnh → video",ex1:"Xem trước",ex2:"Cùng một video, 7 quốc gia. Bấm để phát có tiếng.",login:"Đăng nhập",h1a:"1 video → 7 quốc gia.",h1b:"Quay một lần, bán khắp nơi.",lead:"Tải lên TikTok hoặc Reels của bạn. KolabKu viết lại bằng tiếng lóng đời thường, lồng giọng địa phương khớp nhịp nói, và xuất đủ mọi kích thước: TikTok, Reels, Shorts.",try:"Thử miễn phí 3 video",see:"Xem 7 quốc gia",c1:"Không cần thẻ",c2:"Gửi voice note nói bạn muốn gì",c3:"Mọi kích thước đều miễn phí",sound:"Chạm để bật tiếng",pl:"<b class=\"pp\">XXXX</b> mỗi tháng = <b class=\"pp\">XX</b> video<br><span style=\"font-size:15px;font-weight:600\">3 video đầu miễn phí</span>",sh:"Chào mừng",vg:"Video ở đây",ss:"Đối tác KolabKu đầu tiên của chúng tôi. Video của họ bằng 7 ngôn ngữ sắp ra mắt.",hh:"Cách dùng",eb:"Early bird cho 100 khách trả phí đầu tiên: giữ nguyên giá 12 tháng + tặng 10 lượt lồng tiếng + 1 video giọng Premium miễn phí.",free:"<b>Bắt đầu miễn phí:</b> kiểm tra AI, phụ đề, bản đã chỉnh, kịch bản và lịch đăng. Tài khoản mới được 3 lượt lồng tiếng và 1 video ảnh AI. Mọi kích thước (TikTok, Reels, Shorts) và \"Tải tất cả\" đều miễn phí ở mọi gói.",pay:"Thanh toán trong app bằng thẻ (Stripe). Huỷ bất cứ lúc nào.",fh:"Câu hỏi",eh:"Video tiếp theo của bạn có thể bán ở 7 quốc gia.",ai:"AI có thể sai. Kiểm tra từng video trước khi đăng. Gắn nhãn AI-generated cho video AI trên TikTok.",pv:"Chúng tôi chỉ giữ phần chữ kịch bản để cải thiện kết quả. Video và ảnh của bạn bị xoá sau khi tải về, hoặc trong vòng 5 giờ."},
+pt:{mzp:"Foto → vídeo",ex1:"Veja antes",ex2:"Mesmo vídeo, 7 países. Toque para tocar com som.",login:"Entrar",h1a:"1 vídeo → 7 países.",h1b:"Grave uma vez, venda em todo lugar.",lead:"Envie seu TikTok ou Reels. O KolabKu reescreve com a gíria de verdade de cada país, dubla com sotaque local no tempo da sua fala e entrega todos os formatos: TikTok, Reels, Shorts.",try:"Teste 3 vídeos grátis",see:"Ver os 7 países",c1:"Sem cartão",c2:"Mande um áudio dizendo o que quer",c3:"Todos os formatos grátis",sound:"Toque para ouvir",pl:"<b class=\"pp\">XXXX</b> por mês = <b class=\"pp\">XX</b> vídeos<br><span style=\"font-size:15px;font-weight:600\">Os 3 primeiros vídeos são grátis</span>",sh:"Bem-vindo",vg:"O vídeo fica aqui",ss:"Nosso primeiro parceiro KolabKu. O vídeo deles em 7 idiomas chega em breve.",hh:"Como funciona",eb:"Early bird para os 100 primeiros pagantes: preço travado por 12 meses + 10 dublagens bônus + 1 vídeo com voz Premium grátis.",free:"<b>Comece grátis:</b> checagem por IA, legendas, versão editada, roteiros e planejador. Contas novas ganham 3 dublagens com gíria e 1 vídeo de foto com IA. Todos os formatos (TikTok, Reels, Shorts) e \"Baixar tudo\" são grátis em todos os planos.",pay:"Pague no app com cartão (Stripe). Cancele quando quiser.",fh:"Perguntas",eh:"Seu próximo vídeo pode vender em 7 países.",ai:"A IA pode errar. Confira cada vídeo antes de postar. Marque vídeos de IA como AI-generated no TikTok.",pv:"Guardamos só o texto do roteiro para melhorar os resultados. Seus vídeos e fotos são apagados depois do download, ou em até 5 horas."}};
+const S2={
+en:{s1:"Upload",s2:"Pick country",s3:"Download",eb:"Early bird (first 100 payers): price locked 12 months + 10 bonus dubs + 1 Premium video.",x:"1 extra AI video",xd:"one-off, no plan needed",c1:"No card needed",snd:"Sound on",off:"Sound off"},
+ms:{s1:"Upload",s2:"Pilih negara",s3:"Muat turun",eb:"Early bird (100 pembayar pertama): harga dikunci 12 bulan + 10 dub bonus + 1 video Premium.",x:"1 video AI tambahan",xd:"sekali bayar, tak perlu pelan",c1:"Tak perlu kad",snd:"Bunyi",off:"Senyap"},
+id:{s1:"Upload",s2:"Pilih negara",s3:"Download",eb:"Early bird (100 pembayar pertama): harga dikunci 12 bulan + 10 dub bonus + 1 video Premium.",x:"1 video AI tambahan",xd:"sekali bayar, tanpa paket",c1:"Nggak perlu kartu",snd:"Suara",off:"Senyap"},
+tl:{s1:"I-upload",s2:"Pumili ng bansa",s3:"I-download",eb:"Early bird (unang 100 na magbabayad): naka-lock ang presyo nang 12 buwan + 10 bonus dubs + 1 Premium video.",x:"1 extra AI video",xd:"isang bayad lang, walang plan",c1:"Walang card na kailangan",snd:"May tunog",off:"Walang tunog"},
+th:{s1:"อัปโหลด",s2:"เลือกประเทศ",s3:"ดาวน์โหลด",eb:"Early bird (100 คนแรกที่ชำระ): ล็อกราคา 12 เดือน + โบนัส 10 พากย์ + วิดีโอ Premium 1 คลิป",x:"วิดีโอ AI เพิ่ม 1 คลิป",xd:"จ่ายครั้งเดียว ไม่ต้องสมัครแพ็กเกจ",c1:"ไม่ต้องใช้บัตร",snd:"เปิดเสียง",off:"ปิดเสียง"},
+vi:{s1:"Tải lên",s2:"Chọn quốc gia",s3:"Tải về",eb:"Early bird (100 khách trả phí đầu tiên): giữ giá 12 tháng + 10 lượt lồng tiếng + 1 video Premium.",x:"Thêm 1 video AI",xd:"trả một lần, không cần gói",c1:"Không cần thẻ",snd:"Bật tiếng",off:"Tắt tiếng"},
+pt:{s1:"Envie",s2:"Escolha o país",s3:"Baixe",eb:"Early bird (100 primeiros pagantes): preço travado por 12 meses + 10 dublagens bônus + 1 vídeo Premium.",x:"1 vídeo de IA extra",xd:"pagamento único, sem plano",c1:"Sem cartão",snd:"Com som",off:"Sem som"}};
+for(const k in S2)if(k!=="en"&&T[k])Object.assign(T[k],S2[k]);
+const UI={en:["Prices in ","/month","Best value","Start free","Questions","Tap for sound"],ms:["Harga di ","/bulan","Paling berbaloi","Mula percuma","Soalan","Tekan untuk bunyi"],id:["Harga di ","/bulan","Paling hemat","Mulai gratis","Pertanyaan","Ketuk untuk suara"],tl:["Presyo sa ","/buwan","Sulit na sulit","Simulan nang libre","Mga tanong","Pindutin para sa tunog"],th:["ราคาใน ","/เดือน","คุ้มที่สุด","เริ่มฟรี","คำถาม","แตะเพื่อเปิดเสียง"],vi:["Giá tại ","/tháng","Đáng tiền nhất","Bắt đầu miễn phí","Câu hỏi","Chạm để bật tiếng"],pt:["Preços em ","/mês","Melhor custo","Começar grátis","Perguntas","Toque para ouvir"]};
+const PL={en:[["Lite",["20 slang dubs a month","All 7 countries","All sizes + Download all"]],["Starter",["30 slang dubs a month","2 AI photo videos","5 photo edits","All sizes + Download all"]],["Pro",["100 slang dubs a month","5 AI photo videos","15 photo edits","All sizes + Download all","Premium voices powered by ElevenLabs"]]],
+ms:[["Lite",["20 dub slanga sebulan","Semua 7 negara","Semua saiz + Muat turun semua"]],["Starter",["30 dub slanga sebulan","2 video gambar AI","5 edit gambar","Semua saiz + Muat turun semua"]],["Pro",["100 dub slanga sebulan","5 video gambar AI","15 edit gambar","Semua saiz + Muat turun semua","Suara premium dikuasakan ElevenLabs"]]],
+id:[["Lite",["20 dub bahasa gaul per bulan","Semua 7 negara","Semua ukuran + Download semua"]],["Starter",["30 dub bahasa gaul per bulan","2 video foto AI","5 edit foto","Semua ukuran + Download semua"]],["Pro",["100 dub bahasa gaul per bulan","5 video foto AI","15 edit foto","Semua ukuran + Download semua","Suara premium didukung ElevenLabs"]]],
+tl:[["Lite",["20 slang dubs kada buwan","Lahat ng 7 na bansa","Lahat ng size + I-download lahat"]],["Starter",["30 slang dubs kada buwan","2 AI photo videos","5 photo edits","Lahat ng size + I-download lahat"]],["Pro",["100 slang dubs kada buwan","5 AI photo videos","15 photo edits","Lahat ng size + I-download lahat","Premium na boses mula sa ElevenLabs"]]],
+th:[["Lite",["พากย์ภาษาพูด 20 ครั้ง/เดือน","ครบ 7 ประเทศ","ทุกขนาด + ดาวน์โหลดทั้งหมด"]],["Starter",["พากย์ภาษาพูด 30 ครั้ง/เดือน","วิดีโอรูป AI 2 คลิป","แต่งรูป 5 ครั้ง","ทุกขนาด + ดาวน์โหลดทั้งหมด"]],["Pro",["พากย์ภาษาพูด 100 ครั้ง/เดือน","วิดีโอรูป AI 5 คลิป","แต่งรูป 15 ครั้ง","ทุกขนาด + ดาวน์โหลดทั้งหมด","เสียงพรีเมียมจาก ElevenLabs"]]],
+vi:[["Lite",["20 lượt lồng tiếng/tháng","Cả 7 quốc gia","Mọi kích thước + Tải tất cả"]],["Starter",["30 lượt lồng tiếng/tháng","2 video ảnh AI","5 lần sửa ảnh","Mọi kích thước + Tải tất cả"]],["Pro",["100 lượt lồng tiếng/tháng","5 video ảnh AI","15 lần sửa ảnh","Mọi kích thước + Tải tất cả","Giọng premium từ ElevenLabs"]]],
+pt:[["Lite",["20 dublagens com gíria por mês","Os 7 países","Todos os formatos + Baixar tudo"]],["Starter",["30 dublagens com gíria por mês","2 vídeos de foto com IA","5 edições de foto","Todos os formatos + Baixar tudo"]],["Pro",["100 dublagens com gíria por mês","5 vídeos de foto com IA","15 edições de foto","Todos os formatos + Baixar tudo","Vozes premium com tecnologia ElevenLabs"]]]};
+const FQ={en:[["Is the slang real, or textbook?","Real street slang per country, like KL Malay with aku, kau, camne. You can edit every line before the voice is made."],["Does the voice match my timing?","Each line starts and stops when the speaker talks. Long lines are rewritten shorter so they fit."],["Do I need to film again for each country?","No. Record once, KolabKu makes the other countries."],["Can I cancel?","Yes, anytime inside the app."]],
+ms:[["Slanga betul ke, atau bahasa buku?","Slanga jalanan betul ikut negara, contoh Melayu KL dengan aku, kau, camne. Boleh edit setiap ayat sebelum suara dibuat."],["Suara ikut masa cakap ke?","Setiap ayat mula dan berhenti ikut masa bercakap. Ayat panjang ditulis semula supaya muat."],["Kena rakam semula untuk setiap negara?","Tak. Rakam sekali, KolabKu buat negara lain."],["Boleh cancel?","Boleh, bila-bila masa dalam app."]],
+id:[["Bahasa gaulnya beneran, atau bahasa buku?","Bahasa gaul beneran tiap negara, misalnya Jakarta pakai gue, lo, banget. Kamu bisa edit setiap kalimat sebelum suaranya dibuat."],["Suaranya pas sama waktu bicara?","Setiap kalimat mulai dan berhenti ikut waktu pembicara bicara. Kalimat panjang ditulis ulang biar muat."],["Harus syuting ulang untuk tiap negara?","Nggak. Rekam sekali, KolabKu bikin versi negara lain."],["Bisa batal?","Bisa, kapan aja di dalam aplikasi."]],
+tl:[["Totoong slang ba, o pang-textbook?","Totoong street slang kada bansa, gaya ng Taglish sa Manila. Pwede mong i-edit ang bawat linya bago gawin ang boses."],["Sakto ba ang timing ng boses?","Bawat linya ay nagsisimula at humihinto kasabay ng pagsasalita. Pinaiikli ang mahahabang linya para kumasya."],["Kailangan ko bang mag-shoot ulit para sa bawat bansa?","Hindi. Isang record lang, KolabKu na ang gagawa ng ibang bansa."],["Pwede bang mag-cancel?","Oo, kahit kailan sa loob ng app."]],
+th:[["ใช้ภาษาพูดจริง หรือภาษาตำรา?","ภาษาพูดจริงของแต่ละประเทศ เช่น ภาษากรุงเทพฯ แบบเป็นกันเอง แก้ไขทุกประโยคได้ก่อนสร้างเสียง"],["เสียงตรงจังหวะการพูดไหม?","แต่ละประโยคเริ่มและหยุดตามจังหวะผู้พูด ประโยคยาวจะถูกเขียนให้สั้นลงให้พอดี"],["ต้องถ่ายใหม่สำหรับแต่ละประเทศไหม?","ไม่ต้อง ถ่ายครั้งเดียว KolabKu ทำเวอร์ชันประเทศอื่นให้"],["ยกเลิกได้ไหม?","ได้ ยกเลิกในแอปได้ทุกเมื่อ"]],
+vi:[["Tiếng lóng thật hay văn sách vở?","Tiếng lóng đời thường thật của từng nước, như giọng Sài Gòn. Bạn sửa được từng câu trước khi tạo giọng."],["Giọng có khớp nhịp nói không?","Mỗi câu bắt đầu và dừng theo nhịp người nói. Câu dài được viết lại ngắn hơn cho vừa."],["Có phải quay lại cho từng nước không?","Không. Quay một lần, KolabKu làm bản cho các nước khác."],["Có huỷ được không?","Được, bất cứ lúc nào trong app."]],
+pt:[["A gíria é de verdade ou de livro?","Gíria de rua de verdade em cada país, como o paulistano do dia a dia. Você edita cada frase antes de gerar a voz."],["A voz acompanha o tempo da fala?","Cada frase começa e termina no tempo de quem fala. Frases longas são reescritas mais curtas para caber."],["Preciso gravar de novo para cada país?","Não. Grave uma vez, o KolabKu faz os outros países."],["Posso cancelar?","Sim, quando quiser, dentro do app."]]};
+
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const CL={MY:"ms",ID:"id",PH:"tl",TH:"th",VN:"vi",BR:"pt"},LC={ms:"MY",id:"ID",tl:"PH",th:"TH",vi:"VN",pt:"BR"};
+const NL=(navigator.language||"en").toLowerCase(),NB=NL.slice(0,2);
+const BL={ms:"ms",id:"id",fil:"tl",tl:"tl",th:"th",vi:"vi",pt:"pt"}[NB]||(NL.startsWith("fil")?"tl":null);
+let L=lsGet("kkl")||BL||"en",K=lsGet("kkc")||LC[L]||"MY";if(K==="IN")K="MY";
+let P=1;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
+const tr=k=>L==="en"?null:(T[L]||{})[k];
+document.querySelectorAll("[data-t]").forEach(e=>e.dataset.en=e.innerHTML);
+const ONLY=lsGet("kkonly"),one=!!ONLY&&C.some(x=>x.c===ONLY&&x.c!=="IN");
+if(one)K=ONLY;
+function setVid(){const v=$("hv"),s="s_"+K+".mp4";if(v.dataset.k===K)return;v.dataset.k=K;v.poster="s_"+K+".jpg";v.src=s;v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});sndLbl()}
+function sndLbl(){const v=$("hv");$("hs").textContent=v.muted?(tr("snd")||"Sound on"):(tr("off")||"Sound off")}
+function plan(){
+  const k=C.find(x=>x.c===K),U=UI[L]||UI.en,pl=(PL[L]||PL.en);
+  $("seg").innerHTML=pl.map((p,i)=>`<button role="tab" type="button" aria-selected="${i===P}" data-i="${i}">${i===2?`<span class="tg">${esc(U[2])}</span>`:""}${esc(p[0])}<b>${esc(k.p[i])}</b></button>`).join("");
+  const p=pl[P];
+  $("panel").innerHTML=`<div class="pm">${esc(k.p[P])}<small>${esc(U[1])}</small></div><ul>${p[1].map(f=>"<li>"+esc(f)+"</li>").join("")}</ul><a class="btn ghost" href="/kolabku/app/">${esc(U[3])}</a>`;
+  $("panel").setAttribute("aria-label",p[0]);
+  $("xl").innerHTML=esc(tr("x")||"1 extra AI video")+': <b class="p">'+esc(k.x)+"</b> · "+esc(tr("xd")||"one-off, no plan needed");
+}
+function render(){
+  document.documentElement.lang=L==="tl"?"fil":L==="pt"?"pt-BR":L;
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=tr(e.dataset.t);e.innerHTML=v!=null?v:e.dataset.en});
+  $("lang").value=L;const U=UI[L]||UI.en,k=C.find(x=>x.c===K);
+  $("flags").innerHTML=C.map(x=>`<button type="button" aria-pressed="${x.c===K}" data-c="${x.c}" title="${x.n}">${x.c}</button>`).join("");
+  if(one)$("flags").style.display="none";
+  $("ph").innerHTML=esc(U[0]+k.n)+' <span class="ctag">'+k.c+"</span>";
+  plan();
+  $("faq").innerHTML=`<h2>${esc(U[4])}</h2>`+(FQ[L]||FQ.en).filter((q,i)=>i!==2).map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
+  setVid();sndLbl();
+}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P=+b.dataset.i;plan();$("seg").querySelector('[data-i="'+P+'"]').focus()});
+$("seg").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;P=(P+(e.key==="ArrowRight"?1:2))%3;plan();$("seg").querySelector('[data-i="'+P+'"]').focus()});
+$("flags").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.c==="IN"){location.href="/kolabku/in/index-short.html"+location.search;return}K=b.dataset.c;lsSet("kkc",K);if(!lsGet("kkl")){L=CL[K]||L}render()});
+$("lang").addEventListener("change",e=>{L=e.target.value;lsSet("kkl",L);render()});
+$("hs").addEventListener("click",()=>{const v=$("hv");v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}sndLbl()});
+render();
+}
+</script>
+<script src="/attrib.js?v=2612041230"></script>
+<script src="/kolabku/kk-track.js?v=2612172200" defer></script>
+</body>
+</html>
