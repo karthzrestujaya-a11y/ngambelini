@@ -54,6 +54,7 @@ $HOST {
 CADDY
 ufw allow 22/tcp; ufw allow 80/tcp; ufw allow 443/tcp; ufw delete allow 8080/tcp 2>/dev/null || true
 ufw --force enable
+python3 -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8')" && echo WHISPER_READY || echo WHISPER_FAILED
 systemctl daemon-reload
 systemctl enable --now kolabku-convert
 systemctl restart kolabku-convert caddy
