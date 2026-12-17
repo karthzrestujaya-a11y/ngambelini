@@ -41,7 +41,7 @@
     var stop = outro > 1 ? Math.min(dur, outro) : dur, prev = -1;
     L.forEach(function (x) {
       var best = null, bd = 1.2;
-      on.forEach(function (t) { var d = Math.abs(t - x.s0); if (d < bd && t > prev + 0.25 && t >= x.s0 - 0.3 && t < stop) { bd = d; best = t; } });
+      on.forEach(function (t) { var d = Math.abs(t - x.s0); if (d < bd && t > prev + 0.25 && t < stop) { bd = d; best = t; } });
       x.start = best != null ? best : Math.max(x.s0, prev + 0.25);
       x.synced = best != null; prev = x.start;
     });
