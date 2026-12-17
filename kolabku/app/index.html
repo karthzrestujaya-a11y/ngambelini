@@ -843,7 +843,7 @@ async function startVideo(f){
   if(!ok){clog("no video frames, converting: "+(f.type||f.name));var cf2=await kkConvert(f);if(cf2&&await kkLoad(cf2)){f=cf2;ok=true}}
   if(!ok){clog("no video frames: "+(f.type||f.name));toast("This phone can't show the picture of this video (often iPhone HEVC/.mov). Please export or save it as MP4 (H.264, 'Most Compatible') and upload again.");return}
   S.duration=vid.duration||0;S.vad=null;S.scans=null;S.syncC={};
-  S.vadP=window.KKS?KKS.voice(f).then(function(v){S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;
+  S.vadP=window.KKS?KKS.voice(f).then(function(v){if(!S.spk)S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;S.spk=null;S.spkP=kkSpeech(f);
   if(S.duration>75){toast("Video is longer than 60 seconds. Please trim it first.");return}
   $("vPick").classList.add("hide");$("vResult").classList.add("hide");$("vWork").classList.remove("hide");
   track("kk_upload");
@@ -870,7 +870,7 @@ async function kkRestoreLast(){var b=$("bLast");var r=await kkGetLast();if(!r){b
   try{busy(b,true);var f=r.file instanceof File?r.file:new File([r.file],r.name,{type:r.type});S.dubBufs=null;S.loc={};
     var ok=await kkLoad(f);if(!ok){toast("Could not open your last video. Please upload it again.");return}
     S.duration=vid.duration||r.duration||0;S.vad=null;S.scans=null;S.syncC={};
-    S.vadP=window.KKS?KKS.voice(f).then(function(v){S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;
+    S.vadP=window.KKS?KKS.voice(f).then(function(v){if(!S.spk)S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;S.spk=null;S.spkP=kkSpeech(f);
     S.srcPath=r.srcPath||"";S.res=r.res;$("vPick").classList.add("hide");$("vWork").classList.add("hide");
     clog("restore last video");track("kk_restore");showResult();
   }catch(e){clog("restore fail: "+(e&&e.message));toast("Could not open your last video. Please upload it again.")}finally{busy(b,false)}}
@@ -1069,7 +1069,7 @@ async function run(record){
   var btn=record?$("bRender"):$("bPreview");
   if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);RUN=null;return}busy(btn,false)}
   if(S.country==="SA")await arFont();
-  if(S.vadP){busy(btn,true,"Checking timing…");try{await S.vadP}catch(e){}busy(btn,false)}
+  if(S.vadP){busy(btn,true,"Checking timing…");try{await S.vadP}catch(e){}if(S.spkP&&!S.spk){try{await Promise.race([S.spkP,new Promise(function(r){setTimeout(r,90000)})])}catch(e){}}busy(btn,false)}
   var P=plan();
   var bufs=null;
   if(P.dub){busy(btn,true,"Making slang voice…");try{bufs=await getDub()}catch(e){busy(btn,false);if(e.code==="no_credits"&&$("oPrem").checked&&/premium/i.test(e.message||"")){$("oPrem").checked=false;loadMe()}toast(e.message);RUN=null;return}busy(btn,false)}
@@ -1204,6 +1204,14 @@ function kkOrig(){if(!S.url)return;kkStopRun();var L=(document.documentElement.l
  m.querySelector("button").onclick=function(){var v=m.querySelector("video");try{v.pause()}catch(e){}m.remove()};document.body.appendChild(m);clog("watch original")}
 /* tap a result video: full screen (iPhone Safari only has webkitEnterFullscreen on <video>) */
 function kkFull(v){try{if(document.fullscreenElement||document.webkitFullscreenElement)return;var f=v.requestFullscreen||v.webkitRequestFullscreen;if(f){var p=f.call(v);if(p&&p.catch)p.catch(function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()})}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();var q=v.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}
+/* 17 Dec 2026: speech timer on our server finds when each spoken sentence really starts (even with no pause between two people); lines then start with the speaker */
+async function kkSpeech(f){try{var t0=performance.now(),ab=await f.arrayBuffer(),tmp=new (window.AudioContext||window.webkitAudioContext)(),b=await tmp.decodeAudioData(ab);try{tmp.close()}catch(e){}
+  var len=Math.ceil(Math.min(b.duration,75)*16000),oc=new OfflineAudioContext(1,len,16000),src=oc.createBufferSource();src.buffer=b;src.connect(oc.destination);src.start(0);var r=await oc.startRendering(),d=r.getChannelData(0);
+  var dv=new DataView(new ArrayBuffer(44+d.length*2)),w=function(o,x){for(var i=0;i<x.length;i++)dv.setUint8(o+i,x.charCodeAt(i))};w(0,"RIFF");dv.setUint32(4,36+d.length*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,16000,true);dv.setUint32(28,32000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,d.length*2,true);for(var i=0;i<d.length;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);
+  var tok=S.session&&S.session.access_token;if(!tok)return null;
+  var res=await fetch(KK_CONVERT_URL.replace(/\/$/,"")+"/speech",{method:"POST",headers:{"Authorization":"Bearer "+tok,"Content-Type":"audio/wav"},body:dv.buffer});if(!res.ok){clog("speech "+res.status);return null}
+  var j=await res.json();if(!j.ok||!j.segs||!j.segs.length)return null;
+  S.spk=j;S.vad={segs:j.segs.map(function(g){return{s:+g.s,e:+g.e}}),active:0.5,dur:b.duration,src:"speech"};S.syncC={};clog("speech timer "+j.segs.length+" sentences in "+Math.round((performance.now()-t0)/100)/10+"s");return j}catch(e){clog("speech fail "+(e&&e.message));return null}}
 // iPhone Safari records silent audio from Web Audio, so we build the sound track ourselves and the server joins it to the video.
 async function kkIosMux(vblob,MIX,P){
   var t0=performance.now(),sr=44100,dur=0;
