@@ -8,6 +8,9 @@
 
   // [en, ms, id, fil, th, vi, pt]
   var T = [
+    ["Making slang voice…", "Sedang buat suara slanga…", "Lagi bikin suara slang…", "Ginagawa ang slang na boses…", "กำลังทำเสียงสแลง…", "Đang tạo giọng tiếng lóng…", "Criando a voz com gíria…"],
+    ["Checking timing…", "Sedang semak masa…", "Lagi cek waktu…", "Sinusuri ang timing…", "กำลังตรวจจังหวะเวลา…", "Đang kiểm tra thời gian…", "Verificando o tempo…"],
+    ["Working…", "Sedang proses…", "Sedang diproses…", "Pinoproseso…", "กำลังทำงาน…", "Đang xử lý…", "Processando…"],
     ["Make my video speak another language", "Buat video saya bercakap bahasa lain", "Buat videoku bicara bahasa lain", "Gawing ibang wika ang boses ng video ko", "ทำให้วิดีโอของฉันพูดภาษาอื่น", "Cho video của tôi nói ngôn ngữ khác", "Fazer meu vídeo falar outro idioma"],
     ["Turn a photo into a talking video", "Tukar gambar jadi video bercakap", "Ubah foto jadi video bicara", "Gawing nagsasalitang video ang litrato", "เปลี่ยนรูปเป็นวิดีโอที่พูดได้", "Biến ảnh thành video biết nói", "Transformar uma foto em vídeo falado"],
     ["Continue with LINE", "Teruskan dengan LINE", "Lanjutkan dengan LINE", "Magpatuloy gamit ang LINE", "ดำเนินการต่อด้วย LINE", "Tiếp tục với LINE", "Continuar com LINE"],

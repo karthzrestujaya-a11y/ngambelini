@@ -1,5 +1,8 @@
 /* KolabKu Tamil (தமிழ்) UI text: English text -> Tamil. Loaded by i18n.js */
 window.KK_TA = {
+ "Making slang voice…": "ஸ்லாங் குரல் உருவாக்கப்படுகிறது…",
+ "Checking timing…": "நேரம் சரிபார்க்கப்படுகிறது…",
+ "Working…": "செயலாக்கப்படுகிறது…",
  "Welcome": "வரவேற்கிறோம்",
  "Send this code to us on WhatsApp. You'll be logged in here automatically.": "இந்த குறியீட்டை WhatsApp-ல் எங்களுக்கு அனுப்புங்கள். நீங்கள் இங்கே தானாகவே உள்நுழைவீர்கள்.",
  "Open WhatsApp & send": "WhatsApp திறந்து அனுப்புங்கள்",
