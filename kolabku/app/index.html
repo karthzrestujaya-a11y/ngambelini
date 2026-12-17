@@ -1513,8 +1513,8 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta.js?v=4" defer></script>
-<script src="/kolabku/i18n.js?v=37" defer></script>
+<script src="/kolabku/i18n-ta.js?v=5" defer></script>
+<script src="/kolabku/i18n.js?v=38" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
@@ -1679,6 +1679,208 @@ addEventListener("resize",function(){if(b.classList.contains("moved")){var r=b.g
   if(sh)mo.observe(sh,{attributes:true,attributeFilter:["class"]});
   if($("app"))mo.observe($("app"),{attributes:true,attributeFilter:["class"]});
   rec();
+})();
+</script>
+<style id="kkNewLayout">
+/* ===== New layout preview (Susila.ai), Dec 2026. UI only: moves existing elements, every id kept. ===== */
+.kkSu{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px}
+.kkSu img{width:44px;height:44px;border-radius:50%;border:3px solid var(--pink);object-fit:cover;flex:none;background:#fde}
+.kkSu p{position:relative;margin:0;background:var(--pink);color:#fff;border-radius:4px 16px 16px 16px;padding:9px 30px 9px 12px;font-size:13.5px;font-weight:700;line-height:1.35}
+.kkSu .kkSuX{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:13px;line-height:22px;padding:0;cursor:pointer}
+body.kkNoSu .kkSu{display:none}
+.kkSuShow{display:none;margin:0 0 8px auto;background:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--mute);cursor:pointer}
+body.kkNoSu .kkSuShow{display:block}
+/* step 1: video + AI check tiles */
+#kkS1Stage .stage,#kkS3Stage .stage{border-radius:16px;overflow:hidden}
+#kkS1Stage .stage{width:min(100%,calc(40vh*9/16));max-height:none;margin-top:4px}
+#kkS3Stage .stage{width:min(100%,calc(30vh*9/16));max-height:none}
+#kkS3Stage .stage.kkBusy{width:min(100%,calc(46vh*9/16))}
+#kkS1Stage>p,#kkS3Stage>p{text-align:center;margin:6px 0 0}
+#kkMakeW:not(.hide){position:relative;z-index:81;background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+body.kkMaking #kkMk .kkWait{display:none}
+#kkMakeW:not(.hide)~#rProg{display:none!important}
+.kkBest td{text-align:left}.kkSu p{text-align:left}
+.kkHidePrev{display:none!important}
+.kkTiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.kkTile{position:relative;text-align:left;border:1px solid #F1DDE3;border-radius:16px;padding:12px;background:linear-gradient(160deg,#fff,#FFF3F7);cursor:pointer;min-height:84px}
+.kkTile b{display:block;font-family:var(--mono);font-size:26px;line-height:1.1}
+.kkTile span{font-size:12.5px;color:var(--mute)}
+.kkTile i{position:absolute;right:10px;top:9px;font-style:normal;font-size:22px}
+.kkTile.on{border-color:var(--pink);box-shadow:0 0 0 2px var(--accSoft)}
+.kkTile .y{color:#B7791F}.kkTile .g{color:var(--ok)}.kkTile .r{color:var(--pink)}
+#kkAiDet{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:4px 14px 12px;background:var(--card2)}
+#kkAiDet .kkHi{outline:2px solid var(--pink);outline-offset:4px;border-radius:8px}
+.kkNote{font-size:12px;color:var(--mute);margin:6px 0 0}
+/* big pink buttons */
+section[data-tab=video] .btn:not(.alt):not(.cy):not(.wa){background:linear-gradient(90deg,var(--pink),#ff7a59);box-shadow:0 8px 20px rgba(224,51,95,.3);font-size:16px}
+/* step 3: numbered sections */
+.kkSec{margin:16px 0 4px}
+.kkSec>h3{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 8px}
+.kkSec>h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#FFB703;color:var(--ink);font-size:13px;font-weight:800;flex:none}
+.kkSec #subList .sub-li{background:#FBF5F7;border:0;border-radius:12px;padding:9px 10px;margin-bottom:6px}
+.kkSec #subList .sub-li span{min-width:44px}
+.kkSec .ck{margin-top:6px}
+.kkChips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kkChips .pill,.kkPer button{flex:0 0 auto;border-radius:999px;padding:9px 16px}
+.kkSec .pill.on,.kkPer button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.kkPer{display:flex;align-items:center;gap:8px;margin:6px 0}
+.kkPer .who{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;background:var(--accSoft);color:var(--pink);flex:none}
+.kkPer button{border:1px solid var(--line);background:var(--card2);font-weight:600;cursor:pointer;font-size:14px}
+.kkPer.off{opacity:.45;pointer-events:none}
+.pill.kkPro{opacity:.55}
+.kkPost{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kkPost button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:12px;font-weight:700;font-size:14px;cursor:pointer;text-align:left}
+.kkPost button i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border:2px solid currentColor;border-radius:5px;font-size:12px;line-height:1}
+.kkPost button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+#plat{display:none!important}
+#moreOpts{display:none!important}
+.kkExtra{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+.kkExtra>summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0}
+/* wait screens */
+.kkWaitP{margin:12px 0}
+.kkWaitP .kkWBig{font-weight:800;font-size:17px;margin:4px 0}
+.kkWaitP .prog{height:10px}
+.kkWaitP .prog i{background:linear-gradient(90deg,var(--pink),#FFB703)!important}
+.kkBest{margin-top:12px}
+.kkBest h4{margin:0 0 4px;font-size:15px}
+.kkBest table{width:100%;border-collapse:collapse;font-size:13.5px}
+.kkBest td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.kkBest td:last-child{font-weight:700;text-align:right}
+.kkBest tr.lk td{color:var(--mute);font-weight:500}
+.kkTip{background:#FFF7E0;border-radius:14px;padding:10px 12px;font-size:13px;margin-top:10px;color:#3a2a00}
+#vWork #vTip{background:#FFF7E0;border-radius:14px;padding:10px 12px;color:#3a2a00!important}
+#vWork #vTip:empty{display:none}
+/* step 1 with the AI result: the Next bar follows the tiles instead of floating over them (short screens cut the tiles) */
+section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;margin-top:4px}
+@media (max-height:740px){#kkS1Stage .stage{width:min(100%,calc(32vh*9/16))}}
+</style>
+<script id="kkNewLayoutJs">
+/* ===== New layout preview (Susila.ai), Dec 2026. UI only: moves existing elements (ids and handlers kept), adds a few panels. ===== */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var sec=document.querySelector('section[data-tab="video"]');if(!sec||!$("vResult"))return;
+  var IMG="susila.jpg";
+  function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+  function su(txt,id){return el('<div class="kkSu"'+(id?' id="'+id+'"':'')+'><img src="'+IMG+'" alt="Susila.ai" width="44" height="44"><p><span class="kkSuT">'+txt+'</span><button type="button" class="kkSuX" aria-label="Hide Susila.ai">✕</button></p></div>')}
+  /* hide / show Susila.ai */
+  if(localStorage.getItem("kk-nosu")==="1")document.body.classList.add("kkNoSu");
+  document.addEventListener("click",function(e){var t=e.target;
+    if(t.closest&&t.closest(".kkSuX")){document.body.classList.add("kkNoSu");localStorage.setItem("kk-nosu","1")}
+    if(t.closest&&t.closest(".kkSuShow")){document.body.classList.remove("kkNoSu");localStorage.removeItem("kk-nosu")}});
+  var showBtn=el('<button type="button" class="kkSuShow">Show Susila.ai</button>');
+  var stT=sec.querySelector(".kkStepT");if(stT)stT.parentNode.insertBefore(showBtn,stT.nextSibling);
+
+  /* ---------- STEP 1: Susila.ai + video + 4 tiles ---------- */
+  var s1=$("step1"),vDone=$("vDone"),aiSub=$("sRing")&&$("sRing").closest(".sub");
+  var s1box=el('<div id="kkS1" class="hide"></div>');
+  s1box.appendChild(su("Hi! I watched your video. Here is what I found 👇"));
+  s1box.appendChild(el('<div id="kkS1Stage"></div>'));
+  s1box.appendChild(el('<h3 style="margin:12px 0 6px">AI check</h3>'));
+  s1box.appendChild(el('<div class="kkTiles">'+
+    '<button type="button" class="kkTile" data-t="score"><i>⭐</i><b id="kkTScore">0</b><span>Overall score</span></button>'+
+    '<button type="button" class="kkTile" data-t="hook"><i>⚡</i><b id="kkTHook">–</b><span>Hook (first 3 s)</span></button>'+
+    '<button type="button" class="kkTile" data-t="good"><i>👍</i><b id="kkTGood" class="g">0</b><span>What works</span></button>'+
+    '<button type="button" class="kkTile" data-t="fix"><i>🔧</i><b id="kkTFix" class="r">0</b><span>What to fix</span></button></div>'));
+  s1box.appendChild(el('<p class="kkNote">Tap a tile to open the details.</p>'));
+  var det=el('<div id="kkAiDet" class="hide"></div>');s1box.appendChild(det);
+  if(aiSub)det.appendChild(aiSub);
+  s1.insertBefore(s1box,vDone);
+  function cnt(id){return [].filter.call($(id).querySelectorAll("li"),function(x){return !x.classList.contains("mute")}).length}
+  function tiles(){var sc=+$("sNum").textContent||0,b=$("kkTScore");b.textContent=sc;b.className=sc>=75?"g":sc>=50?"y":"r";
+    var h=parseInt($("hScore").textContent,10),hb=$("kkTHook");hb.textContent=isNaN(h)?"–":h;hb.className=isNaN(h)?"":h>=75?"g":h>=50?"y":"r";
+    $("kkTGood").textContent=cnt("sGood");$("kkTFix").textContent=cnt("sFix")}
+  ["sNum","hScore","sGood","sFix"].forEach(function(i){new MutationObserver(tiles).observe($(i),{childList:true,subtree:true,characterData:true})});
+  var target={score:"sRing",hook:"hScore",good:"sGood",fix:"sFix"};
+  s1box.querySelector(".kkTiles").addEventListener("click",function(e){var t=e.target.closest(".kkTile");if(!t)return;
+    var was=t.classList.contains("on");[].forEach.call(s1box.querySelectorAll(".kkTile"),function(x){x.classList.remove("on")});
+    [].forEach.call(det.querySelectorAll(".kkHi"),function(x){x.classList.remove("kkHi")});
+    if(was){det.classList.add("hide");return}
+    t.classList.add("on");det.classList.remove("hide");
+    var g=$(target[t.dataset.t]),blk=t.dataset.t==="score"?g.closest(".score"):(t.dataset.t==="hook"?g.closest("h3"):g);
+    if(blk){blk.classList.add("kkHi");if(t.dataset.t==="hook"){var p=$("hComment"),bt=$("hBetter");p&&p.classList.add("kkHi");bt&&bt.classList.add("kkHi")}
+      try{blk.scrollIntoView({behavior:"smooth",block:"center"})}catch(_){}}});
+  /* upload / AI-check wait: Susila.ai + best time table + tip (vTip keeps its rotating tips) */
+  var vw=$("vWork");
+  function bestTbl(){return el('<div class="kkBest"><h4>Best time to post</h4><table>'+
+    '<tr><td>🇲🇾 Malaysia</td><td>8–10 pm</td></tr><tr><td>🇮🇩 Indonesia</td><td>7–9 pm</td></tr><tr><td>🇵🇭 Philippines</td><td>7–9 pm</td></tr>'+
+    '<tr class="lk"><td>🇹🇭 🇻🇳 🇧🇷 +3 more</td><td>Pro 🔒</td></tr></table>'+
+    '<p class="kkNote">Example times, local time. Normal plan: 3 countries · Pro: all 6.</p></div>')}
+  vw.insertBefore(su("Watching your video now. Meanwhile, here is when to post 🕒"),vw.firstChild);
+  vw.appendChild(bestTbl());
+  /* show step-1 result box only when the AI result is there */
+  function s1sync(){var r=!$("vResult").classList.contains("hide");s1box.classList.toggle("hide",!r);if(r)tiles()}
+  new MutationObserver(s1sync).observe($("vResult"),{attributes:true,attributeFilter:["class"]});s1sync();
+
+  /* ---------- STEP 3: one screen, 4 numbered sections ---------- */
+  var res=$("vResult"),stage=$("cv").closest(".stage"),hint=stage.nextElementSibling;
+  var s3stage=el('<div id="kkS3Stage"></div>');res.insertBefore(s3stage,res.firstChild);
+  function placeStage(){var to=(sec.getAttribute("data-step")==="1")?$("kkS1Stage"):s3stage;if(stage.parentNode!==to){to.appendChild(stage);if(hint)to.appendChild(hint)}}
+  new MutationObserver(placeStage).observe(sec,{attributes:true,attributeFilter:["data-step"]});placeStage();
+  var bPrev=$("bPreview");
+  var box=el('<div id="kkS3"></div>');res.insertBefore(box,bPrev);
+  box.appendChild(su("4 quick steps and your video is ready!"));
+  function secH(n,t){return box.appendChild(el('<div class="kkSec"><h3><span class="n">'+n+'</span><span>'+t+'</span></h3></div>'))}
+  /* 1 subtitles */
+  var a=secH(1,"Subtitles (check first)");
+  var subList=$("subList");a.appendChild(subList);
+  a.appendChild(el('<p class="kkNote">Check the lines before you make the video. (Editing a line: coming soon.)</p>'));
+  a.appendChild($("oSubs").closest("label"));a.appendChild($("oBub").closest("label"));
+  box.appendChild(a);
+  /* 2 voice */
+  var b=secH(2,"Voice for each person");
+  b.appendChild($("oDub").closest("label"));b.appendChild($("premBox"));
+  var per=el('<div id="kkPer"></div>');
+  ["P1","P2"].forEach(function(p){per.appendChild(el('<div class="kkPer"><span class="who">'+p+'</span><button type="button" data-v="female">Female</button><button type="button" data-v="male">Male</button></div>'))});
+  b.appendChild(per);b.appendChild(el('<p class="kkNote" id="kkPerN">One voice for everyone in the video for now.</p>'));
+  var dv=$("dubVoice");b.appendChild(dv);dv.style.display="none";
+  function perSync(){var on=dv.querySelector(".pill.on"),v=on?on.dataset.v:"female",d=$("oDub").checked;
+    [].forEach.call(per.querySelectorAll("button"),function(x){x.classList.toggle("on",x.dataset.v===v)});
+    [].forEach.call(per.querySelectorAll(".kkPer"),function(x){x.classList.toggle("off",!d)})}
+  per.addEventListener("click",function(e){var t=e.target.closest("button[data-v]");if(!t)return;var p=dv.querySelector('.pill[data-v="'+t.dataset.v+'"]');if(p)p.click();perSync()});
+  new MutationObserver(perSync).observe(dv,{attributes:true,subtree:true,attributeFilter:["class"]});
+  var oDub=$("oDub");oDub.addEventListener("change",perSync);new MutationObserver(perSync).observe(oDub,{attributes:true});
+  box.appendChild(b);
+  /* 3 length */
+  var c=secH(3,"Length");var cl=$("cutLen");cl.classList.add("kkChips");
+  ["15","30","60","0"].forEach(function(n){var p=cl.querySelector('.pill[data-n="'+n+'"]');if(p){cl.appendChild(p);if(n!=="0")p.textContent=n+" s"}});
+  var pro=el('<div class="pill kkPro" data-pro="90">90 s · Pro 🔒</div>');cl.appendChild(pro);
+  pro.addEventListener("click",function(e){e.stopPropagation();if(window.toast)toast("90 s videos come with the Pro plan.")});
+  c.appendChild(cl);c.appendChild($("oEdit").closest("label"));c.appendChild($("bgWrap"));
+  box.appendChild(c);
+  /* 4 post to (multi tick) -> existing single #plat choice */
+  var d=secH(4,"Post to (tick all you want)");var plat=$("plat");
+  var post=el('<div class="kkPost"></div>');
+  [].forEach.call(plat.querySelectorAll(".pill"),function(p){post.appendChild(el('<button type="button" data-p="'+p.dataset.p+'"'+(p.classList.contains("on")?' class="on"':'')+'><i>'+(p.classList.contains("on")?"✓":"")+'</i>'+p.textContent.trim()+'</button>'))});
+  var postN=el('<p class="kkNote" id="kkPostN"></p>');
+  function postSync(){var main=plat.querySelector(".pill.on");var pn=main?main.textContent.trim():"TikTok";if(!/^(TikTok|IG Reels|FB Reels|YT Shorts)$/.test(pn))pn="TikTok";postN.textContent="Caption and end text are made for "+pn+" (the last one you ticked).";
+    [].forEach.call(post.querySelectorAll("button"),function(x){x.querySelector("i").textContent=x.classList.contains("on")?"✓":""})}
+  post.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+    var on=!t.classList.contains("on");if(!on&&post.querySelectorAll("button.on").length<2)return;t.classList.toggle("on",on);
+    var pick=on?t:post.querySelector("button.on");var p=plat.querySelector('.pill[data-p="'+pick.dataset.p+'"]');if(p&&!p.classList.contains("on"))p.click();postSync()});
+  var pl=plat.previousElementSibling;if(pl&&/Post to/.test(pl.textContent))pl.classList.add("kkHidePrev");
+  d.appendChild(post);d.appendChild(postN);d.appendChild(plat);box.appendChild(d);postSync();
+  /* put the sections before the Make video button, Preview stays as a small button */
+  var render=$("bRender");
+  res.insertBefore(render,bPrev.nextSibling);res.insertBefore(bPrev,render.nextSibling);
+  /* the rest of the old "More options" (AI check stays on step 1): caption + .srt + voice note, folded under the button */
+  var ex=el('<details class="kkExtra"><summary>Caption, subtitle file and voice note</summary></details>');
+  var capSub=$("capBox").closest(".sub");if(capSub)ex.appendChild(capSub);ex.appendChild($("kkVn"));
+  res.appendChild(ex);
+  /* making wait panel: Susila.ai + progress (mirrors #rBar) + best time + tip */
+  var mk=el('<div class="kkWaitP hide" id="kkMakeW"></div>');
+  mk.appendChild(su("Making your video now. Meanwhile, here is when to post 🕒"));
+  mk.appendChild(el('<div class="kkWBig">Making your video… <span class="mono" id="kkMkN">0%</span></div>'));
+  mk.appendChild(el('<div class="prog"><i id="kkMkB" style="width:0"></i></div>'));
+  mk.appendChild(el('<p class="kkNote">Keep this screen open. It takes about as long as the video.</p>'));
+  mk.appendChild(bestTbl());
+  mk.appendChild(el('<div class="kkTip">💡 Susila.ai’s tip while you wait: the first 3 seconds decide if people keep watching. Start with your strongest line.</div>'));
+  var rp=$("rProg");rp.parentNode.insertBefore(mk,rp);
+  var mkWas=false;function mkSync(){var on=!rp.classList.contains("hide");document.body.classList.toggle("kkMaking",on);
+    if(on&&!mkWas)setTimeout(function(){try{mk.scrollIntoView({behavior:"smooth",block:"start"})}catch(_){}},350);mkWas=on;mk.classList.toggle("hide",!on);box.classList.toggle("hide",on);
+    var n=Math.max(0,Math.min(99,Math.round(parseFloat($("rBar").style.width)||0)));$("kkMkN").textContent=n+"%";$("kkMkB").style.width=n+"%"}
+  new MutationObserver(mkSync).observe(rp,{attributes:true,attributeFilter:["class"]});
+  new MutationObserver(mkSync).observe($("rBar"),{attributes:true,attributeFilter:["style"]});mkSync();
+  perSync();
 })();
 </script>
 </body>
