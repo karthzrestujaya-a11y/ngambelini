@@ -52,7 +52,7 @@ def user_id():
 def guard():
     if request.path == "/health" or request.method == "OPTIONS":
         return None
-    if request.path.startswith("/render") or request.path in ("/mux", "/speech"):
+    if request.path.startswith("/render") or request.path in ("/mux", "/speech", "/convert"):
         uid = user_id()
         if not uid:
             abort(401)
