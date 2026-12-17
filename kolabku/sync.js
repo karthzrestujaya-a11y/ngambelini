@@ -41,7 +41,7 @@
     var stop = outro > 1 ? Math.min(dur, outro) : dur, prev = -1;
     L.forEach(function (x) {
       var best = null, bd = 1.2;
-      on.forEach(function (t) { var d = Math.abs(t - x.s0); if (d < bd && t > prev + 0.25 && t < stop) { bd = d; best = t; } });
+      on.forEach(function (t) { var d = Math.abs(t - x.s0); if (d < bd && t > prev + 0.25 && t >= x.s0 - 0.3 && t < stop) { bd = d; best = t; } });
       x.start = best != null ? best : Math.max(x.s0, prev + 0.25);
       x.synced = best != null; prev = x.start;
     });
@@ -59,7 +59,7 @@
 
   /* ---------- speed up a voice WITHOUT changing its pitch (WSOLA) ---------- */
   K.stretch = function (ctx, buf, rate) {
-    if (!buf || !(rate > 1.02)) return buf;
+    if (!buf || !(rate > 1.02 || rate < 0.98)) return buf; /* 17 Dec 2026: also slows a short line so it fills the actor's talking time */
     var N = 1024, Hs = 512, Ha = Hs * rate, tol = 200, x = buf.getChannelData(0), n = x.length;
     var outLen = Math.floor(n / rate) + N, y = new Float32Array(outLen), w = new Float32Array(N);
     for (var i = 0; i < N; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
