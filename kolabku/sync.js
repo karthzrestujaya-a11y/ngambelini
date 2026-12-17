@@ -13,16 +13,22 @@
     var ctx = new AC(), buf;
     try { buf = await ctx.decodeAudioData(await file.arrayBuffer()); } catch (e) { try { ctx.close(); } catch (x) {} return null; }
     try { ctx.close(); } catch (x) {}
-    var sr = buf.sampleRate, n = buf.length, hop = Math.round(sr * 0.02), F = Math.floor(n / hop), env = new Float32Array(F);
     var ch = []; for (var c = 0; c < buf.numberOfChannels; c++) ch.push(buf.getChannelData(c));
+    return K.voicePCM(ch, buf.sampleRate);
+  };
+  /* ch = array of Float32Array channels. Returns talking segments (segs) plus extra start points (ons) found
+     INSIDE continuous talk: short real pauses and voice changes (pitch jump, e.g. man -> woman), with a pitch track (pt)
+     so align() can tell which way the voice changed. All on the phone, no server. */
+  K.voicePCM = function (ch, sr) {
+    var n = ch[0].length, hop = Math.round(sr * 0.02), F = Math.floor(n / hop), env = new Float32Array(F), nc = ch.length;
     for (var f = 0; f < F; f++) {
       var s = 0, o = f * hop;
-      for (var i = 0; i < hop; i++) { var v = 0; for (c = 0; c < ch.length; c++) v += ch[c][o + i]; v /= ch.length; s += v * v; }
+      for (var i = 0; i < hop; i++) { var v = 0; for (var c = 0; c < nc; c++) v += ch[c][o + i]; v /= nc; s += v * v; }
       env[f] = Math.sqrt(s / hop);
     }
     var srt = Array.from(env).sort(function (a, b) { return a - b; });
     var floor = srt[Math.floor(F * 0.15)] || 0, peak = srt[Math.floor(F * 0.98)] || 0;
-    if (peak < 1e-4) return { segs: [], active: 0, dur: n / sr };
+    if (peak < 1e-4) return { segs: [], ons: [], active: 0, dur: n / sr };
     var thr = Math.max(floor * 2.5, floor + (peak - floor) * 0.12), segs = [], on = -1, quiet = 0, act = 0;
     for (f = 0; f < F; f++) {
       var hot = env[f] > thr; if (hot) act++;
@@ -30,18 +36,83 @@
       else if (on >= 0 && ++quiet > 12) { var e = f - quiet; if ((e - on) * 0.02 >= 0.15) segs.push({ s: on * 0.02, e: e * 0.02 + 0.02 }); on = -1; quiet = 0; }
     }
     if (on >= 0) segs.push({ s: on * 0.02, e: F * 0.02 });
-    return { segs: segs, active: act / F, dur: n / sr };
+    var out = { segs: segs, ons: [], active: act / F, dur: n / sr };
+    try { extra(out, ch, sr, env, thr, F); } catch (e) { out.ons = []; }
+    return out;
   };
+  /* pitch every 20 ms (8 kHz copy, autocorrelation 70-400 Hz), only where someone talks; 0 = no clear voice */
+  function pitchTrack(ch, sr, env, thr, F) {
+    var k = sr / 8000, n8 = Math.floor(ch[0].length / k), x = new Float32Array(n8), nc = ch.length, cap = Math.min(F, 50 * 240);
+    for (var i = 0; i < n8; i++) { var a = Math.floor(i * k), b = Math.max(a + 1, Math.floor((i + 1) * k)), s = 0; for (var j = a; j < b; j++) for (var c = 0; c < nc; c++) s += ch[c][j]; x[i] = s / ((b - a) * nc); }
+    var P = new Float32Array(F), N = 320, lo = 20, hi = 114;
+    for (var f = 0; f < cap; f++) {
+      if (!(env[f] > thr * 0.6)) continue;
+      var o = f * 160; if (o + N + hi >= n8) break;
+      var m = 0; for (i = 0; i < N; i++) m += x[o + i]; m /= N;
+      var e0 = 0; for (i = 0; i < N; i++) { var d = x[o + i] - m; e0 += d * d; } if (e0 < 1e-6) continue;
+      var best = 0, bl = 0;
+      for (var l = lo; l < hi; l++) {
+        var mb = 0; for (i = 0; i < N; i++) mb += x[o + l + i]; mb /= N;
+        var cr = 0, eb = 0; for (i = 0; i < N; i++) { var p = x[o + i] - m, q = x[o + l + i] - mb; cr += p * q; eb += q * q; }
+        var r = cr / Math.sqrt(e0 * eb + 1e-12); if (r > best) { best = r; bl = l; }
+      }
+      if (best > 0.6) P[f] = 8000 / bl;
+    }
+    return P;
+  }
+  function med(P, a, b) { var v = []; for (var i = Math.max(0, a); i < Math.min(P.length, b); i++) if (P[i] > 0) v.push(P[i]); if (v.length < 8) return 0; v.sort(function (p, q) { return p - q; }); return v[v.length >> 1]; }
+  /* log pitch change across frame f: median of the 0.5 s after / the 0.5 s before (0 = not enough voice) */
+  function pjump(P, f) { var b = med(P, f - 25, f), a = med(P, f, f + 25); return a && b ? Math.log(a / b) : 0; }
+  K.pjump = function (vad, t) { return vad && vad.pt ? pjump(vad.pt, Math.round(t / 0.02)) : 0; };
+  function extra(out, ch, sr, env, thr, F) {
+    var P = pitchTrack(ch, sr, env, thr, F), ons = [], f, segs = out.segs;
+    out.pt = P;
+    var inSeg = function (fr) { var t = fr * 0.02; return segs.some(function (g) { return t > g.s + 0.2 && t < g.e - 0.2; }); };
+    /* a) short real pauses inside talk (>= 60 ms clearly quiet): a new person usually starts right after one */
+    var pz = [];
+    for (f = 0; f < F; f++) {
+      if (!(env[f] < thr * 0.35) || !inSeg(f)) continue;
+      var g = f; while (g < F && env[g] < thr * 0.35) g++;
+      if (g - f >= 3) { var u = g; while (u < F && env[u] < thr) u++; if (u < F && u - g < 8) pz.push(u * 0.02); }
+      f = g;
+    }
+    /* b) the voice changes (pitch jumps up or down and stays) = often a different person. Its start is moved
+       back to a short pause just before it (pitch windows see the change a little late) */
+    var J = new Float32Array(F); for (f = 25; f < F - 25; f++) if (P[f] > 0 || P[f - 1] > 0) J[f] = pjump(P, f);
+    for (f = 25; f < F - 25; f++) {
+      var a = Math.abs(J[f]); if (a < 0.3 || !inSeg(f)) continue;
+      var isMax = true; for (var d = -25; d <= 25 && isMax; d++) if (d && Math.abs(J[f + d]) > a + 1e-6 && Math.sign(J[f + d]) === Math.sign(J[f])) isMax = false;
+      if (!isMax) continue;
+      /* exact switch point: where the frames before sound like the old voice and after like the new one */
+      var mb = Math.log(med(P, f - 25, f)), ma = Math.log(med(P, f, f + 25)), bk = f, bs = -1;
+      for (var k = f - 20; k <= f + 20; k++) {
+        var sc = 0;
+        for (var q = f - 25; q < f + 25; q++) if (P[q] > 0) { var lp = Math.log(P[q]), nearA = Math.abs(lp - ma) < Math.abs(lp - mb); if (q < k ? !nearA : nearA) sc++; }
+        if (sc > bs) { bs = sc; bk = k; }
+      }
+      var s0 = bk; while (s0 < bk + 10 && !(P[s0] > 0)) s0++;
+      var t = s0 * 0.02, pb = null; pz.forEach(function (q) { if (q >= t - 0.45 && q <= t + 0.1) pb = pb == null ? q : Math.min(pb, q); });
+      var sg = J[f] > 0 ? 1 : -1;
+      ons.push({ t: pb != null ? pb : t, k: "voice", dir: sg });
+      var f2 = f; while (f2 < F - 26 && f2 < f + 50 && J[f2] * sg >= 0.3) f2++; f = Math.max(f + 12, f2);
+    }
+    out.ons = ons;
+  }
 
   /* ---------- 2. align lines to real speech ---------- */
   K.align = function (lines, vad, dur, outro) {
     var L = lines.map(function (x) { return Object.assign({}, x, { s0: x.start, e0: x.end }); });
     var ok = vad && vad.segs && vad.segs.length && vad.active < 0.85;
-    var on = ok ? vad.segs.map(function (g) { return g.s; }) : [];
+    var on = ok ? vad.segs.map(function (g) { return g.s; }) : [], vc = ok ? vad.ons || [] : [];
     var stop = outro > 1 ? Math.min(dur, outro) : dur, prev = -1;
-    L.forEach(function (x) {
-      var best = null, bd = 1.2;
-      on.forEach(function (t) { var d = Math.abs(t - x.s0); if (d < bd && t > prev + 0.25 && t < stop) { bd = d; best = t; } });
+    L.forEach(function (x, i) {
+      /* nearest real start (after a pause) to the AI's time. When the AI says the speaker changes here
+         (man <-> woman), the point where the voice really goes up (to a woman) or down (to a man) also counts:
+         continuous talk has no pause between two people, so the pause check alone misses them */
+      var px = L[i - 1], want = px && x.g && px.g && x.g !== px.g ? (x.g === "f" ? 1 : -1) : 0, best = null, bd = 1.2;
+      /* a voice change just after a pause is the same start: keep the pause */
+      var cs = on.concat(want ? vc.filter(function (c) { return c.dir === want && !on.some(function (g) { return c.t >= g && c.t - g < 0.7; }); }).map(function (c) { return c.t; }) : []);
+      cs.forEach(function (t) { var d = Math.abs(t - x.s0); if (d < bd && t > prev + 0.25 && t < stop) { bd = d; best = t; } });
       x.start = best != null ? best : Math.max(x.s0, prev + 0.25);
       x.synced = best != null; prev = x.start;
     });

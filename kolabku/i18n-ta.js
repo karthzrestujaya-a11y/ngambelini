@@ -1,6 +1,6 @@
 /* KolabKu Tamil (தமிழ்) UI text: English text -> Tamil. Loaded by i18n.js */
 window.KK_TA = {
- "Making slang voice…": "ஸ்லாங் குரல் உருவாக்கப்படுகிறது…",
+ "Making slang voice…": "பேச்சு வழக்கு குரல் உருவாக்கப்படுகிறது…",
  "Checking timing…": "நேரம் சரிபார்க்கப்படுகிறது…",
  "Working…": "செயலாக்கப்படுகிறது…",
  "Welcome": "வரவேற்கிறோம்",
@@ -314,7 +314,7 @@ window.KK_TA = {
  "Making your video now. Meanwhile, here is when to post 🕒": "உங்கள் வீடியோ தயாராகிறது. அதுவரை, எப்போது பதிவிடலாம் என்பது இதோ 🕒",
  "Making your video…": "உங்கள் வீடியோ தயாராகிறது…",
  "Keep this screen open. It takes about as long as the video.": "இந்தத் திரையைத் திறந்தே வைத்திருங்கள். வீடியோவின் நீளம் அளவுக்கு நேரம் ஆகும்.",
- "💡 Susila.ai’s tip while you wait: the first 3 seconds decide if people keep watching. Start with your strongest line.": "💡 காத்திருக்கும்போது Susila.ai-இன் குறிப்பு: மக்கள் தொடர்ந்து பார்ப்பார்களா என்பதை முதல் 3 வினாடிகள் தீர்மானிக்கின்றன. உங்கள் வலிமையான வரியுடன் தொடங்குங்கள்.",
+ "💡 Susila.ai’s tip while you wait: the first 3 seconds decide if people keep watching. Start with your strongest line.": "💡 காத்திருக்கும்போது Susila.ai-இன் குறிப்பு: மக்கள் தொடர்ந்து பார்ப்பார்களா என்பதை முதல் 3 வினாடிகள் தீர்மானிக்கின்றன. உங்கள் மிகக் கவர்ச்சியான வரியுடன் தொடங்குங்கள்.",
  "15 s": "15 வினாடி",
  "30 s": "30 வினாடி",
  "60 s": "60 வினாடி",
