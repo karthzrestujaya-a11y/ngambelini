@@ -353,7 +353,5 @@ window.KK_TA = {
  "Making your selling video now…": "உங்கள் விற்பனை வீடியோ இப்போது உருவாகிறது…",
  "Here's your video! Copy the caption with your link 👇": "இதோ உங்கள் வீடியோ! உங்கள் லிங்க்குடன் கேப்ஷனை நகலெடுங்கள் 👇",
  "Here's your video! Save it and post it 👇": "இதோ உங்கள் வீடியோ! சேமித்து பதிவிடுங்கள் 👇",
- "Caption": "கேப்ஷன்",
- "Tamil slang style": "தமிழ் பேச்சு வழக்கு",
- "Chennai + English": "சென்னை + ஆங்கிலம்"
+ "Caption": "கேப்ஷன்"
 };

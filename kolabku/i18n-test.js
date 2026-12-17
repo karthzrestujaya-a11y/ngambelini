@@ -234,9 +234,6 @@
   ];
   T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 países"]);
   T.push(["Upload your video", "Muat naik video anda", "Unggah videomu", "I-upload ang video mo", "อัปโหลดวิดีโอของคุณ", "Tải video của bạn lên", "Envie seu vídeo"]);
-  /* Tamil Nadu slang choice (test app, Dec 2026) */
-  T.push(["Tamil slang style", "Gaya slanga Tamil", "Gaya slang Tamil", "Estilo ng Tamil slang", "สไตล์สแลงทมิฬ", "Kiểu tiếng lóng Tamil", "Estilo de gíria tâmil"]);
-  T.push(["Chennai + English", "Chennai + Inggeris", "Chennai + Inggris", "Chennai + English", "เจนไน + อังกฤษ", "Chennai + tiếng Anh", "Chennai + inglês"]);
   T.push(["Pick the country", "Pilih negara", "Pilih negara", "Piliin ang bansa", "เลือกประเทศ", "Chọn quốc gia", "Escolha o país"]);
   T.push(["Make video", "Buat video", "Buat video", "Gawin ang video", "สร้างวิดีโอ", "Tạo video", "Criar vídeo"]);
   T.push(["The AI voice and subtitles will speak this country's slang.", "Suara AI dan sari kata akan guna slanga negara ini.", "Suara AI dan subtitle akan pakai bahasa gaul negara ini.", "Ang AI voice at subtitles ay gagamit ng slang ng bansang ito.", "เสียง AI และซับไตเติลจะใช้ภาษาบ้านๆ ของประเทศนี้", "Giọng AI và phụ đề sẽ dùng tiếng lóng của nước này.", "A voz de IA e as legendas vão usar a gíria deste país."]);
