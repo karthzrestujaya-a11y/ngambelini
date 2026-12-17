@@ -52,7 +52,7 @@ def user_id():
 def guard():
     if request.path == "/health" or request.method == "OPTIONS":
         return None
-    if request.path.startswith("/render") or request.path == "/mux":
+    if request.path.startswith("/render") or request.path in ("/mux", "/speech"):
         uid = user_id()
         if not uid:
             abort(401)
@@ -225,6 +225,42 @@ def render_delete(job):
     shutil.rmtree(os.path.join(DATA, job), ignore_errors=True)
     JOBS.pop(job, None)
     return jsonify(deleted=True)
+
+# ---- speech timer: exact start/end of each spoken sentence (so the new voice lines start when each person starts) ----
+_WM = None
+_WM_LOCK = threading.Lock()
+
+def _whisper():
+    global _WM
+    if _WM is None:
+        from faster_whisper import WhisperModel
+        _WM = WhisperModel(os.environ.get("KK_WHISPER", "small"), device="cpu", compute_type="int8", cpu_threads=2)
+    return _WM
+
+@app.post("/speech")
+def speech():
+    """Body = 16 kHz mono 16-bit WAV of the original video's sound (built in the browser, under 3 MB for 60 s).
+    Returns the spoken sentences with start/end seconds Audio is not kept."""
+    body = request.get_data(cache=False)
+    if len(body) < 1000 or body[:4] != b"RIFF" or len(body) > 8 * 1024 * 1024:
+        return jsonify(ok=False, error="bad body"), 400
+    import io, wave
+    try:
+        import numpy as np
+        w = wave.open(io.BytesIO(body))
+        if w.getframerate() != 16000 or w.getnchannels() != 1 or w.getsampwidth() != 2:
+            return jsonify(ok=False, error="need 16 kHz mono 16-bit"), 400
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype("float32") / 32768
+        del body
+        t0 = time.time()
+        with _WM_LOCK:
+            segs, info = _whisper().transcribe(a, vad_filter=True, beam_size=1)
+            out = [{"s": round(g.start, 2), "e": round(g.end, 2)} for g in segs if g.end > g.start]
+        return jsonify(ok=True, lang=info.language, segs=out, secs=round(time.time() - t0, 1))
+    except Exception as e:
+        print("speech failed", repr(e)[:300], file=sys.stderr, flush=True)
+        return jsonify(ok=False, error="speech failed"), 500
+
 
 def cleaner():
     while True:

@@ -10,6 +10,7 @@ BRANCH="${KK_BRANCH:-server-render}"
 apt-get update -y
 apt-get install -y ffmpeg curl git ufw python3-flask python3-pip debian-keyring debian-archive-keyring apt-transport-https gpg fonts-noto-core fonts-noto-color-emoji fonts-liberation
 pip3 install --break-system-packages playwright
+pip3 install --break-system-packages faster-whisper
 if ! command -v google-chrome >/dev/null; then
   curl -fsSL -o /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
   apt-get install -y /tmp/chrome.deb
