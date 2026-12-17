@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>KolabKu — Ads &amp; traffic monitor</title>
+<meta name="theme-color" content="#0d0b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff3d6e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d0b14;--card:#17141f;--card2:#201b2b;--line:#2d2639;--ink:#efefef;--mute:#9c9c9c;--pink:#ff3d6e;--r:16px;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:#5fd4ff}button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:10px 12px 40px}
+header{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 0 8px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--pink),#ff7a59);font-style:normal;font-weight:900}
+.logo small{font-weight:600;color:var(--mute);font-size:13px}
+.hd-r{display:flex;align-items:center;gap:8px}
+.upd{font-size:12px;color:var(--mute);text-align:right;line-height:1.2}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;background:var(--pink);color:#fff;min-height:40px}
+.btn.alt{background:var(--card2);border:1px solid var(--line)}
+.seg{display:flex;gap:6px;margin:4px 0 10px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:42px;font-weight:800;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#0d0b14;border-color:#fff}
+.note{background:#2a2110;border:1px solid #5a4415;color:#ffd98a;border-radius:12px;padding:9px 12px;font-size:13px;margin:6px 0 10px}
+.ctry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.ctry{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.ctry{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;min-width:0}
+.cc h3{margin:0 0 6px;font-size:14px;display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc dl{display:grid;grid-template-columns:1fr auto;gap:2px 6px;margin:0;font-size:12px}
+.cc dt{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc dd{margin:0;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.cc dd.nt{font-weight:500;color:#6f687c;font-size:11px}
+.grid{display:grid;gap:10px;margin-top:12px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-width:0}
+.card h2{font-size:15px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.card h2 i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.card .sub{font-size:12px;color:var(--mute);margin:0 0 8px}
+.card .tot{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;margin:0 0 6px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:5px 8px;align-items:center;font-size:12.5px}
+.bars .lb{white-space:nowrap;color:var(--ink)}
+.bars .tr{height:14px;position:relative}
+.bars .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:0}
+.bars .tr b.z{background:var(--line)!important;width:2px!important}
+.bars .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;min-width:2.5ch}
+.nt-box{color:var(--mute);font-size:13px;padding:14px 10px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.wide{grid-column:1/-1}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+th{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.3px}
+td.n,th.n{text-align:right}
+td.cp{word-break:break-all}
+.gate{max-width:420px;margin:12vh auto;text-align:center}
+.hide{display:none!important}
+.foot{color:var(--mute);font-size:12px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i>K</i><span>KolabKu <small>ads &amp; traffic</small></span></div>
+    <div class="hd-r"><a class="btn alt" href="/kolabku/admin/" style="text-decoration:none;display:grid;place-items:center">Owner</a><div class="upd" id="upd"></div><button class="btn alt" id="refresh" type="button" aria-label="Refresh now">↻</button></div>
+  </header>
+
+  <div id="gate" class="gate hide">
+    <div class="card" style="padding:22px">
+      <h2 style="justify-content:center;font-size:20px" id="gateT">Admins only</h2>
+      <p class="sub" id="gateM">Sign in with your KolabKu admin account to see this page.</p>
+      <button class="btn" id="signin" type="button" style="width:100%;margin-top:10px">Sign in</button>
+      <button class="btn alt hide" id="signout" type="button" style="width:100%;margin-top:8px">Sign out and use another account</button>
+    </div>
+  </div>
+
+  <div id="dash" class="hide">
+    <div class="seg" role="group" aria-label="Period">
+      <button type="button" data-p="d1" aria-pressed="false">Today</button>
+      <button type="button" data-p="d7" aria-pressed="true">7 days</button>
+      <button type="button" data-p="d30" aria-pressed="false">30 days</button>
+    </div>
+    <div class="note hide" id="srvNote"></div>
+    <section class="ctry" id="ctry" aria-label="Per country"></section>
+    <section class="grid" id="charts" aria-label="Charts"></section>
+    <p class="foot" id="foot"></p>
+  </div>
+</div>
+<script src="/vendor/supabase.js"></script>
+<script>
+(function(){
+"use strict";
+var SB_URL="https://okotkpoagvnrktpsftap.supabase.co", SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
+var FN=SB_URL+"/functions/v1/kolabku", TZ="Asia/Kuala_Lumpur";
+var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})};
+var fmt=function(n){return (Number(n)||0).toLocaleString("en-MY")};
+var ROWS=[["MY","🇲🇾","Malaysia"],["ID","🇮🇩","Indonesia"],["PH","🇵🇭","Philippines"],["TH","🇹🇭","Thailand"],["VN","🇻🇳","Vietnam"],["BR","🇧🇷","Brazil"],["IN","🇮🇳","Tamil Nadu / India"]];
+var M=[ // key, label, colour, short label
+ ["landing","Landing page visits","--s1","Landing"],
+ ["app","App visits","--s3","App"],
+ ["grants","Grant finder visits","--s7","Grants"],
+ ["signups","Sign-ups","--s2","Sign-ups"],
+ ["videos","Videos made","--s6","Videos"],
+ ["susila","“Ask Susila.ai” taps (grants)","--s5","Ask Susila"],
+ ["official","Official link taps (grants)","--s4","Official links"]];
+var PER="d7", D=null, busy=false;
+var PL={d1:"today",d7:"last 7 days",d30:"last 30 days"};
+
+function gate(kind){
+  $("dash").classList.add("hide");$("gate").classList.remove("hide");
+  var forb=kind==="forbidden";
+  $("gateM").textContent=forb?"This account is not a KolabKu admin.":"Sign in with your KolabKu admin account to see this page.";
+  $("signin").classList.toggle("hide",forb);$("signout").classList.toggle("hide",!forb);
+}
+$("signin").onclick=function(){try{localStorage.setItem("kk_after_login",JSON.stringify({p:"/kolabku/admin/ads/",t:Date.now()}))}catch(e){}location.href="/kolabku/app/"};
+$("signout").onclick=function(){sb.auth.signOut().then(function(){gate("login")})};
+
+/* Build per-country numbers. Real data only: null = not tracked yet. */
+function build(j){
+  var t=j.traffic&&!j.traffic.error?j.traffic:null, out={src:t?"server":"basic",c:{},ref:null,camp:null};
+  ROWS.forEach(function(r){out.c[r[0]]={}});
+  if(t){
+    ROWS.forEach(function(r){var x=(t.countries||{})[r[0]]||{};M.forEach(function(m){out.c[r[0]][m[0]]=x[m[0]]||{d1:0,d7:0,d30:0}})});
+    out.other=(t.countries||{}).OTHER||null;out.ref=t.referrers||{};out.camp=t.campaigns||[];
+    return out;
+  }
+  /* no server traffic block yet: only sign-ups can be counted, from the customer list the owner page already gets */
+  var now=Date.now(), m8=now+8*3600e3, day0=m8-(m8%864e5)-8*3600e3;
+  ROWS.forEach(function(r){M.forEach(function(m){out.c[r[0]][m[0]]=m[0]==="signups"?{d1:0,d7:0,d30:0}:null})});
+  (j.customers||[]).forEach(function(c){
+    var k=String(c.country||""); k=/^ta|^IN/i.test(k)?"IN":k.toUpperCase(); if(!out.c[k])return;
+    var ts=new Date(c.created).getTime(), s=out.c[k].signups;
+    if(ts>=day0)s.d1++; if(ts>=now-7*864e5)s.d7++; if(ts>=now-30*864e5)s.d30++;
+  });
+  return out;
+}
+
+function bars(items,color){
+  var max=Math.max(1,Math.max.apply(null,items.map(function(x){return x[2]||0})));
+  return '<div class="bars">'+items.map(function(x){
+    var v=x[2]||0,w=v?Math.max(2,v/max*100):0;
+    return '<span class="lb">'+x[0]+' '+esc(x[1])+'</span><span class="tr" title="'+esc(x[1])+': '+fmt(v)+'"><b class="'+(v?'':'z')+'" style="width:'+w+'%;background:var('+color+')"></b></span><span class="v">'+fmt(v)+'</span>';
+  }).join("")+'</div>';
+}
+
+function render(){
+  if(!D)return;
+  var P=PER;
+  document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-p")===P?"true":"false")});
+  var note=$("srvNote");
+  if(D.src==="basic"){note.classList.remove("hide");note.textContent="Visits, videos, grant-page taps, sources and campaigns are not tracked on this page yet: the server update for this monitor is not switched on. Sign-ups below come from the latest 200 customers (country = last country used).";}
+  else note.classList.add("hide");
+  /* country cards */
+  $("ctry").innerHTML=ROWS.map(function(r){
+    var x=D.c[r[0]];
+    return '<div class="cc"><h3><span>'+r[1]+'</span>'+esc(r[2])+'</h3><dl>'+M.map(function(m){var v=x[m[0]];
+      return '<dt>'+esc(m[3])+'</dt>'+(v?'<dd>'+fmt(v[P])+'</dd>':'<dd class="nt">not tracked yet</dd>')}).join("")+'</dl></div>';
+  }).join("");
+  /* one chart per metric */
+  var h=M.map(function(m){
+    var items=ROWS.map(function(r){var v=D.c[r[0]][m[0]];return [r[1],r[0]==="IN"?"Tamil Nadu":r[2],v?v[P]:null]});
+    var tracked=items.some(function(i){return i[2]!==null});
+    var tot=items.reduce(function(a,i){return a+(i[2]||0)},0);
+    return '<section class="card"><h2><i style="background:var('+m[2]+')"></i>'+esc(m[1])+'</h2><p class="sub">'+esc(PL[P])+(m[0]==="landing"||m[0]==="app"||m[0]==="grants"?" · different phones/browsers":"")+'</p>'+
+      (tracked?'<p class="tot">'+fmt(tot)+'</p>'+bars(items,m[2]):'<div class="nt-box">not tracked yet</div>')+'</section>';
+  });
+  /* referrers */
+  var RS=[["facebook","Facebook"],["instagram","Instagram"],["tiktok","TikTok"],["google","Google"],["whatsapp","WhatsApp"],["direct","Direct / unknown"],["other","Other sites"]];
+  h.push('<section class="card"><h2><i style="background:var(--s1)"></i>Where visitors came from</h2><p class="sub">'+esc(PL[P])+' · landing, app and grant pages</p>'+
+    (D.ref?bars(RS.map(function(s){return ["",s[1],(D.ref[s[0]]||{})[P]||0]}),"--s1"):'<div class="nt-box">not tracked yet</div>')+'</section>');
+  /* campaigns (30 days) */
+  if(D.camp&&D.camp.length){
+    var cs=D.camp.slice(0,12);
+    h.push('<section class="card wide"><h2><i style="background:var(--s2)"></i>Ad campaigns (utm_campaign)</h2><p class="sub">last 30 days · visits = different phones/browsers that arrived with the campaign link</p>'+
+      bars(cs.map(function(c){return ["",c.camp,c.visits30]}),"--s2")+
+      '<table style="margin-top:10px"><thead><tr><th>Campaign</th><th>Source</th><th class="n">Visits</th><th class="n">Opened app</th><th class="n">Grant taps</th></tr></thead><tbody>'+
+      cs.map(function(c){return '<tr><td class="cp">'+esc(c.camp)+'</td><td>'+esc(c.src)+(c.medium?' / '+esc(c.medium):'')+'</td><td class="n">'+fmt(c.visits30)+'</td><td class="n">'+fmt(c.app30)+'</td><td class="n">'+fmt(c.clicks30)+'</td></tr>'}).join("")+'</tbody></table></section>');
+  }else{
+    h.push('<section class="card wide"><h2><i style="background:var(--s2)"></i>Ad campaigns (utm_campaign)</h2><p class="sub">last 30 days</p><div class="nt-box">'+(D.camp?'No visits with a campaign link yet. Use the links kolabku_my … kolabku_br in your Facebook ads.':'not tracked yet')+'</div></section>');
+  }
+  $("charts").innerHTML=h.join("");
+  $("foot").textContent="Malaysia time. Real numbers only; “not tracked yet” means there is no data source for that figure yet. Visits count each phone/browser once per period. Your own visits can be left out by opening any KolabKu page once with ?kktrack=0.";
+}
+
+async function load(){
+  if(busy)return;busy=true;$("upd").textContent="Loading…";
+  try{
+    var s=(await sb.auth.getSession()).data.session;
+    if(!s){gate("login");$("upd").textContent="";return}
+    var r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json","apikey":SB_KEY,"Authorization":"Bearer "+s.access_token},body:JSON.stringify({action:"stats"})});
+    var j=await r.json().catch(function(){return{}});
+    if(r.status===401){gate("login");$("upd").textContent="";return}
+    if(r.status===403){gate("forbidden");$("upd").textContent="";return}
+    if(!r.ok||!j.ok)throw new Error(j.message||("Error "+r.status));
+    D=build(j);render();
+    $("gate").classList.add("hide");$("dash").classList.remove("hide");
+    $("upd").innerHTML="Updated<br>"+esc(new Date().toLocaleTimeString("en-GB",{timeZone:TZ,hour12:false}));
+  }catch(e){
+    $("upd").innerHTML='<span style="color:#eb6263">Refresh failed</span>';
+    if(!D)gate("login");
+  }finally{busy=false}
+}
+document.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){PER=b.getAttribute("data-p");render()}});
+$("refresh").onclick=load;
+setInterval(function(){if(!document.hidden&&D)load()},120000);
+load();
+})();
+</script>
+</body>
+</html>

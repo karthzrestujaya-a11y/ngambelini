@@ -279,5 +279,6 @@ if(!("IntersectionObserver" in window)){vs.forEach(on);return}var io=new Interse
 <script>/* examples: tap to play with sound, one at a time */
 document.querySelectorAll("#lpEx .lxv").forEach(function(d){var v=d.querySelector("video");d.addEventListener("click",function(){if(!v.paused){v.pause();d.classList.remove("on");return}
 document.querySelectorAll("#lpEx video").forEach(function(o){if(o!==v&&!o.paused){o.pause();o.parentNode.classList.remove("on")}});v.muted=false;v.play().then(function(){d.classList.add("on")},function(){})});v.addEventListener("ended",function(){d.classList.remove("on")})});</script>
+<script src="/kolabku/kk-track.js?v=2612172200" defer></script>
 </body>
 </html>
