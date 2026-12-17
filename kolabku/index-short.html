@@ -7,7 +7,7 @@
    ?c=MY etc. (country pages) now opens this landing in that country instead of the app. */
 (function(){var q=new URLSearchParams(location.search),h=location.hash||"",app=["pilot","paid","pay","code","error","error_description","token_hash","type"];
 var cc=(q.get("c")||"").toUpperCase(),isC=/^(MY|ID|PH|TH|VN|BR)$/.test(cc);
-if(cc==="IN"){q.delete("c");var r=q.toString();location.replace("/kolabku/in/index-short.html"+(r?"?"+r:"")+h);return}
+if(cc==="IN"){q.delete("c");var r=q.toString();location.replace("/kolabku/in/"+(r?"?"+r:"")+h);return}
 var go=app.some(function(k){return q.has(k)})||(q.has("c")&&!isC)||/access_token|refresh_token|error=/.test(h);
 if(isC&&!go){try{localStorage.setItem("kkc",cc);localStorage.setItem("kk-country",cc);localStorage.setItem("kkonly",cc);localStorage.setItem("kkl",{MY:"ms",ID:"id",PH:"tl",TH:"th",VN:"vi",BR:"pt"}[cc])}catch(e){}}
 if(!q.has("c")){try{localStorage.removeItem("kkonly")}catch(e){}}
@@ -184,7 +184,7 @@ function render(){
 }
 $("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P=+b.dataset.i;plan();$("seg").querySelector('[data-i="'+P+'"]').focus()});
 $("seg").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;P=(P+(e.key==="ArrowRight"?1:2))%3;plan();$("seg").querySelector('[data-i="'+P+'"]').focus()});
-$("flags").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.c==="IN"){location.href="/kolabku/in/index-short.html"+location.search;return}K=b.dataset.c;lsSet("kkc",K);if(!lsGet("kkl")){L=CL[K]||L}render()});
+$("flags").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.c==="IN"){location.href="/kolabku/in/"+location.search;return}K=b.dataset.c;lsSet("kkc",K);if(!lsGet("kkl")){L=CL[K]||L}render()});
 $("lang").addEventListener("change",e=>{L=e.target.value;lsSet("kkl",L);render()});
 $("hs").addEventListener("click",()=>{const v=$("hv");v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}sndLbl()});
 render();
