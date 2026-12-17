@@ -1069,7 +1069,7 @@ async function run(record){
   var btn=record?$("bRender"):$("bPreview");
   if(EXTRA[S.country]&&!subsFor(S.country).length){busy(btn,true,"Writing "+EXTRA[S.country]+" subtitles…");try{await ensureLoc(S.country)}catch(e){busy(btn,false);toast(e.message);RUN=null;return}busy(btn,false)}
   if(S.country==="SA")await arFont();
-  if(S.vadP){busy(btn,true,"Checking timing…");try{await S.vadP}catch(e){}if(S.spkP&&!S.spk){try{await Promise.race([S.spkP,new Promise(function(r){setTimeout(r,90000)})])}catch(e){}}busy(btn,false)}
+  if(S.vadP){busy(btn,true,"Checking timing…");try{await S.vadP}catch(e){}if(S.spkP&&!S.spk){try{await Promise.race([S.spkP,new Promise(function(r){setTimeout(r,10000)})])}catch(e){}}busy(btn,false)}
   var P=plan();
   var bufs=null;
   if(P.dub){busy(btn,true,"Making slang voice…");try{bufs=await getDub()}catch(e){busy(btn,false);if(e.code==="no_credits"&&$("oPrem").checked&&/premium/i.test(e.message||"")){$("oPrem").checked=false;loadMe()}toast(e.message);RUN=null;return}busy(btn,false)}
