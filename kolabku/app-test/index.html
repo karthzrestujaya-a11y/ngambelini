@@ -919,7 +919,7 @@ function subsFor(c){var raw=subsRaw(c);if(!raw.length||!window.KKS)return raw;S.
   var tr=S.res.transcript||[];raw.forEach(function(x){if(x.sx==null||!x.g){var b=null,bo=0;tr.forEach(function(t){var o=Math.min(x.end,+t.end)-Math.max(x.start,+t.start);if(o>bo){bo=o;b=t}});if(b){if(x.sx==null&&b.sx!=null)x.sx=+b.sx;if(!x.g&&(b.g==="m"||b.g==="f"))x.g=b.g}}});
   var v=KKS.align(raw,S.vad,S.duration||S.res.duration_s||60,+S.res.outro_start||0);S.syncC[c]={k:k,v:v};return v}
 /* caption + hashtags for one platform p (tt ig fb yt) in country c */
-function kkCapFor(c,p){var r=S.res||{},multi=kkPlats().length>1;
+function kkCapFor(c,p,o){var r=(o&&o.res)||S.res||{},multi=o&&o.n?o.n>1:kkPlats().length>1;
   var capTxt=((r.caption||{})[c]||"");if(p!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link").replace(/ตะกร้า(สี)?(เหลือง|ส้ม)?/g,"ลิงก์").replace(/giỏ\s*(hàng)?\s*(màu)?\s*(vàng|cam)?/gi,"link").replace(/(carrinho|cestinha|sacolinha)(\s+(laranja|amarel[oa]))?/gi,"link").replace(/(ال)?(سلة|سله)(\s+(ال)?(صفراء|صفرا))?/g,"الرابط");
   var tags=((r.hashtags||{})[c]||[]).map(function(h){h=String(h).trim();return h.charAt(0)==="#"?h:"#"+h}).filter(function(h){return h.length>1});
   if(!multi)return{p:p,name:KKPN[p],text:(capTxt+kkAffLine(c)).replace(/^\n/,""),tags:tags.concat(PTAGS[p])};
@@ -940,7 +940,7 @@ function fillCountry(){
   $("subList").innerHTML=subsFor(c).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("");
   $("cTitle").value=(r.title||{})[c]||"";S.dubBufs=null;
 }
-window.kkAff={S:S,plats:kkPlats,caps:kkCapCards,fill:function(){fillCountry()},line:kkAffLine,cta:ctaFor,toast:function(m){toast(m)}};
+window.kkAff={S:S,plats:kkPlats,caps:kkCapCards,capFor:kkCapFor,pn:KKPN,fill:function(){fillCountry()},line:kkAffLine,cta:ctaFor,toast:function(m){toast(m)}};
 function fmt(t){var m=Math.floor(t/60),s=(t%60).toFixed(1);return m+":"+(s<10?"0":"")+s}
 $("bNew").onclick=function(){S.res=null;S.loc={};$("vResult").classList.add("hide");$("vPick").classList.remove("hide");$("rOut").innerHTML="";window.scrollTo(0,0)};
 $("bSrt").onclick=function(){
@@ -1294,20 +1294,28 @@ $("pGo").onclick=async function(){
   if(!S.photoPath&&S.photoFile){var b0=this;busy(b0,true,"Starting…");try{S.photoPath=await upload(S.photoFile)}catch(e){busy(b0,false);toast(e.message);return}busy(b0,false)}
   if(!S.photoPath){toast("Add a product photo first.");return}
   var b=this;busy(b,true,"Starting…");$("pOut").innerHTML="";var kw=kkWait($("pOut"),["Sending your photo…","AI is writing what the presenter will say…","Getting the video ready…"],25,$("pPrev"));
-  try{var j=await api("photo_video",{path:S.photoPath,product:$("pName").value,notes:$("pNotes").value,style:S.style,country:S.country});loadMe();track("kk_photo_video");
+  if(window.kkPhotoWait)kkPhotoWait(true);
+  try{var j=await api("photo_video",{path:S.photoPath,product:$("pName").value,notes:$("pNotes").value,style:S.style,country:S.country});loadMe();track("kk_photo_video");S.pJ=j;S.pProd=$("pName").value.trim();S.pCountry=S.country;
     $("pOut").innerHTML='<p class="small">Presenter will say: <b>'+esc(j.said)+'</b></p><p class="small mute">Making your video… usually 1–3 minutes. You can use other tools meanwhile.</p>';
     kkWait($("pOut"),["The presenter is reading the lines…","Recording the video…","Adding the voice…","Almost done…"],120,$("pPrev"));
     busy(b,false);pollJob(j.job,S.photoPath);
-  }catch(e){kw();busy(b,false);toast(e.message)}
+  }catch(e){kw();busy(b,false);toast(e.message);if(window.kkPhotoWait)kkPhotoWait(false)}
 };
 function pollJob(id,src){api("job",{id:id}).then(function(j){
   if(j.status==="running"){setTimeout(function(){pollJob(id,src)},6000);return}
+  if(window.kkPhotoWait)kkPhotoWait(false);
   if(j.status==="failed"){$("pOut").innerHTML='<p class="small" style="color:var(--bad)">The video engine couldn\'t make this one. Your credit was returned. Try a clearer photo.</p>';loadMe();return}
+  kkPhotoShow(j,id,src);
+}).catch(function(){setTimeout(function(){pollJob(id,src)},8000)})}
+/* photo video result: video + download + caption cards for each ticked platform (cards added by kkPhotoPost) */
+function kkPhotoShow(j,id,src){
   $("pOut").innerHTML='<video src="'+j.url+'" controls playsinline autoplay style="width:100%;border-radius:14px;margin-top:12px;background:#000"></video><a class="btn cy" href="'+j.url+'" download id="pDl">Download video</a>'+DL5+'<button type="button" class="btn alt" id="pEdit">Edit and make again</button><p class="small mute">AI-made video: turn on TikTok\'s "AI-generated content" label when posting.</p>';
   $("pEdit").onclick=function(){$("pName").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{$("pNotes").focus({preventScroll:true})}catch(e){}},400);toast("Change the text or style, then tap Make my video. Same photo, 1 credit.")};
   var uid=S.session&&S.session.user&&S.session.user.id;
-  if(uid)$("pDl").addEventListener("click",function(){var me=this;if(me.dataset.sent)return;me.dataset.sent="1";kkDownloaded(uid+"/out/"+id+".mp4",src,8000);if(src&&S.photoPath===src)S.photoPath=null},{once:true});
-}).catch(function(){setTimeout(function(){pollJob(id,src)},8000)})}
+  if(uid&&id)$("pDl").addEventListener("click",function(){var me=this;if(me.dataset.sent)return;me.dataset.sent="1";kkDownloaded(uid+"/out/"+id+".mp4",src,8000);if(src&&S.photoPath===src)S.photoPath=null},{once:true});
+  S.pLast=Object.assign({},S.pJ||{},j);if(window.kkPhotoCaps)kkPhotoCaps();
+}
+window.kkPhotoShow=kkPhotoShow;
 
 /* ---------- photo edit ---------- */
 pillGroup("eStyle",function(p){S.eStyle=p.dataset.s});
@@ -1539,8 +1547,8 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta-test.js?v=10" defer></script>
-<script src="/kolabku/i18n-test.js?v=43" defer></script>
+<script src="/kolabku/i18n-ta-test.js?v=11" defer></script>
+<script src="/kolabku/i18n-test.js?v=44" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
@@ -1834,6 +1842,7 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
     '<tr><td>🇲🇾 Malaysia</td><td>8–10 pm</td></tr><tr><td>🇮🇩 Indonesia</td><td>7–9 pm</td></tr><tr><td>🇵🇭 Philippines</td><td>7–9 pm</td></tr>'+
     '<tr class="lk"><td>🇹🇭 🇻🇳 🇧🇷 +3 more</td><td>Pro 🔒</td></tr></table>'+
     '<p class="kkNote">Example times, local time. Normal plan: 3 countries · Pro: all 6.</p></div>')}
+  window.kkBestTbl=bestTbl;
   vw.insertBefore(su("Watching your video now. Meanwhile, here is when to post 🕒"),vw.firstChild);
   vw.appendChild(bestTbl());
   /* show step-1 result box only when the AI result is there */
@@ -1971,16 +1980,94 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
     var said="";
     function pState(){var v=pOut.querySelector("video[src]"),b=pOut.querySelector("p b");if(b&&!v)said=b.textContent.trim();
       var making=!v&&(pOut.querySelector(".kkWt,.spin")||/\S/.test(pOut.textContent))&&!pOut.querySelector('[style*="--bad"]');
-      if(v){setSu(st,cur?"Here's your video! Copy the caption with your link 👇":"Here's your video! Save it and post it 👇");st.classList.remove("hide");
-        if(cur&&!pOut.querySelector(".kkPCap")){var capT=(said||($("pName")&&$("pName").value.trim())||"")+(A.line?A.line((A.S&&A.S.country)||"MY"):"");capT=capT.replace(/^\n/,"");
-          var c=el('<div class="kkPCap"><div class="h"><b>Caption</b><button type="button">Copy</button></div><p></p></div>');c.querySelector("p").textContent=capT;
-          c.querySelector("button").onclick=function(){try{navigator.clipboard.writeText(capT)}catch(e){}if(A.toast)A.toast("Copied")};
-          var dl=pOut.querySelector("#pDl");if(dl)pOut.insertBefore(c,dl);else pOut.appendChild(c)}}
+      if(v){setSu(st,cur?"Here's your video! Copy the caption with your link 👇":"Here's your video! Save it, then copy a caption below 👇");st.classList.remove("hide");
+        }
       else if(making){setSu(st,"Making your selling video now…");st.classList.remove("hide")}
       else st.classList.add("hide")}
     new MutationObserver(pState).observe(pOut,{childList:true,subtree:true});pState();
   }
   sync();
+})();
+</script>
+<style id="kkPhotoPostCss">
+/* Photo -> selling video: Post to ticks, caption cards, making panel (test app, 18 Dec 2026). UI only. */
+.kkPPost{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kkPPost button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:12px;font-weight:700;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);min-height:44px}
+.kkPPost button i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border:2px solid currentColor;border-radius:5px;font-size:12px;line-height:1}
+.kkPPost button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+body.kkTN .kkPPost button[data-p="tt"]{display:none!important}
+.kkPPostL{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+#pOut .rsCap{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+#pOut .rsCapH{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pOut .rsCopy{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 13.5px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+#pOut .rsCapT{margin:8px 0 0;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
+#pOut .rsTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#pOut .rsTags span{font-size:12.5px;font-weight:600;color:#E0335F;background:#FDEBEF;border-radius:999px;padding:3px 9px}
+#kkPWait .kkTipR{transition:opacity .25s}
+</style>
+<script id="kkPhotoPostJs">
+(function(){
+  var $=function(i){return document.getElementById(i)},K="kk-photo-plats",A=window.kkAff||{},S=A.S;
+  if(!$("pGo")||!$("pOut")||!S||!A.capFor)return;
+  function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+  function india(){return S.country==="ta-IN"}
+  /* ---- Post to (tick all you want): own ticks for the photo tool, first time copied from the voice-dub ticks ---- */
+  var PN=A.pn||{tt:"TikTok",ig:"IG Reels",fb:"FB Reels",yt:"YT Shorts"},ORDER=["tt","ig","fb","yt"];
+  var picked=null;try{picked=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+  if(!Array.isArray(picked)||!picked.length){picked=[];[].forEach.call(document.querySelectorAll(".kkPost button.on"),function(b){var p=b.getAttribute("data-p");if(PN[p]&&picked.indexOf(p)<0)picked.push(p)});if(!picked.length)picked=["tt"]}
+  picked=picked.filter(function(p){return PN[p]});
+  function plats(){var a=ORDER.filter(function(p){return picked.indexOf(p)>=0});if(india())a=a.filter(function(p){return p!=="tt"});if(!a.length)a=[india()?"ig":"tt"];return a}
+  window.kkPhotoPlats=plats;
+  var lab=el('<label class="kkPPostL">Post to (tick all you want)</label>'),box=el('<div class="kkPPost" id="kkPPost"></div>');
+  ORDER.forEach(function(p){box.appendChild(el('<button type="button" data-p="'+p+'"><i></i>'+PN[p]+'</button>'))});
+  function sync(){var on=plats();[].forEach.call(box.querySelectorAll("button"),function(b){var y=on.indexOf(b.getAttribute("data-p"))>=0;b.classList.toggle("on",y);b.setAttribute("aria-pressed",y?"true":"false");b.querySelector("i").textContent=y?"✓":""})}
+  box.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var p=b.getAttribute("data-p"),cur=plats(),on=cur.indexOf(p)<0;
+    if(!on&&cur.length<2)return;picked=cur.filter(function(x){return x!==p});if(on)picked.push(p);try{localStorage.setItem(K,JSON.stringify(picked))}catch(e){}sync();if(S.pLast)caps()});
+  var aff=$("kkAffP"),anchor=aff?aff.closest(".kkAff"):null,pGo=$("pGo");
+  var at=anchor?anchor.nextSibling:pGo;pGo.parentNode.insertBefore(lab,at);pGo.parentNode.insertBefore(box,at);sync();
+  if(aff){aff.addEventListener("change",function(){setTimeout(function(){if(S.pLast)caps()},0)});aff.addEventListener("blur",function(){setTimeout(function(){if(S.pLast)caps()},0)})}
+  var cp=$("cPills");if(cp)cp.addEventListener("click",function(){setTimeout(function(){sync();if(S.pLast)caps();if(wp&&!wp.classList.contains("hide"))best()},0)});
+
+  /* ---- caption + hashtags per platform, built with the same rules as the voice-dub cards (kkCapFor) ---- */
+  var GTAG={MY:["#barangbest","#jualanonline","#viralmalaysia"],ID:["#racunbelanja","#rekomendasi","#viralindonesia"],PH:["#budolfinds","#sulitfinds","#viralph"],TH:["#ของดีบอกต่อ","#รีวิว","#ป้ายยา"],VN:["#reviewsanpham","#dohay","#viral"],BR:["#achadinhos","#dicasdecompras","#viral"],SA:["#تسوق","#مراجعة","#ترند"],"ta-IN":["#tamil","#tamilnadu","#review"],LK:["#srilanka","#tamil","#review"]};
+  function first(t){t=String(t||"").trim().split("\n")[0];return((t.match(/^.*?[.!?](\s|$)/)||[t])[0]).trim()}
+  function pick(v,c){if(!v)return null;if(typeof v==="string"||Array.isArray(v))return v;return v[c]||v.MY||null}
+  function resFor(j,c){var said=String(j.said||"").trim(),prod=String(S.pProd||j.product||"").trim();
+    var cap=pick(j.caption,c);if(typeof cap!=="string"||!cap.trim()){cap=said;if(prod&&said.toLowerCase().indexOf(prod.toLowerCase())<0)cap+=(cap?"\n":"")+"🛍️ "+prod}
+    var tags=pick(j.hashtags,c);if(!Array.isArray(tags)||!tags.length){tags=[];var pt=prod.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"").slice(0,24);if(pt.length>1)tags.push("#"+pt);tags=tags.concat(GTAG[c]||GTAG.MY)}
+    var title=pick(j.title,c);if(typeof title!=="string"||!title.trim())title=(prod?prod+" · ":"")+first(said);
+    var r={caption:{},hashtags:{},title:{}};r.caption[c]=cap;r.hashtags[c]=tags;r.title[c]=title;return r}
+  function caps(){var out=$("pOut"),j=S.pLast;if(!out||!j||!out.querySelector("video[src]"))return;
+    [].forEach.call(out.querySelectorAll(".kkPc"),function(x){x.remove()});
+    var c=S.pCountry||S.country,r=resFor(j,c),ps=plats(),dl=$("pDl");
+    ps.forEach(function(p){var x=A.capFor(c,p,{res:r,n:2}),card=el('<div class="rsCap kkPc"'+(c==="SA"?' dir="rtl"':'')+'><div class="rsCapH"><b></b><button type="button" class="rsCopy">Copy</button></div><p class="rsCapT"></p><div class="rsTags"></div></div>');
+      card.querySelector("b").textContent=x.name;card.querySelector(".rsCapT").textContent=x.text;
+      var g=card.querySelector(".rsTags");x.tags.forEach(function(h){var s=document.createElement("span");s.textContent=h;g.appendChild(s)});
+      card.querySelector(".rsCopy").onclick=function(){var t=x.text+(x.tags.length?"\n\n"+x.tags.join(" "):"");try{navigator.clipboard.writeText(t)}catch(e){}if(A.toast)A.toast("Copied")};
+      if(dl)out.insertBefore(card,dl);else out.appendChild(card)});
+    if(!$("kkPCapN")){var n=el('<p class="small mute" id="kkPCapN"></p>');var f=out.querySelector(".kkPc");if(f)out.insertBefore(n,f)}
+    var nn=$("kkPCapN");if(nn)nn.textContent=ps.length>1?"One video for all ticked platforms. Each platform gets its own caption below.":"Caption & hashtags"}
+  window.kkPhotoCaps=caps;
+
+  /* ---- while making: progress + estimate, best time to post, Susila.ai tips ---- */
+  var TIPS=["Post at the best time below. More people see your video.","Each platform card shows where your link goes: bio, comments or description.","Reply to the first comments fast. It helps more people see your video.","Show the product price in your caption. People buy faster.","Post the same video on every ticked platform. Each one gets its own caption."];
+  var TT_TIP="On TikTok, add your product in TikTok Shop when you post.";
+  var wp=el('<div class="kkWaitP hide" id="kkPWait" aria-live="polite"></div>');
+  wp.appendChild(el('<div class="kkWBig"><span>Making your video…</span> <span class="mono" id="kkPWn">0%</span></div>'));
+  wp.appendChild(el('<div class="prog"><i id="kkPWb" style="width:0"></i></div>'));
+  wp.appendChild(el('<p class="kkNote"><span>Usually 1–3 minutes.</span> <span id="kkPWl"></span></p>'));
+  wp.appendChild(el('<p class="kkNote">You can stay on this page. Please don\'t close the app.</p>'));
+  var bh=el('<div id="kkPWbest"></div>');wp.appendChild(bh);
+  wp.appendChild(el('<div class="kkTip"><b>💡 Susila.ai’s tip while you wait:</b> <span class="kkTipR" id="kkPWt"></span></div>'));
+  var pOut=$("pOut");pOut.parentNode.insertBefore(wp,pOut.nextSibling);
+  var EST=150,t0=0,iv=null,tn=0;
+  function best(){bh.innerHTML="";if(!window.kkBestTbl)return;var t=kkBestTbl();var nm={MY:"Malaysia",ID:"Indonesia",PH:"Philippines"}[S.country];
+    if(nm)[].forEach.call(t.querySelectorAll("tr"),function(r){if(r.textContent.indexOf(nm)>=0){r.style.background="#FDEBEF";r.style.fontWeight="800"}});bh.appendChild(t)}
+  function tips(){var a=TIPS.slice();if(!india()&&plats().indexOf("tt")>=0)a.splice(2,0,TT_TIP);return a}
+  function tick(){var e=(Date.now()-t0)/1000,f=Math.min(.95,e/EST);$("kkPWn").textContent=Math.round(f*100)+"%";$("kkPWb").style.width=(f*100).toFixed(1)+"%";
+    var left=Math.max(0,Math.round(EST-e));var lt=left>90?"About 2 minutes left.":left>45?"About 1 minute left.":left>10?"Less than a minute left.":"Almost done…",lw=$("kkPWl");if(lw.getAttribute("data-k")!==lt){lw.setAttribute("data-k",lt);lw.textContent=lt}
+    if(e>=tn*8){var a=tips(),t=$("kkPWt"),s=a[tn%a.length];tn++;t.style.opacity=0;setTimeout(function(){t.textContent=s;t.style.opacity=1},250)}}
+  window.kkPhotoWait=function(on){clearInterval(iv);iv=null;if(!on){wp.classList.add("hide");return}
+    t0=Date.now();tn=0;best();$("kkPWt").textContent=tips()[0];tn=1;wp.classList.remove("hide");tick();iv=setInterval(tick,1000)};
 })();
 </script>
 </body>

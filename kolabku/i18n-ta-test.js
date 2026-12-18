@@ -354,5 +354,17 @@ window.KK_TA = {
  "Making your selling video now…": "உங்கள் விற்பனை வீடியோ இப்போது உருவாகிறது…",
  "Here's your video! Copy the caption with your link 👇": "இதோ உங்கள் வீடியோ! உங்கள் லிங்க்குடன் கேப்ஷனை நகலெடுங்கள் 👇",
  "Here's your video! Save it and post it 👇": "இதோ உங்கள் வீடியோ! சேமித்து பதிவிடுங்கள் 👇",
- "Caption": "கேப்ஷன்"
+ "Caption": "கேப்ஷன்",
+ "Here's your video! Save it, then copy a caption below 👇": "இதோ உங்கள் வீடியோ! முதலில் சேமியுங்கள், பிறகு கீழே உள்ள கேப்ஷனை நகலெடுங்கள் 👇",
+ "Usually 1–3 minutes.": "பொதுவாக 1–3 நிமிடங்கள்.",
+ "About 2 minutes left.": "இன்னும் சுமார் 2 நிமிடங்கள்.",
+ "About 1 minute left.": "இன்னும் சுமார் 1 நிமிடம்.",
+ "Less than a minute left.": "இன்னும் ஒரு நிமிடத்துக்கும் குறைவு.",
+ "💡 Susila.ai’s tip while you wait:": "💡 காத்திருக்கும்போது Susila.ai-இன் குறிப்பு:",
+ "Post at the best time below. More people see your video.": "கீழே உள்ள சிறந்த நேரத்தில் பதிவிடுங்கள். அதிகமானோர் உங்கள் வீடியோவைப் பார்ப்பார்கள்.",
+ "Each platform card shows where your link goes: bio, comments or description.": "ஒவ்வொரு தளத்தின் அட்டையும் உங்கள் லிங்க் எங்கே போக வேண்டும் என்று காட்டும்: பயோ, கமெண்ட் அல்லது டிஸ்கிரிப்ஷன்.",
+ "Reply to the first comments fast. It helps more people see your video.": "முதல் கமெண்ட்களுக்கு விரைவாகப் பதில் சொல்லுங்கள். அதிகமானோர் உங்கள் வீடியோவைப் பார்க்க உதவும்.",
+ "Show the product price in your caption. People buy faster.": "கேப்ஷனில் பொருளின் விலையைக் குறிப்பிடுங்கள். மக்கள் விரைவாக வாங்குவார்கள்.",
+ "Post the same video on every ticked platform. Each one gets its own caption.": "தேர்வு செய்த ஒவ்வொரு தளத்திலும் அதே வீடியோவைப் பதிவிடுங்கள். ஒவ்வொன்றுக்கும் தனி கேப்ஷன் உண்டு.",
+ "On TikTok, add your product in TikTok Shop when you post.": "TikTok-ல் பதிவிடும்போது உங்கள் பொருளை TikTok Shop-ல் சேர்க்கவும்."
 };
