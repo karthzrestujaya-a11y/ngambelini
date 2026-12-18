@@ -2070,5 +2070,15 @@ body.kkTN .kkPPost button[data-p="tt"]{display:none!important}
     t0=Date.now();tn=0;best();$("kkPWt").textContent=tips()[0];tn=1;wp.classList.remove("hide");tick();iv=setInterval(tick,1000)};
 })();
 </script>
+<style id="kkTabsCss">.kkTabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 8px}.kkTabs button{border:1.5px solid #E0335F;background:#fff;color:#E0335F;border-radius:999px;padding:7px 14px;font:700 13px 'Plus Jakarta Sans',Arial;cursor:pointer}.kkTabs button.on{background:#E0335F;color:#fff}.kkPc.kkOff{display:none!important}</style>
+<script id="kkTabsJs">/* 18 Dec 2026: caption cards as tabs - tap a platform, only its caption opens */
+(function(){var busy=false;function run(){if(busy)return;busy=true;try{var seen=[];[].forEach.call(document.querySelectorAll(".kkPc"),function(c){var p=c.parentNode;if(seen.indexOf(p)<0)seen.push(p)});
+seen.forEach(function(par){var cards=[].filter.call(par.children,function(x){return x.classList&&x.classList.contains("kkPc")});var bar=par.querySelector(":scope>.kkTabs");
+if(cards.length<2){if(bar)bar.remove();cards.forEach(function(c){c.classList.remove("kkOff")});return}
+var names=cards.map(function(c){var b=c.querySelector(".rsCapH b");return b?b.textContent.trim():""});
+if(!bar||bar.getAttribute("data-n")!==names.join("|")){if(bar)bar.remove();bar=document.createElement("div");bar.className="kkTabs";bar.setAttribute("data-n",names.join("|"));
+names.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){par._kkTab=i;run()};bar.appendChild(b)});par.insertBefore(bar,cards[0])}
+var a=par._kkTab||0;if(a>=cards.length)a=0;cards.forEach(function(c,i){c.classList.toggle("kkOff",i!==a)});[].forEach.call(bar.children,function(b,i){b.classList.toggle("on",i===a)})})}finally{busy=false}}
+new MutationObserver(function(){clearTimeout(run.t);run.t=setTimeout(run,30)}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 </body>
 </html>
