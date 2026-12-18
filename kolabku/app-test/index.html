@@ -2070,7 +2070,7 @@ body.kkTN .kkPPost button[data-p="tt"]{display:none!important}
     t0=Date.now();tn=0;best();$("kkPWt").textContent=tips()[0];tn=1;wp.classList.remove("hide");tick();iv=setInterval(tick,1000)};
 })();
 </script>
-<style id="kkTabsCss">.kkTabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 8px}.kkTabs button{border:1.5px solid #E0335F;background:#fff;color:#E0335F;border-radius:999px;padding:7px 14px;font:700 13px 'Plus Jakarta Sans',Arial;cursor:pointer}.kkTabs button.on{background:#E0335F;color:#fff}.kkPc.kkOff{display:none!important}</style>
+<style id="kkTabsCss">.kkTabs{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;margin:12px 0 8px}.kkTabs button{flex:0 0 auto;white-space:nowrap;border:1.5px solid #E0335F;background:#fff;color:#E0335F;border-radius:999px;padding:6px 10px;font:700 12.5px 'Plus Jakarta Sans',Arial;cursor:pointer}.kkTabs button.on{background:#E0335F;color:#fff}.kkPc.kkOff{display:none!important}</style>
 <script id="kkTabsJs">/* 18 Dec 2026: caption cards as tabs - tap a platform, only its caption opens */
 (function(){var busy=false;function run(){if(busy)return;busy=true;try{var seen=[];[].forEach.call(document.querySelectorAll(".kkPc"),function(c){var p=c.parentNode;if(seen.indexOf(p)<0)seen.push(p)});
 seen.forEach(function(par){var cards=[].filter.call(par.children,function(x){return x.classList&&x.classList.contains("kkPc")});var bar=par.querySelector(":scope>.kkTabs");
