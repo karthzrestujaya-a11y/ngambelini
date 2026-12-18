@@ -1027,8 +1027,6 @@ function plan(){
   var cutN=kkFree()?15:S.cutN;
   var cta=(edit||cutN)?ctaFor(c):"",keep=edit?S.keep:[{start:0,end:S.duration}];
   var oe=+S.res.outro_start;
-  /* 17 Dec 2026: dubbed video ends soon after the last spoken line (no silent meme/outro tail with the original sound off) */
-  if($("oDub").checked){var le=0;(subsFor(c)||[]).forEach(function(x){if(+x.end>le)le=+x.end});if(le>1){var cap=le+0.8;if(S.duration)cap=Math.min(cap,S.duration);oe=oe>1?Math.min(oe,cap):cap}}
   if(oe>1){keep=keep.map(function(k){return{start:k.start,end:Math.min(k.end,oe)}}).filter(function(k){return k.end-k.start>0.3})}
   if(cutN&&window.KKS)keep=KKS.cut(oe>1?S.keep.map(function(k){return{start:k.start,end:Math.min(k.end,oe)}}).filter(function(k){return k.end-k.start>0.3}):S.keep,S.res.moments,cutN-(cta?2.2:0),oe>1?oe:S.duration);
   var kt=keep.reduce(function(a,x){return a+x.end-x.start},0);
