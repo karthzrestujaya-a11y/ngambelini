@@ -55,6 +55,7 @@
     ["Link → script", "Pautan → skrip", "Link → naskah", "Link → script", "ลิงก์ → สคริปต์", "Link → kịch bản", "Link → roteiro"],
     ["Paste a product link", "Tampal pautan produk", "Tempel link produk", "I-paste ang link ng produkto", "วางลิงก์สินค้า", "Dán link sản phẩm", "Cole o link do produto"],
     ["Trends", "Trend", "Tren", "Trends", "เทรนด์", "Xu hướng", "Tendências"],
+    ["Grants", "Geran", "Hibah & Pinjaman", "Grants", "ทุน & สินเชื่อ", "Tài trợ", "Subsídios"],
     ["This week's sounds & hashtags", "Lagu & hashtag minggu ini", "Sound & hashtag minggu ini", "Sounds at hashtags ngayong linggo", "เพลงและแฮชแท็กสัปดาห์นี้", "Âm thanh & hashtag tuần này", "Sons e hashtags da semana"],
     ["Start free", "Mula percuma", "Mulai gratis", "Magsimula nang libre", "เริ่มใช้ฟรี", "Bắt đầu miễn phí", "Comece grátis"],
     ["Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs, 1 AI photo-video and 1 Premium voice video free.",

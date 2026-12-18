@@ -36,6 +36,7 @@ window.KK_TA = {
  "Link → script": "இணைப்பு → ஸ்கிரிப்ட்",
  "Paste a product link": "பொருள் இணைப்பை ஒட்டுங்கள்",
  "Trends": "டிரெண்டுகள்",
+ "Grants": "அரசு உதவி",
  "This week's sounds & hashtags": "இந்த வாரத்தின் ஒலிகளும் ஹேஷ்டேக்குகளும்",
  "Start free": "இலவசமாகத் தொடங்குங்கள்",
  "Continue with WhatsApp": "WhatsApp மூலம் தொடருங்கள்",
