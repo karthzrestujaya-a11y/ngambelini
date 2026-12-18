@@ -323,6 +323,7 @@ window.KK_TA = {
  "Caption and end text are made for IG Reels (the last one you ticked).": "தலைப்பும் இறுதி உரையும் IG Reels-க்காக உருவாக்கப்படும் (நீங்கள் கடைசியாகத் தேர்வு செய்தது).",
  "Caption and end text are made for FB Reels (the last one you ticked).": "தலைப்பும் இறுதி உரையும் FB Reels-க்காக உருவாக்கப்படும் (நீங்கள் கடைசியாகத் தேர்வு செய்தது).",
  "Caption and end text are made for YT Shorts (the last one you ticked).": "தலைப்பும் இறுதி உரையும் YT Shorts-க்காக உருவாக்கப்படும் (நீங்கள் கடைசியாகத் தேர்வு செய்தது).",
+ "One video for all ticked platforms. Each platform gets its own caption below.": "தேர்வு செய்த எல்லா தளங்களுக்கும் ஒரே வீடியோ. ஒவ்வொரு தளத்துக்கும் தனி தலைப்பு கீழே உள்ளது.",
  "Privacy Policy": "தனியுரிமைக் கொள்கை",
  "Terms of Use": "பயன்பாட்டு விதிமுறைகள்",
  "Delete my account": "என் கணக்கை நீக்கு",

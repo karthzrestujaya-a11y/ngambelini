@@ -902,7 +902,12 @@ function showResult(){
 }
 var PCTA={ig:{MY:"Link kat bio tau! ",ID:"Link ada di bio ya! ",PH:"Link nasa bio! ",TH:"ลิงก์อยู่ในไบโอนะคะ! ",VN:"Link ở bio nha mấy bà! ",BR:"Link na bio, gente! ",SA:"الرابط في البايو يا جماعة! ","ta-IN":"லிங்க் பயோல இருக்கு! "},fb:{MY:"Link dalam komen! ",ID:"Link ada di komen! ",PH:"Link nasa comments! ",TH:"ลิงก์อยู่ในคอมเมนต์เลย! ",VN:"Link ở bình luận nha! ",BR:"Link nos comentários! ",SA:"الرابط في التعليقات! ","ta-IN":"லிங்க் கமெண்ட்ல இருக்கு! "},yt:{MY:"Link kat description! ",ID:"Link di deskripsi! ",PH:"Link nasa description! ",TH:"ลิงก์อยู่ในคำอธิบายนะ! ",VN:"Link ở phần mô tả nha! ",BR:"Link na descrição! ",SA:"الرابط في الوصف تحت! ","ta-IN":"லிங்க் டிஸ்கிரிப்ஷன்ல இருக்கு! "}};
 var PTAGS={tt:[],ig:["#reels","#reelsinstagram"],fb:["#fbreels","#reels"],yt:["#shorts","#youtubeshorts"]};
-function ctaFor(c){if(S.plat!=="tt"&&S.plat!=="yt"&&window.kkAffLink&&kkAffLink()&&KKLCTA[c])return KKLCTA[c];return S.plat==="tt"?((S.res.cta||{})[c]||""):(PCTA[S.plat][c]||(S.res&&S.res.cta||{})[c]||"")}
+/* multi-platform (18 Dec 2026): one video for all ticked platforms, own caption for each */
+var KKNCTA={MY:"Link kat profile! ",ID:"Link di profil! ",PH:"Link sa profile! ",TH:"ลิงก์ในโปรไฟล์! ",VN:"Link ở trang cá nhân! ",BR:"Link no perfil! ",SA:"الرابط في البروفايل! ","ta-IN":"Link profile-ல இருக்கு! ",LK:"Link profile-ல இருக்கு! ",EN:"Link in profile! "};
+var KKPN={tt:"TikTok",ig:"IG Reels",fb:"FB Reels",yt:"YT Shorts"};
+function kkPlats(){var a=[];try{[].forEach.call(document.querySelectorAll(".kkPost button.on"),function(b){var p=b.getAttribute("data-p");if(KKPN[p]&&a.indexOf(p)<0)a.push(p)})}catch(e){}
+  if(S.country==="ta-IN")a=a.filter(function(p){return p!=="tt"});if(!a.length)a=[S.plat];else if(a.indexOf(S.plat)<0)a.push(S.plat);return a}
+function ctaFor(c){if(kkPlats().length>1)return KKNCTA[c]||KKNCTA.EN;if(S.plat!=="tt"&&S.plat!=="yt"&&window.kkAffLink&&kkAffLink()&&KKLCTA[c])return KKLCTA[c];return S.plat==="tt"?((S.res.cta||{})[c]||""):(PCTA[S.plat][c]||(S.res&&S.res.cta||{})[c]||"")}
 /* product / affiliate link (test app, Dec 2026): line after the caption + CTA pointing to the caption */
 var KKPLINK={MY:"Link sini: ",ID:"Cek di sini: ",PH:"Dito ang link: ",TH:"กดลิงก์นี้เลย: ",VN:"Link đây nha: ",BR:"Link aqui: ",SA:"الرابط هنا: ","ta-IN":"லிங்க் இதோ: "};
 var KKLCTA={MY:"Link dalam caption! ",ID:"Link ada di caption! ",PH:"Link nasa caption! ",TH:"ลิงก์อยู่ในแคปชันนะ! ",VN:"Link ở caption nha! ",BR:"Link na legenda! ",SA:"الرابط في الوصف! ","ta-IN":"லிங்க் கேப்ஷன்ல இருக்கு! "};
@@ -913,17 +918,29 @@ function subsFor(c){var raw=subsRaw(c);if(!raw.length||!window.KKS)return raw;S.
   var k=(S.vad?1:0)+"|"+raw.map(function(x){return x.start+x.text}).join("|");if(S.syncC[c]&&S.syncC[c].k===k)return S.syncC[c].v;
   var tr=S.res.transcript||[];raw.forEach(function(x){if(x.sx==null||!x.g){var b=null,bo=0;tr.forEach(function(t){var o=Math.min(x.end,+t.end)-Math.max(x.start,+t.start);if(o>bo){bo=o;b=t}});if(b){if(x.sx==null&&b.sx!=null)x.sx=+b.sx;if(!x.g&&(b.g==="m"||b.g==="f"))x.g=b.g}}});
   var v=KKS.align(raw,S.vad,S.duration||S.res.duration_s||60,+S.res.outro_start||0);S.syncC[c]={k:k,v:v};return v}
+/* caption + hashtags for one platform p (tt ig fb yt) in country c */
+function kkCapFor(c,p){var r=S.res||{},multi=kkPlats().length>1;
+  var capTxt=((r.caption||{})[c]||"");if(p!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link").replace(/ตะกร้า(สี)?(เหลือง|ส้ม)?/g,"ลิงก์").replace(/giỏ\s*(hàng)?\s*(màu)?\s*(vàng|cam)?/gi,"link").replace(/(carrinho|cestinha|sacolinha)(\s+(laranja|amarel[oa]))?/gi,"link").replace(/(ال)?(سلة|سله)(\s+(ال)?(صفراء|صفرا))?/g,"الرابط");
+  var tags=((r.hashtags||{})[c]||[]).map(function(h){h=String(h).trim();return h.charAt(0)==="#"?h:"#"+h}).filter(function(h){return h.length>1});
+  if(!multi)return{p:p,name:KKPN[p],text:(capTxt+kkAffLine(c)).replace(/^\n/,""),tags:tags.concat(PTAGS[p])};
+  var aff=window.kkAffLink&&kkAffLink(),line=p==="fb"?(aff&&KKLCTA[c]?KKLCTA[c]:PCTA.fb[c]):p==="yt"?PCTA.yt[c]:(aff&&p==="ig"&&KKLCTA[c]?KKLCTA[c]:PCTA.ig[c]);line=(line||"").trim();
+  var body=capTxt.trim();
+  if(p==="yt"){var t=String((r.title||{})[c]||"").trim();if(!t){t=(body.split("\n")[0].match(/^.*?[.!?](\s|$)/)||[body.split("\n")[0]])[0].trim()||body;}if(t.length>90)t=t.slice(0,88).replace(/\s+\S*$/,"")+"…";body=t}
+  var text=(body+(line&&body.indexOf(line)<0?"\n"+line:"")+kkAffLine(c)).replace(/^\n/,"");
+  var low=function(a){return a.map(function(x){return x.toLowerCase()})},extra=p==="tt"&&c!=="ta-IN"?["#fyp","#foryou"]:PTAGS[p];
+  if(p!=="tt")tags=tags.filter(function(h){return!/tiktok|^#fyp|^#foryou/i.test(h)});if(p==="yt")tags=tags.slice(0,3);var seen=low(tags);extra.forEach(function(h){if(seen.indexOf(h.toLowerCase())<0){tags.push(h);seen.push(h.toLowerCase())}});
+  return{p:p,name:KKPN[p],text:text,tags:tags}}
+function kkCapCards(c){return kkPlats().map(function(p){return kkCapFor(c,p)})}
 function fillCountry(){
   var c=S.country,r=S.res;
   var hb=esc((r.hook&&r.hook.better&&r.hook.better[c])||"");$("hBetter").innerHTML="<b>Try this hook:</b> "+(c==="SA"?'<span dir="rtl" style="display:block">'+hb+"</span>":hb);
   ["capBox","subList"].forEach(function(id){if(c==="SA")$(id).setAttribute("dir","rtl");else $(id).removeAttribute("dir")});
-  var capTxt=((r.caption||{})[c]||"");if(S.plat!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link").replace(/ตะกร้า(สี)?(เหลือง|ส้ม)?/g,"ลิงก์").replace(/giỏ\s*(hàng)?\s*(màu)?\s*(vàng|cam)?/gi,"link").replace(/(carrinho|cestinha|sacolinha)(\s+(laranja|amarel[oa]))?/gi,"link").replace(/(ال)?(سلة|سله)(\s+(ال)?(صفراء|صفرا))?/g,"الرابط");
-  var cap=(capTxt+kkAffLine(c)).replace(/^\n/,"")+"\n\n"+((r.hashtags||{})[c]||[]).map(function(h){return h.charAt(0)==="#"?h:"#"+h}).concat(PTAGS[S.plat]).join(" ");
-  $("capBox").innerHTML=esc(cap)+'<button type="button" id="capCopy">Copy</button>';$("capCopy").onclick=function(){navigator.clipboard.writeText(cap);toast("Copied")};
+  var cards=kkCapCards(c),main=cards.filter(function(x){return x.p===S.plat})[0]||cards[0],cap=main.text+"\n\n"+main.tags.join(" ");
+  $("capBox").innerHTML=esc(cap)+'<button type="button" id="capCopy">Copy</button>'+(cards.length>1?cards.filter(function(x){return x!==main}).map(function(x){return'<div class="kkCapX"><b>'+esc(x.name)+'</b><br>'+esc(x.text+"\n\n"+x.tags.join(" "))+'</div>'}).join(""):"");$("capCopy").onclick=function(){navigator.clipboard.writeText(cap);toast("Copied")};
   $("subList").innerHTML=subsFor(c).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("");
   $("cTitle").value=(r.title||{})[c]||"";S.dubBufs=null;
 }
-window.kkAff={S:S,fill:function(){fillCountry()},line:kkAffLine,cta:ctaFor,toast:function(m){toast(m)}};
+window.kkAff={S:S,plats:kkPlats,caps:kkCapCards,fill:function(){fillCountry()},line:kkAffLine,cta:ctaFor,toast:function(m){toast(m)}};
 function fmt(t){var m=Math.floor(t/60),s=(t%60).toFixed(1);return m+":"+(s<10?"0":"")+s}
 $("bNew").onclick=function(){S.res=null;S.loc={};$("vResult").classList.add("hide");$("vPick").classList.remove("hide");$("rOut").innerHTML="";window.scrollTo(0,0)};
 $("bSrt").onclick=function(){
@@ -1161,7 +1178,7 @@ async function run(record){
           '<div class="kkVid" id="rsNewW"><video class="cmpV" id="newV" src="'+url+'" controls playsinline preload="metadata"></video><span class="tag">'+esc(S.country||"")+'</span></div>'+
           (S.url?'<video class="cmpV hide" id="origV" src="'+S.url+'" controls playsinline preload="metadata"></video>':'')+
           '<p class="small mute" style="margin:6px 0 0;text-align:center">Tap a video to watch it full screen.</p>'+
-          (capT||capH.length?'<div class="rsCap"><div class="rsCapH"><b>Caption &amp; hashtags</b><button type="button" class="rsCopy" id="rsCapCopy">Copy</button></div><p class="rsCapT"></p><div class="rsTags"></div></div>':'')+
+          (kkPlats().length>1?kkCapCards(S.country).map(function(x,i){return'<div class="rsCap kkPc" data-i="'+i+'"><div class="rsCapH"><b>'+esc(x.name)+'</b><button type="button" class="rsCopy">Copy</button></div><p class="rsCapT"></p><div class="rsTags"></div></div>'}).join(""):(capT||capH.length?'<div class="rsCap"><div class="rsCapH"><b>Caption &amp; hashtags</b><button type="button" class="rsCopy" id="rsCapCopy">Copy</button></div><p class="rsCapT"></p><div class="rsTags"></div></div>':''))+
           '<div class="rsNext"><span class="rsK">Make again</span><div class="rsChips"><button type="button" id="rsOther"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Other country</span></button></div></div>'+
           '<div id="srvLink"><p class="small mute"><span class="spin"></span> <span>Making a backup download link…</span></p></div>'+DL5+
           (ios?'<p class="small mute">iPhone: tap Save to phone, then Save Video to put it in Photos.</p>':'')+
@@ -1170,7 +1187,8 @@ async function run(record){
           '<p class="small mute">Want your own cloned voice? <a href="https://try.elevenlabs.io/s78khpszisjx" target="_blank" rel="sponsored noopener">Try ElevenLabs →</a></p>'+
           '<div class="rsBar">'+(can?'<button class="btn" id="shareV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg><span>Save / share</span></button><a class="rsIb" id="dlV" href="'+url+'" download="'+name+'" aria-label="Download video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Video</span></a>':'<a class="btn" id="dlV" href="'+url+'" download="'+name+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download video</span></a>')+
           '<button type="button" class="rsIb" id="rsSrt" aria-label="Download subtitle file (.srt)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M13 11h4M7 15h8"/></svg><span>.srt</span></button></div>';
-        (function(){var ct=$("rOut").querySelector(".rsCapT"),tg=$("rOut").querySelector(".rsTags");if(ct)ct.textContent=capT;if(tg)capH.forEach(function(h){var x=document.createElement("span");x.textContent=h;tg.appendChild(x)});
+        (function(){var ct=$("rOut").querySelector(".rsCap:not(.kkPc) .rsCapT"),tg=$("rOut").querySelector(".rsCap:not(.kkPc) .rsTags");if(ct)ct.textContent=capT;if(tg)capH.forEach(function(h){var x=document.createElement("span");x.textContent=h;tg.appendChild(x)});
+          var kc=kkPlats().length>1?kkCapCards(S.country):[];[].forEach.call($("rOut").querySelectorAll(".kkPc"),function(b){var x=kc[+b.getAttribute("data-i")];if(!x)return;b.querySelector(".rsCapT").textContent=x.text;var g=b.querySelector(".rsTags");x.tags.forEach(function(h){var s=document.createElement("span");s.textContent=h;g.appendChild(s)});b.querySelector(".rsCopy").onclick=function(){navigator.clipboard.writeText(x.text+(x.tags.length?"\n\n"+x.tags.join(" "):""));toast("Copied")}});
           var cc=$("rsCapCopy");if(cc)cc.onclick=function(){navigator.clipboard.writeText(capT+(capH.length?"\n\n"+capH.join(" "):""));toast("Copied")};
           $("rsSrt").onclick=function(){$("bSrt").click()};$("rsOther").onclick=function(){var k=$("kkBack");if(k)k.click()};
           [].forEach.call($("rOut").querySelectorAll(".rsSeg button"),function(b){b.onclick=function(){[].forEach.call($("rOut").querySelectorAll(".rsSeg button"),function(o){o.classList.toggle("on",o===b)});var on=b.getAttribute("data-rs");["newV","origV"].forEach(function(i){var v=$(i);if(v){var w=i==="newV"?$("rsNewW"):v;w.classList.toggle("hide",i!==on);if(i!==on)v.pause()}})}})})();
@@ -1521,8 +1539,8 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta-test.js?v=9" defer></script>
-<script src="/kolabku/i18n-test.js?v=42" defer></script>
+<script src="/kolabku/i18n-ta-test.js?v=10" defer></script>
+<script src="/kolabku/i18n-test.js?v=43" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
@@ -1742,6 +1760,8 @@ section[data-tab=video] .btn:not(.alt):not(.cy):not(.wa){background:linear-gradi
 .kkPost button i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border:2px solid currentColor;border-radius:5px;font-size:12px;line-height:1}
 .kkPost button.on{background:var(--pink);border-color:var(--pink);color:#fff}
 #plat{display:none!important}
+body.kkTN .kkPost button[data-p="tt"]{display:none!important}
+#capBox .kkCapX{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);white-space:pre-wrap}
 #moreOpts{display:none!important}
 .kkExtra{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
 .kkExtra>summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0}
@@ -1861,7 +1881,8 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   var post=el('<div class="kkPost"></div>');
   [].forEach.call(plat.querySelectorAll(".pill"),function(p){post.appendChild(el('<button type="button" data-p="'+p.dataset.p+'"'+(p.classList.contains("on")?' class="on"':'')+'><i>'+(p.classList.contains("on")?"✓":"")+'</i>'+p.textContent.trim()+'</button>'))});
   var postN=el('<p class="kkNote" id="kkPostN"></p>');
-  function postSync(){var main=plat.querySelector(".pill.on");var pn=main?main.textContent.trim():"TikTok";if(!/^(TikTok|IG Reels|FB Reels|YT Shorts)$/.test(pn))pn="TikTok";postN.textContent="Caption and end text are made for "+pn+" (the last one you ticked).";
+  function postSync(){var main=plat.querySelector(".pill.on");var pn=main?main.textContent.trim():"TikTok";if(!/^(TikTok|IG Reels|FB Reels|YT Shorts)$/.test(pn))pn="TikTok";var nOn=window.kkAff&&kkAff.plats?kkAff.plats().length:post.querySelectorAll("button.on").length;postN.textContent=nOn>1?"One video for all ticked platforms. Each platform gets its own caption below.":"Caption and end text are made for "+pn+" (the last one you ticked).";
+    try{if(window.kkAff&&kkAff.S&&kkAff.S.res)kkAff.fill()}catch(e){}
     [].forEach.call(post.querySelectorAll("button"),function(x){x.querySelector("i").textContent=x.classList.contains("on")?"✓":""})}
   post.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
     var on=!t.classList.contains("on");if(!on&&post.querySelectorAll("button.on").length<2)return;t.classList.toggle("on",on);
@@ -1932,7 +1953,7 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
     from.querySelector(".kkAffE").classList.add("hide");
     var changed=c!==cur;cur=c;try{if(c)localStorage.setItem(K,c);else localStorage.removeItem(K)}catch(e){}
     sync();if(changed)refresh()}
-  function sync(){var tt=!A.S||!A.S.plat||A.S.plat==="tt";boxes.forEach(function(b){var i=b.querySelector("input");if(document.activeElement!==i)i.value=cur;
+  function sync(){var tt=!A.S||!A.S.plat||A.S.plat==="tt"||(A.plats&&A.plats().indexOf("tt")>=0);boxes.forEach(function(b){var i=b.querySelector("input");if(document.activeElement!==i)i.value=cur;
     b.querySelector(".kkAffX").classList.toggle("hide",!i.value);b.querySelector(".kkAffT").classList.toggle("hide",!tt)})}
   document.addEventListener("input",function(e){var b=e.target.closest&&e.target.closest(".kkAff");if(b){b.querySelector(".kkAffX").classList.toggle("hide",!e.target.value);b.querySelector(".kkAffE").classList.add("hide")}});
   /* video screen: in step 3 "Post to" section (new layout), else before Make video */
