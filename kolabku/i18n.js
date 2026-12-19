@@ -79,6 +79,7 @@
      "Miễn phí: AI chấm điểm, phụ đề, bản cắt, kịch bản, xu hướng, trả lời bình luận và lịch đăng. Tài khoản mới còn được tặng 3 lần lồng tiếng lóng, 1 video AI từ ảnh và 1 video giọng cao cấp.",
      "Grátis: análises da IA, legendas, versões editadas, roteiros, tendências, respostas e planejador. Contas novas também ganham 3 dublagens com gíria, 1 vídeo de foto com IA e 1 vídeo com voz premium."],
     ["Continue with WhatsApp", "Teruskan dengan WhatsApp", "Lanjut dengan WhatsApp", "Magpatuloy gamit ang WhatsApp", "เข้าสู่ระบบด้วย WhatsApp", "Tiếp tục với WhatsApp", "Continuar com WhatsApp"],
+    ["Continue with Facebook", "Teruskan dengan Facebook", "Lanjut dengan Facebook", "Magpatuloy gamit ang Facebook", "เข้าสู่ระบบด้วย Facebook", "Tiếp tục với Facebook", "Continuar com Facebook"],
     ["Continue with Google", "Teruskan dengan Google", "Lanjut dengan Google", "Magpatuloy gamit ang Google", "เข้าสู่ระบบด้วย Google", "Tiếp tục với Google", "Continuar com Google"],
     ["Privacy", "Privasi", "Privasi", "Privacy", "ความเป็นส่วนตัว", "Quyền riêng tư", "Privacidade"],
     ["Terms", "Terma", "Ketentuan", "Terms", "ข้อกำหนด", "Điều khoản", "Termos"],

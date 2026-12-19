@@ -53,6 +53,7 @@ window.KK_TA = {
  "This week's sounds & hashtags": "இந்த வாரத்தின் ஒலிகளும் ஹேஷ்டேக்குகளும்",
  "Start free": "இலவசமாகத் தொடங்குங்கள்",
  "Continue with WhatsApp": "WhatsApp மூலம் தொடருங்கள்",
+ "Continue with Facebook": "Facebook மூலம் தொடருங்கள்",
  "Continue with Google": "Google மூலம் தொடருங்கள்",
  "Privacy": "தனியுரிமை",
  "Terms": "விதிமுறைகள்",
