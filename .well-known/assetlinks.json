@@ -19,7 +19,8 @@
       "namespace": "android_app",
       "package_name": "com.restujaaya.kolabku",
       "sha256_cert_fingerprints": [
-        "AE:BF:E3:BC:A1:40:C9:AE:CB:70:47:E9:28:22:00:0F:F7:0E:E2:4B:7A:1D:D7:E2:75:6A:78:F9:B4:56:DD:67"
+        "AE:BF:E3:BC:A1:40:C9:AE:CB:70:47:E9:28:22:00:0F:F7:0E:E2:4B:7A:1D:D7:E2:75:6A:78:F9:B4:56:DD:67",
+        "D6:BA:59:94:77:E0:8E:0F:02:63:1C:3B:D9:5B:AF:E8:84:88:57:8A:09:A2:E9:5C:B3:D0:60:97:60:F3:60:79"
       ]
     }
   }
