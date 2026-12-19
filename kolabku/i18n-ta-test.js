@@ -53,6 +53,7 @@ window.KK_TA = {
  "Wrong or expired code. Try again.": "Code தப்பு அல்லது expire ஆச்சு. மறுபடி try பண்ணுங்க.",
  "Log in": "Login",
  "Continue with WhatsApp": "WhatsApp மூலம் தொடருங்கள்",
+ "Continue with Facebook": "Facebook மூலம் தொடருங்கள்",
  "Continue with Google": "Google மூலம் தொடருங்கள்",
  "Privacy": "தனியுரிமை",
  "Terms": "விதிமுறைகள்",

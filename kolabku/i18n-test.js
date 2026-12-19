@@ -79,6 +79,7 @@
     ["Wrong or expired code. Try again.", "Kod salah atau tamat tempoh. Cuba lagi.", "Kode salah atau kedaluwarsa. Coba lagi.", "Mali o expired ang code. Subukan ulit.", "รหัสผิดหรือหมดอายุ ลองใหม่", "Mã sai hoặc đã hết hạn. Thử lại.", "Código errado ou expirado. Tente de novo."],
     ["Log in", "Log masuk", "Masuk", "Mag-log in", "เข้าสู่ระบบ", "Đăng nhập", "Entrar"],
     ["Continue with WhatsApp", "Teruskan dengan WhatsApp", "Lanjut dengan WhatsApp", "Magpatuloy gamit ang WhatsApp", "เข้าสู่ระบบด้วย WhatsApp", "Tiếp tục với WhatsApp", "Continuar com WhatsApp"],
+    ["Continue with Facebook", "Teruskan dengan Facebook", "Lanjut dengan Facebook", "Magpatuloy gamit ang Facebook", "เข้าสู่ระบบด้วย Facebook", "Tiếp tục với Facebook", "Continuar com Facebook"],
     ["Continue with Google", "Teruskan dengan Google", "Lanjut dengan Google", "Magpatuloy gamit ang Google", "เข้าสู่ระบบด้วย Google", "Tiếp tục với Google", "Continuar com Google"],
     ["Privacy", "Privasi", "Privasi", "Privacy", "ความเป็นส่วนตัว", "Quyền riêng tư", "Privacidade"],
     ["Terms", "Terma", "Ketentuan", "Terms", "ข้อกำหนด", "Điều khoản", "Termos"],
