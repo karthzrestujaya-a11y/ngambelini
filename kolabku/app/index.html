@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* Play Store app: no buy buttons (Google Play billing rule) */(function(){try{var p=/[?&]source=android/.test(location.search)||/^android-app:\/\/com\.restujaaya\.kolabku/.test(document.referrer);if(p)sessionStorage.setItem("kk-play","1");if(sessionStorage.getItem("kk-play")==="1")document.documentElement.classList.add("kk-play")}catch(e){}})();</script>
+<style>html.kk-play #kkPlans,html.kk-play .price1,html.kk-play a.kkAbout,html.kk-play #mCredits p{display:none!important}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam, Brazil &amp; India</title>
 <meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia, the Philippines, Thailand, Vietnam, Brazil and India. Turn a product photo into a selling video.">
@@ -1574,7 +1576,7 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
 function last(){if(sec.lastElementChild!==end)sec.appendChild(end)}
 new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last).observe(sec,{childList:true});wa();last()})();</script>
-<script>window.KK_EARLY_BIRD=true</script><script src="/kolabku/pay.js?v=4" defer></script>
+<script>window.KK_EARLY_BIRD=true</script><script>if(document.documentElement.classList.contains("kk-play")){window.kkOpenPlans=function(){if(window.toast)toast("No credits left.")}}else{var k=document.createElement("script");k.src="/kolabku/pay.js?v=4";document.body.appendChild(k)}</script>
 <script src="/kolabku/wm.js?v=2" defer></script>
 <script>window.KK_SRV={url:"https://66-42-61-124.sslip.io",mode:"test"}</script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
