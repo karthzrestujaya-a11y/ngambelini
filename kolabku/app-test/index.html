@@ -1587,7 +1587,7 @@ new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last)
   $("kkPlus").onclick=function(){sheet(true)};
   function syncLast(){var has=$("bLast")&&!$("bLast").classList.contains("hide");$("hpLast").classList.toggle("hide",!has);$("rcHas").classList.toggle("hide",!has);$("rcNone").classList.toggle("hide",has)}
   if($("bLast"))new MutationObserver(syncLast).observe($("bLast"),{attributes:true,attributeFilter:["class"]});syncLast();
-  function bal(){var ch=[].map.call(document.querySelectorAll("#mCredits .chip"),function(x){return x.textContent.trim()});var h=$("hBal");h.textContent=ch.join(" · ");h.classList.toggle("hide",!ch.length)}
+  function bal(){var ch=[].map.call(document.querySelectorAll("#mCredits .chip"),function(x){var t=x.textContent.trim().replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});return x.tagName==="A"?'<a href="'+x.getAttribute("href")+'" style="color:#E0335F;font-weight:800;text-decoration:underline">'+t+'</a>':t});var h=$("hBal");h.innerHTML=ch.join(" · ");h.classList.toggle("hide",!ch.length)}
   if($("mCredits"))new MutationObserver(bal).observe($("mCredits"),{childList:true,subtree:true,characterData:true});
 })();
 </script>
