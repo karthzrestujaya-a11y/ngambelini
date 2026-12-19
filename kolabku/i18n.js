@@ -8,6 +8,19 @@
 
   // [en, ms, id, fil, th, vi, pt]
   var T = [
+    ["Log in", "Log masuk", "Masuk", "Mag-log in", "เข้าสู่ระบบ", "Đăng nhập", "Entrar"],
+    ["Wrong or expired code. Try again.", "Kod salah atau tamat tempoh. Cuba lagi.", "Kode salah atau kedaluwarsa. Coba lagi.", "Mali o expired ang code. Subukan ulit.", "รหัสผิดหรือหมดอายุ ลองใหม่", "Mã sai hoặc đã hết hạn. Thử lại.", "Código errado ou expirado. Tente de novo."],
+    ["Please type the code from the email.", "Sila taip kod dari emel.", "Tolong ketik kode dari email.", "Pakilagay ang code mula sa email.", "กรุณาพิมพ์รหัสจากอีเมล", "Vui lòng nhập mã trong email.", "Digite o código do e-mail."],
+    ["Or type the code from the email here:", "Atau taip kod dari emel di sini:", "Atau ketik kode dari email di sini:", "O i-type dito ang code mula sa email:", "หรือพิมพ์รหัสจากอีเมลที่นี่:", "Hoặc nhập mã trong email vào đây:", "Ou digite aqui o código do e-mail:"],
+    ["Link copied. Tap ••• at the top, then Open in browser (Safari).", "Pautan disalin. Tekan ••• di atas, kemudian Buka dalam pelayar (Safari).", "Link disalin. Ketuk ••• di atas, lalu Buka di browser (Safari).", "Nakopya ang link. I-tap ang ••• sa itaas, tapos Open in browser (Safari).", "คัดลอกลิงก์แล้ว แตะ ••• ด้านบน แล้วเลือกเปิดในเบราว์เซอร์ (Safari)", "Đã sao chép link. Bấm ••• ở trên, rồi Mở bằng trình duyệt (Safari).", "Link copiado. Toque em ••• no topo e depois Abrir no navegador (Safari)."],
+    ["Check your email and tap the login link. Check Spam too.", "Semak emel anda dan tekan pautan log masuk. Semak Spam juga.", "Cek email kamu dan ketuk link login. Cek folder Spam juga.", "Tingnan ang email mo at i-tap ang login link. Tingnan din ang Spam.", "เช็กอีเมลแล้วแตะลิงก์เข้าสู่ระบบ ดูในโฟลเดอร์สแปมด้วย", "Kiểm tra email và bấm vào link đăng nhập. Xem cả mục Spam.", "Veja seu e-mail e toque no link de login. Confira o Spam também."],
+    ["Could not send. Try again in a minute, or use WhatsApp.", "Tak dapat hantar. Cuba lagi seminit lagi, atau guna WhatsApp.", "Gagal kirim. Coba lagi semenit lagi, atau pakai WhatsApp.", "Hindi naipadala. Subukan ulit pagkalipas ng isang minuto, o gamitin ang WhatsApp.", "ส่งไม่สำเร็จ ลองใหม่ในอีกสักครู่ หรือใช้ WhatsApp", "Không gửi được. Thử lại sau một phút hoặc dùng WhatsApp.", "Não foi possível enviar. Tente de novo em um minuto ou use o WhatsApp."],
+    ["Sending…", "Menghantar…", "Mengirim…", "Ipinapadala…", "กำลังส่ง…", "Đang gửi…", "Enviando…"],
+    ["Please type a valid email.", "Sila taip emel yang betul.", "Tolong ketik email yang benar.", "Pakilagay ang tamang email.", "กรุณาพิมพ์อีเมลให้ถูกต้อง", "Vui lòng nhập email hợp lệ.", "Digite um e-mail válido."],
+    ["Email me a login link", "Hantar pautan log masuk ke emel saya", "Kirim link login ke email saya", "I-email ako ng login link", "ส่งลิงก์เข้าสู่ระบบทางอีเมล", "Gửi link đăng nhập vào email", "Enviar link de login por e-mail"],
+    ["Your email", "Emel anda", "Email kamu", "Email mo", "อีเมลของคุณ", "Email của bạn", "Seu e-mail"],
+    ["or use your email", "atau guna emel anda", "atau pakai email kamu", "o gamitin ang email mo", "หรือใช้อีเมลของคุณ", "hoặc dùng email của bạn", "ou use seu e-mail"],
+    ["Open in Chrome / Safari", "Buka dalam Chrome / Safari", "Buka di Chrome / Safari", "Buksan sa Chrome / Safari", "เปิดใน Chrome / Safari", "Mở bằng Chrome / Safari", "Abrir no Chrome / Safari"],
     ["Making slang voice…", "Sedang buat suara slanga…", "Lagi bikin suara gaul…", "Ginagawa ang boses na may slang…", "กำลังทำเสียงสแลง…", "Đang tạo giọng lồng tiếng lóng…", "Criando a dublagem com gíria…"],
     ["Checking timing…", "Sedang semak masa…", "Lagi cek waktu…", "Sinusuri ang timing…", "กำลังตรวจจังหวะเวลา…", "Đang kiểm tra thời gian…", "Conferindo o timing…"],
     ["Working…", "Sedang proses…", "Sedang diproses…", "Pinoproseso…", "กำลังดำเนินการ…", "Đang xử lý…", "Processando…"],

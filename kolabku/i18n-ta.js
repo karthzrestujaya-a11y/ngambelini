@@ -1,5 +1,18 @@
 /* KolabKu Tamil (தமிழ்) UI text: English text -> Tamil. Loaded by i18n.js */
 window.KK_TA = {
+ "Log in": "Login",
+ "Wrong or expired code. Try again.": "Code தப்பு அல்லது expire ஆச்சு. மறுபடி try பண்ணுங்க.",
+ "Please type the code from the email.": "Email-ல வந்த code-ஐ type பண்ணுங்க.",
+ "Or type the code from the email here:": "அல்லது email-ல வந்த code-ஐ இங்க type பண்ணுங்க:",
+ "Link copied. Tap ••• at the top, then Open in browser (Safari).": "Link copy ஆச்சு. மேல ••• tap பண்ணி, Open in browser (Safari) select பண்ணுங்க.",
+ "Check your email and tap the login link. Check Spam too.": "உங்க email-ல login link-ஐ tap பண்ணுங்க. Spam-லயும் பாருங்க.",
+ "Could not send. Try again in a minute, or use WhatsApp.": "அனுப்ப முடியல. ஒரு நிமிஷம் கழிச்சு try பண்ணுங்க, இல்லனா WhatsApp use பண்ணுங்க.",
+ "Sending…": "அனுப்புறோம்…",
+ "Please type a valid email.": "சரியான email type பண்ணுங்க.",
+ "Email me a login link": "Login link-ஐ email-க்கு அனுப்புங்க",
+ "Your email": "உங்க email",
+ "or use your email": "அல்லது உங்க email use பண்ணுங்க",
+ "Open in Chrome / Safari": "Chrome / Safari-ல திறங்க",
  "Making slang voice…": "பேச்சு வழக்கு குரல் உருவாக்கப்படுகிறது…",
  "Checking timing…": "நேரம் சரிபார்க்கப்படுகிறது…",
  "Working…": "செயலாக்கப்படுகிறது…",
