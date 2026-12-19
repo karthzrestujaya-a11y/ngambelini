@@ -20,7 +20,7 @@
     ["Send this code to us on WhatsApp. You'll be logged in here automatically.", "Hantar kod ini kepada kami di WhatsApp. Anda akan log masuk di sini secara automatik.", "Kirim kode ini ke kami lewat WhatsApp. Kamu akan otomatis masuk di sini.", "Ipadala ang code na ito sa amin sa WhatsApp. Awtomatiko kang mala-log in dito.", "ส่งรหัสนี้ให้เราทาง WhatsApp แล้วคุณจะเข้าสู่ระบบที่นี่อัตโนมัติ", "Gửi mã này cho chúng tôi qua WhatsApp. Bạn sẽ tự động đăng nhập tại đây.", "Envie este código para nós no WhatsApp. Você entra aqui automaticamente."],
     ["Open WhatsApp & send", "Buka WhatsApp & hantar", "Buka WhatsApp & kirim", "Buksan ang WhatsApp at ipadala", "เปิด WhatsApp แล้วส่ง", "Mở WhatsApp & gửi", "Abrir WhatsApp e enviar"],
     ["Waiting for your message…", "Menunggu mesej anda…", "Menunggu pesanmu…", "Hinihintay ang mensahe mo…", "กำลังรอข้อความของคุณ…", "Đang chờ tin nhắn của bạn…", "Aguardando sua mensagem…"],
-    ["1 video → 6 countries.", "1 video → 6 negara.", "1 video → 6 negara.", "1 video → 6 bansa.", "1 วิดีโอ → 6 ประเทศ", "1 video → 6 quốc gia.", "1 vídeo → 6 países."],
+    ["1 video → 7 countries.", "1 video → 7 negara.", "1 video → 7 negara.", "1 video → 7 bansa.", "1 วิดีโอ → 7 ประเทศ", "1 video → 7 quốc gia.", "1 vídeo → 7 países."],
     ["Record once, sell everywhere.", "Rakam sekali, jual di mana-mana.", "Rekam sekali, jualan di mana-mana.", "Isang record, benta kahit saan.", "ถ่ายครั้งเดียว ขายได้ทุกที่", "Quay một lần, bán khắp nơi.", "Grave uma vez, venda em todo lugar."],
     ["Made from 1 product photo with KolabKu", "Dibuat daripada 1 gambar produk dengan KolabKu", "Dibuat dari 1 foto produk pakai KolabKu", "Gawa mula sa 1 litrato ng produkto gamit ang KolabKu", "สร้างจากรูปสินค้า 1 รูปด้วย KolabKu", "Làm từ 1 ảnh sản phẩm với KolabKu", "Feito com 1 foto do produto no KolabKu"],
     ["Tap for sound", "Tekan untuk bunyi", "Ketuk untuk suara", "I-tap para sa tunog", "แตะเพื่อเปิดเสียง", "Chạm để bật tiếng", "Toque para ouvir"],
@@ -58,13 +58,13 @@
     ["Grants", "Geran", "Hibah & Pinjaman", "Grants", "ทุน & สินเชื่อ", "Tài trợ", "Subsídios"],
     ["This week's sounds & hashtags", "Lagu & hashtag minggu ini", "Sound & hashtag minggu ini", "Sounds at hashtags ngayong linggo", "เพลงและแฮชแท็กสัปดาห์นี้", "Âm thanh & hashtag tuần này", "Sons e hashtags da semana"],
     ["Start free", "Mula percuma", "Mulai gratis", "Magsimula nang libre", "เริ่มใช้ฟรี", "Bắt đầu miễn phí", "Comece grátis"],
-    ["Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs, 1 AI photo-video and 1 Premium voice video free.",
-     "Percuma: semakan AI, sari kata, salinan disunting, skrip, trend, balasan dan perancang. Akaun baru juga dapat 3 alih suara slanga, 1 video gambar AI dan 1 video suara Premium percuma.",
-     "Gratis: cek AI, subtitle, versi editan, naskah, tren, balasan komentar, dan perencana. Akun baru juga dapat 3 dubbing suara gaul, 1 video foto AI dan 1 video suara Premium gratis.",
-     "Libre: AI check, subtitles, edited copy, scripts, trends, replies at planner. May libreng 3 slang voice dub, 1 AI photo-video at 1 Premium voice video ang bagong account.",
-     "ฟรี: ตรวจด้วย AI, ซับไตเติล, คลิปตัดใหม่, สคริปต์, เทรนด์, ตอบคอมเมนต์ และวางแผนโพสต์ บัญชีใหม่ยังได้พากย์เสียงฟรี 3 ครั้ง วิดีโอจากรูปด้วย AI ฟรี 1 คลิป และวิดีโอเสียงพรีเมียมฟรี 1 คลิป",
-     "Miễn phí: AI chấm điểm, phụ đề, bản cắt, kịch bản, xu hướng, trả lời bình luận và lịch đăng. Tài khoản mới còn được tặng 3 lần lồng tiếng lóng, 1 video AI từ ảnh và 1 video giọng cao cấp.",
-     "Grátis: análises da IA, legendas, versões editadas, roteiros, tendências, respostas e planejador. Contas novas também ganham 3 dublagens com gíria, 1 vídeo de foto com IA e 1 vídeo com voz premium."],
+    ["Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs and 1 AI photo-video free.",
+     "Percuma: semakan AI, sari kata, salinan disunting, skrip, trend, balasan dan perancang. Akaun baru juga dapat 3 alih suara slanga dan 1 video gambar AI percuma.",
+     "Gratis: cek AI, subtitle, versi editan, naskah, tren, balasan komentar, dan perencana. Akun baru juga dapat 3 dubbing suara gaul dan 1 video foto AI gratis.",
+     "Libre: AI check, subtitles, edited copy, scripts, trends, replies at planner. May libreng 3 slang voice dub at 1 AI photo-video ang bagong account.",
+     "ฟรี: ตรวจด้วย AI, ซับไตเติล, คลิปตัดใหม่, สคริปต์, เทรนด์, ตอบคอมเมนต์ และวางแผนโพสต์ บัญชีใหม่ยังได้พากย์เสียงฟรี 3 ครั้ง และวิดีโอจากรูปด้วย AI ฟรี 1 คลิป",
+     "Miễn phí: AI chấm điểm, phụ đề, bản cắt, kịch bản, xu hướng, trả lời bình luận và lịch đăng. Tài khoản mới còn được tặng 3 lần lồng tiếng lóng và 1 video AI từ ảnh.",
+     "Grátis: análises da IA, legendas, versões editadas, roteiros, tendências, respostas e planejador. Contas novas também ganham 3 dublagens com gíria e 1 vídeo de foto com IA."],
     ["Open in Chrome / Safari", "Buka dalam Chrome / Safari", "Buka di Chrome / Safari", "Buksan sa Chrome / Safari", "เปิดใน Chrome / Safari", "Mở bằng Chrome / Safari", "Abrir no Chrome / Safari"],
     ["or use your email", "atau guna emel anda", "atau pakai email kamu", "o gamitin ang email mo", "หรือใช้อีเมลของคุณ", "hoặc dùng email của bạn", "ou use seu e-mail"],
     ["Your email", "Emel anda", "Email kamu", "Email mo", "อีเมลของคุณ", "Email của bạn", "Seu e-mail"],
@@ -247,7 +247,7 @@
     ["Keep this screen open and don't tap other buttons until it's done.", "Biarkan skrin ini terbuka dan jangan tekan butang lain sehingga siap.", "Biarkan layar ini terbuka dan jangan ketuk tombol lain sampai selesai.", "Huwag isara ang screen at huwag pindutin ang ibang button hanggang matapos.", "เปิดหน้าจอนี้ไว้ และอย่ากดปุ่มอื่นจนกว่าจะเสร็จ", "Giữ màn hình này mở và đừng bấm nút khác cho đến khi xong.", "Mantenha esta tela aberta e não toque em outros botões até terminar."],
     ["Keep this screen open until it's done.", "Biarkan skrin ini terbuka sampai siap.", "Biarkan layar ini terbuka sampai selesai.", "Huwag isara ang screen hanggang matapos.", "เปิดหน้าจอนี้ไว้จนเสร็จ", "Giữ màn hình này mở đến khi xong.", "Mantenha esta tela aberta até terminar."],
   ];
-  T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 · 6 países"]);
+  T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 países"]);
   T.push(["Upload your video", "Muat naik video anda", "Unggah videomu", "I-upload ang video mo", "อัปโหลดวิดีโอของคุณ", "Tải video của bạn lên", "Envie seu vídeo"]);
   T.push(["Pick the country", "Pilih negara", "Pilih negara", "Piliin ang bansa", "เลือกประเทศ", "Chọn quốc gia", "Escolha o país"]);
   T.push(["Make video", "Buat video", "Buat video", "Gawin ang video", "สร้างวิดีโอ", "Tạo video", "Criar vídeo"]);
