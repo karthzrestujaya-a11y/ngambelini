@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Akaun pengurusan · KolabKu</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/kolabku/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#E0335F;--accSoft:#FDEBEF;--tile:#FCE8EE;--bg:#FAF7F4;--card:#fff;--ink:#1F1B24;--mute:#6E6875;--line:#ECE6E1;--ok:#14866D;--okSoft:#E3F4EE;--warnSoft:#FFF7E0;--warnLine:#F3DFA2}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 60px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:56px;padding-bottom:0}
+.top img{height:30px;width:auto;display:block}
+.sp{flex:1}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:999px;display:flex;padding:3px}
+.lang button{border:0;background:none;font:600 13px inherit;font-family:inherit;color:var(--mute);padding:6px 12px;border-radius:999px;min-height:34px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accSoft);color:var(--acc)}
+h1{font-size:24px;line-height:1.15;margin:18px 0 4px;letter-spacing:-.5px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kind{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px;text-align:left;font:inherit;cursor:pointer;min-height:88px}
+.kind[aria-pressed=true]{border-color:var(--acc);background:var(--accSoft)}
+.kind b{display:block;font-size:15px}
+.kind span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.kind i{font-style:normal;display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--okSoft);color:var(--ok)}
+.kind i.pay{background:var(--tile);color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+label small{font-weight:400;color:var(--mute)}
+input,textarea,select{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:16px;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--acc);border:1.5px solid var(--acc)}
+.btn[disabled]{opacity:.6}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.warn{background:var(--warnSoft);border:1px solid var(--warnLine);border-radius:14px;padding:12px;font-size:14px;margin:12px 0}
+.no{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--mute);margin:12px 0}
+.hide{display:none!important}
+.cfm{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:600}.cfm input{width:22px;height:22px;flex:none;margin:0}
+#doclist .dr{border:1px solid #d6dbe6;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fff}
+#doclist .dr label{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600;cursor:pointer}
+#doclist .dr input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
+#doclist .dr input.fill{margin:8px 0 0 32px;width:calc(100% - 32px)}
+#doclist .dr .mk{margin:6px 0 0 32px;background:none;border:0;color:#1d4ed8;font-weight:700;padding:4px 0;cursor:pointer}
+.list .it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.list .it:first-child{border-top:0}
+.list .it button{border:1.5px solid var(--acc);color:var(--acc);background:#fff;border-radius:999px;padding:6px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer;min-height:36px}
+/* printable document */
+#paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:34px 30px;margin:14px 0;font:15px/1.55 Georgia,"Times New Roman",serif}
+#paper h2{font:700 22px/1.2 Georgia,serif;margin:0 0 4px}
+#paper .meta{font-size:13px;color:#555;margin:0 0 18px;border-bottom:2px solid #111;padding-bottom:10px}
+#paper h3{font:700 16px/1.3 Georgia,serif;margin:18px 0 6px;text-transform:none}
+#paper p{margin:0 0 8px}
+#paper table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}
+#paper td,#paper th{border:1px solid #444;padding:6px 8px;text-align:left;vertical-align:top}
+#paper th{background:#eee}
+#paper .foot{margin-top:22px;font-size:11px;color:#666;border-top:1px solid #ccc;padding-top:6px}
+#paper [contenteditable]:focus{outline:2px dashed var(--acc);outline-offset:2px}
+#paper{font-family:Cambria,Georgia,"Times New Roman",serif;color:#1a1a1a}
+#paper .cover{text-align:center;padding:70px 10px 60px;border:3px double #1a2b4a;margin-bottom:24px}
+#paper .cv-top{font:700 13px/1.4 Arial,sans-serif;letter-spacing:3px;color:#1a2b4a;margin-bottom:26px}
+#paper .cover h2{font-size:30px;margin:0 0 14px;color:#1a2b4a}
+#paper .cv-line{width:90px;height:3px;background:#1a2b4a;margin:0 auto 26px}
+#paper .cover p{margin:4px 0;font-size:15px;text-align:center}
+#paper .toc{margin-bottom:24px}
+#paper .cv-logo{max-width:120px;max-height:120px;margin:0 auto 26px;display:block;object-fit:contain}
+#paper .cv-mono{width:92px;height:92px;border-radius:50%;border:3px double #1a2b4a;color:#1a2b4a;font:700 34px/86px Georgia,serif;margin:0 auto 26px;letter-spacing:2px}
+#paper .cv-to{font-weight:700;font-size:17px!important;margin-top:18px!important}
+#paper .cv-amt{font-size:16px!important}
+#paper .cv-sp{height:40px}
+#paper .org{text-align:center;margin:10px 0 16px}
+#paper .ob{display:inline-block;border:2px solid #1a2b4a;border-radius:6px;padding:8px 16px;font-size:13.5px;line-height:1.35;background:#f4f6fa;margin:0 8px}
+#paper .ov{width:2px;height:18px;background:#1a2b4a;margin:0 auto}
+#paper .flow{margin:8px 0 14px;max-width:460px}
+#paper .fs{display:flex;gap:10px;align-items:center;border:1.5px solid #1a2b4a;border-radius:6px;padding:7px 10px;font-size:14px}
+#paper .fs span{flex:none;width:24px;height:24px;border-radius:50%;background:#1a2b4a;color:#fff;font:700 12px/24px Arial,sans-serif;text-align:center}
+#paper .fa{text-align:left;padding-left:16px;color:#1a2b4a;font-size:11px;line-height:16px}
+#paper .toc ol{margin:8px 0 0;padding-left:22px;line-height:1.9}
+#paper .sec h3{font:700 17px/1.3 Arial,sans-serif;color:#1a2b4a;border-bottom:2px solid #1a2b4a;padding-bottom:4px;margin:22px 0 8px}
+#paper h4{font:700 14.5px/1.3 Arial,sans-serif;color:#1a2b4a;margin:14px 0 6px}
+#paper p{text-align:justify}
+#paper th{background:#1a2b4a;color:#fff;font-family:Arial,sans-serif;font-size:13px}
+#paper td.r,#paper th.r{text-align:right}
+#paper table.wide{font-size:12.5px}
+#paper tr.tot td{font-weight:700;background:#eef1f6}
+#paper .swot{display:grid;grid-template-columns:1fr 1fr;border:1px solid #1a2b4a}
+#paper .sw{padding:8px 10px;border:1px solid #c9d0dc}
+#paper .sw b{font-family:Arial,sans-serif;color:#1a2b4a}
+#paper .sw ul{margin:4px 0 0;padding-left:18px}
+#paper .nt{font-size:12.5px;color:#555;font-style:italic}
+#paper ol.att{padding-left:22px}
+#paper table.sig td{border:0;padding:12px 6px 4px}
+#paper table.sig td.ln{border-bottom:1px solid #333;width:70%}
+#paper .hd2 h2{color:#1a2b4a}
+#paper .ltr .lfrom{margin-bottom:16px}#paper .ltr .ldate{margin-bottom:16px}#paper .ltr .lto{margin-bottom:18px}
+#paper .ltr .lsub{font-weight:700;text-decoration:underline;text-align:left}#paper .sigsp{height:40px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1F1B24;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw}
+@media print{
+ body{background:#fff}
+ .top,.noprint{display:none!important}
+ .wrap{max-width:none;padding:0}
+ #paper{border:0;border-radius:0;padding:0;margin:0}
+ #paper h3,#paper h4,#paper tr,#paper table,#paper .swot,#paper .decl,#paper ol.att{break-inside:avoid}
+ #paper h3,#paper h4{break-after:avoid}
+ #paper .cover,#paper .toc{break-after:page}
+ @page{size:A4;margin:18mm 18mm 20mm;@bottom-center{content:counter(page);font:10pt Georgia,serif;color:#555}}
+ @page:first{@bottom-center{content:none}}
+ #paper .org,#paper .flow{break-inside:avoid}
+ #paper .cover{border:3px double #1a2b4a;min-height:240mm;display:flex;flex-direction:column;justify-content:center}
+ #paper th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #paper tr.tot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;background:#fff;cursor:pointer;font-weight:600}
+.drop input{display:none}
+.fl{list-style:none;padding:0;margin:8px 0}.fl li{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff;font-size:14px}
+.fl li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl li span{flex:none;color:var(--mute)}
+.fl li.ok span{color:var(--ok)}.fl li.bad span{color:#c0392b}
+.ord{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;font-size:14px}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;background:var(--warnSoft)}
+.st.done{background:var(--okSoft);color:var(--ok)}
+.what{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.what ol{margin:6px 0 0;padding-left:20px}
+</style>
+<script src="/vendor/supabase.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/kolabku/grants/"><img src="../app/logo.svg" alt="KolabKu" width="113" height="30"></a><span class="sp"></span>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="ms">BM</button><button type="button" data-l="en">EN</button></div></div></header>
+<main class="wrap">
+ <h1 data-t="h1"></h1>
+ <p class="sub" data-t="sub"></p>
+ <div class="what"><b data-t="howH"></b><ol><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li><li data-t="how4"></li></ol></div>
+ <div id="login" class="card hide"><p data-t="login"></p><a class="btn" href="/kolabku/app/" data-t="loginB"></a></div>
+ <div id="main" class="hide">
+  <form id="f" class="card" autocomplete="on">
+   <label for="business"><span data-t="qBiz"></span></label><input id="business" required maxlength="120">
+   <label for="owner"><span data-t="qOwner"></span></label><input id="owner" required maxlength="120">
+   <label for="contact"><span data-t="qContact"></span></label><input id="contact" required maxlength="120" inputmode="tel">
+   <label><span data-t="qWants"></span></label>
+   <div id="wants"></div>
+   <label for="period"><span data-t="qPeriod"></span></label><input id="period" maxlength="80" data-ph="phPeriod">
+   <label><span data-t="qFiles"></span></label>
+   <label class="drop" for="pick"><span data-t="pick"></span><br><small data-t="pickHint" style="font-weight:400;color:var(--mute)"></small><input id="pick" type="file" multiple accept="application/pdf,image/*"></label>
+   <ul class="fl" id="fl"></ul>
+   <label for="cash"><span data-t="qCash"></span> <small data-t="opt"></small></label><input id="cash" maxlength="200" data-ph="phCash">
+   <label for="notes"><span data-t="qNotes"></span> <small data-t="opt"></small></label><textarea id="notes" maxlength="600" data-ph="phNotes"></textarea>
+   <label class="cfm"><input type="checkbox" id="consent"> <span data-t="consent"></span></label>
+   <button class="btn" type="submit" id="go" data-t="send"></button>
+   <p class="note" data-t="price"></p>
+   <p class="note" data-t="label"></p>
+   <p class="note" data-t="privacy"></p>
+  </form>
+  <div id="mine" class="card hide"><b data-t="mine"></b><div id="list"></div></div>
+ </div>
+</main>
+<script>
+(function(){
+var SB_URL="https://okotkpoagvnrktpsftap.supabase.co",SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
+var FN=SB_URL+"/functions/v1/kolabku-acc";var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var lang="ms";try{var sv=sessionStorage.getItem("kk-g-lang");if(sv==="en"||sv==="ms")lang=sv}catch(e){}
+var T={ms:{h1:"Akaun pengurusan oleh akauntan",sub:"Muat naik penyata bank anda. Firma perakaunan rakan kami sediakan penyata kewangan untuk permohonan pembiayaan anda.",
+howH:"Cara ia berfungsi",how1:"Muat naik penyata bank 3 hingga 6 bulan terkini.",how2:"Firma perakaunan menghubungi anda dengan harga sebelum mula. Tiada bayaran sekarang.",how3:"Mereka sediakan penyata untung rugi, aliran tunai dan unjuran 12 bulan.",how4:"Angka itu boleh terus digunakan dalam pelan perniagaan anda.",
+login:"Sila log masuk ke KolabKu dahulu, kemudian buka halaman ini semula.",loginB:"Log masuk KolabKu",
+qBiz:"Nama perniagaan",qOwner:"Nama anda (pemilik)",qContact:"No. telefon (WhatsApp)",qWants:"Apa yang anda perlukan?",qPeriod:"Tempoh penyata",phPeriod:"Contoh: Jun hingga Nov 2026",
+w_pl:"Penyata untung rugi",w_cf:"Penyata aliran tunai",w_proj:"Unjuran aliran tunai 12 bulan",w_bs:"Kunci kira-kira (aset dan liabiliti)",
+qFiles:"Penyata bank",pick:"📄 Tekan untuk pilih fail",pickHint:"PDF atau gambar, sehingga 12 fail, maksimum 15 MB setiap satu",
+qCash:"Jualan tunai yang tidak masuk bank (anggaran sebulan)",phCash:"Contoh: lebih kurang RM2,000 sebulan",opt:"(jika ada)",qNotes:"Nota untuk akauntan",phNotes:"Contoh: saya juga ada pinjaman kereta perniagaan RM600 sebulan",
+consent:"Saya bersetuju penyata saya dikongsi dengan firma perakaunan rakan KolabKu untuk menyediakan akaun ini, dan saya mengesahkan maklumat adalah benar.",
+send:"Hantar permintaan",sending:"Sedang menghantar…",up:"memuat naik…",upOk:"✓ siap",upBad:"gagal",
+price:"Tiada bayaran sekarang. Firma perakaunan akan maklumkan harga sebelum mula kerja. Anda boleh batalkan tanpa caj.",
+label:"Akaun ini adalah akaun pengurusan (tidak diaudit), disediakan berdasarkan penyata yang anda berikan. Ia bukan akaun beraudit dan bukan untuk pemfailan cukai.",
+privacy:"Privasi: penyata anda hanya dilihat oleh firma perakaunan yang menyediakan akaun anda, tidak dikongsi dengan sesiapa lagi, dan dipadam selepas kerja selesai.",
+needF:"Sila muat naik sekurang-kurangnya satu penyata bank.",needC:"Sila tanda persetujuan.",needB:"Sila isi nama perniagaan, nama anda dan telefon.",wait:"Tunggu fail siap dimuat naik.",
+sent:"✅ Permintaan dihantar. Firma perakaunan akan hubungi anda.",err:"Maaf, tidak berjaya. Cuba lagi.",mine:"Permintaan anda",
+s_new:"Baru diterima",s_quoted:"Harga dihantar",s_accepted:"Diterima",s_in_progress:"Sedang disediakan",s_done:"Siap",s_cancelled:"Dibatalkan",files:"fail",price2:"Harga"},
+en:{h1:"Management accounts by an accountant",sub:"Upload your bank statements. Our partner accounting firm prepares the financial statements for your financing application.",
+howH:"How it works",how1:"Upload your latest 3 to 6 months of bank statements.",how2:"The accounting firm contacts you with the price before starting. No payment now.",how3:"They prepare a profit and loss, cash flow and 12-month projection.",how4:"Those figures can go straight into your business plan.",
+login:"Please log in to KolabKu first, then open this page again.",loginB:"Log in to KolabKu",
+qBiz:"Business name",qOwner:"Your name (owner)",qContact:"Phone (WhatsApp)",qWants:"What do you need?",qPeriod:"Statement period",phPeriod:"e.g. June to Nov 2026",
+w_pl:"Profit and loss statement",w_cf:"Cash flow statement",w_proj:"12-month cash flow projection",w_bs:"Balance sheet (assets and liabilities)",
+qFiles:"Bank statements",pick:"📄 Tap to choose files",pickHint:"PDF or photos, up to 12 files, max 15 MB each",
+qCash:"Cash sales that don't go into the bank (monthly estimate)",phCash:"e.g. about RM2,000 a month",opt:"(if any)",qNotes:"Note for the accountant",phNotes:"e.g. I also have a business car loan of RM600 a month",
+consent:"I agree my statements are shared with KolabKu's partner accounting firm to prepare these accounts, and I confirm the information is true.",
+send:"Send request",sending:"Sending…",up:"uploading…",upOk:"✓ done",upBad:"failed",
+price:"No payment now. The accounting firm will tell you the price before starting work. You can cancel at no charge.",
+label:"These are management accounts (unaudited), prepared from the statements you provide. They are not audited accounts and not for tax filing.",
+privacy:"Privacy: your statements are only seen by the accounting firm preparing your accounts, never shared with anyone else, and deleted after the work is done.",
+needF:"Please upload at least one bank statement.",needC:"Please tick to agree.",needB:"Please fill in business name, your name and phone.",wait:"Please wait for files to finish uploading.",
+sent:"✅ Request sent. The accounting firm will contact you.",err:"Sorry, that didn't work. Please try again.",mine:"Your requests",
+s_new:"Received",s_quoted:"Price sent",s_accepted:"Accepted",s_in_progress:"Being prepared",s_done:"Done",s_cancelled:"Cancelled",files:"files",price2:"Price"}};
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+function $(id){return document.getElementById(id)}
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
+var token="",FILES=[],busy=0,W=["pl","cf","proj","bs"],WON={pl:1,cf:1,proj:1};
+function call(b){b.lang=lang;return fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function render(){document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
+ document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
+ document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
+ $("wants").innerHTML=W.map(function(k){return '<label class="cfm" style="margin:6px 0;font-weight:500"><input type="checkbox" data-w="'+k+'"'+(WON[k]?" checked":"")+'> <span>'+esc(t("w_"+k))+'</span></label>'}).join("");
+ drawFiles()}
+function drawFiles(){$("fl").innerHTML=FILES.map(function(f){return '<li class="'+(f.st==="ok"?"ok":f.st==="bad"?"bad":"")+'"><b>'+esc(f.name)+'</b><span>'+esc(f.st==="ok"?t("upOk"):f.st==="bad"?t("upBad"):t("up"))+'</span></li>'}).join("")}
+function upload(file){var f={name:file.name,st:"up"};FILES.push(f);drawFiles();busy++;
+ if(file.size>15*1024*1024){f.st="bad";busy--;drawFiles();return}
+ call({action:"upload_url",name:file.name}).then(function(j){if(!j.ok)throw 0;f.path=j.path;return sb.storage.from("kk-acc").uploadToSignedUrl(j.path,j.token,file)})
+ .then(function(r){f.st=r&&!r.error?"ok":"bad"}).catch(function(){f.st="bad"}).then(function(){busy--;drawFiles()})}
+$("pick").addEventListener("change",function(e){[].slice.call(e.target.files).slice(0,12-FILES.length).forEach(upload);e.target.value=""});
+document.addEventListener("change",function(e){if(e.target.dataset&&e.target.dataset.w){WON[e.target.dataset.w]=e.target.checked?1:0}});
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.l){lang=b.dataset.l;try{sessionStorage.setItem("kk-g-lang",lang)}catch(_){}render();mine()}});
+function mine(){call({action:"mine"}).then(function(j){var o=(j&&j.orders)||[];$("mine").classList.toggle("hide",!o.length);
+ $("list").innerHTML=o.map(function(x){return '<div class="ord"><b>'+esc(x.business)+'</b> · '+esc(new Date(x.created_at).toLocaleDateString(lang==="en"?"en-GB":"ms-MY"))+'<br><span class="st'+(x.status==="done"?" done":"")+'">'+esc(t("s_"+x.status))+'</span> '+x.files+' '+esc(t("files"))+(x.quote?' · '+esc(t("price2"))+': '+esc(x.quote):'')+'</div>'}).join("")})}
+$("f").addEventListener("submit",function(e){e.preventDefault();
+ var g={business:$("business").value,owner:$("owner").value,contact:$("contact").value};
+ if(!g.business.trim()||!g.owner.trim()||!g.contact.trim()){toast(t("needB"));return}
+ if(busy){toast(t("wait"));return}
+ var ok=FILES.filter(function(f){return f.st==="ok"});if(!ok.length){toast(t("needF"));return}
+ if(!$("consent").checked){toast(t("needC"));$("consent").focus();return}
+ var go=$("go");go.disabled=true;go.textContent=t("sending");
+ call({action:"submit",business:g.business,owner:g.owner,contact:g.contact,period:$("period").value,cash_sales:$("cash").value,notes:$("notes").value,
+  wants:W.filter(function(k){return WON[k]}).map(function(k){return T.en["w_"+k]}).join(", "),files:ok.map(function(f){return{path:f.path,name:f.name}}),consent:true})
+ .then(function(j){go.disabled=false;go.textContent=t("send");if(!j.ok){toast(j.error||t("err"));return}
+  toast(t("sent"));FILES=[];$("f").reset();render();mine()}).catch(function(){go.disabled=false;go.textContent=t("send");toast(t("err"))})});
+render();
+sb.auth.getSession().then(function(r){var s=r&&r.data&&r.data.session;if(!s){$("login").classList.remove("hide");return}
+ token=s.access_token;$("main").classList.remove("hide");mine()});
+})();
+</script>
+</body>
+</html>
