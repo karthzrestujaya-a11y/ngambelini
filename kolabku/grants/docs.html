@@ -43,6 +43,7 @@ textarea{min-height:76px;resize:vertical}
 .warn{background:var(--warnSoft);border:1px solid var(--warnLine);border-radius:14px;padding:12px;font-size:14px;margin:12px 0}
 .no{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--mute);margin:12px 0}
 .hide{display:none!important}
+.cfm{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:600}.cfm input{width:22px;height:22px;flex:none;margin:0}
 #doclist .dr{border:1px solid #d6dbe6;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fff}
 #doclist .dr label{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600;cursor:pointer}
 #doclist .dr input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
@@ -130,6 +131,7 @@ textarea{min-height:76px;resize:vertical}
   <div id="main" class="hide">
    <div class="kinds" id="kinds"></div>
    <div class="no" data-t="official"></div>
+   <p class="note" data-t="notLinked"></p>
    <form id="f" class="card" autocomplete="on">
     <label for="owner"><span data-t="qOwner"></span></label><input id="owner" required maxlength="120">
     <label for="business"><span data-t="qBiz"></span></label><input id="business" required maxlength="120">
@@ -164,8 +166,11 @@ textarea{min-height:76px;resize:vertical}
      <div id="doclist"></div>
     </div>
     <label for="contact"><span data-t="qContact"></span></label><input id="contact" maxlength="200">
+    <label class="cfm"><input type="checkbox" id="confirm"> <span data-t="cfm"></span></label>
     <button class="btn" type="submit" id="go"></button>
     <p class="note" data-t="check"></p>
+    <p class="note" data-t="terms"></p>
+    <p class="note" data-t="privacy"></p>
    </form>
    <div id="mine" class="card hide"><b data-t="mine"></b><div class="list" id="list"></div></div>
   </div>
@@ -187,6 +192,7 @@ var T={
  ms:{h1:"Dokumen untuk permohonan geran",sub:"Jawab beberapa soalan. Kami sediakan dokumen yang boleh dicetak atau disimpan sebagai PDF.",login:"Sila log masuk ke KolabKu dahulu, kemudian buka halaman ini semula.",loginB:"Log masuk KolabKu",
   k_profile:"Profil syarikat",d_profile:"Satu muka surat tentang perniagaan anda",k_plan:"Pelan perniagaan / kertas cadangan",d_plan:"Dengan pecahan modal. Untuk AIM, TEKUN, BSN",k_sales:"Ringkasan jualan & aliran tunai",d_sales:"Daripada angka jualan dan kos anda sendiri",k_letter:"Surat iringan",d_letter:"Surat ringkas kepada agensi",
   free:"Percuma (sekali)",rm5:"RM5",paidLeft:"{n} dokumen dibayar",official:"Kami TIDAK sediakan dokumen rasmi: MyKad, sijil SSM, penyata bank, lesen, surat pengesahan berniaga. Dapatkan daripada agensi, majlis atau bank anda.",
+  notLinked:"KolabKu tidak bergabung dengan, dan bukan ejen kepada, TEKUN, AIM, MARA, SME Corp, MITRA, bank atau mana-mana agensi. Kami hanya membantu anda menyediakan dokumen anda sendiri. Kelulusan adalah hak penuh agensi.",cfm:"Saya mengesahkan semua maklumat yang saya isi adalah benar dan milik saya.",needCfm:"Sila tanda untuk mengesahkan maklumat adalah benar.",terms:"Bayaran adalah untuk penyediaan dokumen sahaja, bukan untuk kelulusan pembiayaan. Tiada bayaran balik jika permohonan ditolak. Jika dokumen gagal disediakan, kredit anda tidak digunakan.",privacy:"Privasi: maklumat anda hanya digunakan untuk menyediakan dokumen ini, tidak dikongsi dengan sesiapa, dan dipadam selepas 90 hari. No. MyKad dan alamat rumah tidak wajib.",
   qDocs:"Dokumen sokongan yang anda ada",docsHelp:"Tanda yang anda ada dan isi butiran ringkas. Hanya yang ditanda akan disenaraikan dalam Lampiran.",mkThis:"Tiada? Kami boleh sediakan ›",
   dk_ic:"Salinan MyKad pemohon (depan dan belakang)",dk_ssm:"Sijil SSM / Borang D / e-Info SSM",dk_lic:"Lesen perniagaan PBT (majlis)",dk_bank:"Penyata bank",dk_rent:"Perjanjian sewa premis / surat kebenaran pemilik",dk_util:"Bil utiliti premis (elektrik / air)",dk_photo:"Gambar premis / aktiviti perniagaan",dk_quote:"Sebut harga peralatan yang akan dibeli",dk_salesp:"Bukti jualan (resit, penyata platform, buku rekod)",dk_profile:"Profil syarikat",dk_salesrec:"Ringkasan jualan & aliran tunai",dk_form:"Borang permohonan rasmi agensi",
   ph_bank:"Contoh: 6 bulan terkini, Maybank",ph_rent:"Contoh: 2 tahun, sehingga Jun 2027",ph_lic:"Contoh: MPKj, tamat 2027",ph_quote:"Contoh: Kedai Peralatan ABC, RM3,500",ph_photo:"Contoh: 4 keping",
@@ -198,6 +204,7 @@ var T={
  en:{h1:"Documents for your grant application",sub:"Answer a few questions. We prepare a document you can print or save as PDF.",login:"Please log in to KolabKu first, then open this page again.",loginB:"Log in to KolabKu",
   k_profile:"Company profile",d_profile:"One page about your business",k_plan:"Business plan / project proposal",d_plan:"With capital breakdown. For AIM, TEKUN, BSN",k_sales:"Sales & cash-flow summary",d_sales:"From your own sales and cost figures",k_letter:"Cover letter",d_letter:"Short letter to the agency",
   free:"Free (once)",rm5:"RM5",paidLeft:"{n} paid document(s)",official:"We do NOT make official papers: MyKad, SSM certificate, bank statements, licences, business confirmation letters. Get these from the agency, council or your bank.",
+  notLinked:"KolabKu is not linked to, and is not an agent of, TEKUN, AIM, MARA, SME Corp, MITRA, any bank or any agency. We only help you prepare your own documents. Approval is fully the agency's decision.",cfm:"I confirm all the information I enter is true and my own.",needCfm:"Please tick to confirm the information is true.",terms:"You pay for preparing the document only, not for loan approval. No refund if your application is rejected. If the document fails to be prepared, your credit is not used.",privacy:"Privacy: your details are only used to prepare this document, never shared, and deleted after 90 days. MyKad number and home address are optional.",
   qDocs:"Supporting documents you have",docsHelp:"Tick what you have and add short details. Only ticked items are listed in the Attachments.",mkThis:"Don't have it? We can prepare it ›",
   dk_ic:"Copy of applicant's MyKad (front and back)",dk_ssm:"SSM certificate / Form D / SSM e-Info",dk_lic:"Council (PBT) business licence",dk_bank:"Bank statements",dk_rent:"Premises tenancy agreement / owner's permission letter",dk_util:"Premises utility bill (electricity / water)",dk_photo:"Photos of premises / business activity",dk_quote:"Quotation for equipment to be bought",dk_salesp:"Proof of sales (receipts, platform statements, record book)",dk_profile:"Company profile",dk_salesrec:"Sales & cash-flow summary",dk_form:"Agency's official application form",
   ph_bank:"e.g. latest 6 months, Maybank",ph_rent:"e.g. 2 years, until June 2027",ph_lic:"e.g. MPKj, expires 2027",ph_quote:"e.g. ABC Equipment, RM3,500",ph_photo:"e.g. 4 photos",
@@ -281,8 +288,9 @@ document.addEventListener("click",function(e){
 $("f").addEventListener("submit",function(e){
  e.preventDefault();if(kind==="plan")docsSet();var a=saveForm();
  if(!a.owner.trim()||!a.business.trim()||!a.sells.trim()){toast(t("need"));return}
+ if(!$("confirm").checked){toast(t("needCfm"));$("confirm").focus();return}
  var g=$("go");g.disabled=true;g.textContent=t("working");
- call(FN,{action:"make",kind:kind,lang:lang,answers:a}).then(function(j){
+ call(FN,{action:"make",kind:kind,lang:lang,answers:a,confirm:true}).then(function(j){
   g.disabled=false;if(j.need_pay){ST.paidLeft=0;render();pay();return}
   if(!j.ok){toast(j.error||t("err"));render();return}
   show(j.doc);status()}).catch(function(){g.disabled=false;toast(t("err"));render()})});

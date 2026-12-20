@@ -324,8 +324,11 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
 
     if (b.action === "status") {
+      const cut = new Date(Date.now() - 90 * 86400000).toISOString();
+      // Privacy: clear document text after 90 days (row kept so free/paid counts stay correct).
+      await sb.from("kk_docs").update({ content: {}, title: "" }).lt("created_at", cut).neq("title", "");
       const r = await rights(sb, user.id);
-      const { data } = await sb.from("kk_docs").select("id, kind, title, content, lang, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20);
+      const { data } = await sb.from("kk_docs").select("id, kind, title, content, lang, created_at").eq("user_id", user.id).gte("created_at", cut).order("created_at", { ascending: false }).limit(20);
       return json({ ok: true, ...r, docs: data || [] });
     }
 
@@ -334,6 +337,7 @@ Deno.serve(async (req) => {
       if (!KINDS.includes(kind)) return json({ ok: false, error: "Unknown document." }, 400);
       const lang = b.lang === "en" ? "en" : "ms";
       const a = clean(b.answers || {});
+      if (b.confirm !== true) return json({ ok: false, error: b.lang === "en" ? "Please tick to confirm the information is true." : "Sila tanda untuk mengesahkan maklumat adalah benar." }, 400);
       if (!a.owner || !a.business || !a.sells) return json({ ok: false, error: "Please fill in your name, business name and what you sell." }, 400);
       const since = new Date(Date.now() - 86400000).toISOString();
       const { count: today } = await sb.from("kk_docs").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", since);
