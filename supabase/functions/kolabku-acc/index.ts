@@ -1,4 +1,5 @@
-// kolabku-acc (20 Dec 2026). Kaarti: "we provide the services. sivanes can do the accounting part."
+// kolabku-acc (20 Dec 2026). Also company registration orders (kind sole_new / sole_renew / sdn_new).
+// Kaarti: "we provide the services. sivanes can do the accounting part."
 // Applicant uploads bank statements and orders management accounts; the partner accounting firm prepares them.
 // No payment up front: the firm confirms the price before starting. Files are private (bucket kk-acc).
 // Table: kk_acc_orders. Deploy with Verify JWT OFF (login checked here).
@@ -17,6 +18,12 @@ const STAFF = ["kaarti@rjd7.com", "shiva.sivasunco@gmail.com"];
 const STATUSES = ["new", "quoted", "accepted", "in_progress", "done", "cancelled"];
 const OK_EXT = ["pdf", "jpg", "jpeg", "png", "webp", "heic"];
 const MAX_FILES = 12;
+// Order kinds: management accounts, and company registration help (20 Dec 2026, Kaarti: "All 3 in one order page").
+const KINDS = ["accounts", "sole_new", "sole_renew", "sdn_new"];
+const KIND_NAME: Record<string, string> = { accounts: "Management accounts", sole_new: "Open sole proprietorship", sole_renew: "Renew sole proprietorship", sdn_new: "Open Sdn Bhd" };
+const DKEYS = ["names", "name_type", "activity", "address", "years", "ssm_no", "expiry", "directors", "shareholders", "capital", "reg_office", "state"];
+const NEED: Record<string, string[]> = { sole_new: ["names", "activity", "address"], sole_renew: ["ssm_no"], sdn_new: ["names", "activity", "address", "directors", "shareholders"] };
+const sm = (v: unknown, n = 600) => String(v ?? "").replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").trim().slice(0, n);
 const s = (v: unknown, n = 300) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
 Deno.serve(async (req) => {
@@ -47,7 +54,12 @@ Deno.serve(async (req) => {
       const files = (Array.isArray(b.files) ? b.files : []).slice(0, MAX_FILES)
         .map((f: any) => ({ path: s(f?.path, 200), name: s(f?.name, 120) }))
         .filter((f: any) => f.path.startsWith(user.id + "/"));
-      if (!files.length) return json({ ok: false, error: E("Sila muat naik sekurang-kurangnya satu penyata bank.", "Please upload at least one bank statement.") }, 400);
+      const kind = KINDS.includes(b.kind) ? b.kind : "accounts";
+      if (kind === "accounts" && !files.length) return json({ ok: false, error: E("Sila muat naik sekurang-kurangnya satu penyata bank.", "Please upload at least one bank statement.") }, 400);
+      const din = (b.details && typeof b.details === "object") ? b.details : {};
+      const details: Record<string, string> = {};
+      for (const k of DKEYS) { const v = sm(din[k], 600); if (v) details[k] = v; }
+      if ((NEED[kind] || []).some((k) => !details[k])) return json({ ok: false, error: E("Sila isi semua ruangan bertanda.", "Please fill in all required fields.") }, 400);
       const business = s(b.business, 120), owner = s(b.owner, 120), contact = s(b.contact, 120);
       if (!business || !owner || !contact) return json({ ok: false, error: E("Sila isi nama perniagaan, nama anda dan telefon.", "Please fill in business name, your name and phone.") }, 400);
       const since = new Date(Date.now() - 86400000).toISOString();
@@ -55,14 +67,14 @@ Deno.serve(async (req) => {
       if ((count || 0) >= 3) return json({ ok: false, error: E("Had 3 permintaan sehari.", "Limit of 3 requests a day.") }, 429);
       const { data, error } = await sb.from("kk_acc_orders").insert({
         user_id: user.id, email, business, owner, contact, period: s(b.period, 80), cash_sales: s(b.cash_sales, 200),
-        notes: s(b.notes, 600), wants: s(b.wants, 200), files,
+        notes: s(b.notes, 600), wants: kind === "accounts" ? s(b.wants, 200) : KIND_NAME[kind], files, kind, details,
       }).select("id, created_at").single();
       if (error) return json({ ok: false, error: E("Gagal hantar. Cuba lagi.", "Could not send. Please try again.") }, 500);
       return json({ ok: true, id: data.id });
     }
 
     if (b.action === "mine") {
-      const { data } = await sb.from("kk_acc_orders").select("id, business, period, status, quote, created_at, files").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20);
+      const { data } = await sb.from("kk_acc_orders").select("id, kind, business, period, status, quote, created_at, files").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20);
       return json({ ok: true, orders: (data || []).map((o: any) => ({ ...o, files: (o.files || []).length })) });
     }
 

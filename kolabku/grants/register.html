@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daftar perniagaan atau syarikat · KolabKu</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/kolabku/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#E0335F;--accSoft:#FDEBEF;--tile:#FCE8EE;--bg:#FAF7F4;--card:#fff;--ink:#1F1B24;--mute:#6E6875;--line:#ECE6E1;--ok:#14866D;--okSoft:#E3F4EE;--warnSoft:#FFF7E0;--warnLine:#F3DFA2}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 60px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:56px;padding-bottom:0}
+.top img{height:30px;width:auto;display:block}
+.sp{flex:1}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:999px;display:flex;padding:3px}
+.lang button{border:0;background:none;font:600 13px inherit;font-family:inherit;color:var(--mute);padding:6px 12px;border-radius:999px;min-height:34px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accSoft);color:var(--acc)}
+h1{font-size:24px;line-height:1.15;margin:18px 0 4px;letter-spacing:-.5px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kind{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px;text-align:left;font:inherit;cursor:pointer;min-height:88px}
+.kind[aria-pressed=true]{border-color:var(--acc);background:var(--accSoft)}
+.kind b{display:block;font-size:15px}
+.kind span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.kind i{font-style:normal;display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--okSoft);color:var(--ok)}
+.kind i.pay{background:var(--tile);color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+label small{font-weight:400;color:var(--mute)}
+input,textarea,select{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:16px;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--acc);border:1.5px solid var(--acc)}
+.btn[disabled]{opacity:.6}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.warn{background:var(--warnSoft);border:1px solid var(--warnLine);border-radius:14px;padding:12px;font-size:14px;margin:12px 0}
+.no{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--mute);margin:12px 0}
+.hide{display:none!important}
+.cfm{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:600}.cfm input{width:22px;height:22px;flex:none;margin:0}
+#doclist .dr{border:1px solid #d6dbe6;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fff}
+#doclist .dr label{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600;cursor:pointer}
+#doclist .dr input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
+#doclist .dr input.fill{margin:8px 0 0 32px;width:calc(100% - 32px)}
+#doclist .dr .mk{margin:6px 0 0 32px;background:none;border:0;color:#1d4ed8;font-weight:700;padding:4px 0;cursor:pointer}
+.list .it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.list .it:first-child{border-top:0}
+.list .it button{border:1.5px solid var(--acc);color:var(--acc);background:#fff;border-radius:999px;padding:6px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer;min-height:36px}
+/* printable document */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1F1B24;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw}
+
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;background:#fff;cursor:pointer;font-weight:600}
+.drop input{display:none}
+.fl{list-style:none;padding:0;margin:8px 0}.fl li{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff;font-size:14px}
+.fl li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl li span{flex:none;color:var(--mute)}
+.fl li.ok span{color:var(--ok)}.fl li.bad span{color:#c0392b}
+.ord{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;font-size:14px}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;background:var(--warnSoft)}
+.st.done{background:var(--okSoft);color:var(--ok)}
+.what{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.what ol{margin:6px 0 0;padding-left:20px}
+
+.kinds.k3{grid-template-columns:1fr}
+@media(min-width:620px){.kinds.k3{grid-template-columns:1fr 1fr 1fr}}
+.info{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin:6px 0 4px}
+.info ul{margin:4px 0 0;padding-left:18px}
+.req::after{content:" *";color:var(--acc)}
+.nl{font-size:12.5px;color:var(--mute);margin:16px 0 0}
+</style>
+<script src="/vendor/supabase.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/kolabku/grants/"><img src="../app/logo.svg" alt="KolabKu" width="113" height="30"></a><span class="sp"></span>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="ms">BM</button><button type="button" data-l="en">EN</button></div></div></header>
+<main class="wrap">
+ <h1 data-t="h1"></h1>
+ <p class="sub" data-t="sub"></p>
+ <div class="kinds k3" role="group" id="kinds">
+  <button type="button" class="kind" data-k="sole_new"><b data-t="k1"></b><span data-t="k1s"></span><i data-t="k1f"></i></button>
+  <button type="button" class="kind" data-k="sole_renew"><b data-t="k2"></b><span data-t="k2s"></span><i data-t="k2f"></i></button>
+  <button type="button" class="kind" data-k="sdn_new"><b data-t="k3"></b><span data-t="k3s"></span><i data-t="k3f"></i></button>
+ </div>
+ <div id="login" class="card hide"><p data-t="login"></p><a class="btn" href="/kolabku/app/" data-t="loginB"></a></div>
+ <div id="main" class="hide">
+  <form id="f" class="card hide" autocomplete="on">
+   <div class="info" id="info"></div>
+   <div data-for="sole_renew">
+    <label for="biz" class="req"><span data-t="qBiz"></span></label><input id="biz" maxlength="120">
+    <label for="ssm_no" class="req"><span data-t="qSsm"></span></label><input id="ssm_no" maxlength="60" data-ph="phSsm">
+    <label for="expiry"><span data-t="qExp"></span></label><input id="expiry" type="date">
+   </div>
+   <div data-for="sole_new sdn_new">
+    <label for="names" class="req"><span data-t="qNames"></span> <small data-t="qNamesS"></small></label><textarea id="names" maxlength="400" data-ph="phNames"></textarea>
+   </div>
+   <div data-for="sole_new">
+    <label for="name_type"><span data-t="qType"></span></label>
+    <select id="name_type"><option value="trade" data-t="tTrade"></option><option value="personal" data-t="tPersonal"></option></select>
+   </div>
+   <div data-for="sole_new sdn_new">
+    <label for="activity" class="req"><span data-t="qAct"></span></label><textarea id="activity" maxlength="600" data-ph="phAct"></textarea>
+    <label for="address" class="req"><span data-t="qAddr"></span></label><textarea id="address" maxlength="400"></textarea>
+   </div>
+   <div data-for="sole_new sole_renew">
+    <label for="state"><span data-t="qState"></span></label><select id="state"></select>
+    <label for="years"><span data-t="qYears"></span></label><select id="years"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+   </div>
+   <div data-for="sdn_new">
+    <label for="directors" class="req"><span data-t="qDir"></span></label><textarea id="directors" maxlength="600" data-ph="phDir"></textarea>
+    <label for="shareholders" class="req"><span data-t="qSh"></span></label><textarea id="shareholders" maxlength="600" data-ph="phSh"></textarea>
+    <label for="capital"><span data-t="qCap"></span></label><input id="capital" maxlength="80" data-ph="phCap">
+    <label for="reg_office"><span data-t="qOff"></span></label><select id="reg_office"><option value="firm" data-t="oFirm"></option><option value="own" data-t="oOwn"></option></select>
+    <label><span data-t="qIc"></span> <small data-t="opt"></small></label>
+    <label class="drop" for="pick"><span data-t="pick"></span><br><small data-t="pickHint" style="font-weight:400;color:var(--mute)"></small><input id="pick" type="file" multiple accept="application/pdf,image/*"></label>
+    <ul class="fl" id="fl"></ul>
+   </div>
+   <label for="owner" class="req"><span data-t="qOwner"></span></label><input id="owner" maxlength="120">
+   <label for="contact" class="req"><span data-t="qContact"></span></label><input id="contact" maxlength="120" inputmode="tel">
+   <label for="notes"><span data-t="qNotes"></span> <small data-t="opt"></small></label><textarea id="notes" maxlength="600"></textarea>
+   <label class="cfm"><input type="checkbox" id="consent"> <span data-t="consent"></span></label>
+   <button class="btn" type="submit" id="go" data-t="send"></button>
+   <p class="note" data-t="price"></p>
+   <p class="note" data-t="privacy"></p>
+  </form>
+  <div id="mine" class="card hide"><b data-t="mine"></b><div id="list"></div></div>
+ </div>
+ <p class="nl" data-t="notLinked"></p>
+</main>
+<script>
+(function(){
+var SB_URL="https://okotkpoagvnrktpsftap.supabase.co",SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
+var FN=SB_URL+"/functions/v1/kolabku-acc";var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var lang="ms";try{var sv=sessionStorage.getItem("kk-g-lang");if(sv==="en"||sv==="ms")lang=sv}catch(e){}
+var STATES=["Johor","Kedah","Kelantan","Melaka","Negeri Sembilan","Pahang","Perak","Perlis","Pulau Pinang","Selangor","Terengganu","W.P. Kuala Lumpur","W.P. Putrajaya","W.P. Labuan","Sabah","Sarawak"];
+var T={ms:{h1:"Daftar perniagaan atau syarikat",sub:"Kami bantu anda daftar perniagaan baharu, perbaharui pendaftaran, atau tubuhkan Sdn Bhd.",
+k1:"Daftar perniagaan baharu",k1s:"Milikan tunggal (Enterprise) di SSM",k1f:"Fi SSM RM30 / RM60 setahun",
+k2:"Perbaharui perniagaan",k2s:"Sambung pendaftaran SSM 1 hingga 5 tahun",k2f:"Fi SSM RM30 / RM60 setahun",
+k3:"Tubuhkan Sdn Bhd",k3s:"Didaftarkan oleh setiausaha syarikat berlesen",k3f:"Fi SSM RM1,000",
+i_sole_new:"<b>Cara ia berfungsi</b><ul><li>Kami bantu pilih nama, semak sama ada nama boleh digunakan, dan tulis aktiviti perniagaan.</li><li>Peraturan SSM: hanya pemilik boleh menghantar permohonan. Anda hantar sendiri di ezBiz SSM dengan akaun anda, dan kami pandu langkah demi langkah.</li><li>Fi SSM: RM30 setahun (nama seperti dalam MyKad) atau RM60 setahun (nama perdagangan), dibayar terus kepada SSM.</li><li>Pemilik mesti warganegara atau penduduk tetap Malaysia, berumur 18 tahun ke atas.</li></ul>",
+i_sole_renew:"<b>Cara ia berfungsi</b><ul><li>Peraturan SSM: hanya pemilik boleh memperbaharui. Anda perbaharui sendiri di ezBiz SSM, dan kami pandu langkah demi langkah.</li><li>Boleh diperbaharui 1 hingga 5 tahun sekaligus.</li><li>Fi SSM: RM30 atau RM60 setahun, dibayar terus kepada SSM.</li><li>Perniagaan di Sabah dan Sarawak tidak boleh diperbaharui di ezBiz; kami akan maklumkan langkahnya.</li></ul>",
+i_sdn_new:"<b>Cara ia berfungsi</b><ul><li>Syarikat anda didaftarkan oleh setiausaha syarikat berlesen dari firma rakan kami.</li><li>Fi SSM RM1,000 untuk pendaftaran, dibayar kepada SSM.</li><li>Setiap Sdn Bhd wajib melantik setiausaha syarikat berlesen dalam masa 30 hari; firma akan maklumkan yuran tahunan setiausaha.</li></ul>",
+qBiz:"Nama perniagaan berdaftar",qSsm:"No. pendaftaran SSM",phSsm:"Contoh: 202403123456",qExp:"Tarikh tamat",
+qNames:"Cadangan nama",qNamesS:"(satu nama setiap baris, sehingga 3)",phNames:"Contoh:\nKedai Roti Mak Siti\nRoti Mak Siti Enterprise",
+qType:"Jenis nama",tTrade:"Nama perdagangan (RM60 setahun)",tPersonal:"Nama sendiri seperti dalam MyKad (RM30 setahun)",
+qAct:"Aktiviti perniagaan",phAct:"Contoh: membuat dan menjual roti serta kek secara dalam talian dan di gerai",qAddr:"Alamat perniagaan",
+qState:"Negeri",qYears:"Berapa tahun?",
+qDir:"Pengarah",phDir:"Nama, satu setiap baris\nContoh: Siti binti Ahmad",qSh:"Pemegang saham dan peratus",phSh:"Contoh:\nSiti binti Ahmad 60%\nAli bin Abu 40%",qCap:"Modal berbayar",phCap:"Contoh: RM1,000",
+qOff:"Alamat pejabat berdaftar",oFirm:"Guna alamat firma setiausaha",oOwn:"Guna alamat perniagaan saya",
+qIc:"Salinan MyKad pengarah",pick:"📄 Tekan untuk pilih fail",pickHint:"PDF atau gambar, maksimum 15 MB setiap satu",
+qOwner:"Nama anda",qContact:"No. telefon (WhatsApp)",qNotes:"Nota",opt:"(jika ada)",
+consent:"Saya bersetuju maklumat saya dikongsi dengan pasukan KolabKu dan firma rakan berlesen untuk urusan pendaftaran ini, dan saya mengesahkan maklumat adalah benar.",
+send:"Hantar permintaan",sending:"Sedang menghantar…",up:"memuat naik…",upOk:"✓ siap",upBad:"gagal",
+price:"Tiada bayaran sekarang. Kami akan maklumkan harga khidmat apabila menghubungi anda, sebelum mula. Anda boleh batalkan tanpa caj.",
+privacy:"Privasi: maklumat dan fail anda hanya dilihat oleh pasukan yang mengurus permintaan anda dan tidak dikongsi dengan sesiapa lagi.",
+notLinked:"KolabKu bukan SSM dan bukan ejen SSM. Semua pendaftaran tertakluk kepada kelulusan SSM.",
+login:"Sila log masuk ke KolabKu dahulu, kemudian buka halaman ini semula.",loginB:"Log masuk KolabKu",
+needC:"Sila tanda persetujuan.",needR:"Sila isi semua ruangan bertanda *.",wait:"Tunggu fail siap dimuat naik.",
+sent:"✅ Permintaan dihantar. Kami akan hubungi anda melalui WhatsApp.",err:"Maaf, tidak berjaya. Cuba lagi.",mine:"Permintaan anda",
+s_new:"Baru diterima",s_quoted:"Harga dihantar",s_accepted:"Diterima",s_in_progress:"Sedang diuruskan",s_done:"Siap",s_cancelled:"Dibatalkan",price2:"Harga",
+n_accounts:"Akaun pengurusan",n_sole_new:"Daftar perniagaan baharu",n_sole_renew:"Perbaharui perniagaan",n_sdn_new:"Tubuhkan Sdn Bhd"},
+en:{h1:"Register a business or company",sub:"We help you register a new business, renew your registration, or set up a Sdn Bhd.",
+k1:"Register a new business",k1s:"Sole proprietorship (Enterprise) with SSM",k1f:"SSM fee RM30 / RM60 a year",
+k2:"Renew a business",k2s:"Extend your SSM registration 1 to 5 years",k2f:"SSM fee RM30 / RM60 a year",
+k3:"Set up a Sdn Bhd",k3s:"Registered by a licensed company secretary",k3f:"SSM fee RM1,000",
+i_sole_new:"<b>How it works</b><ul><li>We help you pick a name, check it can be used, and write your business activity.</li><li>SSM rule: only the owner can submit the application. You submit it yourself on SSM ezBiz with your own account, and we guide you step by step.</li><li>SSM fee: RM30 a year (name as in MyKad) or RM60 a year (trade name), paid directly to SSM.</li><li>The owner must be a Malaysian citizen or permanent resident, aged 18 or above.</li></ul>",
+i_sole_renew:"<b>How it works</b><ul><li>SSM rule: only the owner can renew. You renew it yourself on SSM ezBiz, and we guide you step by step.</li><li>You can renew for 1 to 5 years at once.</li><li>SSM fee: RM30 or RM60 a year, paid directly to SSM.</li><li>Businesses in Sabah and Sarawak can't be renewed on ezBiz; we'll tell you the steps.</li></ul>",
+i_sdn_new:"<b>How it works</b><ul><li>Your company is registered by a licensed company secretary from our partner firm.</li><li>SSM fee RM1,000 for registration, paid to SSM.</li><li>Every Sdn Bhd must appoint a licensed company secretary within 30 days; the firm will tell you the yearly secretary fee.</li></ul>",
+qBiz:"Registered business name",qSsm:"SSM registration no.",phSsm:"e.g. 202403123456",qExp:"Expiry date",
+qNames:"Proposed names",qNamesS:"(one name per line, up to 3)",phNames:"e.g.\nMak Siti Bakery\nMak Siti Bakes Enterprise",
+qType:"Name type",tTrade:"Trade name (RM60 a year)",tPersonal:"My own name as in MyKad (RM30 a year)",
+qAct:"Business activity",phAct:"e.g. making and selling bread and cakes online and at a stall",qAddr:"Business address",
+qState:"State",qYears:"How many years?",
+qDir:"Directors",phDir:"Names, one per line\ne.g. Siti binti Ahmad",qSh:"Shareholders and percentage",phSh:"e.g.\nSiti binti Ahmad 60%\nAli bin Abu 40%",qCap:"Paid-up capital",phCap:"e.g. RM1,000",
+qOff:"Registered office address",oFirm:"Use the secretary firm's address",oOwn:"Use my business address",
+qIc:"Directors' MyKad copies",pick:"📄 Tap to choose files",pickHint:"PDF or photos, max 15 MB each",
+qOwner:"Your name",qContact:"Phone (WhatsApp)",qNotes:"Notes",opt:"(if any)",
+consent:"I agree my information is shared with the KolabKu team and its licensed partner firm for this registration, and I confirm the information is true.",
+send:"Send request",sending:"Sending…",up:"uploading…",upOk:"✓ done",upBad:"failed",
+price:"No payment now. We'll tell you our service fee when we contact you, before starting. You can cancel at no charge.",
+privacy:"Privacy: your details and files are only seen by the team handling your request and never shared with anyone else.",
+notLinked:"KolabKu is not SSM and not an SSM agent. All registrations are subject to SSM approval.",
+login:"Please log in to KolabKu first, then open this page again.",loginB:"Log in to KolabKu",
+needC:"Please tick to agree.",needR:"Please fill in all fields marked *.",wait:"Please wait for files to finish uploading.",
+sent:"✅ Request sent. We'll contact you on WhatsApp.",err:"Sorry, that didn't work. Please try again.",mine:"Your requests",
+s_new:"Received",s_quoted:"Price sent",s_accepted:"Accepted",s_in_progress:"In progress",s_done:"Done",s_cancelled:"Cancelled",price2:"Price",
+n_accounts:"Management accounts",n_sole_new:"Register a new business",n_sole_renew:"Renew a business",n_sdn_new:"Set up a Sdn Bhd"}};
+var NEED={sole_new:["names","activity","address"],sole_renew:["biz","ssm_no"],sdn_new:["names","activity","address","directors","shareholders"]};
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+function $(id){return document.getElementById(id)}
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
+var token="",kind="",FILES=[],busy=0;
+var q0=(location.hash||"").replace("#","");if(NEED[q0])kind=q0;
+function call(b){b.lang=lang;return fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function render(){document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
+ document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
+ document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
+ document.querySelectorAll(".kind").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===kind)});
+ var st=$("state"),cur=st.value;st.innerHTML='<option value=""></option>'+STATES.map(function(s){return '<option>'+s+'</option>'}).join("");st.value=cur;
+ $("f").classList.toggle("hide",!kind);
+ document.querySelectorAll("[data-for]").forEach(function(d){d.classList.toggle("hide",d.dataset.for.split(" ").indexOf(kind)<0)});
+ if(kind)$("info").innerHTML=t("i_"+kind);
+ drawFiles()}
+function drawFiles(){$("fl").innerHTML=FILES.map(function(f){return '<li class="'+(f.st==="ok"?"ok":f.st==="bad"?"bad":"")+'"><b>'+esc(f.name)+'</b><span>'+esc(f.st==="ok"?t("upOk"):f.st==="bad"?t("upBad"):t("up"))+'</span></li>'}).join("")}
+function upload(file){var f={name:file.name,st:"up"};FILES.push(f);drawFiles();busy++;
+ if(file.size>15*1024*1024){f.st="bad";busy--;drawFiles();return}
+ call({action:"upload_url",name:file.name}).then(function(j){if(!j.ok)throw 0;f.path=j.path;return sb.storage.from("kk-acc").uploadToSignedUrl(j.path,j.token,file)})
+ .then(function(r){f.st=r&&!r.error?"ok":"bad"}).catch(function(){f.st="bad"}).then(function(){busy--;drawFiles()})}
+$("pick").addEventListener("change",function(e){[].slice.call(e.target.files).slice(0,12-FILES.length).forEach(upload);e.target.value=""});
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.l){lang=b.dataset.l;try{sessionStorage.setItem("kk-g-lang",lang)}catch(_){}render();mine();return}
+ if(b.dataset.k){kind=b.dataset.k;history.replaceState(null,"","#"+kind);render();$("f").scrollIntoView({behavior:"smooth",block:"start"})}});
+function mine(){if(!token)return;call({action:"mine"}).then(function(j){var o=((j&&j.orders)||[]).filter(function(x){return x.kind&&x.kind!=="accounts"});$("mine").classList.toggle("hide",!o.length);
+ $("list").innerHTML=o.map(function(x){return '<div class="ord"><b>'+esc(t("n_"+x.kind))+'</b> · '+esc(x.business)+' · '+esc(new Date(x.created_at).toLocaleDateString(lang==="en"?"en-GB":"ms-MY"))+'<br><span class="st'+(x.status==="done"?" done":"")+'">'+esc(t("s_"+x.status))+'</span>'+(x.quote?' · '+esc(t("price2"))+': '+esc(x.quote):'')+'</div>'}).join("")})}
+function v(id){return ($(id).value||"").trim()}
+$("f").addEventListener("submit",function(e){e.preventDefault();
+ if(NEED[kind].some(function(k){return !v(k)})||!v("owner")||!v("contact")){toast(t("needR"));return}
+ if(busy){toast(t("wait"));return}
+ if(!$("consent").checked){toast(t("needC"));$("consent").focus();return}
+ var d={},keys={sole_new:["names","name_type","activity","address","state","years"],sole_renew:["ssm_no","expiry","state","years"],sdn_new:["names","activity","address","directors","shareholders","capital","reg_office"]}[kind];
+ keys.forEach(function(k){var x=v(k);if(k==="name_type")x=x==="personal"?"Own name (MyKad)":"Trade name";if(k==="reg_office")x=x==="own"?"Own business address":"Secretary firm's address";if(x)d[k]=x});
+ var biz=kind==="sole_renew"?v("biz"):v("names").split("\n")[0].trim();
+ var ok=FILES.filter(function(f){return f.st==="ok"});
+ var go=$("go");go.disabled=true;go.textContent=t("sending");
+ call({action:"submit",kind:kind,business:biz,owner:v("owner"),contact:v("contact"),notes:v("notes"),details:d,files:kind==="sdn_new"?ok.map(function(f){return{path:f.path,name:f.name}}):[],consent:true})
+ .then(function(j){go.disabled=false;go.textContent=t("send");if(!j.ok){toast(j.error||t("err"));return}
+  toast(t("sent"));FILES=[];$("f").reset();render();mine()}).catch(function(){go.disabled=false;go.textContent=t("send");toast(t("err"))})});
+render();
+sb.auth.getSession().then(function(r){var s=r&&r.data&&r.data.session;if(!s){$("login").classList.remove("hide");return}
+ token=s.access_token;$("main").classList.remove("hide");render();mine()});
+})();
+</script>
+</body>
+</html>
