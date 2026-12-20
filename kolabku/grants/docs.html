@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dokumen geran · KolabKu</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/kolabku/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#E0335F;--accSoft:#FDEBEF;--tile:#FCE8EE;--bg:#FAF7F4;--card:#fff;--ink:#1F1B24;--mute:#6E6875;--line:#ECE6E1;--ok:#14866D;--okSoft:#E3F4EE;--warnSoft:#FFF7E0;--warnLine:#F3DFA2}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 60px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:56px;padding-bottom:0}
+.top img{height:30px;width:auto;display:block}
+.sp{flex:1}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:999px;display:flex;padding:3px}
+.lang button{border:0;background:none;font:600 13px inherit;font-family:inherit;color:var(--mute);padding:6px 12px;border-radius:999px;min-height:34px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accSoft);color:var(--acc)}
+h1{font-size:24px;line-height:1.15;margin:18px 0 4px;letter-spacing:-.5px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kind{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px;text-align:left;font:inherit;cursor:pointer;min-height:88px}
+.kind[aria-pressed=true]{border-color:var(--acc);background:var(--accSoft)}
+.kind b{display:block;font-size:15px}
+.kind span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.kind i{font-style:normal;display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--okSoft);color:var(--ok)}
+.kind i.pay{background:var(--tile);color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+label small{font-weight:400;color:var(--mute)}
+input,textarea,select{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:16px;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--acc);border:1.5px solid var(--acc)}
+.btn[disabled]{opacity:.6}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.warn{background:var(--warnSoft);border:1px solid var(--warnLine);border-radius:14px;padding:12px;font-size:14px;margin:12px 0}
+.no{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--mute);margin:12px 0}
+.hide{display:none!important}
+.list .it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.list .it:first-child{border-top:0}
+.list .it button{border:1.5px solid var(--acc);color:var(--acc);background:#fff;border-radius:999px;padding:6px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer;min-height:36px}
+/* printable document */
+#paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:34px 30px;margin:14px 0;font:15px/1.55 Georgia,"Times New Roman",serif}
+#paper h2{font:700 22px/1.2 Georgia,serif;margin:0 0 4px}
+#paper .meta{font-size:13px;color:#555;margin:0 0 18px;border-bottom:2px solid #111;padding-bottom:10px}
+#paper h3{font:700 16px/1.3 Georgia,serif;margin:18px 0 6px;text-transform:none}
+#paper p{margin:0 0 8px}
+#paper table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}
+#paper td,#paper th{border:1px solid #444;padding:6px 8px;text-align:left;vertical-align:top}
+#paper th{background:#eee}
+#paper .foot{margin-top:22px;font-size:11px;color:#666;border-top:1px solid #ccc;padding-top:6px}
+#paper [contenteditable]:focus{outline:2px dashed var(--acc);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1F1B24;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw}
+@media print{
+ body{background:#fff}
+ .top,.noprint{display:none!important}
+ .wrap{max-width:none;padding:0}
+ #paper{border:0;border-radius:0;padding:0;margin:0}
+ #paper h3,#paper table,#paper tr{break-inside:avoid}
+}
+</style>
+<script src="/vendor/supabase.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/kolabku/grants/test.html"><img src="../app/logo.svg" alt="KolabKu" width="113" height="30"></a><span class="sp"></span>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="ms">BM</button><button type="button" data-l="en">EN</button></div></div></header>
+<main class="wrap">
+ <div class="noprint">
+  <h1 data-t="h1"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div id="login" class="card hide"><p data-t="login"></p><a class="btn" href="/kolabku/app/" data-t="loginB"></a></div>
+  <div id="main" class="hide">
+   <div class="kinds" id="kinds"></div>
+   <div class="no" data-t="official"></div>
+   <form id="f" class="card" autocomplete="on">
+    <label for="owner"><span data-t="qOwner"></span></label><input id="owner" required maxlength="120">
+    <label for="business"><span data-t="qBiz"></span></label><input id="business" required maxlength="120">
+    <label for="form"><span data-t="qForm"></span></label>
+    <select id="form"><option value="IC only (no SSM)" data-t="fIc"></option><option value="SSM (sole proprietor / partnership)" data-t="fSsm"></option><option value="Sdn Bhd" data-t="fSdn"></option></select>
+    <label for="ssm"><span data-t="qSsmNo"></span> <small data-t="opt"></small></label><input id="ssm" maxlength="40">
+    <label for="sells"><span data-t="qSells"></span></label><textarea id="sells" required maxlength="400"></textarea>
+    <label for="since"><span data-t="qSince"></span></label><input id="since" maxlength="40" placeholder="2024">
+    <label for="where"><span data-t="qWhere"></span></label><input id="where" maxlength="200">
+    <label for="area"><span data-t="qArea"></span></label><input id="area" maxlength="120">
+    <label for="sales"><span data-t="qSales"></span></label><input id="sales" inputmode="decimal" maxlength="20">
+    <label for="costs"><span data-t="qCosts"></span></label><input id="costs" inputmode="decimal" maxlength="20">
+    <label for="staff"><span data-t="qStaff"></span> <small data-t="opt"></small></label><input id="staff" inputmode="numeric" maxlength="10">
+    <div id="money">
+     <label for="amount"><span data-t="qAmount"></span></label><input id="amount" inputmode="decimal" maxlength="20">
+     <label for="use"><span data-t="qUse"></span></label><textarea id="use" maxlength="400" data-ph="phUse"></textarea>
+     <label for="programme"><span data-t="qProg"></span> <small data-t="opt"></small></label><input id="programme" maxlength="200" data-ph="phProg">
+    </div>
+    <label for="contact"><span data-t="qContact"></span></label><input id="contact" maxlength="200">
+    <button class="btn" type="submit" id="go"></button>
+    <p class="note" data-t="check"></p>
+   </form>
+   <div id="mine" class="card hide"><b data-t="mine"></b><div class="list" id="list"></div></div>
+  </div>
+ </div>
+ <div id="out" class="hide">
+  <div class="warn noprint" data-t="edit"></div>
+  <div id="paper"></div>
+  <div class="noprint"><button class="btn" type="button" id="print" data-t="print"></button><button class="btn ghost" type="button" id="back" data-t="back"></button></div>
+ </div>
+</main>
+<script>
+(function(){
+var SB_URL="https://okotkpoagvnrktpsftap.supabase.co",SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
+var FN=SB_URL+"/functions/v1/kolabku-docs",PAY=SB_URL+"/functions/v1/kolabku-pay";
+var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var lang="ms";try{var sv=sessionStorage.getItem("kk-g-lang");if(sv==="en"||sv==="ms")lang=sv}catch(e){}
+var PLAY=false;try{PLAY=sessionStorage.getItem("kk-play")==="1"}catch(e){}
+var T={
+ ms:{h1:"Dokumen untuk permohonan geran",sub:"Jawab beberapa soalan. Kami sediakan dokumen yang boleh dicetak atau disimpan sebagai PDF.",login:"Sila log masuk ke KolabKu dahulu, kemudian buka halaman ini semula.",loginB:"Log masuk KolabKu",
+  k_profile:"Profil syarikat",d_profile:"Satu muka surat tentang perniagaan anda",k_plan:"Pelan perniagaan / kertas cadangan",d_plan:"Dengan pecahan modal. Untuk AIM, TEKUN, BSN",k_sales:"Ringkasan jualan & aliran tunai",d_sales:"Daripada angka jualan dan kos anda sendiri",k_letter:"Surat iringan",d_letter:"Surat ringkas kepada agensi",
+  free:"Percuma (sekali)",rm5:"RM5",paidLeft:"{n} dokumen dibayar",official:"Kami TIDAK sediakan dokumen rasmi: MyKad, sijil SSM, penyata bank, lesen, surat pengesahan berniaga. Dapatkan daripada agensi, majlis atau bank anda.",
+  qOwner:"Nama anda (pemilik)",qBiz:"Nama perniagaan",qForm:"Jenis perniagaan",fIc:"IC sahaja (tiada SSM)",fSsm:"SSM (milikan tunggal / perkongsian)",fSdn:"Sdn Bhd",qSsmNo:"No. pendaftaran SSM",opt:"(jika ada)",qSells:"Apa yang anda jual?",qSince:"Berniaga sejak bila?",qWhere:"Di mana anda menjual? (cth. Shopee, TikTok Shop, gerai, rumah)",qArea:"Kawasan / negeri",qSales:"Purata jualan sebulan (RM)",qCosts:"Purata kos sebulan (RM)",qStaff:"Bilangan pekerja (selain anda)",qAmount:"Jumlah yang diperlukan (RM)",qUse:"Untuk apa wang ini?",phUse:"cth. Mesin jahit RM2,000, stok kain RM1,500, iklan RM500",qProg:"Program / agensi",phProg:"cth. TEKUN SPOT",qContact:"Telefon / e-mel untuk dokumen",
+  make:"Sediakan dokumen",makeFree:"Sediakan (percuma)",pay:"Bayar RM5 & sediakan",working:"Sedang disediakan… (±20 saat)",check:"Semak semua butiran sebelum anda hantar. Anda bertanggungjawab atas isi dokumen.",
+  mine:"Dokumen anda",open:"Buka",edit:"Anda boleh tekan mana-mana teks untuk membetulkannya. Kemudian tekan Cetak / Simpan PDF.",print:"Cetak / Simpan PDF",back:"‹ Kembali",
+  need:"Sila isi nama, nama perniagaan dan apa yang anda jual.",paid:"✅ Bayaran diterima. Anda boleh sediakan 1 dokumen.",cancel:"Bayaran dibatalkan. Tiada caj.",payWait:"Membuka bayaran selamat…",err:"Maaf, tidak berjaya. Cuba lagi.",noPay:"Dokumen berbayar belum tersedia dalam aplikasi Play Store. Buka ngambelini.com/kolabku/grants/docs.html dalam pelayar.",
+  foot:"Disediakan oleh pemilik perniagaan. Sila semak semua butiran sebelum dihantar."},
+ en:{h1:"Documents for your grant application",sub:"Answer a few questions. We prepare a document you can print or save as PDF.",login:"Please log in to KolabKu first, then open this page again.",loginB:"Log in to KolabKu",
+  k_profile:"Company profile",d_profile:"One page about your business",k_plan:"Business plan / project proposal",d_plan:"With capital breakdown. For AIM, TEKUN, BSN",k_sales:"Sales & cash-flow summary",d_sales:"From your own sales and cost figures",k_letter:"Cover letter",d_letter:"Short letter to the agency",
+  free:"Free (once)",rm5:"RM5",paidLeft:"{n} paid document(s)",official:"We do NOT make official papers: MyKad, SSM certificate, bank statements, licences, business confirmation letters. Get these from the agency, council or your bank.",
+  qOwner:"Your name (owner)",qBiz:"Business name",qForm:"Type of business",fIc:"IC only (no SSM)",fSsm:"SSM (sole proprietor / partnership)",fSdn:"Sdn Bhd",qSsmNo:"SSM registration no.",opt:"(if any)",qSells:"What do you sell?",qSince:"In business since when?",qWhere:"Where do you sell? (e.g. Shopee, TikTok Shop, stall, from home)",qArea:"Area / state",qSales:"Average sales per month (RM)",qCosts:"Average costs per month (RM)",qStaff:"Number of staff (besides you)",qAmount:"Amount needed (RM)",qUse:"What is the money for?",phUse:"e.g. Sewing machine RM2,000, fabric stock RM1,500, ads RM500",qProg:"Programme / agency",phProg:"e.g. TEKUN SPOT",qContact:"Phone / email for the document",
+  make:"Prepare document",makeFree:"Prepare (free)",pay:"Pay RM5 & prepare",working:"Preparing… (about 20 seconds)",check:"Check every detail before you submit. You are responsible for what the document says.",
+  mine:"Your documents",open:"Open",edit:"You can tap any text to correct it. Then press Print / Save PDF.",print:"Print / Save PDF",back:"‹ Back",
+  need:"Please fill in your name, business name and what you sell.",paid:"✅ Payment received. You can prepare 1 document.",cancel:"Payment cancelled. No charge was made.",payWait:"Opening secure payment…",err:"Sorry, that didn't work. Please try again.",noPay:"Paid documents are not available in the Play Store app yet. Open ngambelini.com/kolabku/grants/docs.html in your browser.",
+  foot:"Prepared by the business owner. Please check all details before submitting."}};
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
+var KINDS=["profile","plan","sales","letter"],kind=(new URLSearchParams(location.search).get("kind"))||"profile";if(KINDS.indexOf(kind)<0)kind="profile";
+var ST={freeProfile:true,paidLeft:0,docs:[]},token="";
+var FIELDS=["owner","business","form","ssm","sells","since","where","area","sales","costs","staff","amount","use","programme","contact"];
+function $(id){return document.getElementById(id)}
+function saveForm(){var o={};FIELDS.forEach(function(k){o[k]=$(k).value});try{localStorage.setItem("kk-doc-form",JSON.stringify(o))}catch(e){}return o}
+function loadForm(){try{var o=JSON.parse(localStorage.getItem("kk-doc-form")||"{}");FIELDS.forEach(function(k){if(o[k]!=null)$(k).value=o[k]})}catch(e){}}
+function render(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
+ document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
+ document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
+ $("kinds").innerHTML=KINDS.map(function(k){var fr=k==="profile"&&ST.freeProfile;
+  return '<button type="button" class="kind" data-k="'+k+'" aria-pressed="'+(k===kind)+'"><b>'+esc(t("k_"+k))+'</b><span>'+esc(t("d_"+k))+'</span><i class="'+(fr?"":"pay")+'">'+esc(fr?t("free"):(ST.paidLeft?t("paidLeft").replace("{n}",ST.paidLeft):t("rm5")))+'</i></button>'}).join("");
+ $("money").classList.toggle("hide",kind==="profile");
+ var fr=kind==="profile"&&ST.freeProfile;$("go").textContent=fr?t("makeFree"):(ST.paidLeft?t("make"):t("pay"));
+ $("mine").classList.toggle("hide",!ST.docs.length);
+ $("list").innerHTML=ST.docs.map(function(d,i){return '<div class="it"><span>'+esc(d.title||t("k_"+d.kind))+'<br><small style="color:var(--mute)">'+esc(new Date(d.created_at).toLocaleDateString(lang==="en"?"en-GB":"ms-MY"))+'</small></span><button type="button" data-open="'+i+'">'+esc(t("open"))+'</button></div>'}).join("");
+}
+function call(url,body){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function status(){return call(FN,{action:"status"}).then(function(j){if(j.ok){ST=j;render()}})}
+function show(doc){
+ var h='<h2 contenteditable="true">'+esc(doc.title)+'</h2><div class="meta" contenteditable="true">'+esc($("business").value||"")+(($("contact").value)?" · "+esc($("contact").value):"")+" · "+esc(new Date().toLocaleDateString(lang==="en"?"en-GB":"ms-MY",{day:"numeric",month:"long",year:"numeric"}))+'</div>';
+ (doc.sections||[]).forEach(function(s){h+='<h3 contenteditable="true">'+esc(s.h)+'</h3>';(s.p||[]).forEach(function(p){h+='<p contenteditable="true">'+esc(p)+'</p>'});
+  if(s.table&&s.table.length){h+='<table>'+s.table.map(function(r,i){return '<tr>'+r.map(function(c){return i?'<td contenteditable="true">'+esc(c)+'</td>':'<th contenteditable="true">'+esc(c)+'</th>'}).join("")+'</tr>'}).join("")+'</table>'}});
+ h+='<div class="foot">'+esc(t("foot"))+'</div>';
+ $("paper").innerHTML=h;document.querySelector(".noprint").classList.add("hide");$("out").classList.remove("hide");scrollTo(0,0)}
+function pay(){
+ if(PLAY){toast(t("noPay"));return}
+ toast(t("payWait"));saveForm();try{sessionStorage.setItem("kk-doc-kind",kind)}catch(e){}
+ call(PAY,{action:"checkout",plan:"doc",country:"MY"}).then(function(j){if(j.ok&&j.url)location.href=j.url;else toast(j.error||t("err"))}).catch(function(){toast(t("err"))})}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.l){lang=b.dataset.l;try{sessionStorage.setItem("kk-g-lang",lang)}catch(_){}render();return}
+ if(b.dataset.k){kind=b.dataset.k;render();return}
+ if(b.dataset.open!=null){var d=ST.docs[+b.dataset.open];if(d)show(d.content);return}
+ if(b.id==="print"){window.print();return}
+ if(b.id==="back"){$("out").classList.add("hide");document.querySelector(".noprint").classList.remove("hide");return}
+});
+$("f").addEventListener("submit",function(e){
+ e.preventDefault();var a=saveForm();
+ if(!a.owner.trim()||!a.business.trim()||!a.sells.trim()){toast(t("need"));return}
+ var fr=kind==="profile"&&ST.freeProfile;if(!fr&&!ST.paidLeft){pay();return}
+ var g=$("go");g.disabled=true;g.textContent=t("working");
+ call(FN,{action:"make",kind:kind,lang:lang,answers:a}).then(function(j){
+  g.disabled=false;if(j.need_pay){ST.paidLeft=0;render();pay();return}
+  if(!j.ok){toast(j.error||t("err"));render();return}
+  show(j.doc);status()}).catch(function(){g.disabled=false;toast(t("err"));render()})});
+render();
+sb.auth.getSession().then(function(r){
+ var s=r&&r.data&&r.data.session;
+ if(!s){$("login").classList.remove("hide");return}
+ token=s.access_token;$("main").classList.remove("hide");loadForm();
+ var q=new URLSearchParams(location.search),pid=q.get("paid");
+ try{var k=sessionStorage.getItem("kk-doc-kind");if(k&&KINDS.indexOf(k)>=0&&(pid||q.get("pay")))kind=k}catch(e){}
+ if(q.get("pay")==="cancel")toast(t("cancel"));
+ if(pid&&/^cs_/.test(pid)){call(PAY,{action:"confirm",session_id:pid}).then(function(j){if(j.ok&&j.paid)toast(t("paid"));history.replaceState(null,"",location.pathname+"?kind="+kind);return status()})}
+ else status()});
+})();
+</script>
+</body>
+</html>
