@@ -304,11 +304,18 @@ function build(kind: Kind, a: A, lang: "ms" | "en", ai: any) {
   return doc;
 }
 
+// Preview before paying (20 Dec 2026, Kaarti: "let them fill up and show some information only, if they satisfied they can pay us"; chose "Cover + summary, rest blurred").
+// The full plan stays on the server; only the cover, contents and first section are sent until it is unlocked.
+function preview(doc: any) {
+  if (!doc || !Array.isArray(doc.sections)) return doc;
+  return { ...doc, locked: true, sections: doc.sections.map((sec: any, i: number) => i === 0 ? sec : { h: sec.h, locked: true, n: (sec.sub || []).length + 2, p: [] }) };
+}
+
 async function rights(sb: any, uid: string) {
   const [{ count: bought }, { count: usedPaid }, { count: freeUsed }] = await Promise.all([
     sb.from("kk_payments").select("ref", { count: "exact", head: true }).eq("user_id", uid).eq("plan", "doc"),
     sb.from("kk_docs").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("paid", true),
-    sb.from("kk_docs").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("kind", "profile").eq("paid", false),
+    sb.from("kk_docs").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("kind", "profile").eq("paid", false).eq("locked", false),
   ]);
   return { paidLeft: Math.max(0, (bought || 0) - (usedPaid || 0)), freeProfile: (freeUsed || 0) === 0 };
 }
@@ -328,8 +335,20 @@ Deno.serve(async (req) => {
       // Privacy: clear document text after 90 days (row kept so free/paid counts stay correct).
       await sb.from("kk_docs").update({ content: {}, title: "" }).lt("created_at", cut).neq("title", "");
       const r = await rights(sb, user.id);
-      const { data } = await sb.from("kk_docs").select("id, kind, title, content, lang, created_at").eq("user_id", user.id).gte("created_at", cut).order("created_at", { ascending: false }).limit(20);
-      return json({ ok: true, ...r, docs: data || [] });
+      const { data } = await sb.from("kk_docs").select("id, kind, title, content, lang, created_at, locked").eq("user_id", user.id).gte("created_at", cut).order("created_at", { ascending: false }).limit(20);
+      return json({ ok: true, ...r, docs: (data || []).map((d: any) => d.locked ? { ...d, content: preview(d.content) } : d) });
+    }
+
+    if (b.action === "unlock") {
+      const id = String(b.id || "").slice(0, 60);
+      const { data: d } = await sb.from("kk_docs").select("id, content, locked").eq("id", id).eq("user_id", user.id).maybeSingle();
+      if (!d) return json({ ok: false, error: "Document not found." }, 404);
+      if (!d.locked) return json({ ok: true, doc: d.content });
+      const r = await rights(sb, user.id);
+      if (r.paidLeft < 1) return json({ ok: false, need_pay: true, error: "This document costs RM5." }, 402);
+      const { error } = await sb.from("kk_docs").update({ paid: true, locked: false }).eq("id", id).eq("user_id", user.id).eq("locked", true);
+      if (error) throw new Error("Could not unlock the document.");
+      return json({ ok: true, doc: d.content });
     }
 
     if (b.action === "make") {
@@ -344,13 +363,19 @@ Deno.serve(async (req) => {
       if ((today || 0) >= 10) return json({ ok: false, error: "Daily limit reached. Please try tomorrow." }, 429);
       const r = await rights(sb, user.id);
       const free = kind === "profile" && r.freeProfile;
-      if (!free && r.paidLeft < 1) return json({ ok: false, need_pay: true, error: "This document costs RM5." }, 402);
+      // Business plan with no credit: make it anyway as a locked preview (max 3 previews a day).
+      const asPreview = !free && r.paidLeft < 1 && kind === "plan";
+      if (!free && r.paidLeft < 1 && !asPreview) return json({ ok: false, need_pay: true, error: "This document costs RM5." }, 402);
+      if (asPreview) {
+        const { count: pv } = await sb.from("kk_docs").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("locked", true).gte("created_at", since);
+        if ((pv || 0) >= 3) return json({ ok: false, error: lang === "en" ? "Limit of 3 free previews a day. Please try tomorrow." : "Had 3 pratonton percuma sehari. Sila cuba esok." }, 429);
+      }
       const ai = await gemini(prompt(kind, a, lang));
       const doc = build(kind, a, lang, ai);
       const title = `${doc.title} – ${a.business}`.slice(0, 160);
-      const { data, error } = await sb.from("kk_docs").insert({ user_id: user.id, kind, title, content: doc, paid: !free, lang }).select("id, created_at").single();
+      const { data, error } = await sb.from("kk_docs").insert({ user_id: user.id, kind, title, content: doc, paid: !free && !asPreview, locked: asPreview, lang }).select("id, created_at").single();
       if (error) throw new Error("Could not save the document.");
-      return json({ ok: true, id: data.id, free, doc });
+      return json({ ok: true, id: data.id, free, locked: asPreview, doc: asPreview ? preview(doc) : doc });
     }
 
     return json({ ok: false, error: "Unknown action." }, 400);
