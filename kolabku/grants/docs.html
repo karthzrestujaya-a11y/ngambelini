@@ -237,7 +237,6 @@ document.addEventListener("click",function(e){
 $("f").addEventListener("submit",function(e){
  e.preventDefault();var a=saveForm();
  if(!a.owner.trim()||!a.business.trim()||!a.sells.trim()){toast(t("need"));return}
- var fr=kind==="profile"&&ST.freeProfile;if(!fr&&!ST.paidLeft){pay();return}
  var g=$("go");g.disabled=true;g.textContent=t("working");
  call(FN,{action:"make",kind:kind,lang:lang,answers:a}).then(function(j){
   g.disabled=false;if(j.need_pay){ST.paidLeft=0;render();pay();return}
