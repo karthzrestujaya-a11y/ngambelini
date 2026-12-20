@@ -22,6 +22,36 @@ const MAX_FILES = 12;
 const ALERT_TO = "kaarti@rjd7.com";
 const FROM = Deno.env.get("MAIL_FROM") || "KolabKu <hello@ngambelini.com>";
 const htm = (v: unknown) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+// "Ask Susila.ai" (20 Dec 2026, Kaarti: "compile that automation they need. Then we can set an appointment and quote them").
+const MODELS = ["gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
+async function gemini(text: string): Promise<any> {
+  const key = Deno.env.get("GEMINI_API_KEY") || "";
+  if (!key) throw new Error("AI not set up.");
+  for (const model of MODELS) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, signal: AbortSignal.timeout(40000),
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text }] }], generationConfig: { temperature: 0.3, responseMimeType: "application/json" } }),
+      });
+      if (!r.ok) continue;
+      const j: any = await r.json();
+      const out = (j?.candidates?.[0]?.content?.parts ?? []).map((p: any) => (p.thought ? "" : p.text || "")).join("");
+      let d: any = null;
+      try { d = JSON.parse(out); } catch { const m = out.match(/\{[\s\S]*\}/); if (m) try { d = JSON.parse(m[0]); } catch { /* next */ } }
+      if (d && typeof d === "object" && !Array.isArray(d)) return d;
+    } catch (_) { /* try next model */ }
+  }
+  throw new Error("AI busy");
+}
+const arr = (v: any, n: number) => (Array.isArray(v) ? v : v ? [v] : []).map((x: any) => s(x, 240)).filter(Boolean).slice(0, n);
+function briefPrompt(need: string, biz: string, lang: string) {
+  const L = lang === "en" ? "English" : "Bahasa Melayu (simple, Malaysian)";
+  return `You are Susila.ai, assistant at KolabKu (Malaysia). A small business owner described what they want built or done for their business. Turn it into a short, clear requirement brief so our team can prepare a quote.
+Write in ${L}. Use only what the customer said; do not invent facts, numbers, prices, deadlines or promises. Keep each point short and plain.
+Return JSON only: {"title": "short name of the job", "type": one of "automation","app","website","document","registration","accounts","marketing","other", "goal": "1-2 sentences: what problem it solves", "features": ["what to build or do", ...max 8], "users": "who will use it", "questions": ["things we must ask them at the appointment", ...max 5]}
+Business: ${biz || "(not given)"}
+Customer's words: """${need}"""`;
+}
 async function alertNewOrder(o: Record<string, any>) {
   const key = Deno.env.get("RESEND_API_KEY");
   if (!key) return;
@@ -46,10 +76,10 @@ ${o.notes ? `<tr><td style="padding:4px 10px 4px 0;color:#666">Note</td><td>${ht
   } catch (_) { /* alert must never block the order */ }
 }
 // Order kinds: management accounts, and company registration help (20 Dec 2026, Kaarti: "All 3 in one order page").
-const KINDS = ["accounts", "sole_new", "sole_renew", "sdn_new"];
-const KIND_NAME: Record<string, string> = { accounts: "Management accounts", sole_new: "Open sole proprietorship", sole_renew: "Renew sole proprietorship", sdn_new: "Open Sdn Bhd" };
-const DKEYS = ["names", "name_type", "activity", "address", "years", "ssm_no", "expiry", "directors", "shareholders", "capital", "reg_office", "state"];
-const NEED: Record<string, string[]> = { sole_new: ["names", "activity", "address"], sole_renew: ["ssm_no"], sdn_new: ["names", "activity", "address", "directors", "shareholders"] };
+const KINDS = ["accounts", "sole_new", "sole_renew", "sdn_new", "ask"];
+const KIND_NAME: Record<string, string> = { accounts: "Management accounts", sole_new: "Open sole proprietorship", sole_renew: "Renew sole proprietorship", sdn_new: "Open Sdn Bhd", ask: "Ask Susila.ai (custom build)" };
+const DKEYS = ["names", "name_type", "activity", "address", "years", "ssm_no", "expiry", "directors", "shareholders", "capital", "reg_office", "state", "need", "brief", "slot_date", "slot_time", "meet"];
+const NEED: Record<string, string[]> = { sole_new: ["names", "activity", "address"], sole_renew: ["ssm_no"], sdn_new: ["names", "activity", "address", "directors", "shareholders"], ask: ["need", "brief", "slot_date", "slot_time"] };
 const sm = (v: unknown, n = 600) => String(v ?? "").replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").trim().slice(0, n);
 const s = (v: unknown, n = 300) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
@@ -76,6 +106,15 @@ Deno.serve(async (req) => {
       return json({ ok: true, path, token: data.token });
     }
 
+    if (b.action === "brief") {
+      const need = sm(b.need, 1500);
+      if (need.length < 10) return json({ ok: false, error: E("Sila terangkan sedikit lagi apa yang anda perlukan.", "Please describe a bit more what you need.") }, 400);
+      try {
+        const d = await gemini(briefPrompt(need, s(b.business, 120), lang));
+        return json({ ok: true, brief: { title: s(d.title, 120), type: s(d.type, 30), goal: s(d.goal, 400), features: arr(d.features, 8), users: s(d.users, 200), questions: arr(d.questions, 5) } });
+      } catch (_) { return json({ ok: false, error: E("Susila.ai sibuk. Cuba lagi sebentar.", "Susila.ai is busy. Please try again shortly.") }, 503); }
+    }
+
     if (b.action === "submit") {
       if (b.consent !== true) return json({ ok: false, error: E("Sila tanda persetujuan.", "Please tick to agree.") }, 400);
       const files = (Array.isArray(b.files) ? b.files : []).slice(0, MAX_FILES)
@@ -85,7 +124,7 @@ Deno.serve(async (req) => {
       if (kind === "accounts" && !files.length) return json({ ok: false, error: E("Sila muat naik sekurang-kurangnya satu penyata bank.", "Please upload at least one bank statement.") }, 400);
       const din = (b.details && typeof b.details === "object") ? b.details : {};
       const details: Record<string, string> = {};
-      for (const k of DKEYS) { const v = sm(din[k], 600); if (v) details[k] = v; }
+      for (const k of DKEYS) { const v = sm(din[k], k === "brief" || k === "need" ? 3000 : 600); if (v) details[k] = v; }
       if ((NEED[kind] || []).some((k) => !details[k])) return json({ ok: false, error: E("Sila isi semua ruangan bertanda.", "Please fill in all required fields.") }, 400);
       const business = s(b.business, 120), owner = s(b.owner, 120), contact = s(b.contact, 120);
       if (!business || !owner || !contact) return json({ ok: false, error: E("Sila isi nama perniagaan, nama anda dan telefon.", "Please fill in business name, your name and phone.") }, 400);

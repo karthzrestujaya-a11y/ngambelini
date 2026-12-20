@@ -142,7 +142,7 @@ textarea{min-height:76px;resize:vertical}
 (function(){
 var SB_URL="https://okotkpoagvnrktpsftap.supabase.co",SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
 var FN=SB_URL+"/functions/v1/kolabku-acc";var sb=window.supabase.createClient(SB_URL,SB_KEY),token="";
-var KN={accounts:"📊 Management accounts",sole_new:"🆕 Open sole proprietorship",sole_renew:"🔁 Renew sole proprietorship",sdn_new:"🏢 Open Sdn Bhd"},DL={names:"Proposed names",name_type:"Name type",activity:"Business activity",address:"Business address",state:"State",years:"Years",ssm_no:"SSM no.",expiry:"Expiry",directors:"Directors",shareholders:"Shareholders",capital:"Paid-up capital",reg_office:"Registered office"};
+var KN={accounts:"📊 Management accounts",sole_new:"🆕 Open sole proprietorship",sole_renew:"🔁 Renew sole proprietorship",sdn_new:"🏢 Open Sdn Bhd",ask:"💬 Ask Susila.ai (custom build)"},DL={names:"Proposed names",name_type:"Name type",activity:"Business activity",address:"Business address",state:"State",years:"Years",ssm_no:"SSM no.",expiry:"Expiry",directors:"Directors",shareholders:"Shareholders",capital:"Paid-up capital",reg_office:"Registered office",need:"Customer's words",brief:"Susila.ai brief",slot_date:"Appointment date",slot_time:"Appointment time",meet:"Meeting by"};
 var ST=["new","quoted","accepted","in_progress","done","cancelled"],SN={new:"New",quoted:"Price sent",accepted:"Accepted",in_progress:"In progress",done:"Done",cancelled:"Cancelled"};
 function $(id){return document.getElementById(id)}
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
