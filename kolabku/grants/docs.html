@@ -69,12 +69,24 @@ textarea{min-height:76px;resize:vertical}
 #paper .cv-line{width:90px;height:3px;background:#1a2b4a;margin:0 auto 26px}
 #paper .cover p{margin:4px 0;font-size:15px;text-align:center}
 #paper .toc{margin-bottom:24px}
+#paper .cv-logo{max-width:120px;max-height:120px;margin:0 auto 26px;display:block;object-fit:contain}
+#paper .cv-mono{width:92px;height:92px;border-radius:50%;border:3px double #1a2b4a;color:#1a2b4a;font:700 34px/86px Georgia,serif;margin:0 auto 26px;letter-spacing:2px}
+#paper .cv-to{font-weight:700;font-size:17px!important;margin-top:18px!important}
+#paper .cv-amt{font-size:16px!important}
+#paper .cv-sp{height:40px}
+#paper .org{text-align:center;margin:10px 0 16px}
+#paper .ob{display:inline-block;border:2px solid #1a2b4a;border-radius:6px;padding:8px 16px;font-size:13.5px;line-height:1.35;background:#f4f6fa;margin:0 8px}
+#paper .ov{width:2px;height:18px;background:#1a2b4a;margin:0 auto}
+#paper .flow{margin:8px 0 14px;max-width:460px}
+#paper .fs{display:flex;gap:10px;align-items:center;border:1.5px solid #1a2b4a;border-radius:6px;padding:7px 10px;font-size:14px}
+#paper .fs span{flex:none;width:24px;height:24px;border-radius:50%;background:#1a2b4a;color:#fff;font:700 12px/24px Arial,sans-serif;text-align:center}
+#paper .fa{text-align:left;padding-left:16px;color:#1a2b4a;font-size:11px;line-height:16px}
 #paper .toc ol{margin:8px 0 0;padding-left:22px;line-height:1.9}
 #paper .sec h3{font:700 17px/1.3 Arial,sans-serif;color:#1a2b4a;border-bottom:2px solid #1a2b4a;padding-bottom:4px;margin:22px 0 8px}
 #paper h4{font:700 14.5px/1.3 Arial,sans-serif;color:#1a2b4a;margin:14px 0 6px}
 #paper p{text-align:justify}
 #paper th{background:#1a2b4a;color:#fff;font-family:Arial,sans-serif;font-size:13px}
-#paper table.num td:not(:first-child),#paper table.num th:not(:first-child),#paper table.wide td:not(:first-child),#paper table.wide th:not(:first-child){text-align:right}
+#paper td.r,#paper th.r{text-align:right}
 #paper table.wide{font-size:12.5px}
 #paper tr.tot td{font-weight:700;background:#eef1f6}
 #paper .swot{display:grid;grid-template-columns:1fr 1fr;border:1px solid #1a2b4a}
@@ -97,6 +109,9 @@ textarea{min-height:76px;resize:vertical}
  #paper h3,#paper h4,#paper tr,#paper table,#paper .swot,#paper .decl,#paper ol.att{break-inside:avoid}
  #paper h3,#paper h4{break-after:avoid}
  #paper .cover,#paper .toc{break-after:page}
+ @page{size:A4;margin:18mm 18mm 20mm;@bottom-center{content:counter(page);font:10pt Georgia,serif;color:#555}}
+ @page:first{@bottom-center{content:none}}
+ #paper .org,#paper .flow{break-inside:avoid}
  #paper .cover{border:3px double #1a2b4a;min-height:240mm;display:flex;flex-direction:column;justify-content:center}
  #paper th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #paper tr.tot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -223,19 +238,24 @@ function render(){
 }
 function call(url,body){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
 function status(){return call(FN,{action:"status"}).then(function(j){if(j.ok){ST=j;render()}})}
-function cell(c,th){return th?'<th contenteditable="true">'+esc(c)+'</th>':'<td contenteditable="true">'+esc(c)+'</td>'}
-function tbl(rows,cls){if(!rows||!rows.length)return "";var n=rows[0].length;return '<table class="'+(cls||"")+(n>3?" wide":"")+'">'+rows.map(function(r,i){var last=i===rows.length-1&&/^(Jumlah|Total)$/.test(r[0]);return '<tr'+(last?' class="tot"':'')+'>'+r.map(function(c,k){return cell(c,i===0)}).join("")+'</tr>'}).join("")+'</table>'}
+function cell(c,th,r){return '<'+(th?'th':'td')+(r?' class="r"':'')+' contenteditable="true">'+esc(c)+'</'+(th?'th':'td')+'>'}
+function tbl(rows){if(!rows||!rows.length)return "";var n=rows[0].length,body=rows.slice(1),R=[];
+ for(var k=1;k<n;k++){var any=false,ok=body.every(function(r){var v=String(r[k]==null?"":r[k]).trim();if(/\d/.test(v))any=true;return /^(RM\s?)?[\d.,%\s–-]*$/.test(v)});R[k]=ok&&any}
+ return '<table>'+rows.map(function(r,i){var last=i===rows.length-1&&/^(Jumlah|Total)$/.test(r[0]);return '<tr'+(last?' class="tot"':'')+'>'+r.map(function(c,k){return cell(c,i===0,R[k])}).join("")+'</tr>'}).join("")+'</table>'}
 function body(s){var h="";(s.p||[]).forEach(function(p){h+='<p contenteditable="true">'+esc(p)+'</p>'});
- if(s.table)h+=tbl(s.table,(s.table[0]&&/(^|\s)(RM|%)(\s|$)/.test(s.table[0].join(" ")))?"num":"");
+ if(s.org){var O=s.org;h+='<div class="org"><div class="ob">'+esc(O.top).replace(/\n/g,"<br>")+'</div><div class="ov"></div><div class="ou">'+O.under.map(function(x){return '<div class="ob">'+esc(x).replace(/\n/g,"<br>")+'</div>'}).join("")+'</div></div>'}
+ if(s.table)h+=tbl(s.table);
  if(s.swot)h+='<div class="swot">'+s.swot.map(function(b){return '<div class="sw"><b>'+esc(b[0])+'</b><ul>'+(b[1]||[]).map(function(x){return '<li contenteditable="true">'+esc(x)+'</li>'}).join("")+'</ul></div>'}).join("")+'</div>';
  if(s.list)h+='<ol class="att">'+s.list.map(function(x){return '<li contenteditable="true">'+esc(x)+'</li>'}).join("")+'</ol>';
+ if(s.flow)h+='<div class="flow">'+s.flow.map(function(x,i){return '<div class="fs"><span>'+(i+1)+'</span><div contenteditable="true">'+esc(x)+'</div></div>'}).join('<div class="fa">▼</div>')+'</div>';
  if(s.note)h+='<p class="nt" contenteditable="true">'+esc(s.note)+'</p>';return h}
 function show(doc){
  var h="";
  if(doc.v===2&&doc.letter){var Lt=doc.letter;
   h='<div class="ltr"><div class="lfrom" contenteditable="true">'+Lt.from.map(esc).join("<br>")+'</div><div class="ldate" contenteditable="true">'+esc(doc.date)+'</div><div class="lto" contenteditable="true">'+Lt.to.map(esc).join("<br>")+'</div><p contenteditable="true">'+esc(Lt.greet)+'</p><p class="lsub" contenteditable="true">'+esc(Lt.subject)+'</p>'+Lt.body.map(function(p){return '<p contenteditable="true">'+esc(p)+'</p>'}).join("")+'<p contenteditable="true">'+esc(Lt.close)+'</p><div class="sigsp"></div><p contenteditable="true">..............................<br>'+esc(Lt.name)+'</p></div>';
- } else if(doc.v===2){
-  if(doc.cover){h+='<section class="cover"><div class="cv-top">'+esc(doc.title).toUpperCase()+'</div><h2 contenteditable="true">'+esc(doc.business)+'</h2><div class="cv-line"></div>'+(doc.cover.to?'<p contenteditable="true">'+esc(doc.cover.to)+'</p>':'')+'<p contenteditable="true">'+esc(doc.cover.by)+'</p><p contenteditable="true">'+esc(doc.area||"")+'</p><p contenteditable="true">'+esc(doc.date)+'</p></section>';
+ } else if(doc.v>=2){
+  if(doc.cover){var ini=String(doc.business||"").split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase();
+   h+='<section class="cover">'+(doc.logo?'<img class="cv-logo" src="'+esc(doc.logo)+'" alt="">':'<div class="cv-mono">'+esc(ini)+'</div>')+'<div class="cv-top">'+esc(doc.title).toUpperCase()+'</div><h2 contenteditable="true">'+esc(doc.business)+'</h2><div class="cv-line"></div>'+(doc.cover.to?'<p class="cv-to" contenteditable="true">'+esc(doc.cover.to)+'</p>':'')+(doc.cover.amt?'<p class="cv-amt" contenteditable="true">'+esc(doc.cover.amt)+'</p>':'')+'<div class="cv-sp"></div>'+(doc.cover.addr?'<p contenteditable="true">'+esc(doc.cover.addr)+'</p>':'')+'<p contenteditable="true">'+esc(doc.cover.by)+'</p><p contenteditable="true">'+esc(doc.area||"")+'</p><p contenteditable="true">'+esc(doc.date)+'</p></section>';
    h+='<section class="toc"><h3>'+esc(doc.contentsH)+'</h3><ol>'+doc.sections.map(function(s){return '<li>'+esc(s.h)+'</li>'}).join("")+(doc.decl?'<li>'+esc(doc.decl.h)+'</li>':'')+'</ol></section>';}
   else h+='<div class="hd2"><h2 contenteditable="true">'+esc(doc.title)+'</h2><div class="meta" contenteditable="true">'+esc(doc.business)+(doc.contact?' · '+esc(doc.contact):'')+' · '+esc(doc.date)+'</div></div>';
   doc.sections.forEach(function(s,i){h+='<section class="sec"><h3 contenteditable="true">'+(i+1)+'. '+esc(s.h)+'</h3>'+body(s);
