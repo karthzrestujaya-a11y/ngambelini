@@ -18,7 +18,7 @@ const KINDS = ["profile", "plan", "sales", "letter"] as const;
 type Kind = typeof KINDS[number];
 const MODELS = ["gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
 const FIELDS = ["owner", "business", "form", "ssm", "sells", "since", "where", "area", "premises", "customers", "competitors", "marketing",
-  "experience", "staff", "suppliers", "assets", "sales", "costs", "amount", "use", "plan", "instalment", "programme", "contact"];
+  "experience", "staff", "suppliers", "assets", "sales", "costs", "amount", "use", "plan", "instalment", "programme", "contact", "docs"];
 type A = Record<string, string>;
 
 function clean(a: Record<string, unknown>): A {
@@ -57,6 +57,10 @@ const L = {
     swS: "Kekuatan", swW: "Kelemahan", swO: "Peluang", swT: "Ancaman",
     attach: ["Salinan MyKad pemohon (depan dan belakang)", "Sijil pendaftaran SSM atau lesen perniagaan (jika ada)", "Penyata bank 3 hingga 6 bulan terkini",
       "Gambar premis / aktiviti perniagaan", "Sebut harga atau invois bagi peralatan yang akan dibeli", "Bukti jualan (resit, penyata platform dalam talian, buku rekod)", "Borang permohonan rasmi agensi"],
+    docs: { ic: "Salinan MyKad pemohon (depan dan belakang)", ssm: "Sijil pendaftaran SSM / Borang D / e-Info SSM", lic: "Lesen perniagaan PBT",
+      bank: "Penyata bank", rent: "Perjanjian sewa premis / surat kebenaran pemilik premis", util: "Bil utiliti premis (elektrik / air)",
+      photo: "Gambar premis dan aktiviti perniagaan", quote: "Sebut harga peralatan yang akan dibeli", salesp: "Bukti jualan (resit, penyata platform dalam talian, buku rekod)",
+      profile: "Profil syarikat", salesrec: "Ringkasan jualan dan aliran tunai", form: "Borang permohonan rasmi agensi (lengkap dan ditandatangani)" },
     attachNote: "Semak senarai rasmi agensi kerana keperluan berbeza mengikut program.",
     declH: "Pengakuan", decl: "Saya mengesahkan bahawa semua maklumat dalam kertas cadangan ini adalah benar dan tepat. Saya faham bahawa keputusan permohonan adalah hak agensi sepenuhnya.",
     sign: "Tandatangan", name: "Nama", dateLine: "Tarikh", staffUnit: "orang", months: "bulan",
@@ -83,6 +87,10 @@ const L = {
     swS: "Strengths", swW: "Weaknesses", swO: "Opportunities", swT: "Threats",
     attach: ["Copy of applicant's MyKad (front and back)", "SSM registration certificate or business licence (if any)", "Latest 3 to 6 months bank statements",
       "Photos of premises / business activity", "Quotation or invoice for equipment to be bought", "Proof of sales (receipts, online platform statements, record book)", "Agency's official application form"],
+    docs: { ic: "Copy of applicant's MyKad (front and back)", ssm: "SSM registration certificate / Form D / SSM e-Info", lic: "Council (PBT) business licence",
+      bank: "Bank statements", rent: "Premises tenancy agreement / premises owner's permission letter", util: "Premises utility bill (electricity / water)",
+      photo: "Photos of premises and business activity", quote: "Quotation for equipment to be bought", salesp: "Proof of sales (receipts, online platform statements, record book)",
+      profile: "Company profile", salesrec: "Sales and cash-flow summary", form: "Agency's official application form (completed and signed)" },
     attachNote: "Check the agency's official list, as requirements differ by programme.",
     declH: "Declaration", decl: "I confirm that all information in this proposal is true and correct. I understand that the decision on this application rests entirely with the agency.",
     sign: "Signature", name: "Name", dateLine: "Date", staffUnit: "", months: "months",
@@ -249,7 +257,17 @@ function build(kind: Kind, a: A, lang: "ms" | "en", ai: any) {
       const extra = INS && N != null ? [t.repayText(rm(INS), N > 0 ? pct((INS / N) * 100) : "-", rm(N - INS))] : [];
       add(t.sRepay, { p: [...rp, ...extra] });
     }
-    add(t.sAttach, { list: t.attach, note: t.attachNote });
+    const dsel = String(a.docs || "").trim();
+    let att: string[] = t.attach;
+    if (dsel) {
+      att = [];
+      for (const x of dsel.split("|")) {
+        const i = x.indexOf("="), k = i < 0 ? x : x.slice(0, i), v = i < 0 ? "" : x.slice(i + 1).trim();
+        const lab = (t.docs as any)[k];
+        if (lab && typeof lab === "string") att.push(v ? `${lab} (${v})` : lab);
+      }
+    }
+    if (att.length) add(t.sAttach, { list: att, note: t.attachNote });
   } else if (kind === "profile") {
     add(t.sAbout, { p: paras(ai.about) });
     add(t.sInfo, { table: info });

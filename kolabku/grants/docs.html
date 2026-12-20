@@ -43,6 +43,11 @@ textarea{min-height:76px;resize:vertical}
 .warn{background:var(--warnSoft);border:1px solid var(--warnLine);border-radius:14px;padding:12px;font-size:14px;margin:12px 0}
 .no{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--mute);margin:12px 0}
 .hide{display:none!important}
+#doclist .dr{border:1px solid #d6dbe6;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fff}
+#doclist .dr label{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600;cursor:pointer}
+#doclist .dr input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
+#doclist .dr input.fill{margin:8px 0 0 32px;width:calc(100% - 32px)}
+#doclist .dr .mk{margin:6px 0 0 32px;background:none;border:0;color:#1d4ed8;font-weight:700;padding:4px 0;cursor:pointer}
 .list .it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
 .list .it:first-child{border-top:0}
 .list .it button{border:1.5px solid var(--acc);color:var(--acc);background:#fff;border-radius:999px;padding:6px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer;min-height:36px}
@@ -139,6 +144,10 @@ textarea{min-height:76px;resize:vertical}
      <label for="instalment"><span data-t="qInst"></span> <small data-t="opt"></small></label><input id="instalment" inputmode="decimal" maxlength="20">
      <label for="programme"><span data-t="qProg"></span> <small data-t="opt"></small></label><input id="programme" maxlength="200" data-ph="phProg">
     </div>
+    <div id="docbox"><input type="hidden" id="docs">
+     <label><span data-t="qDocs"></span></label><p class="note" data-t="docsHelp"></p>
+     <div id="doclist"></div>
+    </div>
     <label for="contact"><span data-t="qContact"></span></label><input id="contact" maxlength="200">
     <button class="btn" type="submit" id="go"></button>
     <p class="note" data-t="check"></p>
@@ -163,6 +172,9 @@ var T={
  ms:{h1:"Dokumen untuk permohonan geran",sub:"Jawab beberapa soalan. Kami sediakan dokumen yang boleh dicetak atau disimpan sebagai PDF.",login:"Sila log masuk ke KolabKu dahulu, kemudian buka halaman ini semula.",loginB:"Log masuk KolabKu",
   k_profile:"Profil syarikat",d_profile:"Satu muka surat tentang perniagaan anda",k_plan:"Pelan perniagaan / kertas cadangan",d_plan:"Dengan pecahan modal. Untuk AIM, TEKUN, BSN",k_sales:"Ringkasan jualan & aliran tunai",d_sales:"Daripada angka jualan dan kos anda sendiri",k_letter:"Surat iringan",d_letter:"Surat ringkas kepada agensi",
   free:"Percuma (sekali)",rm5:"RM5",paidLeft:"{n} dokumen dibayar",official:"Kami TIDAK sediakan dokumen rasmi: MyKad, sijil SSM, penyata bank, lesen, surat pengesahan berniaga. Dapatkan daripada agensi, majlis atau bank anda.",
+  qDocs:"Dokumen sokongan yang anda ada",docsHelp:"Tanda yang anda ada dan isi butiran ringkas. Hanya yang ditanda akan disenaraikan dalam Lampiran.",mkThis:"Tiada? Kami boleh sediakan ›",
+  dk_ic:"Salinan MyKad pemohon (depan dan belakang)",dk_ssm:"Sijil SSM / Borang D / e-Info SSM",dk_lic:"Lesen perniagaan PBT (majlis)",dk_bank:"Penyata bank",dk_rent:"Perjanjian sewa premis / surat kebenaran pemilik",dk_util:"Bil utiliti premis (elektrik / air)",dk_photo:"Gambar premis / aktiviti perniagaan",dk_quote:"Sebut harga peralatan yang akan dibeli",dk_salesp:"Bukti jualan (resit, penyata platform, buku rekod)",dk_profile:"Profil syarikat",dk_salesrec:"Ringkasan jualan & aliran tunai",dk_form:"Borang permohonan rasmi agensi",
+  ph_bank:"Contoh: 6 bulan terkini, Maybank",ph_rent:"Contoh: 2 tahun, sehingga Jun 2027",ph_lic:"Contoh: MPKj, tamat 2027",ph_quote:"Contoh: Kedai Peralatan ABC, RM3,500",ph_photo:"Contoh: 4 keping",
   qOwner:"Nama anda (pemilik)",qBiz:"Nama perniagaan",qForm:"Jenis perniagaan",fIc:"IC sahaja (tiada SSM)",fSsm:"SSM (milikan tunggal / perkongsian)",fSdn:"Sdn Bhd",qSsmNo:"No. pendaftaran SSM",opt:"(jika ada)",qSells:"Apa yang anda jual?",qSince:"Berniaga sejak bila?",qWhere:"Di mana anda menjual? (cth. Shopee, TikTok Shop, gerai, rumah)",qArea:"Kawasan / negeri",qSales:"Purata jualan sebulan (RM)",qCosts:"Purata kos sebulan (RM)",qStaff:"Bilangan pekerja (selain anda)",qAmount:"Jumlah yang diperlukan (RM)",qUse:"Untuk apa wang ini?",phUse:"cth. Mesin jahit RM2,000, stok kain RM1,500, iklan RM500",qProg:"Program / agensi",phProg:"cth. TEKUN SPOT",qContact:"Telefon / e-mel untuk dokumen",qPrem:"Premis",phPrem:"cth. gerai sewa, kedai, rumah",qCust:"Siapa pelanggan anda?",phCust:"cth. pekerja kilang, keluarga sekitar taman",qExp:"Pengalaman anda (berapa tahun, apa yang anda tahu buat)",phExp:"cth. 8 tahun memasak di kedai makan sebelum buka sendiri",qComp:"Pesaing di kawasan anda",phComp:"cth. 2 gerai sarapan lain berdekatan",qMktg:"Bagaimana anda promosi?",phMktg:"cth. WhatsApp status, TikTok, pelanggan tetap",qSupp:"Pembekal utama",qAssets:"Peralatan / aset sedia ada",phAssets:"cth. 1 dapur gas, 2 meja",qPlan:"Bagaimana dana ini akan bantu perniagaan anda?",phPlan:"cth. boleh masak lebih banyak, buka 2 jam lebih awal",qInst:"Anggaran ansuran sebulan (RM, jika pinjaman)",
   make:"Sediakan dokumen",makeFree:"Sediakan (percuma)",pay:"Bayar RM5 & sediakan",working:"Sedang disediakan… (±20 saat)",check:"Semak semua butiran sebelum anda hantar. Anda bertanggungjawab atas isi dokumen.",
   mine:"Dokumen anda",open:"Buka",edit:"Anda boleh tekan mana-mana teks untuk membetulkannya. Kemudian tekan Cetak / Simpan PDF.",print:"Cetak / Simpan PDF",back:"‹ Kembali",
@@ -171,6 +183,9 @@ var T={
  en:{h1:"Documents for your grant application",sub:"Answer a few questions. We prepare a document you can print or save as PDF.",login:"Please log in to KolabKu first, then open this page again.",loginB:"Log in to KolabKu",
   k_profile:"Company profile",d_profile:"One page about your business",k_plan:"Business plan / project proposal",d_plan:"With capital breakdown. For AIM, TEKUN, BSN",k_sales:"Sales & cash-flow summary",d_sales:"From your own sales and cost figures",k_letter:"Cover letter",d_letter:"Short letter to the agency",
   free:"Free (once)",rm5:"RM5",paidLeft:"{n} paid document(s)",official:"We do NOT make official papers: MyKad, SSM certificate, bank statements, licences, business confirmation letters. Get these from the agency, council or your bank.",
+  qDocs:"Supporting documents you have",docsHelp:"Tick what you have and add short details. Only ticked items are listed in the Attachments.",mkThis:"Don't have it? We can prepare it ›",
+  dk_ic:"Copy of applicant's MyKad (front and back)",dk_ssm:"SSM certificate / Form D / SSM e-Info",dk_lic:"Council (PBT) business licence",dk_bank:"Bank statements",dk_rent:"Premises tenancy agreement / owner's permission letter",dk_util:"Premises utility bill (electricity / water)",dk_photo:"Photos of premises / business activity",dk_quote:"Quotation for equipment to be bought",dk_salesp:"Proof of sales (receipts, platform statements, record book)",dk_profile:"Company profile",dk_salesrec:"Sales & cash-flow summary",dk_form:"Agency's official application form",
+  ph_bank:"e.g. latest 6 months, Maybank",ph_rent:"e.g. 2 years, until June 2027",ph_lic:"e.g. MPKj, expires 2027",ph_quote:"e.g. ABC Equipment, RM3,500",ph_photo:"e.g. 4 photos",
   qOwner:"Your name (owner)",qBiz:"Business name",qForm:"Type of business",fIc:"IC only (no SSM)",fSsm:"SSM (sole proprietor / partnership)",fSdn:"Sdn Bhd",qSsmNo:"SSM registration no.",opt:"(if any)",qSells:"What do you sell?",qSince:"In business since when?",qWhere:"Where do you sell? (e.g. Shopee, TikTok Shop, stall, from home)",qArea:"Area / state",qSales:"Average sales per month (RM)",qCosts:"Average costs per month (RM)",qStaff:"Number of staff (besides you)",qAmount:"Amount needed (RM)",qUse:"What is the money for?",phUse:"e.g. Sewing machine RM2,000, fabric stock RM1,500, ads RM500",qProg:"Programme / agency",phProg:"e.g. TEKUN SPOT",qContact:"Phone / email for the document",qPrem:"Premises",phPrem:"e.g. rented stall, shop, home",qCust:"Who are your customers?",phCust:"e.g. factory workers, families nearby",qExp:"Your experience (how many years, what you know)",phExp:"e.g. 8 years cooking at a restaurant before starting my own",qComp:"Competitors in your area",phComp:"e.g. 2 other breakfast stalls nearby",qMktg:"How do you promote?",phMktg:"e.g. WhatsApp status, TikTok, regular customers",qSupp:"Main suppliers",qAssets:"Existing equipment / assets",phAssets:"e.g. 1 gas stove, 2 tables",qPlan:"How will this money help your business?",phPlan:"e.g. cook more, open 2 hours earlier",qInst:"Estimated monthly instalment (RM, if a loan)",
   make:"Prepare document",makeFree:"Prepare (free)",pay:"Pay RM5 & prepare",working:"Preparing… (about 20 seconds)",check:"Check every detail before you submit. You are responsible for what the document says.",
   mine:"Your documents",open:"Open",edit:"You can tap any text to correct it. Then press Print / Save PDF.",print:"Print / Save PDF",back:"‹ Back",
@@ -181,8 +196,17 @@ var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){re
 function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
 var KINDS=["profile","plan","sales","letter"],kind=(new URLSearchParams(location.search).get("kind"))||"profile";if(KINDS.indexOf(kind)<0)kind="profile";
 var ST={freeProfile:true,paidLeft:0,docs:[]},token="";
-var FIELDS=["owner","business","form","ssm","sells","since","where","area","premises","customers","experience","competitors","marketing","suppliers","assets","sales","costs","staff","amount","use","plan","instalment","programme","contact"];
+var FIELDS=["owner","business","form","ssm","sells","since","where","area","premises","customers","experience","competitors","marketing","suppliers","assets","sales","costs","staff","amount","use","plan","instalment","programme","contact","docs"];
 function $(id){return document.getElementById(id)}
+var DK=["ic","ssm","lic","bank","rent","util","photo","quote","salesp","profile","salesrec","form"],DFILL={bank:1,rent:1,lic:1,quote:1,photo:1},DMAKE={profile:"profile",salesrec:"sales"};
+function docsGet(){var o={};String($("docs").value||"ic|form").split("|").forEach(function(x){if(!x)return;var p=x.indexOf("=");o[p<0?x:x.slice(0,p)]=p<0?"":x.slice(p+1)});return o}
+function docsSet(){var r=[];DK.forEach(function(k){var c=$("dc_"+k);if(c&&c.checked){var f=$("df_"+k);r.push(k+(f&&f.value.trim()?"="+f.value.replace(/[|=]/g," ").trim().slice(0,60):""))}});$("docs").value=r.join("|")||"none"}
+function docsDraw(){var o=docsGet();$("doclist").innerHTML=DK.map(function(k){var on=k in o;
+ return '<div class="dr"><label><input type="checkbox" id="dc_'+k+'"'+(on?" checked":"")+'><span>'+esc(t("dk_"+k))+'</span></label>'+
+ (DFILL[k]?'<input class="fill'+(on?"":" hide")+'" id="df_'+k+'" maxlength="60" placeholder="'+esc(t("ph_"+k))+'" value="'+esc(o[k]||"")+'">':'')+
+ (DMAKE[k]&&!on?'<button type="button" class="mk" data-k="'+DMAKE[k]+'">'+esc(t("mkThis"))+'</button>':'')+'</div>'}).join("")}
+document.addEventListener("change",function(e){if(e.target.id&&e.target.id.indexOf("dc_")===0){docsSet();docsDraw()}});
+document.addEventListener("input",function(e){if(e.target.id&&e.target.id.indexOf("df_")===0)docsSet()});
 function saveForm(){var o={};FIELDS.forEach(function(k){o[k]=$(k).value});try{localStorage.setItem("kk-doc-form",JSON.stringify(o))}catch(e){}return o}
 function loadForm(){try{var o=JSON.parse(localStorage.getItem("kk-doc-form")||"{}");FIELDS.forEach(function(k){if(o[k]!=null)$(k).value=o[k]})}catch(e){}}
 function render(){
@@ -192,7 +216,7 @@ function render(){
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
  $("kinds").innerHTML=KINDS.map(function(k){var fr=k==="profile"&&ST.freeProfile;
   return '<button type="button" class="kind" data-k="'+k+'" aria-pressed="'+(k===kind)+'"><b>'+esc(t("k_"+k))+'</b><span>'+esc(t("d_"+k))+'</span><i class="'+(fr?"":"pay")+'">'+esc(fr?t("free"):(ST.paidLeft?t("paidLeft").replace("{n}",ST.paidLeft):t("rm5")))+'</i></button>'}).join("");
- $("money").classList.toggle("hide",kind==="profile");$("more").classList.toggle("hide",kind!=="plan");
+ $("money").classList.toggle("hide",kind==="profile");$("more").classList.toggle("hide",kind!=="plan");$("docbox").classList.toggle("hide",kind!=="plan");docsDraw();
  var fr=kind==="profile"&&ST.freeProfile;$("go").textContent=fr?t("makeFree"):(ST.paidLeft?t("make"):t("pay"));
  $("mine").classList.toggle("hide",!ST.docs.length);
  $("list").innerHTML=ST.docs.map(function(d,i){return '<div class="it"><span>'+esc(d.title||t("k_"+d.kind))+'<br><small style="color:var(--mute)">'+esc(new Date(d.created_at).toLocaleDateString(lang==="en"?"en-GB":"ms-MY"))+'</small></span><button type="button" data-open="'+i+'">'+esc(t("open"))+'</button></div>'}).join("");
@@ -229,13 +253,13 @@ function pay(){
 document.addEventListener("click",function(e){
  var b=e.target.closest("button");if(!b)return;
  if(b.dataset.l){lang=b.dataset.l;try{sessionStorage.setItem("kk-g-lang",lang)}catch(_){}render();return}
- if(b.dataset.k){kind=b.dataset.k;render();return}
+ if(b.dataset.k){kind=b.dataset.k;render();if(b.classList.contains("mk"))window.scrollTo(0,0);return}
  if(b.dataset.open!=null){var d=ST.docs[+b.dataset.open];if(d)show(d.content);return}
  if(b.id==="print"){window.print();return}
  if(b.id==="back"){$("out").classList.add("hide");document.querySelector(".noprint").classList.remove("hide");return}
 });
 $("f").addEventListener("submit",function(e){
- e.preventDefault();var a=saveForm();
+ e.preventDefault();if(kind==="plan")docsSet();var a=saveForm();
  if(!a.owner.trim()||!a.business.trim()||!a.sells.trim()){toast(t("need"));return}
  var g=$("go");g.disabled=true;g.textContent=t("working");
  call(FN,{action:"make",kind:kind,lang:lang,answers:a}).then(function(j){
