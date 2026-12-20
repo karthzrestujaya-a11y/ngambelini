@@ -18,6 +18,33 @@ const STAFF = ["kaarti@rjd7.com", "shiva.sivasunco@gmail.com"];
 const STATUSES = ["new", "quoted", "accepted", "in_progress", "done", "cancelled"];
 const OK_EXT = ["pdf", "jpg", "jpeg", "png", "webp", "heic"];
 const MAX_FILES = 12;
+// New-order alert (20 Dec 2026, Kaarti: "I want the notification comes to me" + "Both email and WhatsApp"). Email now; WhatsApp once a template is approved.
+const ALERT_TO = "kaarti@rjd7.com";
+const FROM = Deno.env.get("MAIL_FROM") || "KolabKu <hello@ngambelini.com>";
+const htm = (v: unknown) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+async function alertNewOrder(o: Record<string, any>) {
+  const key = Deno.env.get("RESEND_API_KEY");
+  if (!key) return;
+  const wa = String(o.contact || "").replace(/\D/g, "").replace(/^0/, "60");
+  const det = Object.entries(o.details || {}).map(([k, v]) => `<tr><td style="padding:4px 10px 4px 0;color:#666;vertical-align:top">${htm(k.replace(/_/g, " "))}</td><td style="padding:4px 0">${htm(v).replace(/\n/g, "<br>")}</td></tr>`).join("");
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1f1b24">
+<p style="font-size:18px;font-weight:700;margin:0 0 8px">New order: ${htm(KIND_NAME[o.kind] || o.kind)}</p>
+<table style="border-collapse:collapse">
+<tr><td style="padding:4px 10px 4px 0;color:#666">Business</td><td>${htm(o.business)}</td></tr>
+<tr><td style="padding:4px 10px 4px 0;color:#666">Name</td><td>${htm(o.owner)}</td></tr>
+<tr><td style="padding:4px 10px 4px 0;color:#666">WhatsApp</td><td><a href="https://wa.me/${htm(wa)}">${htm(o.contact)}</a></td></tr>
+<tr><td style="padding:4px 10px 4px 0;color:#666">Email</td><td>${htm(o.email)}</td></tr>
+${o.kind === "accounts" ? `<tr><td style="padding:4px 10px 4px 0;color:#666">Wants</td><td>${htm(o.wants)}</td></tr><tr><td style="padding:4px 10px 4px 0;color:#666">Period</td><td>${htm(o.period || "N/A")}</td></tr>` : det}
+<tr><td style="padding:4px 10px 4px 0;color:#666">Files</td><td>${(o.files || []).length}</td></tr>
+${o.notes ? `<tr><td style="padding:4px 10px 4px 0;color:#666">Note</td><td>${htm(o.notes)}</td></tr>` : ""}
+</table>
+<p style="margin:16px 0"><a href="https://ngambelini.com/kolabku/grants/acc-admin.html" style="background:#E0335F;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700">Open staff page</a></p>
+<p style="color:#888;font-size:12px">Files are not attached for privacy. Open them on the staff page.</p></div>`;
+  try {
+    await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [ALERT_TO], subject: `KolabKu new order: ${KIND_NAME[o.kind] || o.kind} · ${o.business}`, html }) });
+  } catch (_) { /* alert must never block the order */ }
+}
 // Order kinds: management accounts, and company registration help (20 Dec 2026, Kaarti: "All 3 in one order page").
 const KINDS = ["accounts", "sole_new", "sole_renew", "sdn_new"];
 const KIND_NAME: Record<string, string> = { accounts: "Management accounts", sole_new: "Open sole proprietorship", sole_renew: "Renew sole proprietorship", sdn_new: "Open Sdn Bhd" };
@@ -70,6 +97,7 @@ Deno.serve(async (req) => {
         notes: s(b.notes, 600), wants: kind === "accounts" ? s(b.wants, 200) : KIND_NAME[kind], files, kind, details,
       }).select("id, created_at").single();
       if (error) return json({ ok: false, error: E("Gagal hantar. Cuba lagi.", "Could not send. Please try again.") }, 500);
+      await alertNewOrder({ kind, business, owner, contact, email, wants: s(b.wants, 200), period: s(b.period, 80), notes: s(b.notes, 600), files, details });
       return json({ ok: true, id: data.id });
     }
 
