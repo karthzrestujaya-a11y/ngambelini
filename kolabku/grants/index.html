@@ -9,6 +9,7 @@
 <meta name="description" content="See which Malaysian government grants and loans fit you: IC, SSM or Sdn Bhd; sellers, affiliates, riders. Every figure shows its official source.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem("kk-play")==="1")document.documentElement.classList.add("kk-play")}catch(e){}</script>
 <style>
 :root{--acc:#E0335F;--accSoft:#FDEBEF;--tile:#FCE8EE;--bg:#FAF7F4;--card:#fff;--ink:#1F1B24;--mute:#6E6875;--line:#ECE6E1;--ok:#14866D;--okSoft:#E3F4EE;--warn:#E8A317;--warnSoft:#FFF7E0;--warnLine:#F3DFA2;--risk:#B4234A;--riskSoft:#FFF4F6;--riskLine:#F6C9D4;--mono:"Geist Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -155,6 +156,13 @@ td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 .card h3{overflow-wrap:anywhere}
 @media(min-width:700px){.bsg{grid-template-columns:repeat(3,minmax(0,1fr))}.bsv{font-size:22px}}
 @media(min-width:900px){h1{font-size:28px}.cards{grid-template-columns:1fr 1fr}.sum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dtag{display:inline-block;margin-left:6px;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;text-decoration:none;vertical-align:1px}
+.dtag.mk{background:var(--accSoft);color:var(--acc)}
+.dtag.off{background:#F1EEEA;color:var(--mute)}
+html.kk-play .dtag.mk{display:none}
+.dban{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--accSoft);border-radius:14px;padding:12px;margin:10px 0;font-size:14px}
+.dban a{flex:none;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
+html.kk-play .dban{display:none}
 </style>
 </head>
 <body>
@@ -167,6 +175,7 @@ td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 <div class="hero"><div class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v.01M18 14v.01"/></svg></div>
 <div><h1 data-t="title"></h1><p class="sub" data-t="sub"></p></div></div>
 <div class="trust"><b data-t="trustB"></b><span data-t="trust"></span></div>
+<div class="dban" id="dban"><span data-t="dBan"></span><a href="/kolabku/grants/docs.html" data-t="dBanB"></a></div>
 
 <div id="biz"></div>
 <section class="flt" id="flt" aria-label="Tapis / Filter"></section>
@@ -201,7 +210,7 @@ yesT:"Sesuai dengan profil anda",yesD:"Syarat yang dinyatakan di laman rasmi sep
 mayT:"Semak dengan agensi",mayD:"Mungkin sesuai, tetapi ada syarat yang belum jelas atau belum diumumkan.",
 proT:"Perlindungan & simpanan (bukan geran)",proD:"Insentif kerajaan untuk perlindungan PERKESO dan simpanan KWSP.",
 clT:"Sudah ditutup",none:"Tiada program yang sepadan untuk pilihan ini.",
-amount:"Jumlah",docs:"Dokumen diperlukan (tanda sendiri, tidak disimpan)",go:"Pergi ke laman rasmi",noApply:"Tiada pautan permohonan rasmi lagi.",
+amount:"Jumlah",docs:"Dokumen diperlukan (tanda sendiri, tidak disimpan)",go:"Pergi ke laman rasmi",dBan:"Perlu profil syarikat atau kertas cadangan? Kami boleh sediakan. Profil syarikat percuma.",dBanB:"Sediakan dokumen",dMake:"Kami boleh sediakan",dOff:"Rasmi: dapatkan sendiri",noApply:"Tiada pautan permohonan rasmi lagi.",
 grant:"Geran",loan:"Pinjaman",protection:"Perlindungan",savings:"Simpanan",
 st_open:"Dibuka",st_announced:"Diumumkan 2027",st_check:"Semak status",st_closed:"Ditutup",
 r_bumi:"Bumiputera sahaja",r_bumi_ind:"Bumiputera (laman juga sebut syarikat milik India)",r_indian:"Masyarakat India",r_women:"Wanita sahaja",r_b40aim:"Pendapatan isi rumah ≤RM5,850",r_b40:"B40 / eKasih",r_srf:"PKS terjejas konflik Asia Barat",
@@ -226,7 +235,7 @@ yesT:"Fits your profile",yesD:"The rules stated on the official page match your 
 mayT:"Check with the agency",mayD:"May fit, but some rules are unclear or not published yet.",
 proT:"Protection & savings (not grants)",proD:"Government incentives for SOCSO protection and EPF savings.",
 clT:"Closed",none:"No programme matches these choices.",
-amount:"Amount",docs:"Documents needed (tick for yourself, not saved)",go:"Go to official page",noApply:"No official application link yet.",
+amount:"Amount",docs:"Documents needed (tick for yourself, not saved)",go:"Go to official page",dBan:"Need a company profile or project proposal? We can prepare it. Company profile is free.",dBanB:"Prepare documents",dMake:"We can make this",dOff:"Official: get it yourself",noApply:"No official application link yet.",
 grant:"Grant",loan:"Loan",protection:"Protection",savings:"Savings",
 st_open:"Open",st_announced:"Announced 2027",st_check:"Check status",st_closed:"Closed",
 r_bumi:"Bumiputera only",r_bumi_ind:"Bumiputera (page also mentions Indian-owned companies)",r_indian:"Indian community",r_women:"Women only",r_b40aim:"Household income ≤RM5,850",r_b40:"B40 / eKasih",r_srf:"SMEs hit by West Asia conflict",
@@ -298,6 +307,13 @@ function usage(p){var u=p.usage||{};
 function who(p){var out=[];FORMS.forEach(function(f){var v=p.forms[f];if(v!=="n")out.push('<span class="'+(v==="m"?"m":"")+'">'+esc(T("cf_"+f))+(v==="m"?" ?":"")+'</span>')});
  ACTS.forEach(function(a){var v=p.acts[a];if(v!=="n")out.push('<span class="'+(v==="m"?"m":"")+'">'+esc(T("ca_"+a))+(v==="m"?" ?":"")+'</span>')});
  return '<div class="who">'+esc(T("who"))+' '+out.join("")+'</div>'}
+/* 20 Dec 2026: which document lines we can help make (docs.html) vs official papers */
+function docKind(d){d=String(d||"").toLowerCase();
+ if(/proposal|cadangan|business plan|pelan perniagaan|kertas kerja/.test(d))return "plan";
+ if(/^business details/.test(d))return "profile";
+ if(/^(check |register |apply |\d|group|weekly|household|registered|business running|100%)/.test(d))return "";
+ if(/mykad|ssm|licen|lesen|permit|bank statement|penyata bank|bill|bil |statement|penyata/.test(d))return "off";
+ return ""}
 function card(p,top){
  var tc=p.type==="grant"?"t-grant":p.type==="loan"?"t-loan":"t-prot";
  var tags='<span class="'+tc+'">'+esc(T(p.type))+'</span>'+p.restrict.map(function(r){return '<span>'+esc(T("r_"+r))+'</span>'}).join("");
@@ -305,7 +321,7 @@ function card(p,top){
  var amt=m?'<div class="mrow"><span class="ml">'+esc(T("maxL"))+'</span><span class="mv">'+rm(m)+'</span></div>'+(official(p)?'':'<div class="srcs" style="margin:0 0 6px">'+src(p.amount_source)+'</div>')+'<div class="mbar"><i style="width:'+Math.max(3,m/top*100)+'%;background:'+col+'"></i></div>'
   :'<div class="mrow"><span class="ml">'+esc(T("maxL"))+'</span><span class="mv na">'+esc(T("noMax"))+'</span></div>';
  var notes=[];FL.f.forEach(function(f){if(p.form_notes[f])notes.push(X(p.form_notes[f]))});FL.a.forEach(function(a){if(p.act_notes[a])notes.push(X(p.act_notes[a]))});
- var docs=p.docs.map(function(d,i){var id="d_"+p.id+"_"+i;return '<label class="ck" for="'+id+'"><input type="checkbox" id="'+id+'"><span>'+esc(X(d))+'</span></label>'}).join("");
+ var docs=p.docs.map(function(d,i){var id="d_"+p.id+"_"+i,dk=docKind(d);return '<label class="ck" for="'+id+'"><input type="checkbox" id="'+id+'"><span>'+esc(X(d))+(dk==="off"?' <em class="dtag off">'+esc(T("dOff"))+'</em>':dk?' <a class="dtag mk" href="/kolabku/grants/docs.html?kind='+dk+'">'+esc(T("dMake"))+' ›</a>':'')+'</span></label>'}).join("");
  var ap=p.apply?'<a class="btn'+(p.status_code==="closed"?" ghost":"")+'" href="'+esc(p.apply)+'" target="_blank" rel="noopener noreferrer">'+esc(T("go"))+' ↗</a>':'';
  return '<article class="card '+(p.status_code==="open"?"":"maybe")+'" data-id="'+p.id+'"><div class="hd"><h3>'+esc(p.name)+'</h3><span class="bd '+p.status_code+'">'+esc(T("st_"+p.status_code))+'</span></div>'+
  '<div class="by">'+esc(p.run_by)+'</div><div class="tags">'+tags+'</div>'+amt+who(p)+
