@@ -76,6 +76,7 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:12px;line-he
 footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 .btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top-try{min-height:58px;font-size:19px;margin:2px auto 12px;box-shadow:0 8px 20px rgba(224,51,95,.28)}
 </style>
 </head>
 <body>
@@ -87,6 +88,7 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
+  <a class="btn top-try" id="topTry" href="/kolabku/app/" data-t="tryNow">Try free now</a>
   <h1><span data-t="h1a">1 video → 7 countries.</span><span class="b" data-t="h1b">Record once, sell everywhere.</span></h1>
   <div class="vid"><video id="hv" muted loop playsinline autoplay preload="metadata"></video><button class="snd" id="hs" type="button" data-t="snd">Sound on</button></div>
   <a class="btn" href="/kolabku/app/" data-t="try">Try 3 videos free</a>
@@ -133,6 +135,7 @@ th:{s1:"อัปโหลด",s2:"เลือกประเทศ",s3:"ดา
 vi:{s1:"Tải lên",s2:"Chọn quốc gia",s3:"Tải về",eb:"Early bird (100 khách trả phí đầu tiên): giữ giá 12 tháng + 10 lượt lồng tiếng.",x:"Thêm 1 video AI",xd:"trả một lần, không cần gói",c1:"Không cần thẻ",snd:"Bật tiếng",off:"Tắt tiếng"},
 pt:{s1:"Envie",s2:"Escolha o país",s3:"Baixe",eb:"Early bird (100 primeiros pagantes): preço travado por 12 meses + 10 dublagens bônus.",x:"1 vídeo de IA extra",xd:"pagamento único, sem plano",c1:"Sem cartão",snd:"Com som",off:"Sem som"}};
 for(const k in S2)if(k!=="en"&&T[k])Object.assign(T[k],S2[k]);
+const S3={"ms": "Cuba percuma sekarang", "id": "Coba gratis sekarang", "tl": "Subukan nang libre ngayon", "th": "ลองใช้ฟรีตอนนี้", "vi": "Dùng thử miễn phí ngay", "pt": "Experimente grátis agora"};for(const k in S3)if(T[k])T[k].tryNow=S3[k];
 const UI={en:["Prices in ","/month","Best value","Start free","Questions","Tap for sound"],ms:["Harga di ","/bulan","Paling berbaloi","Mula percuma","Soalan","Tekan untuk bunyi"],id:["Harga di ","/bulan","Paling hemat","Mulai gratis","Pertanyaan","Ketuk untuk suara"],tl:["Presyo sa ","/buwan","Sulit na sulit","Simulan nang libre","Mga tanong","Pindutin para sa tunog"],th:["ราคาใน ","/เดือน","คุ้มที่สุด","เริ่มฟรี","คำถาม","แตะเพื่อเปิดเสียง"],vi:["Giá tại ","/tháng","Đáng tiền nhất","Bắt đầu miễn phí","Câu hỏi","Chạm để bật tiếng"],pt:["Preços em ","/mês","Melhor custo","Começar grátis","Perguntas","Toque para ouvir"]};
 const PL={en:[["Lite",["20 slang dubs a month","All 7 countries","All sizes + Download all"]],["Starter",["30 slang dubs a month","2 AI photo videos","5 photo edits","All sizes + Download all"]],["Pro",["100 slang dubs a month","5 AI photo videos","15 photo edits","All sizes + Download all","Premium voices powered by ElevenLabs"]]],
 ms:[["Lite",["20 dub slanga sebulan","Semua 7 negara","Semua saiz + Muat turun semua"]],["Starter",["30 dub slanga sebulan","2 video gambar AI","5 edit gambar","Semua saiz + Muat turun semua"]],["Pro",["100 dub slanga sebulan","5 video gambar AI","15 edit gambar","Semua saiz + Muat turun semua","Suara premium dikuasakan ElevenLabs"]]],
@@ -190,6 +193,7 @@ $("hs").addEventListener("click",()=>{const v=$("hv");v.muted=!v.muted;if(!v.mut
 render();
 }
 </script>
+<script>(function(){var b=document.getElementById("topTry");if(b&&location.search)b.href="/kolabku/app/"+location.search})();</script>
 <script src="/attrib.js?v=2612041230"></script>
 <script src="/kolabku/kk-track.js?v=2612172200" defer></script>
 </body>

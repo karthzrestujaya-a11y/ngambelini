@@ -734,6 +734,11 @@ if(KK_LINE_URL&&th)b.classList.remove("hide");b.onclick=function(){if(KK_LINE_UR
   track("kk_email_sent");bx.innerHTML='<p class="small">'+esc(kkT("Check your email and tap the login link. Check Spam too."))+'</p><p class="small mute" style="margin-top:6px">'+esc(kkT("Or type the code from the email here:"))+'</p><input type="text" id="emCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="12345678"><button class="btn" id="emGo" type="button" style="margin-top:8px">'+esc(kkT("Log in"))+'</button><p class="small" id="emMsg"></p>';
   $("emGo").onclick=function(){var tk=String($("emCode").value||"").replace(/\D/g,"");if(tk.length<6){$("emMsg").textContent=kkT("Please type the code from the email.");return}
    $("emGo").disabled=true;sb.auth.verifyOtp({email:em,token:tk,type:"email"}).then(function(v){$("emGo").disabled=false;if(v.error){$("emMsg").textContent=kkT("Wrong or expired code. Try again.");clog("email code: "+v.error.message)}else track("kk_login_email")},function(){$("emGo").disabled=false;$("emMsg").textContent=kkT("Wrong or expired code. Try again.")})}},function(){eb.disabled=false;bx.textContent=kkT("Could not send. Try again in a minute, or use WhatsApp.")})}})();
+/* in-app browsers: WhatsApp first, Google hidden (20 Dec 2026) */
+(function(){if(!INAPP)return;var g=$("gBtn"),w=$("waBtn"),ob=$("openBr"),n=$("inapp");
+ if(g)g.classList.add("hide");
+ if(w&&!$("waTip")){var p=document.createElement("p");p.id="waTip";p.className="small";p.style.cssText="margin:4px 0 8px;font-weight:700;color:var(--ok)";p.textContent="Quickest here: log in with WhatsApp.";w.parentNode.insertBefore(p,w)}
+ if(n){n.textContent="Google login works in Chrome/Safari.";if(ob)ob.parentNode.insertBefore(n,ob)}})();
 function kkT(t){try{if(window.kkTr)return window.kkTr(t)}catch(e){}return t}
 function waFn(b){return fetch(SB_URL+"/functions/v1/wa-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 var waT=null;
@@ -1569,8 +1574,8 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta-test.js?v=15" defer></script>
-<script src="/kolabku/i18n-test.js?v=48" defer></script>
+<script src="/kolabku/i18n-ta-test.js?v=16" defer></script>
+<script src="/kolabku/i18n-test.js?v=49" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}

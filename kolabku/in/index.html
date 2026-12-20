@@ -83,7 +83,8 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:12px;line-he
 footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 .btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.sec{padding-top:14px}.vid{height:min(44vh,400px)}summary .en{font-size:12.5px}</style>
+.sec{padding-top:14px}.vid{height:min(44vh,400px)}summary .en{font-size:12.5px}.top-try{min-height:58px;font-size:19px;margin:2px auto 12px;box-shadow:0 8px 20px rgba(224,51,95,.28)}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -93,6 +94,7 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
+  <a class="btn top-try" id="topTry" href="/kolabku/app/">இப்போ free-ஆ try பண்ணுங்க<small>Try free now</small></a>
   <h1>உங்க Reel, Chennai Tamil-ல பேசும்.<span class="en">Your Reel, talking Chennai Tamil.</span></h1>
   <div class="vid"><video id="hv" src="ad.mp4?v=2" poster="ad.jpg?v=2" muted loop playsinline autoplay preload="metadata"></video><button class="snd" id="hs" type="button">Sound on</button></div>
   <a class="btn" href="/kolabku/app/">முதல் 3 video free – Try பண்ணுங்க<small>Try 3 videos free</small></a>
@@ -130,6 +132,7 @@ var n=document.getElementById("payNote");if(n)n.textContent="App-க்குள
 document.querySelectorAll(".pay.soon").forEach(function(a){a.addEventListener("click",function(e){if(a.classList.contains("soon"))e.preventDefault()})});
 })();
 </script>
+<script>(function(){var b=document.getElementById("topTry");if(b&&location.search)b.href="/kolabku/app/"+location.search})();</script>
 <script src="/attrib.js?v=2612041230"></script>
 <script src="/kolabku/kk-track.js?v=2612172200" defer></script>
 </body>

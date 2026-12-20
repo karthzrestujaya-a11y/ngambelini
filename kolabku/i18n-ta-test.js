@@ -47,6 +47,8 @@ window.KK_TA = {
  "Sending…": "அனுப்புறோம்…",
  "Could not send. Try again in a minute, or use WhatsApp.": "அனுப்ப முடியல. ஒரு நிமிஷம் கழிச்சு try பண்ணுங்க, இல்லனா WhatsApp use பண்ணுங்க.",
  "Check your email and tap the login link. Check Spam too.": "உங்க email-ல login link-ஐ tap பண்ணுங்க. Spam-லயும் பாருங்க.",
+ "Quickest here: log in with WhatsApp.": "இங்க சீக்கிரமா: WhatsApp மூலம் login பண்ணுங்க.",
+ "Google login works in Chrome/Safari.": "Google login Chrome/Safari-ல மட்டும் தான் வேலை செய்யும்.",
  "Link copied. Tap ••• at the top, then Open in browser (Safari).": "Link copy ஆச்சு. மேல ••• tap பண்ணி, Open in browser (Safari) select பண்ணுங்க.",
  "Or type the code from the email here:": "அல்லது email-ல வந்த code-ஐ இங்க type பண்ணுங்க:",
  "Please type the code from the email.": "Email-ல வந்த code-ஐ type பண்ணுங்க.",
