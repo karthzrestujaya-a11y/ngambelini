@@ -75,8 +75,8 @@ Deno.serve(async (req) => {
     }
     if (b.action === "admin_file") {
       const path = s(b.path, 200);
-      const { data: o } = await sb.from("kk_acc_orders").select("id").eq("id", s(b.id, 60)).contains("files", [{ path }]).maybeSingle();
-      if (!o) return json({ ok: false, error: "File not found." }, 404);
+      const { data: o } = await sb.from("kk_acc_orders").select("files").eq("id", s(b.id, 60)).maybeSingle();
+      if (!o || !(o.files || []).some((f: any) => f.path === path)) return json({ ok: false, error: "File not found." }, 404);
       const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(path, 300);
       if (error) return json({ ok: false, error: "Could not open file." }, 500);
       return json({ ok: true, url: data.signedUrl });
