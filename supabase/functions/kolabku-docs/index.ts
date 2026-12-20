@@ -120,6 +120,7 @@ function prompt(kind: Kind, a: A, lang: string) {
 Write in ${Lng}. Professional, clear and persuasive but honest, like a business consultant. Full sentences. No emoji, no markdown, no bullet symbols inside strings.
 Use ONLY the facts below. Never invent names, figures, dates, customers, awards, certifications, partners, suppliers or registrations. Do not write any numbers except those given in the facts. The system adds all tables and calculations.
 If something is missing, write around it, or use "${lang === "en" ? "[fill in]" : "[isi sendiri]"}" where the owner must add it.
+Check spelling and grammar carefully (standard Dewan Bahasa Malay, or British English). Write numbers with thousand separators, e.g. RM6,500.
 Do not mention KolabKu, AI or how this was written.
 Return JSON only, exactly this shape: ${ASK[kind]}
 
@@ -171,6 +172,12 @@ async function gemini(text: string): Promise<any> {
 const paras = (v: any, max = 6) => (Array.isArray(v) ? v : v ? [v] : []).map((x: any) => String(x).slice(0, 1600)).filter(Boolean).slice(0, max);
 
 // ---------- assemble (all numbers here) ----------
+function formTxt(v: string, lang: string) {
+  if (/ic only|ic sahaja/i.test(v)) return lang === "en" ? "IC only (not registered with SSM)" : "IC sahaja (belum daftar SSM)";
+  if (/sole|milikan/i.test(v)) return lang === "en" ? "Sole proprietorship / partnership (SSM)" : "Milikan tunggal / perkongsian (SSM)";
+  if (/sdn/i.test(v)) return "Sdn Bhd";
+  return v || L[lang === "en" ? "en" : "ms"].fill;
+}
 function build(kind: Kind, a: A, lang: "ms" | "en", ai: any) {
   const t = L[lang];
   const f = (v: string) => v || t.fill;
@@ -181,7 +188,7 @@ function build(kind: Kind, a: A, lang: "ms" | "en", ai: any) {
   const add = (h: string, s: any = {}) => sections.push({ h, p: s.p || [], table: s.table, note: s.note, swot: s.swot, sub: s.sub, list: s.list });
 
   const info: string[][] = [[t.item, t.value],
-    [t.kOwner, f(a.owner)], [t.kBiz, f(a.business)], [t.kForm, f(a.form)], [t.kSsm, isIC ? t.none : f(a.ssm)],
+    [t.kOwner, f(a.owner)], [t.kBiz, f(a.business)], [t.kForm, formTxt(a.form, lang)], [t.kSsm, isIC ? t.none : f(a.ssm)],
     [t.kSince, f(a.since)], [t.kArea, f(a.area)], [t.kPrem, f(a.premises)], [t.kWhere, f(a.where)],
     [t.kStaff, a.staff ? `${a.staff} ${t.staffUnit}`.trim() : t.fill], [t.kContact, f(a.contact)]];
   if (kind === "plan" && a.programme) info.push([t.kProg, a.programme]);
