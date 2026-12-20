@@ -127,7 +127,7 @@ function build(j){
   ROWS.forEach(function(r){out.c[r[0]]={}});
   if(t){
     ROWS.forEach(function(r){var x=(t.countries||{})[r[0]]||{};M.forEach(function(m){out.c[r[0]][m[0]]=x[m[0]]||{d1:0,d7:0,d30:0}})});
-    out.other=(t.countries||{}).OTHER||null;out.ref=t.referrers||{};out.camp=t.campaigns||[];
+    out.other=(t.countries||{}).OTHER||null;out.ref=t.referrers||{};out.camp=t.campaigns||[];out.funnel=t.funnel||null;
     return out;
   }
   /* no server traffic block yet: only sign-ups can be counted, from the customer list the owner page already gets */
@@ -174,6 +174,10 @@ function render(){
   var RS=[["facebook","Facebook"],["instagram","Instagram"],["tiktok","TikTok"],["google","Google"],["whatsapp","WhatsApp"],["direct","Direct / unknown"],["other","Other sites"]];
   h.push('<section class="card"><h2><i style="background:var(--s1)"></i>Where visitors came from</h2><p class="sub">'+esc(PL[P])+' · landing, app and grant pages</p>'+
     (D.ref?bars(RS.map(function(s){return ["",s[1],(D.ref[s[0]]||{})[P]||0]}),"--s1"):'<div class="nt-box">not tracked yet</div>')+'</section>');
+  /* landing funnel (20 Dec 2026): what visitors do on the landing page */
+  if(D.funnel){var FS=[["v_play","Video played"],["v_8s","Watched 8s"],["v_sound","Sound on"],["t15","Stayed 15s"],["t30","Stayed 30s"],["s50","Scrolled half"],["cta","Tapped Try free"]];
+    h.push('<section class="card wide"><h2><i style="background:var(--s1)"></i>What landing visitors do</h2><p class="sub">'+esc(PL[P])+' · different phones/browsers</p><div style="overflow-x:auto"><table style="margin-top:10px"><thead><tr><th>Country</th><th class="n">Landing</th>'+FS.map(function(f){return '<th class="n">'+esc(f[1])+'</th>'}).join("")+'</tr></thead><tbody>'+
+    ROWS.map(function(r){var f=D.funnel[r[0]]||{},l=(D.c[r[0]].landing||{})[P]||0;return '<tr><td>'+r[1]+' '+esc(r[0]==="IN"?"Tamil Nadu":r[2])+'</td><td class="n">'+fmt(l)+'</td>'+FS.map(function(x){var v=f[x[0]]?f[x[0]][P]:0;return '<td class="n">'+fmt(v)+(l&&v?' <small style="opacity:.6">'+Math.round(v*100/l)+'%</small>':'')+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div></section>');}
   /* campaigns (30 days) */
   if(D.camp&&D.camp.length){
     var cs=D.camp.slice(0,12);
