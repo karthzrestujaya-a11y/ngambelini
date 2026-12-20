@@ -57,13 +57,44 @@ textarea{min-height:76px;resize:vertical}
 #paper th{background:#eee}
 #paper .foot{margin-top:22px;font-size:11px;color:#666;border-top:1px solid #ccc;padding-top:6px}
 #paper [contenteditable]:focus{outline:2px dashed var(--acc);outline-offset:2px}
+#paper{font-family:Cambria,Georgia,"Times New Roman",serif;color:#1a1a1a}
+#paper .cover{text-align:center;padding:70px 10px 60px;border:3px double #1a2b4a;margin-bottom:24px}
+#paper .cv-top{font:700 13px/1.4 Arial,sans-serif;letter-spacing:3px;color:#1a2b4a;margin-bottom:26px}
+#paper .cover h2{font-size:30px;margin:0 0 14px;color:#1a2b4a}
+#paper .cv-line{width:90px;height:3px;background:#1a2b4a;margin:0 auto 26px}
+#paper .cover p{margin:4px 0;font-size:15px}
+#paper .toc{margin-bottom:24px}
+#paper .toc ol{margin:8px 0 0;padding-left:22px;line-height:1.9}
+#paper .sec h3{font:700 17px/1.3 Arial,sans-serif;color:#1a2b4a;border-bottom:2px solid #1a2b4a;padding-bottom:4px;margin:22px 0 8px}
+#paper h4{font:700 14.5px/1.3 Arial,sans-serif;color:#1a2b4a;margin:14px 0 6px}
+#paper p{text-align:justify}
+#paper th{background:#1a2b4a;color:#fff;font-family:Arial,sans-serif;font-size:13px}
+#paper table.num td:not(:first-child),#paper table.num th:not(:first-child),#paper table.wide td:not(:first-child),#paper table.wide th:not(:first-child){text-align:right}
+#paper table.wide{font-size:12.5px}
+#paper tr.tot td{font-weight:700;background:#eef1f6}
+#paper .swot{display:grid;grid-template-columns:1fr 1fr;border:1px solid #1a2b4a}
+#paper .sw{padding:8px 10px;border:1px solid #c9d0dc}
+#paper .sw b{font-family:Arial,sans-serif;color:#1a2b4a}
+#paper .sw ul{margin:4px 0 0;padding-left:18px}
+#paper .nt{font-size:12.5px;color:#555;font-style:italic}
+#paper ol.att{padding-left:22px}
+#paper table.sig td{border:0;padding:12px 6px 4px}
+#paper table.sig td.ln{border-bottom:1px solid #333;width:70%}
+#paper .hd2 h2{color:#1a2b4a}
+#paper .ltr .lfrom{margin-bottom:16px}#paper .ltr .ldate{margin-bottom:16px}#paper .ltr .lto{margin-bottom:18px}
+#paper .ltr .lsub{font-weight:700;text-decoration:underline;text-align:left}#paper .sigsp{height:40px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1F1B24;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw}
 @media print{
  body{background:#fff}
  .top,.noprint{display:none!important}
  .wrap{max-width:none;padding:0}
  #paper{border:0;border-radius:0;padding:0;margin:0}
- #paper h3,#paper table,#paper tr{break-inside:avoid}
+ #paper h3,#paper h4,#paper tr,#paper .swot,#paper .decl{break-inside:avoid}
+ #paper h3,#paper h4{break-after:avoid}
+ #paper .cover,#paper .toc{break-after:page}
+ #paper .cover{border:3px double #1a2b4a;min-height:240mm;display:flex;flex-direction:column;justify-content:center}
+ #paper th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #paper tr.tot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 <script src="/vendor/supabase.js"></script>
@@ -89,12 +120,23 @@ textarea{min-height:76px;resize:vertical}
     <label for="since"><span data-t="qSince"></span></label><input id="since" maxlength="40" placeholder="2024">
     <label for="where"><span data-t="qWhere"></span></label><input id="where" maxlength="200">
     <label for="area"><span data-t="qArea"></span></label><input id="area" maxlength="120">
+    <label for="premises"><span data-t="qPrem"></span> <small data-t="opt"></small></label><input id="premises" maxlength="200" data-ph="phPrem">
+    <label for="customers"><span data-t="qCust"></span></label><input id="customers" maxlength="300" data-ph="phCust">
     <label for="sales"><span data-t="qSales"></span></label><input id="sales" inputmode="decimal" maxlength="20">
     <label for="costs"><span data-t="qCosts"></span></label><input id="costs" inputmode="decimal" maxlength="20">
     <label for="staff"><span data-t="qStaff"></span> <small data-t="opt"></small></label><input id="staff" inputmode="numeric" maxlength="10">
+    <div id="more">
+     <label for="experience"><span data-t="qExp"></span></label><textarea id="experience" maxlength="500" data-ph="phExp"></textarea>
+     <label for="competitors"><span data-t="qComp"></span> <small data-t="opt"></small></label><input id="competitors" maxlength="300" data-ph="phComp">
+     <label for="marketing"><span data-t="qMktg"></span></label><input id="marketing" maxlength="300" data-ph="phMktg">
+     <label for="suppliers"><span data-t="qSupp"></span> <small data-t="opt"></small></label><input id="suppliers" maxlength="300">
+     <label for="assets"><span data-t="qAssets"></span> <small data-t="opt"></small></label><input id="assets" maxlength="300" data-ph="phAssets">
+    </div>
     <div id="money">
      <label for="amount"><span data-t="qAmount"></span></label><input id="amount" inputmode="decimal" maxlength="20">
      <label for="use"><span data-t="qUse"></span></label><textarea id="use" maxlength="400" data-ph="phUse"></textarea>
+     <label for="plan"><span data-t="qPlan"></span></label><textarea id="plan" maxlength="500" data-ph="phPlan"></textarea>
+     <label for="instalment"><span data-t="qInst"></span> <small data-t="opt"></small></label><input id="instalment" inputmode="decimal" maxlength="20">
      <label for="programme"><span data-t="qProg"></span> <small data-t="opt"></small></label><input id="programme" maxlength="200" data-ph="phProg">
     </div>
     <label for="contact"><span data-t="qContact"></span></label><input id="contact" maxlength="200">
@@ -121,7 +163,7 @@ var T={
  ms:{h1:"Dokumen untuk permohonan geran",sub:"Jawab beberapa soalan. Kami sediakan dokumen yang boleh dicetak atau disimpan sebagai PDF.",login:"Sila log masuk ke KolabKu dahulu, kemudian buka halaman ini semula.",loginB:"Log masuk KolabKu",
   k_profile:"Profil syarikat",d_profile:"Satu muka surat tentang perniagaan anda",k_plan:"Pelan perniagaan / kertas cadangan",d_plan:"Dengan pecahan modal. Untuk AIM, TEKUN, BSN",k_sales:"Ringkasan jualan & aliran tunai",d_sales:"Daripada angka jualan dan kos anda sendiri",k_letter:"Surat iringan",d_letter:"Surat ringkas kepada agensi",
   free:"Percuma (sekali)",rm5:"RM5",paidLeft:"{n} dokumen dibayar",official:"Kami TIDAK sediakan dokumen rasmi: MyKad, sijil SSM, penyata bank, lesen, surat pengesahan berniaga. Dapatkan daripada agensi, majlis atau bank anda.",
-  qOwner:"Nama anda (pemilik)",qBiz:"Nama perniagaan",qForm:"Jenis perniagaan",fIc:"IC sahaja (tiada SSM)",fSsm:"SSM (milikan tunggal / perkongsian)",fSdn:"Sdn Bhd",qSsmNo:"No. pendaftaran SSM",opt:"(jika ada)",qSells:"Apa yang anda jual?",qSince:"Berniaga sejak bila?",qWhere:"Di mana anda menjual? (cth. Shopee, TikTok Shop, gerai, rumah)",qArea:"Kawasan / negeri",qSales:"Purata jualan sebulan (RM)",qCosts:"Purata kos sebulan (RM)",qStaff:"Bilangan pekerja (selain anda)",qAmount:"Jumlah yang diperlukan (RM)",qUse:"Untuk apa wang ini?",phUse:"cth. Mesin jahit RM2,000, stok kain RM1,500, iklan RM500",qProg:"Program / agensi",phProg:"cth. TEKUN SPOT",qContact:"Telefon / e-mel untuk dokumen",
+  qOwner:"Nama anda (pemilik)",qBiz:"Nama perniagaan",qForm:"Jenis perniagaan",fIc:"IC sahaja (tiada SSM)",fSsm:"SSM (milikan tunggal / perkongsian)",fSdn:"Sdn Bhd",qSsmNo:"No. pendaftaran SSM",opt:"(jika ada)",qSells:"Apa yang anda jual?",qSince:"Berniaga sejak bila?",qWhere:"Di mana anda menjual? (cth. Shopee, TikTok Shop, gerai, rumah)",qArea:"Kawasan / negeri",qSales:"Purata jualan sebulan (RM)",qCosts:"Purata kos sebulan (RM)",qStaff:"Bilangan pekerja (selain anda)",qAmount:"Jumlah yang diperlukan (RM)",qUse:"Untuk apa wang ini?",phUse:"cth. Mesin jahit RM2,000, stok kain RM1,500, iklan RM500",qProg:"Program / agensi",phProg:"cth. TEKUN SPOT",qContact:"Telefon / e-mel untuk dokumen",qPrem:"Premis",phPrem:"cth. gerai sewa, kedai, rumah",qCust:"Siapa pelanggan anda?",phCust:"cth. pekerja kilang, keluarga sekitar taman",qExp:"Pengalaman anda (berapa tahun, apa yang anda tahu buat)",phExp:"cth. 8 tahun memasak di kedai makan sebelum buka sendiri",qComp:"Pesaing di kawasan anda",phComp:"cth. 2 gerai sarapan lain berdekatan",qMktg:"Bagaimana anda promosi?",phMktg:"cth. WhatsApp status, TikTok, pelanggan tetap",qSupp:"Pembekal utama",qAssets:"Peralatan / aset sedia ada",phAssets:"cth. 1 dapur gas, 2 meja",qPlan:"Bagaimana dana ini akan bantu perniagaan anda?",phPlan:"cth. boleh masak lebih banyak, buka 2 jam lebih awal",qInst:"Anggaran ansuran sebulan (RM, jika pinjaman)",
   make:"Sediakan dokumen",makeFree:"Sediakan (percuma)",pay:"Bayar RM5 & sediakan",working:"Sedang disediakan… (±20 saat)",check:"Semak semua butiran sebelum anda hantar. Anda bertanggungjawab atas isi dokumen.",
   mine:"Dokumen anda",open:"Buka",edit:"Anda boleh tekan mana-mana teks untuk membetulkannya. Kemudian tekan Cetak / Simpan PDF.",print:"Cetak / Simpan PDF",back:"‹ Kembali",
   need:"Sila isi nama, nama perniagaan dan apa yang anda jual.",paid:"✅ Bayaran diterima. Anda boleh sediakan 1 dokumen.",cancel:"Bayaran dibatalkan. Tiada caj.",payWait:"Membuka bayaran selamat…",err:"Maaf, tidak berjaya. Cuba lagi.",noPay:"Dokumen berbayar belum tersedia dalam aplikasi Play Store. Buka ngambelini.com/kolabku/grants/docs.html dalam pelayar.",
@@ -129,7 +171,7 @@ var T={
  en:{h1:"Documents for your grant application",sub:"Answer a few questions. We prepare a document you can print or save as PDF.",login:"Please log in to KolabKu first, then open this page again.",loginB:"Log in to KolabKu",
   k_profile:"Company profile",d_profile:"One page about your business",k_plan:"Business plan / project proposal",d_plan:"With capital breakdown. For AIM, TEKUN, BSN",k_sales:"Sales & cash-flow summary",d_sales:"From your own sales and cost figures",k_letter:"Cover letter",d_letter:"Short letter to the agency",
   free:"Free (once)",rm5:"RM5",paidLeft:"{n} paid document(s)",official:"We do NOT make official papers: MyKad, SSM certificate, bank statements, licences, business confirmation letters. Get these from the agency, council or your bank.",
-  qOwner:"Your name (owner)",qBiz:"Business name",qForm:"Type of business",fIc:"IC only (no SSM)",fSsm:"SSM (sole proprietor / partnership)",fSdn:"Sdn Bhd",qSsmNo:"SSM registration no.",opt:"(if any)",qSells:"What do you sell?",qSince:"In business since when?",qWhere:"Where do you sell? (e.g. Shopee, TikTok Shop, stall, from home)",qArea:"Area / state",qSales:"Average sales per month (RM)",qCosts:"Average costs per month (RM)",qStaff:"Number of staff (besides you)",qAmount:"Amount needed (RM)",qUse:"What is the money for?",phUse:"e.g. Sewing machine RM2,000, fabric stock RM1,500, ads RM500",qProg:"Programme / agency",phProg:"e.g. TEKUN SPOT",qContact:"Phone / email for the document",
+  qOwner:"Your name (owner)",qBiz:"Business name",qForm:"Type of business",fIc:"IC only (no SSM)",fSsm:"SSM (sole proprietor / partnership)",fSdn:"Sdn Bhd",qSsmNo:"SSM registration no.",opt:"(if any)",qSells:"What do you sell?",qSince:"In business since when?",qWhere:"Where do you sell? (e.g. Shopee, TikTok Shop, stall, from home)",qArea:"Area / state",qSales:"Average sales per month (RM)",qCosts:"Average costs per month (RM)",qStaff:"Number of staff (besides you)",qAmount:"Amount needed (RM)",qUse:"What is the money for?",phUse:"e.g. Sewing machine RM2,000, fabric stock RM1,500, ads RM500",qProg:"Programme / agency",phProg:"e.g. TEKUN SPOT",qContact:"Phone / email for the document",qPrem:"Premises",phPrem:"e.g. rented stall, shop, home",qCust:"Who are your customers?",phCust:"e.g. factory workers, families nearby",qExp:"Your experience (how many years, what you know)",phExp:"e.g. 8 years cooking at a restaurant before starting my own",qComp:"Competitors in your area",phComp:"e.g. 2 other breakfast stalls nearby",qMktg:"How do you promote?",phMktg:"e.g. WhatsApp status, TikTok, regular customers",qSupp:"Main suppliers",qAssets:"Existing equipment / assets",phAssets:"e.g. 1 gas stove, 2 tables",qPlan:"How will this money help your business?",phPlan:"e.g. cook more, open 2 hours earlier",qInst:"Estimated monthly instalment (RM, if a loan)",
   make:"Prepare document",makeFree:"Prepare (free)",pay:"Pay RM5 & prepare",working:"Preparing… (about 20 seconds)",check:"Check every detail before you submit. You are responsible for what the document says.",
   mine:"Your documents",open:"Open",edit:"You can tap any text to correct it. Then press Print / Save PDF.",print:"Print / Save PDF",back:"‹ Back",
   need:"Please fill in your name, business name and what you sell.",paid:"✅ Payment received. You can prepare 1 document.",cancel:"Payment cancelled. No charge was made.",payWait:"Opening secure payment…",err:"Sorry, that didn't work. Please try again.",noPay:"Paid documents are not available in the Play Store app yet. Open ngambelini.com/kolabku/grants/docs.html in your browser.",
@@ -139,7 +181,7 @@ var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){re
 function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
 var KINDS=["profile","plan","sales","letter"],kind=(new URLSearchParams(location.search).get("kind"))||"profile";if(KINDS.indexOf(kind)<0)kind="profile";
 var ST={freeProfile:true,paidLeft:0,docs:[]},token="";
-var FIELDS=["owner","business","form","ssm","sells","since","where","area","sales","costs","staff","amount","use","programme","contact"];
+var FIELDS=["owner","business","form","ssm","sells","since","where","area","premises","customers","experience","competitors","marketing","suppliers","assets","sales","costs","staff","amount","use","plan","instalment","programme","contact"];
 function $(id){return document.getElementById(id)}
 function saveForm(){var o={};FIELDS.forEach(function(k){o[k]=$(k).value});try{localStorage.setItem("kk-doc-form",JSON.stringify(o))}catch(e){}return o}
 function loadForm(){try{var o=JSON.parse(localStorage.getItem("kk-doc-form")||"{}");FIELDS.forEach(function(k){if(o[k]!=null)$(k).value=o[k]})}catch(e){}}
@@ -150,18 +192,35 @@ function render(){
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
  $("kinds").innerHTML=KINDS.map(function(k){var fr=k==="profile"&&ST.freeProfile;
   return '<button type="button" class="kind" data-k="'+k+'" aria-pressed="'+(k===kind)+'"><b>'+esc(t("k_"+k))+'</b><span>'+esc(t("d_"+k))+'</span><i class="'+(fr?"":"pay")+'">'+esc(fr?t("free"):(ST.paidLeft?t("paidLeft").replace("{n}",ST.paidLeft):t("rm5")))+'</i></button>'}).join("");
- $("money").classList.toggle("hide",kind==="profile");
+ $("money").classList.toggle("hide",kind==="profile");$("more").classList.toggle("hide",kind!=="plan");
  var fr=kind==="profile"&&ST.freeProfile;$("go").textContent=fr?t("makeFree"):(ST.paidLeft?t("make"):t("pay"));
  $("mine").classList.toggle("hide",!ST.docs.length);
  $("list").innerHTML=ST.docs.map(function(d,i){return '<div class="it"><span>'+esc(d.title||t("k_"+d.kind))+'<br><small style="color:var(--mute)">'+esc(new Date(d.created_at).toLocaleDateString(lang==="en"?"en-GB":"ms-MY"))+'</small></span><button type="button" data-open="'+i+'">'+esc(t("open"))+'</button></div>'}).join("");
 }
 function call(url,body){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
 function status(){return call(FN,{action:"status"}).then(function(j){if(j.ok){ST=j;render()}})}
+function cell(c,th){return th?'<th contenteditable="true">'+esc(c)+'</th>':'<td contenteditable="true">'+esc(c)+'</td>'}
+function tbl(rows,cls){if(!rows||!rows.length)return "";var n=rows[0].length;return '<table class="'+(cls||"")+(n>3?" wide":"")+'">'+rows.map(function(r,i){var last=i===rows.length-1&&/^(Jumlah|Total)$/.test(r[0]);return '<tr'+(last?' class="tot"':'')+'>'+r.map(function(c,k){return cell(c,i===0)}).join("")+'</tr>'}).join("")+'</table>'}
+function body(s){var h="";(s.p||[]).forEach(function(p){h+='<p contenteditable="true">'+esc(p)+'</p>'});
+ if(s.table)h+=tbl(s.table,(s.table[0]&&s.table[0].length>=3&&/RM|%/.test(s.table[0].join(" ")))?"num":"");
+ if(s.swot)h+='<div class="swot">'+s.swot.map(function(b){return '<div class="sw"><b>'+esc(b[0])+'</b><ul>'+(b[1]||[]).map(function(x){return '<li contenteditable="true">'+esc(x)+'</li>'}).join("")+'</ul></div>'}).join("")+'</div>';
+ if(s.list)h+='<ol class="att">'+s.list.map(function(x){return '<li contenteditable="true">'+esc(x)+'</li>'}).join("")+'</ol>';
+ if(s.note)h+='<p class="nt" contenteditable="true">'+esc(s.note)+'</p>';return h}
 function show(doc){
- var h='<h2 contenteditable="true">'+esc(doc.title)+'</h2><div class="meta" contenteditable="true">'+esc($("business").value||"")+(($("contact").value)?" · "+esc($("contact").value):"")+" · "+esc(new Date().toLocaleDateString(lang==="en"?"en-GB":"ms-MY",{day:"numeric",month:"long",year:"numeric"}))+'</div>';
- (doc.sections||[]).forEach(function(s){h+='<h3 contenteditable="true">'+esc(s.h)+'</h3>';(s.p||[]).forEach(function(p){h+='<p contenteditable="true">'+esc(p)+'</p>'});
-  if(s.table&&s.table.length){h+='<table>'+s.table.map(function(r,i){return '<tr>'+r.map(function(c){return i?'<td contenteditable="true">'+esc(c)+'</td>':'<th contenteditable="true">'+esc(c)+'</th>'}).join("")+'</tr>'}).join("")+'</table>'}});
- h+='<div class="foot">'+esc(t("foot"))+'</div>';
+ var h="";
+ if(doc.v===2&&doc.letter){var Lt=doc.letter;
+  h='<div class="ltr"><div class="lfrom" contenteditable="true">'+Lt.from.map(esc).join("<br>")+'</div><div class="ldate" contenteditable="true">'+esc(doc.date)+'</div><div class="lto" contenteditable="true">'+Lt.to.map(esc).join("<br>")+'</div><p contenteditable="true">'+esc(Lt.greet)+'</p><p class="lsub" contenteditable="true">'+esc(Lt.subject)+'</p>'+Lt.body.map(function(p){return '<p contenteditable="true">'+esc(p)+'</p>'}).join("")+'<p contenteditable="true">'+esc(Lt.close)+'</p><div class="sigsp"></div><p contenteditable="true">..............................<br>'+esc(Lt.name)+'</p></div>';
+ } else if(doc.v===2){
+  if(doc.cover){h+='<section class="cover"><div class="cv-top">'+esc(doc.title).toUpperCase()+'</div><h2 contenteditable="true">'+esc(doc.business)+'</h2><div class="cv-line"></div>'+(doc.cover.to?'<p contenteditable="true">'+esc(doc.cover.to)+'</p>':'')+'<p contenteditable="true">'+esc(doc.cover.by)+'</p><p contenteditable="true">'+esc(doc.area||"")+'</p><p contenteditable="true">'+esc(doc.date)+'</p></section>';
+   h+='<section class="toc"><h3>'+esc(doc.contentsH)+'</h3><ol>'+doc.sections.map(function(s){return '<li>'+esc(s.h)+'</li>'}).join("")+(doc.decl?'<li>'+esc(doc.decl.h)+'</li>':'')+'</ol></section>';}
+  else h+='<div class="hd2"><h2 contenteditable="true">'+esc(doc.title)+'</h2><div class="meta" contenteditable="true">'+esc(doc.business)+(doc.contact?' · '+esc(doc.contact):'')+' · '+esc(doc.date)+'</div></div>';
+  doc.sections.forEach(function(s,i){h+='<section class="sec"><h3 contenteditable="true">'+(i+1)+'. '+esc(s.h)+'</h3>'+body(s);
+   (s.sub||[]).forEach(function(u,k){h+='<h4 contenteditable="true">'+(i+1)+'.'+(k+1)+' '+esc(u.h)+'</h4>'+body(u)});h+='</section>'});
+  if(doc.decl){var D=doc.decl;h+='<section class="sec decl"><h3>'+(doc.sections.length+1)+'. '+esc(D.h)+'</h3><p contenteditable="true">'+esc(D.text)+'</p><table class="sig"><tr><td>'+esc(D.sign)+'</td><td class="ln"></td></tr><tr><td>'+esc(D.name)+'</td><td class="ln" contenteditable="true">'+esc(D.nameVal)+'</td></tr><tr><td>'+esc(D.date)+'</td><td class="ln"></td></tr></table></section>';}
+ } else {
+  h='<h2 contenteditable="true">'+esc(doc.title)+'</h2><div class="meta" contenteditable="true">'+esc($("business").value||"")+" · "+esc(new Date().toLocaleDateString(lang==="en"?"en-GB":"ms-MY",{day:"numeric",month:"long",year:"numeric"}))+'</div>';
+  (doc.sections||[]).forEach(function(s){h+='<h3 contenteditable="true">'+esc(s.h)+'</h3>'+body(s)});
+ }
  $("paper").innerHTML=h;document.querySelector(".noprint").classList.add("hide");$("out").classList.remove("hide");scrollTo(0,0)}
 function pay(){
  if(PLAY){toast(t("noPay"));return}
