@@ -62,7 +62,7 @@ textarea{min-height:76px;resize:vertical}
 #paper .cv-top{font:700 13px/1.4 Arial,sans-serif;letter-spacing:3px;color:#1a2b4a;margin-bottom:26px}
 #paper .cover h2{font-size:30px;margin:0 0 14px;color:#1a2b4a}
 #paper .cv-line{width:90px;height:3px;background:#1a2b4a;margin:0 auto 26px}
-#paper .cover p{margin:4px 0;font-size:15px}
+#paper .cover p{margin:4px 0;font-size:15px;text-align:center}
 #paper .toc{margin-bottom:24px}
 #paper .toc ol{margin:8px 0 0;padding-left:22px;line-height:1.9}
 #paper .sec h3{font:700 17px/1.3 Arial,sans-serif;color:#1a2b4a;border-bottom:2px solid #1a2b4a;padding-bottom:4px;margin:22px 0 8px}
@@ -89,7 +89,7 @@ textarea{min-height:76px;resize:vertical}
  .top,.noprint{display:none!important}
  .wrap{max-width:none;padding:0}
  #paper{border:0;border-radius:0;padding:0;margin:0}
- #paper h3,#paper h4,#paper tr,#paper .swot,#paper .decl{break-inside:avoid}
+ #paper h3,#paper h4,#paper tr,#paper table,#paper .swot,#paper .decl,#paper ol.att{break-inside:avoid}
  #paper h3,#paper h4{break-after:avoid}
  #paper .cover,#paper .toc{break-after:page}
  #paper .cover{border:3px double #1a2b4a;min-height:240mm;display:flex;flex-direction:column;justify-content:center}
@@ -202,7 +202,7 @@ function status(){return call(FN,{action:"status"}).then(function(j){if(j.ok){ST
 function cell(c,th){return th?'<th contenteditable="true">'+esc(c)+'</th>':'<td contenteditable="true">'+esc(c)+'</td>'}
 function tbl(rows,cls){if(!rows||!rows.length)return "";var n=rows[0].length;return '<table class="'+(cls||"")+(n>3?" wide":"")+'">'+rows.map(function(r,i){var last=i===rows.length-1&&/^(Jumlah|Total)$/.test(r[0]);return '<tr'+(last?' class="tot"':'')+'>'+r.map(function(c,k){return cell(c,i===0)}).join("")+'</tr>'}).join("")+'</table>'}
 function body(s){var h="";(s.p||[]).forEach(function(p){h+='<p contenteditable="true">'+esc(p)+'</p>'});
- if(s.table)h+=tbl(s.table,(s.table[0]&&s.table[0].length>=3&&/RM|%/.test(s.table[0].join(" ")))?"num":"");
+ if(s.table)h+=tbl(s.table,(s.table[0]&&/(^|\s)(RM|%)(\s|$)/.test(s.table[0].join(" ")))?"num":"");
  if(s.swot)h+='<div class="swot">'+s.swot.map(function(b){return '<div class="sw"><b>'+esc(b[0])+'</b><ul>'+(b[1]||[]).map(function(x){return '<li contenteditable="true">'+esc(x)+'</li>'}).join("")+'</ul></div>'}).join("")+'</div>';
  if(s.list)h+='<ol class="att">'+s.list.map(function(x){return '<li contenteditable="true">'+esc(x)+'</li>'}).join("")+'</ol>';
  if(s.note)h+='<p class="nt" contenteditable="true">'+esc(s.note)+'</p>';return h}
