@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tanya Susila.ai · KolabKu</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/kolabku/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#E0335F;--accSoft:#FDEBEF;--tile:#FCE8EE;--bg:#FAF7F4;--card:#fff;--ink:#1F1B24;--mute:#6E6875;--line:#ECE6E1;--ok:#14866D;--okSoft:#E3F4EE;--warnSoft:#FFF7E0;--warnLine:#F3DFA2}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 60px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:56px;padding-bottom:0}
+.top img{height:30px;width:auto;display:block}
+.sp{flex:1}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:999px;display:flex;padding:3px}
+.lang button{border:0;background:none;font:600 13px inherit;font-family:inherit;color:var(--mute);padding:6px 12px;border-radius:999px;min-height:34px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accSoft);color:var(--acc)}
+h1{font-size:24px;line-height:1.15;margin:18px 0 4px;letter-spacing:-.5px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kind{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px;text-align:left;font:inherit;cursor:pointer;min-height:88px}
+.kind[aria-pressed=true]{border-color:var(--acc);background:var(--accSoft)}
+.kind b{display:block;font-size:15px}
+.kind span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.kind i{font-style:normal;display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--okSoft);color:var(--ok)}
+.kind i.pay{background:var(--tile);color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+label small{font-weight:400;color:var(--mute)}
+input,textarea,select{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:16px;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--acc);border:1.5px solid var(--acc)}
+.btn[disabled]{opacity:.6}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.warn{background:var(--warnSoft);border:1px solid var(--warnLine);border-radius:14px;padding:12px;font-size:14px;margin:12px 0}
+.no{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--mute);margin:12px 0}
+.hide{display:none!important}
+.cfm{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:600}.cfm input{width:22px;height:22px;flex:none;margin:0}
+#doclist .dr{border:1px solid #d6dbe6;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fff}
+#doclist .dr label{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:600;cursor:pointer}
+#doclist .dr input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
+#doclist .dr input.fill{margin:8px 0 0 32px;width:calc(100% - 32px)}
+#doclist .dr .mk{margin:6px 0 0 32px;background:none;border:0;color:#1d4ed8;font-weight:700;padding:4px 0;cursor:pointer}
+.list .it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.list .it:first-child{border-top:0}
+.list .it button{border:1.5px solid var(--acc);color:var(--acc);background:#fff;border-radius:999px;padding:6px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer;min-height:36px}
+/* printable document */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1F1B24;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw}
+
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;background:#fff;cursor:pointer;font-weight:600}
+.drop input{display:none}
+.fl{list-style:none;padding:0;margin:8px 0}.fl li{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff;font-size:14px}
+.fl li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl li span{flex:none;color:var(--mute)}
+.fl li.ok span{color:var(--ok)}.fl li.bad span{color:#c0392b}
+.ord{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;font-size:14px}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;background:var(--warnSoft)}
+.st.done{background:var(--okSoft);color:var(--ok)}
+.what{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.what ol{margin:6px 0 0;padding-left:20px}
+
+.kinds.k3{grid-template-columns:1fr}
+@media(min-width:620px){.kinds.k3{grid-template-columns:1fr 1fr 1fr}}
+.info{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin:6px 0 4px}
+.info ul{margin:4px 0 0;padding-left:18px}
+.req::after{content:" *";color:var(--acc)}
+.nl{font-size:12.5px;color:var(--mute);margin:16px 0 0}
+.who{display:flex;gap:12px;align-items:center;margin:16px 0 6px}.who .av{width:48px;height:48px;border-radius:50%;background:var(--accSoft);display:grid;place-items:center;font-size:24px;flex:none}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ex button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:500 13px inherit;font-family:inherit;cursor:pointer;min-height:36px}
+.brief h3{margin:0 0 4px;font-size:18px}.brief .tg{display:inline-block;font-size:12px;font-weight:700;background:var(--okSoft);color:var(--ok);border-radius:999px;padding:2px 10px}
+.brief ul{margin:4px 0 8px;padding-left:20px}.brief b.s{display:block;margin-top:10px;font-size:14px}
+.step{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.5px;text-transform:uppercase}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<script src="/vendor/supabase.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/kolabku/grants/"><img src="../app/logo.svg" alt="KolabKu" width="113" height="30"></a><span class="sp"></span>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="ms">BM</button><button type="button" data-l="en">EN</button></div></div></header>
+<main class="wrap">
+ <div class="who"><div class="av" aria-hidden="true">💬</div><div><h1 data-t="h1" style="margin:0"></h1><p class="sub" data-t="sub" style="margin:2px 0 0"></p></div></div>
+ <div id="login" class="card hide"><p data-t="login"></p><a class="btn" href="/kolabku/app/" data-t="loginB"></a></div>
+ <div id="main" class="hide">
+  <div class="card" id="s1">
+   <div class="step" data-t="st1"></div>
+   <label for="need"><span data-t="qNeed"></span></label>
+   <textarea id="need" maxlength="1500" style="min-height:130px" data-ph="phNeed"></textarea>
+   <div class="ex" id="ex"></div>
+   <label for="business"><span data-t="qBiz"></span> <small data-t="opt"></small></label><input id="business" maxlength="120">
+   <button class="btn" type="button" id="mk" data-t="mk"></button>
+   <p class="note" data-t="free"></p>
+  </div>
+  <div class="card hide" id="s2">
+   <div class="step" data-t="st2"></div>
+   <div class="brief" id="brief"></div>
+   <label for="edit"><span data-t="qEdit"></span> <small data-t="opt"></small></label><textarea id="edit" maxlength="800" data-ph="phEdit"></textarea>
+   <button class="btn ghost" type="button" id="redo" data-t="redo"></button>
+  </div>
+  <form class="card hide" id="s3" autocomplete="on">
+   <div class="step" data-t="st3"></div>
+   <div class="row2">
+    <div><label for="slot_date"><span data-t="qDate"></span></label><input id="slot_date" type="date"></div>
+    <div><label for="slot_time"><span data-t="qTime"></span></label><select id="slot_time"><option>10:00</option><option>12:00</option><option>15:00</option><option>17:00</option><option>20:00</option></select></div>
+   </div>
+   <label for="meet"><span data-t="qMeet"></span></label><select id="meet"><option value="wa" data-t="mWa"></option><option value="gm" data-t="mGm"></option><option value="vi" data-t="mVi"></option></select>
+   <label for="owner"><span data-t="qOwner"></span></label><input id="owner" maxlength="120">
+   <label for="contact"><span data-t="qContact"></span></label><input id="contact" maxlength="120" inputmode="tel">
+   <label class="cfm"><input type="checkbox" id="consent"> <span data-t="consent"></span></label>
+   <button class="btn" type="submit" id="go" data-t="send"></button>
+   <p class="note" data-t="price"></p>
+  </form>
+  <div id="mine" class="card hide"><b data-t="mine"></b><div id="list"></div></div>
+ </div>
+</main>
+<script>
+(function(){
+var SB_URL="https://okotkpoagvnrktpsftap.supabase.co",SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
+var FN=SB_URL+"/functions/v1/kolabku-acc";var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var lang="ms";try{var sv=sessionStorage.getItem("kk-g-lang");if(sv==="en"||sv==="ms")lang=sv}catch(e){}
+var T={ms:{h1:"Tanya Susila.ai",sub:"Beritahu apa yang perniagaan anda perlukan. Kami bina untuk anda.",
+st1:"Langkah 1 · Terangkan",st2:"Langkah 2 · Semak ringkasan",st3:"Langkah 3 · Pilih masa temujanji",
+qNeed:"Apa yang anda mahu kami bina atau uruskan?",phNeed:"Contoh: Saya ada kedai kek. Pelanggan order melalui WhatsApp dan saya catat dalam buku. Saya mahu sistem yang simpan order, ingatkan tarikh hantar dan kira jualan bulanan.",
+ex:["Sistem tempahan pelanggan","Balas WhatsApp automatik","Kedai online","Sistem stok dan invois","Laman web perniagaan","Sistem gaji pekerja"],
+qBiz:"Nama perniagaan",opt:"(jika ada)",mk:"✨ Susila.ai susun keperluan saya",working:"Susila.ai sedang menyusun…",free:"Percuma. Tiada bayaran untuk bertanya.",
+qEdit:"Ada yang perlu ditambah atau dibetulkan?",phEdit:"Contoh: saya juga mahu laporan dihantar ke e-mel setiap minggu",redo:"↻ Susun semula",
+lGoal:"Tujuan",lFeat:"Apa yang akan dibina",lUsers:"Siapa akan guna",lQ:"Kami akan tanya semasa temujanji",
+qDate:"Tarikh",qTime:"Masa",qMeet:"Temujanji melalui",mWa:"Panggilan WhatsApp",mGm:"Google Meet",mVi:"Jumpa di pejabat (Puncak Jalil)",
+qOwner:"Nama anda",qContact:"No. telefon (WhatsApp)",
+consent:"Saya bersetuju maklumat ini dikongsi dengan pasukan KolabKu untuk menyediakan sebut harga, dan maklumat adalah benar.",
+send:"Tempah temujanji",sending:"Sedang menghantar…",price:"Tiada bayaran sekarang. Selepas temujanji, kami hantar sebut harga. Anda bebas untuk tidak meneruskan.",
+needN:"Sila terangkan apa yang anda perlukan.",needB:"Sila buat ringkasan dahulu (Langkah 1).",needR:"Sila isi tarikh, nama dan telefon.",needC:"Sila tanda persetujuan.",past:"Sila pilih tarikh mulai esok.",
+sent:"✅ Temujanji ditempah. Kami akan sahkan melalui WhatsApp.",err:"Maaf, tidak berjaya. Cuba lagi.",mine:"Permintaan anda",
+login:"Sila log masuk ke KolabKu dahulu, kemudian buka halaman ini semula.",loginB:"Log masuk KolabKu",
+s_new:"Baru diterima",s_quoted:"Sebut harga dihantar",s_accepted:"Diterima",s_in_progress:"Sedang dibina",s_done:"Siap",s_cancelled:"Dibatalkan",price2:"Harga"},
+en:{h1:"Ask Susila.ai",sub:"Tell us what your business needs. We build it for you.",
+st1:"Step 1 · Describe",st2:"Step 2 · Check the summary",st3:"Step 3 · Pick an appointment time",
+qNeed:"What do you want us to build or handle?",phNeed:"e.g. I run a cake shop. Customers order on WhatsApp and I write it in a book. I want a system that keeps orders, reminds me of delivery dates and adds up monthly sales.",
+ex:["Customer booking system","Automatic WhatsApp replies","Online shop","Stock and invoice system","Business website","Staff payroll system"],
+qBiz:"Business name",opt:"(if any)",mk:"✨ Let Susila.ai organise my needs",working:"Susila.ai is organising…",free:"Free. No charge to ask.",
+qEdit:"Anything to add or correct?",phEdit:"e.g. I also want a weekly report sent to my email",redo:"↻ Organise again",
+lGoal:"Goal",lFeat:"What we'll build",lUsers:"Who will use it",lQ:"We'll ask at the appointment",
+qDate:"Date",qTime:"Time",qMeet:"Meet by",mWa:"WhatsApp call",mGm:"Google Meet",mVi:"Visit our office (Puncak Jalil)",
+qOwner:"Your name",qContact:"Phone (WhatsApp)",
+consent:"I agree this information is shared with the KolabKu team to prepare a quotation, and the information is true.",
+send:"Book appointment",sending:"Sending…",price:"No payment now. After the appointment we send you a quotation. You're free not to go ahead.",
+needN:"Please describe what you need.",needB:"Please make the summary first (Step 1).",needR:"Please fill in date, name and phone.",needC:"Please tick to agree.",past:"Please pick a date from tomorrow.",
+sent:"✅ Appointment booked. We'll confirm on WhatsApp.",err:"Sorry, that didn't work. Please try again.",mine:"Your requests",
+login:"Please log in to KolabKu first, then open this page again.",loginB:"Log in to KolabKu",
+s_new:"Received",s_quoted:"Quote sent",s_accepted:"Accepted",s_in_progress:"Being built",s_done:"Done",s_cancelled:"Cancelled",price2:"Price"}};
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+function $(id){return document.getElementById(id)}
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
+var token="",BR=null;
+function call(b){b.lang=lang;return fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function tomorrow(){var d=new Date(Date.now()+86400000);return d.toISOString().slice(0,10)}
+function drawBrief(){if(!BR){$("brief").innerHTML="";return}
+ var li=function(a){return '<ul>'+(a||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'};
+ $("brief").innerHTML='<h3>'+esc(BR.title)+'</h3>'+(BR.type?'<span class="tg">'+esc(BR.type)+'</span>':'')+
+  '<b class="s">'+esc(t("lGoal"))+'</b><div>'+esc(BR.goal)+'</div><b class="s">'+esc(t("lFeat"))+'</b>'+li(BR.features)+
+  (BR.users?'<b class="s">'+esc(t("lUsers"))+'</b><div>'+esc(BR.users)+'</div>':'')+(BR.questions&&BR.questions.length?'<b class="s">'+esc(t("lQ"))+'</b>'+li(BR.questions):'')}
+function render(){document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
+ document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
+ document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
+ $("ex").innerHTML=t("ex").map(function(x){return '<button type="button" data-ex="'+esc(x)+'">+ '+esc(x)+'</button>'}).join("");
+ $("slot_date").min=tomorrow();drawBrief()}
+function make(){var need=$("need").value.trim(),extra=$("edit").value.trim();if(need.length<10){toast(t("needN"));$("need").focus();return}
+ var b=$("mk"),r=$("redo");b.disabled=r.disabled=true;b.textContent=t("working");
+ call({action:"brief",need:need+(extra?"\n\n"+extra:""),business:$("business").value}).then(function(j){b.disabled=r.disabled=false;b.textContent=t("mk");
+  if(!j.ok){toast(j.error||t("err"));return}BR=j.brief;drawBrief();$("s2").classList.remove("hide");$("s3").classList.remove("hide");$("s2").scrollIntoView({behavior:"smooth",block:"start"})})
+ .catch(function(){b.disabled=r.disabled=false;b.textContent=t("mk");toast(t("err"))})}
+function briefText(){if(!BR)return "";return [BR.title,(BR.type?"Type: "+BR.type:""),"Goal: "+BR.goal,"Build:\n- "+(BR.features||[]).join("\n- "),(BR.users?"Users: "+BR.users:""),((BR.questions||[]).length?"Ask at appointment:\n- "+BR.questions.join("\n- "):""),($("edit").value.trim()?"Customer added: "+$("edit").value.trim():"")].filter(Boolean).join("\n")}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.l){lang=b.dataset.l;try{sessionStorage.setItem("kk-g-lang",lang)}catch(_){}render();mine();return}
+ if(b.dataset.ex!=null){var n=$("need");n.value=(n.value.trim()?n.value.trim()+"\n":"")+b.dataset.ex+": ";n.focus();return}
+ if(b.id==="mk"||b.id==="redo")make()});
+function mine(){if(!token)return;call({action:"mine"}).then(function(j){var o=((j&&j.orders)||[]).filter(function(x){return x.kind==="ask"});$("mine").classList.toggle("hide",!o.length);
+ $("list").innerHTML=o.map(function(x){return '<div class="ord"><b>'+esc(x.business)+'</b> · '+esc(new Date(x.created_at).toLocaleDateString(lang==="en"?"en-GB":"ms-MY"))+'<br><span class="st'+(x.status==="done"?" done":"")+'">'+esc(t("s_"+x.status))+'</span>'+(x.quote?' · '+esc(t("price2"))+': '+esc(x.quote):'')+'</div>'}).join("")})}
+$("s3").addEventListener("submit",function(e){e.preventDefault();
+ if(!BR){toast(t("needB"));return}
+ var d=$("slot_date").value;if(!d||!$("owner").value.trim()||!$("contact").value.trim()){toast(t("needR"));return}
+ if(d<tomorrow()){toast(t("past"));return}
+ if(!$("consent").checked){toast(t("needC"));$("consent").focus();return}
+ var go=$("go");go.disabled=true;go.textContent=t("sending");
+ var mt={wa:"WhatsApp call",gm:"Google Meet",vi:"Office visit (Puncak Jalil)"}[$("meet").value];
+ call({action:"submit",kind:"ask",business:($("business").value.trim()||BR.title),owner:$("owner").value,contact:$("contact").value,consent:true,files:[],
+  details:{need:$("need").value.trim(),brief:briefText(),slot_date:d,slot_time:$("slot_time").value,meet:mt}})
+ .then(function(j){go.disabled=false;go.textContent=t("send");if(!j.ok){toast(j.error||t("err"));return}
+  toast(t("sent"));BR=null;$("s3").reset();$("need").value="";$("edit").value="";$("s2").classList.add("hide");$("s3").classList.add("hide");render();mine();scrollTo(0,0)})
+ .catch(function(){go.disabled=false;go.textContent=t("send");toast(t("err"))})});
+render();
+sb.auth.getSession().then(function(r){var s=r&&r.data&&r.data.session;if(!s){$("login").classList.remove("hide");return}
+ token=s.access_token;$("main").classList.remove("hide");mine()});
+})();
+</script>
+</body>
+</html>

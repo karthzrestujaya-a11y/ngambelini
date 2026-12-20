@@ -79,9 +79,34 @@
 
   var n = 0;
   window.kkTrackClick = function (kind) {
-    if (n++ > 30) return;
+    if (n++ > 40) return;
     send(["kk1c", page, cc(), kind, (touch && touch.c) || camp || ""].join("|"), src || (touch && touch.s) || "direct");
   };
+  /* landing pages (20 Dec 2026, owner asked): did the visitor watch, stay, scroll, tap? Each step is sent once per page view. */
+  if (page === "landing") {
+    var sent = {};
+    var once = function (k) { if (!sent[k]) { sent[k] = 1; window.kkTrackClick(k); } };
+    var hv = document.getElementById("hv");
+    if (hv) {
+      hv.addEventListener("playing", function () { once("v_play"); });
+      hv.addEventListener("timeupdate", function () { if (hv.currentTime >= 8) once("v_8s"); });
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+      if (t.closest("#hs")) once("v_sound");
+      var a = t.closest("a[href]");
+      if (a && /\/kolabku\/app/.test(a.getAttribute("href") || "")) once("cta");
+    }, true);
+    var vis = 0, last = Date.now();
+    setInterval(function () {
+      var nw = Date.now(); if (document.visibilityState === "visible") vis += nw - last; last = nw;
+      if (vis >= 5e3) once("t5"); if (vis >= 15e3) once("t15"); if (vis >= 30e3) once("t30"); if (vis >= 60e3) once("t60");
+    }, 1000);
+    window.addEventListener("scroll", function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight; if (h <= 0) return;
+      var r = window.scrollY / h; if (r >= 0.5) once("s50"); if (r >= 0.9) once("s90");
+    }, { passive: true });
+  }
   /* grant finder: count taps on "Ask Susila.ai" (WhatsApp) and on official program links. Only the kind of link is sent. */
   if (page === "grants") {
     document.addEventListener("click", function (e) {
