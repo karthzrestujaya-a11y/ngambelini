@@ -41,6 +41,7 @@ label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
 .pill.on{border-color:var(--pink);background:rgba(255,61,110,.14)}
 #cPills{display:grid;grid-template-columns:repeat(3,1fr)}#cPills .pill{padding:10px 4px}
 body.kkTN #premBox{display:none!important}
+body.kkTN .noTN{display:none!important}
 .pill:not([data-c]){white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:flex;align-items:center;justify-content:center}#cPills .pill[data-c=SA]{grid-column:1/-1}
 [dir=rtl]{font-family:"Noto Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}.copy[dir=rtl]{padding:12px 12px 12px 64px;text-align:right}.copy[dir=rtl] button{right:auto;left:8px}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 14px;text-align:center;cursor:pointer;background:var(--card2)}
@@ -448,7 +449,7 @@ footer{font-size:13px!important;line-height:1.55!important}
     <div id="emBox" class="small" style="margin-top:8px"></div>
   </div>
   <a class="kkAbout" href="/kolabku/">What is KolabKu? See prices and how it works ›</a>
-  <footer>KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>AI can make mistakes. Check every video before you post. Label AI-made videos as AI-generated on TikTok.<br><span>We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></footer>
+  <footer>KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>AI can make mistakes. Check every video before you post. Label AI-made videos as AI-generated<span class="noTN"> on TikTok</span>.<br><span>We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></footer>
 </main>
 
 <!-- ============ APP ============ -->
@@ -688,7 +689,12 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var $=function(id){return document.getElementById(id)};
 var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic",LK:"Sri Lankan Tamil","ta-IN":"Tamil Nadu Tamil"};
 var LK_USERS=["wa601151280203@wa.ngambelini.com","kaarthigeyen.ramachandren.85@gmail.com"];
-try{var _qc=(new URLSearchParams(location.search).get("c")||"").toUpperCase();if(/^(MY|ID|PH|TH|VN|BR)$/.test(_qc)){localStorage.setItem("kk-country",_qc);localStorage.removeItem("kk-lang")}}catch(e){}
+try{var _q=new URLSearchParams(location.search),_qc=(_q.get("c")||"").toUpperCase();if(_qc==="IN"||_qc==="TA-IN")_qc="ta-IN";
+/* no ?c=: take the country from the ad campaign (kolabku_xx), then the phone's time zone, so ad visitors never fall back to Malaysia by mistake */
+if(!_qc&&!localStorage.getItem("kk-country")){var _cm=/kolabku_([a-z]{2})\b/.exec(_q.get("utm_campaign")||"");if(!_cm){try{_cm=/kolabku_([a-z]{2})\b/.exec((JSON.parse(localStorage.getItem("kk-touch")||"null")||{}).c||"")}catch(_e){}}
+ _qc=_cm?_cm[1].toUpperCase():"";if(_qc==="IN")_qc="ta-IN";
+ if(!_qc){var _z="";try{_z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(_e){}_qc=/Kolkata|Calcutta/.test(_z)?"ta-IN":/Colombo/.test(_z)?"LK":/Jakarta|Makassar|Jayapura|Pontianak/.test(_z)?"ID":/Manila/.test(_z)?"PH":/Bangkok/.test(_z)?"TH":/Ho_Chi_Minh|Saigon/.test(_z)?"VN":/^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem)/.test(_z)?"BR":""}}
+if(/^(MY|ID|PH|TH|VN|BR|LK|ta-IN)$/.test(_qc)){localStorage.setItem("kk-country",_qc);localStorage.removeItem("kk-lang")}}catch(e){}
 var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK|ta-IN)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},Math.min(9000,Math.max(3500,String(m).length*60)))}
@@ -804,6 +810,8 @@ document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function
 function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);kkTN(c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
 /* Tamil Nadu: TikTok is not available in India, so videos are for Instagram / YouTube / Facebook Reels; no Premium voice (English/other-language voice only). */
 function kkTN(c){try{var tn=c==="ta-IN";document.body.classList.toggle("kkTN",tn);var t=document.querySelector('#plat .pill[data-p="tt"]');if(t)t.classList.toggle("hide",tn);if(tn&&S.plat==="tt"){S.plat="ig";document.querySelectorAll("#plat .pill").forEach(function(x){x.classList.toggle("on",x.dataset.p==="ig")})}}catch(e){}}
+try{kkTN(S.country)}catch(e){}
+try{var _ab=document.querySelector(".kkAbout");if(_ab)_ab.href=S.country==="ta-IN"?"/kolabku/in/":/^(MY|ID|PH|TH|VN|BR)$/.test(S.country)?"/kolabku/?c="+S.country:"/kolabku/"}catch(e){}
 function kkIndiaUI(){try{var ok=!!(ME&&ME.india&&ME.india.open&&ME.india.open.indexOf("ta-IN")>=0);var p=$("tnPill");if(p)p.classList.toggle("hide",!ok);if(!ok&&S.country==="ta-IN")setCountry("MY")}catch(e){}}
 function loadFonts(c){try{if(document.fonts&&c==="ta-IN")document.fonts.load("800 52px 'Noto Sans Tamil'","தமிழ்").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="TH")document.fonts.load("800 52px 'Noto Sans Thai'","ไทยค่ะ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="VN")document.fonts.load("800 52px 'Plus Jakarta Sans'","ệ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="SA")arFont().then(function(){if(S.res)drawStill()})}catch(e){}}
 function arFont(){try{return document.fonts?Promise.all([document.fonts.load("800 52px 'Noto Sans Arabic'","يا جماعة"),document.fonts.load("600 22px 'Noto Sans Arabic'","الرابط")]).catch(function(){}):Promise.resolve()}catch(e){return Promise.resolve()}}
