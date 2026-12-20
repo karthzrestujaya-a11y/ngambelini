@@ -35,6 +35,7 @@ function prompt(kind: Kind, a: Record<string, string>, lang: string) {
   return `You write ${WHAT[kind]}
 Write in ${L}. Use ONLY the facts below. Never invent names, numbers, dates, awards, customers or registrations.
 If something needed is missing, write "[isi sendiri]" (Malay) or "[fill in]" (English) in its place.
+If the business form is IC only (no SSM), write "Tiada (IC sahaja)" (Malay) or "None (IC only)" (English) for the registration number, not a fill-in.
 Do not mention KolabKu, AI or how this was written. Plain words, short sentences, no emoji.
 Return JSON only: {"title": string, "sections": [{"h": string, "p": [string], "table": [[string]] (optional, first row = header)}]}
 
