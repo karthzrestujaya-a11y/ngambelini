@@ -1050,9 +1050,9 @@ if(!cut)return u;cut-=(cut-44)%2;var o=u.slice(0,cut),od=new DataView(o.buffer);
 async function getDub(){
   var prem=!!($("oPrem").checked&&!$("premBox").classList.contains("hide"))&&S.country!=="ta-IN";
   var k=S.country+S.voice+(prem?"|P":"");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
-  var subs=subsFor(S.country);var j=await api("dub",{country:S.country,voice:S.voice,premium:prem,lines:subs.map(function(x){return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})});
+  var subs=subsFor(S.country);var j=await api("dub",{country:S.country,voice:S.voice,premium:prem,lines:subs.map(function(x){return{start:x.start,end:x.end,text:x.text,g:(S.voice==="male"?"m":"f"),max:x.win?+(x.win*1.15).toFixed(2):0}})});
   for(var rt=0;rt<2&&(j.audio||[]).some(function(a){return !a});rt++){await new Promise(function(r){setTimeout(r,3000)});var miss=[];j.audio.forEach(function(a,i){if(!a)miss.push(i)});
-    var j2=await api("dub",{country:S.country,voice:S.voice,premium:prem&&!j.premium_fallback,lines:miss.map(function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})}).catch(function(){return{}});
+    var j2=await api("dub",{country:S.country,voice:S.voice,premium:prem&&!j.premium_fallback,lines:miss.map(function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:(S.voice==="male"?"m":"f"),max:x.win?+(x.win*1.15).toFixed(2):0}})}).catch(function(){return{}});
     miss.forEach(function(i,n){if(j2.audio&&j2.audio[n]){j.audio[i]=j2.audio[n];if(j2.texts&&j2.texts[n]){j.texts=j.texts||[];j.texts[i]=j2.texts[n]}}})}
   if(prem&&j.premium_fallback)toast("Premium voice busy — used standard voice, your premium credit was returned.");
   if((j.audio||[]).some(function(a){return !a}))throw new Error("The voice engine is busy. Please tap Make video again in a minute.");
