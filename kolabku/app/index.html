@@ -1985,7 +1985,7 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   var cur="";try{cur=clean(localStorage.getItem(K))||""}catch(e){}
   window.kkAffLink=function(){return cur};
   var boxes=[];
-  function mk(id){var b=el('<div class="kkAff"><label for="'+id+'">Your product / affiliate link (optional)</label><div class="kkAffR"><input type="url" id="'+id+'" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"><button type="button" class="kkAffX hide" aria-label="Clear link">✕</button></div><p class="kkAffH">Shopee, Lazada, TikTok Shop, Mercado Livre, or any link</p><p class="kkAffE hide">Please enter a valid link (starting with https://).</p><p class="kkAffT hide">TikTok hides links in captions — add your product in TikTok Shop when posting.</p></div>');
+  function mk(id){var b=el('<div class="kkAff"><label for="'+id+'">Your product / affiliate link (optional)</label><div class="kkAffR"><input type="url" id="'+id+'" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"><button type="button" class="kkAffX hide" aria-label="Clear link">✕</button></div><p class="kkAffH noTN">Shopee, Lazada, TikTok Shop, Mercado Livre, or any link</p><p class="kkAffE hide">Please enter a valid link (starting with https://).</p><p class="kkAffT hide">TikTok hides links in captions — add your product in TikTok Shop when posting.</p></div>');
     var inp=b.querySelector("input");inp.value=cur;
     inp.addEventListener("change",function(){save(inp.value,b)});inp.addEventListener("blur",function(){save(inp.value,b)});
     inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();inp.blur()}});
