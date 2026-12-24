@@ -380,6 +380,7 @@
       ((p.stories || []).map(function (s) { return storyCard(ctx, s, { hideAuthor: true, showCountry: true }); }).join("") ||
         '<p class="muted">' + L("Belum ada cerita.", "No stories yet.") + "</p>") +
       privacyBox(ctx) +
+      (p.is_me ? '<p><a href="/delete-account.html">' + L("Padam akaun saya", "Delete my account") + "</a></p>" : "") +
       (p.is_me ? '<div class="card"><h3 style="margin-top:0">🗑 ' + L("Padam data saya", "Delete my data") + '</h3><p class="small">' +
         L("Padam semua cerita, gambar, komen, suka, ikutan dan profil sosial anda. Mata dan tempat yang anda tambah kekal.", "Deletes all your stories, photos, comments, likes, follows and social profile. Your points and places you added stay.") +
         '</p><button class="btn ghost" id="pf-del">' + L("Padam semua data sosial saya", "Delete all my social data") + "</button></div>" : "");

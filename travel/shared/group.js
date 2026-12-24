@@ -101,7 +101,7 @@
       wait_10_min: L("Tunggu 10 minit sebelum lapor lagi untuk lintasan ini.", "Wait 10 minutes before reporting this crossing again."),
       daily_limit: L("Had harian laporan dicapai. Terima kasih!", "Daily report limit reached. Thanks!"),
       busy: L("Terlalu banyak laporan sekarang. Cuba sebentar lagi.", "Too many reports right now. Try again shortly."),
-      pass_required: L("Cipta kumpulan perlukan Pas Trip (RM5.92, 7 hari). Sertai kumpulan kawan: percuma.", "Creating a group needs the Trip Pass (RM5.92, 7 days). Joining a friend's group is free."),
+      pass_required: L("Cipta kumpulan perlukan Pas Trip. Sertai kumpulan kawan: percuma.", "Creating a group needs the Trip Pass. Joining a friend's group is free."),
       not_found: L("Kod kumpulan tidak dijumpai.", "Group code not found."),
       owner_only: L("Hanya ketua kumpulan boleh buat ini.", "Only the group owner can do this."),
       not_yours: L("Anda hanya boleh padam belanja anda sendiri.", "You can only delete your own spending."),

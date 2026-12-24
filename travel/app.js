@@ -103,6 +103,7 @@ function showPassOffer(reason) {
   const c = state.cfg.pass; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
   const why = { days: L("Plan lebih 3 hari perlukan Pas Trip.", "Plans longer than 3 days need the Trip Pass."), plans: L("Plan percuma anda sudah digunakan. Trip baharu perlukan Pas Trip.", "Your free plan is used. A new trip needs the Trip Pass."),
     scans: L("3 imbasan percuma sudah habis.", "Your 3 free scans are used."), translations: L("Terjemahan percuma sudah habis.", "Free translations are used."), photo_posts: L("2 foto percuma sudah habis.", "Your 2 free photos are used."), convoy: L("Mod konvoi & chat kumpulan dalam Pas Trip.", "Convoy mode & group chat are in the Trip Pass.") }[reason] || "";
+  if (window.NBN_PLAY) return modal(`<h2>${L("Had percuma dicapai", "Free limit reached")}</h2><p>${L("Ciri ini tidak boleh dibeli dalam app ini.", "This can't be bought in this app.")}</p>`);
   modal(`<h2>${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
     <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b> ${c.launch_promo_active ? `<s class="muted" style="font-size:16px">RM${c.normal_price.toFixed(2)}</s> <span class="badge b-cert">${L("Promo pelancaran", "Launch promo")}</span>` : ""}</p>
     <p class="muted">${L("Sah 7 hari", "Valid 7 days")}</p>
@@ -114,6 +115,7 @@ function showPassOffer(reason) {
   });
 }
 async function checkout(product) {
+  if (window.NBN_PLAY) return showPassOffer("");
   if (!state.me) return askLogin(() => checkout(product));
   try {
     const r = await api("/api/checkout", { product, demo: state.cfg.demo ? 1 : 0 });
@@ -700,6 +702,7 @@ views.legal = async (el) => {
       <li>${L("Foto menu/harga — dihantar ke penyedia AI untuk semakan, tidak disimpan oleh kami.", "Menu/price photos — sent to our AI provider for checking, not stored by us.")}</li>
       <li>${L("Pek dokumen (pasport, geran) — disimpan dalam telefon anda SAHAJA.", "Document pack (passport, grant) — stored on YOUR phone ONLY.")}</li></ul>
     <p>${L("Anda boleh minta akses, pembetulan atau pemadaman data di hello@ngambelini.com.", "You may request access, correction or deletion at hello@ngambelini.com.")}</p>
+    <p><a href="/privacy.html">${L("Notis privasi penuh", "Full privacy notice")}</a> · <a href="/delete-account.html">${L("Padam akaun", "Delete account")}</a></p>
     <h3>${L("Penafian", "Disclaimer")}</h3><p>${L("Peraturan sempadan, denda dan status halal boleh berubah. Maklumat dalam app ini panduan sahaja — sentiasa semak dengan pihak berkuasa rasmi dan sijil halal di kedai. Kami tidak bertanggungjawab atas saman, kerugian atau keputusan berdasarkan maklumat ini. AI boleh silap.", "Border rules, fines and halal status can change. This app is a guide only — always check with official authorities and the shop's halal certificate. We're not liable for fines, losses or decisions based on this information. AI can make mistakes.")}</p>
     <h3>${L("Pas Trip & bayaran balik", "Trip Pass & refunds")}</h3><p>${L("Pas sah 7 hari dari pembelian. Bayaran balik penuh jika diminta dalam 24 jam dan belum digunakan untuk ciri AI. Hubungi hello@ngambelini.com.", "The pass is valid 7 days from purchase. Full refund if requested within 24 hours and no AI features were used. Contact hello@ngambelini.com.")}</p>
     <h3>${L("Tempahan hotel, tiket & eSIM", "Hotel, ticket & eSIM bookings")}</h3><p>${L("NBN tidak menjual hotel, tiket atau eSIM. Bila anda tekan butang Deals, anda dibawa ke laman rakan kongsi (cth. Klook, Traveloka, EasyBook) dan membayar terus kepada mereka. Kontrak, harga, pembatalan dan bayaran balik adalah antara anda dan rakan kongsi itu — hubungi khidmat pelanggan mereka untuk sebarang masalah tempahan.", "NBN does not sell hotels, tickets or eSIMs. Deals buttons take you to the partner's site (e.g. Klook, Traveloka, EasyBook) and you pay them directly. The contract, price, cancellation and refund are between you and that partner — contact their customer service for any booking problem.")}</p>

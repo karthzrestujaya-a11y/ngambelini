@@ -36,6 +36,7 @@
   }
 
   async function view(el, ctx) {
+    if (window.NBN_PLAY) { location.hash = "#home"; return; }
     var L = ctx.L, esc = ctx.esc;
     document.body.classList.remove("is-front");
     log("contest_view", "");
