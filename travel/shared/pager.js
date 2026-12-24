@@ -20,6 +20,20 @@
     "#view .pg-dots button.on{width:22px;background:#14254B}" +
     "#view .pg-dots button::after{content:'';position:absolute;inset:-12px}#view .pg-dots button{position:relative}" +
     "#view .pg-dots .pg-ar{width:auto;height:26px;padding:0 12px;border-radius:13px;background:#14254B;color:#FFD23F;font:800 16px/26px system-ui}#view .pg-num{align-self:center;font:700 12px system-ui;color:#14254B;background:#fff;border-radius:10px;padding:3px 9px;box-shadow:0 1px 4px #14254b22}" +
+    "#view .pg-eat{margin:0 0 8px}#view .pg-srch{width:100%;box-sizing:border-box;height:40px;border:1.5px solid #14254b33;border-radius:12px;padding:0 12px;font-size:15px;margin:0 0 8px;background:#fff}" +
+    "#view .pg-eat #plist .place{position:relative;display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:center;padding:8px 32px 8px 12px!important;margin:0 0 7px!important;cursor:pointer;min-height:0}" +
+    "#view .pg-eat #plist .place>*{display:none!important}" +
+    "#view .pg-eat #plist .place>h3{display:block!important;grid-column:1/-1;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 3px}" +
+    "#view .pg-eat #plist .place>h3 .badge{display:none}" +
+    "#view .pg-eat #plist .place>div:nth-of-type(1){display:block!important;white-space:nowrap}" +
+    "#view .pg-eat #plist .place>div:nth-of-type(1):empty{display:none!important}" +
+    "#view .pg-eat #plist .place>.meta{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}" +
+    "#view .pg-eat #plist .place::after{content:'›';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:22px;color:#14254B}" +
+    "#view .pg-eat #plist .place.pg-off{display:none!important}" +
+    "#view .pg-lp{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 0}#view .pg-lp button{height:32px;min-width:44px;border:0;border-radius:16px;background:#14254B;color:#FFD23F;font:800 17px system-ui}#view .pg-lp button:disabled{opacity:.3}#view .pg-lp span{font:700 13px system-ui;color:#14254B}" +
+    "#view .pg-none{text-align:center;color:#667;font-size:14px;padding:14px}" +
+    ".pg-sheet{position:fixed;inset:0;z-index:49;background:#0007;display:flex;align-items:flex-end}.pg-sheet>div{background:#fff;width:100%;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 24px;box-sizing:border-box}" +
+    ".pg-sheet .pg-x{display:block;margin:0 0 6px auto;height:36px;min-width:44px;border:0;border-radius:18px;background:#FFE378;color:#14254B;font-weight:800}.pg-sheet .place{margin:0!important;box-shadow:none}" +
     "#view .pg-hint{position:absolute;right:10px;bottom:60px;font-size:12px;font-weight:700;color:#14254B;background:#FFE378;border-radius:12px;padding:4px 10px;box-shadow:0 2px 8px #14254b22;pointer-events:none;transition:opacity .4s}" +
     "}";
   document.head.appendChild(css);
@@ -62,11 +76,83 @@
   // split one block into a list of blocks (original keeps its id and the first piece)
   function split(el) {
     var parts = Array.prototype.slice.call(el.children);
-    if (parts.length < 2 || el.matches("select,button,a,svg,table,img,input,textarea")) return null;
+    if (parts.length < 2 || el.matches("select,button,a,svg,table,img,input,textarea,.pg-eat")) return null;
     el._pgKids = parts.slice();
     var out = [el];
     parts.slice(1).forEach(function (c) { var sh = el.cloneNode(false); sh.removeAttribute("id"); sh._pgShellOf = el; sh.appendChild(c); out.push(sh); });
     return out;
+  }
+  // Makan: search box + small cards, a short list per page, tap a card to see all of it
+  var eatQ = "", eatPage = 0;
+  function eatPrep() {
+    var pl = document.getElementById("plist");
+    if (!/^#eat/.test(location.hash) || !pl || pl.closest(".pg-eat")) return;
+    var lang = (document.documentElement.lang || "ms").slice(0, 2), ms = lang === "ms";
+    var box = document.createElement("div"); box.className = "pg-eat";
+    pl.parentNode.insertBefore(box, pl);
+    box.innerHTML = '<input class="pg-srch" type="search" placeholder="' + (ms ? "🔎 Cari nama atau kawasan" : "🔎 Search name or area") + '" aria-label="' + (ms ? "Cari tempat" : "Search places") + '">';
+    box.appendChild(pl);
+    var lp = document.createElement("div"); lp.className = "pg-lp";
+    lp.innerHTML = '<button type="button" aria-label="' + (ms ? "Sebelum" : "Previous") + '">‹</button><span></span><button type="button" aria-label="' + (ms ? "Seterusnya" : "Next") + '">›</button>';
+    box.appendChild(lp);
+    var none = document.createElement("div"); none.className = "pg-none"; none.textContent = ms ? "Tiada padanan." : "No match."; none.hidden = true; box.insertBefore(none, lp);
+    var inp = box.querySelector("input"); inp.value = eatQ;
+    var cards = Array.prototype.slice.call(pl.querySelectorAll(":scope > .place"));
+    var per = 6;
+    function show() {
+      busy = true;
+      var q = eatQ.trim().toLowerCase();
+      var hit = cards.filter(function (c) { return !q || c.textContent.toLowerCase().indexOf(q) >= 0; });
+      var n = Math.max(1, Math.ceil(hit.length / per));
+      if (eatPage >= n) eatPage = n - 1;
+      cards.forEach(function (c) { c.classList.add("pg-off"); });
+      hit.slice(eatPage * per, eatPage * per + per).forEach(function (c) { c.classList.remove("pg-off"); });
+      none.hidden = hit.length > 0;
+      lp.querySelector("span").textContent = (eatPage + 1) + " / " + n;
+      var b = lp.querySelectorAll("button"); b[0].disabled = eatPage === 0; b[1].disabled = eatPage >= n - 1;
+      lp.style.visibility = n > 1 ? "" : "hidden";
+      var scr = box.closest(".pg-scr");
+      if (scr && scr.scrollHeight > scr.clientHeight + 1 && per > 3) { per--; eatPage = 0; return show(); }
+      setTimeout(function () { busy = false; }, 0);
+    }
+    // how many small cards fit: measure one, leave room for the search box and page buttons
+    cards.forEach(function (c) { c.classList.add("pg-off"); });
+    if (cards[0]) {
+      cards[0].classList.remove("pg-off");
+      var ch = cards[0].getBoundingClientRect().height + 7;
+      var room = window.innerHeight - parseInt(getComputedStyle(document.documentElement).getPropertyValue("--pg-top") || 64) - parseInt(getComputedStyle(document.documentElement).getPropertyValue("--pg-bot") || 72) - 68 - 48 - 44 - 10;
+      per = Math.max(3, Math.min(8, Math.floor(room / ch)));
+    }
+    show();
+    inp.addEventListener("input", function () { eatQ = inp.value; eatPage = 0; show(); });
+    lp.querySelectorAll("button")[0].addEventListener("click", function () { eatPage--; show(); });
+    lp.querySelectorAll("button")[1].addEventListener("click", function () { eatPage++; show(); });
+    pl.addEventListener("click", function (e) {
+      var c = e.target.closest(".place"); if (!c || c.parentNode !== pl) return;
+      if (c.closest(".pg-sheet")) return;
+      if (e.target.closest("a,button,select,input") ) return;
+      openSheet(c, ms);
+    });
+  }
+  function openSheet(c, ms) {
+    busy = true;
+    var mark = document.createComment("pg"); c.parentNode.insertBefore(mark, c);
+    var sh = document.createElement("div"); sh.className = "pg-sheet";
+    sh.innerHTML = '<div role="dialog" aria-modal="true"><button type="button" class="pg-x">' + (ms ? "Tutup ✕" : "Close ✕") + "</button></div>";
+    sh.firstChild.appendChild(c); document.body.appendChild(sh);
+    setTimeout(function () { busy = false; }, 0);
+    function close() {
+      busy = true;
+      if (mark.parentNode) mark.parentNode.replaceChild(c, mark);
+      sh.remove(); document.removeEventListener("keydown", esc);
+      setTimeout(function () { busy = false; }, 0);
+    }
+    function esc(e) { if (e.key === "Escape") close(); }
+    sh.querySelector(".pg-x").addEventListener("click", close);
+    sh.addEventListener("click", function (e) { if (e.target === sh) close(); });
+    document.addEventListener("keydown", esc);
+    window.addEventListener("hashchange", close, { once: true });
+    sh.querySelector(".pg-x").focus();
   }
   function build() {
     if (!MQ.matches) { off(); return; }
@@ -77,6 +163,7 @@
       unwrap();
       document.documentElement.classList.remove("nbn-pg");
       bars();
+      if (MQ.matches) eatPrep();
       var list = Array.prototype.slice.call(view.children).filter(function (el) { return !el.matches("script,style,template"); });
       if (!list.length) return;
       var track = document.createElement("div"); track.className = "pg-track";
@@ -101,7 +188,7 @@
           }
           // almost empty screen: open up the next block instead of moving it away
           var usedH = kids[cut].getBoundingClientRect().top - s.getBoundingClientRect().top;
-          if (usedH < s.clientHeight * 0.4 && !kids[cut].matches(".card,.place,section,header")) {
+          if (usedH < s.clientHeight * 0.4 && !kids[cut].matches(".card,.place,section,header,.pg-eat")) {
             var pcs = split(kids[cut]);
             if (pcs) { var rf = kids[cut].nextSibling; pcs.forEach(function (pc) { s.insertBefore(pc, rf); }); continue; }
           }
