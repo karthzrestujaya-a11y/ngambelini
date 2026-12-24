@@ -29,7 +29,7 @@
       el.__nbnStart = true;
       el.innerHTML = '<section class="nbn-start">' +
         '<h1>' + esc(Lx("Nak buat apa hari ini?", "What would you like to do?")) + '</h1>' +
-        '<a class="st-b st-buy" href="/?shop=1"><span aria-hidden="true">🛒</span><b>Beli Murah</b><small>' + esc(Lx("Cari harga paling murah dan dapat duit balik Shopee", "Find the lowest price and get Shopee cash back")) + '</small></a>' +
+        '<a class="st-b st-buy" href="/?shop=1"><span aria-hidden="true">🛒</span><b>Beli Murah</b><small>' + esc(Lx("Banding harga & dapat duit balik Shopee", "Compare prices & get Shopee cash back")) + '</small></a>' +
         '<a class="st-b st-go" href="#home?trip"><span aria-hidden="true">✈️</span><b>Jalan-Jalan</b><small>' + esc(Lx("Plan trip percuma dengan AI, makan halal & tempat menarik", "Free AI trip plan, halal food & places to see")) + '</small></a>' +
         '<p class="st-note">' + esc(Lx("Percuma. Tak perlu daftar untuk mula.", "Free. No sign-up needed to start.")) + '</p></section>';
       el.querySelector(".st-buy").addEventListener("click", function () { log("visit", "start_buy"); });
