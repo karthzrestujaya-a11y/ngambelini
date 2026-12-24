@@ -86,7 +86,8 @@
   var eatQ = "", eatPage = 0;
   function eatPrep() {
     var pl = document.getElementById("plist");
-    if (!/^#eat/.test(location.hash) || !pl || pl.closest(".pg-eat")) return;
+    if (!/^#eat/.test(location.hash) || !pl) return;
+    var old = pl.closest(".pg-eat"); if (old) { if (old._calc) { old._calc(); old._show(); } return; }
     var lang = (document.documentElement.lang || "ms").slice(0, 2), ms = lang === "ms";
     var box = document.createElement("div"); box.className = "pg-eat";
     pl.parentNode.insertBefore(box, pl);
@@ -115,14 +116,22 @@
       if (scr && scr.scrollHeight > scr.clientHeight + 1 && per > 3) { per--; eatPage = 0; return show(); }
       setTimeout(function () { busy = false; }, 0);
     }
-    // how many small cards fit: measure one, leave room for the search box and page buttons
+    // how many small cards fit: measure one; try to keep the list on the same screen as the title and filters
+    box._calc = function () {
     cards.forEach(function (c) { c.classList.add("pg-off"); });
     if (cards[0]) {
       cards[0].classList.remove("pg-off");
       var ch = cards[0].getBoundingClientRect().height + 7;
-      var room = window.innerHeight - parseInt(getComputedStyle(document.documentElement).getPropertyValue("--pg-top") || 64) - parseInt(getComputedStyle(document.documentElement).getPropertyValue("--pg-bot") || 72) - 68 - 48 - 44 - 10;
-      per = Math.max(3, Math.min(8, Math.floor(room / ch)));
+      var cs = getComputedStyle(document.documentElement);
+      var scrH = window.innerHeight - (parseInt(cs.getPropertyValue("--pg-top")) || 64) - (parseInt(cs.getPropertyValue("--pg-bot")) || 72) - 10 - 58;
+      var above = Math.max(0, box.getBoundingClientRect().top - view.getBoundingClientRect().top);
+      var fixed = 48 + 44 + 10;
+      var same = Math.floor((scrH - above - fixed) / ch), alone = Math.floor((scrH - fixed) / ch);
+      per = Math.max(3, Math.min(8, same >= 3 ? same : alone));
     }
+    };
+    box._calc(); box._show = show;
+    box._fit = function () { var scr = box.closest(".pg-scr"); if (scr && scr.scrollHeight > scr.clientHeight + 1 && per > 3) show(); };
     show();
     inp.addEventListener("input", function () { eatQ = inp.value; eatPage = 0; show(); });
     lp.querySelectorAll("button")[0].addEventListener("click", function () { eatPage--; show(); });
@@ -193,13 +202,14 @@
             if (pcs) { var rf = kids[cut].nextSibling; pcs.forEach(function (pc) { s.insertBefore(pc, rf); }); continue; }
           }
           // a short title at the end goes with what follows it
-          while (cut > 1 && kids[cut - 1].getBoundingClientRect().height < 70 && /^H[1-4]$|^LABEL$/.test(kids[cut - 1].tagName)) cut--;
+          while (cut > 1 && kids[cut - 1].getBoundingClientRect().height < 70 && (/^H[1-4]$|^LABEL$/.test(kids[cut - 1].tagName) || (kids[cut - 1].getBoundingClientRect().height < 44 && !kids[cut - 1].querySelector("a,button,input,select,img,textarea")))) cut--;
           var nx = track.children[i + 1];
           if (!nx) { nx = newScr(); track.appendChild(nx); }
           var refNode = nx.firstChild;
           kids.slice(cut).forEach(function (m) { nx.insertBefore(m, refNode); });
         }
       }
+      track.querySelectorAll(".pg-eat").forEach(function (b) { if (b._fit) b._fit(); });
       var n = track.children.length;
       if (n > 1) {
         var lang = (document.documentElement.lang || "ms").slice(0, 2);

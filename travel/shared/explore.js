@@ -409,7 +409,7 @@
     var b = document.querySelector(".brand-txt b"), sm = document.querySelector(".brand-txt small"); if (!b || !sm) return;
     if (!BRAND) BRAND = [b.innerHTML, sm.innerHTML];
     var n = (location.hash || "#home").slice(1).split("?")[0];
-    if (n === "home" || n === "" || /\?me$/.test(location.hash)) { b.textContent = "NBN Travel"; sm.textContent = "Ngam Beli Ni"; }
+    if (n === "home" || n === "" || /\?me$/.test(location.hash)) { b.textContent = "NBN: Travel & Jimat"; sm.textContent = "Ngam Beli Ni"; }
     else { b.innerHTML = BRAND[0]; sm.innerHTML = BRAND[1]; }
   }
   window.addEventListener("hashchange", brandSwap);
