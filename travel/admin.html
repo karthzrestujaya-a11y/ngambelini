@@ -87,7 +87,7 @@
   function list(el, arr, fn, none) { $(el).innerHTML = arr.length ? arr.map(fn).join("") : "<div class='empty'>" + none + "</div>"; }
   async function load() {
     var r = await call("list");
-    if (r.status === 403) { say("This Google account is not an admin. Sign in with kaarti@rjd7.com."); $("app").hidden = true; return; }
+    if (r.status === 403) { say("This Google account is not an admin. Sign in with karthz.restujaya@gmail.com or kaarthigeyen.ramachandren85@gmail.com."); $("app").hidden = true; return; }
     if (r.status !== 200) { say("Could not load (" + r.status + ")."); return; }
     var b = r.body; say(""); $("app").hidden = false;
     $("nPlace").textContent = b.place_certs.length; $("nShop").textContent = b.shop_certs.length; $("nFeat").textContent = b.featured.length;

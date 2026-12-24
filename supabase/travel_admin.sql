@@ -4,7 +4,7 @@
 
 create or replace function public.travel_is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
-  select coalesce(lower(auth.jwt()->>'email'), '') = any (array['kaarti@rjd7.com','karthz.restujaya@gmail.com']);
+  select coalesce(lower(auth.jwt()->>'email'), '') = any (array['kaarti@rjd7.com','karthz.restujaya@gmail.com','kaarthigeyen.ramachandren85@gmail.com','kaarthigeyen.ramachandren.85@gmail.com']);
 $$;
 
 create or replace function public.travel_admin(p_path text, p_body jsonb default '{}'::jsonb) returns jsonb
