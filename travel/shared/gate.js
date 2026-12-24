@@ -6,6 +6,9 @@
    Texts in all four languages (BM / EN / 中文 / தமிழ்).
    A benefit banner sits at the top of the home page for visitors who are not logged in. */
 (function () {
+  // 25 Dec 2026 (Kaarti): no pop-up and no sign-up card when the app opens or a page changes.
+  // Sign-up is asked only when the user saves or earns something (askLogin is called by those buttons).
+  if (!window.NBN_GATE_ON) return;
   var FREE_PAGES = 1;                       // pages a visitor may open before the lock (was 2 until 6 Dec 2026)
   var LOCK_NOW = { community: 1 };          // tabs that always need an account
   var FREE_TAB = { plan: 1 };               // never locked and not counted: the free AI plan lives here
