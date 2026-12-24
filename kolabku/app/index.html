@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* Play Store app: no buy buttons (Google Play billing rule) */(function(){try{var p=/[?&]source=android/.test(location.search)||/^android-app:\/\/com\.restujaaya\.kolabku/.test(document.referrer);if(p)sessionStorage.setItem("kk-play","1");if(sessionStorage.getItem("kk-play")==="1")document.documentElement.classList.add("kk-play")}catch(e){}})();</script>
-<style>html.kk-play #kkPlans,html.kk-play .price1,html.kk-play a.kkAbout,html.kk-play #mCredits p{display:none!important}</style>
+<style>html.kk-play #kkPlans,html.kk-play .price1,html.kk-play a.kkAbout,html.kk-play #mCredits p,html.kk-play .kkNeed,html.kk-play a[href*="KolabKu%20top%20up"],html.kk-play p:has(>a[href*="try.elevenlabs.io"]),html.kk-play .hTools a[href="/kolabku/grants/"]{display:none!important}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam, Brazil &amp; India</title>
 <meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia, the Philippines, Thailand, Vietnam, Brazil and India. Turn a product photo into a selling video.">
@@ -449,7 +449,7 @@ footer{font-size:13px!important;line-height:1.55!important}
     <div id="emBox" class="small" style="margin-top:8px"></div>
   </div>
   <a class="kkAbout" href="/kolabku/">What is KolabKu? See prices and how it works ›</a>
-  <footer>KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>AI can make mistakes. Check every video before you post. Label AI-made videos as AI-generated<span class="noTN"> on TikTok</span>.<br><span>We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></footer>
+  <footer>KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="/kolabku/privacy.html">Privacy</a> · <a href="/kolabku/terms.html">Terms</a><br>AI can make mistakes. Check every video before you post. Label AI-made videos as AI-generated<span class="noTN"> on TikTok</span>.<br><span>We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></footer>
 </main>
 
 <!-- ============ APP ============ -->
@@ -1591,6 +1591,7 @@ function last(){if(sec.lastElementChild!==end)sec.appendChild(end)}
 new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last).observe(sec,{childList:true});wa();last()})();</script>
 <script>window.KK_EARLY_BIRD=true</script><script>if(document.documentElement.classList.contains("kk-play")){window.kkOpenPlans=function(){if(window.toast)toast("No credits left.")}}else{var k=document.createElement("script");k.src="/kolabku/pay.js?v=4";document.body.appendChild(k)}</script>
 <script src="/kolabku/wm.js?v=2" defer></script>
+<script src="/kolabku/policy.js?v=1" defer></script>
 <script>window.KK_SRV={url:"https://66-42-61-124.sslip.io",mode:"test"}</script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
 <script src="/attrib.js?v=2612041230"></script>
