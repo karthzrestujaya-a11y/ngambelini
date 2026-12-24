@@ -362,7 +362,7 @@ section[data-tab="photo"][data-only="0"] .kkPvC,section[data-tab="photo"][data-o
 .hBig{display:grid;gap:12px;margin:4px 0 8px}
 .hb{display:flex;align-items:center;gap:14px;min-height:88px;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);font:700 17px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer;width:100%}
 .hb svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hb.main{background:var(--pink);border-color:var(--pink);color:#fff}.hb.main svg{stroke:#fff}.hb:active{transform:scale(.98)}
+.hb.main{background:var(--pink);border-color:var(--pink);color:#fff;min-height:104px;font-size:18px}.hb.main svg{stroke:#fff}.hb.sec2{min-height:64px;font-size:15px;font-weight:600}.hb.sec2 svg{width:26px;height:26px}.hb:active{transform:scale(.98)}
 #hpLast{width:100%;justify-content:center;height:48px;margin:0 0 6px}
 .hMore{margin:6px 0 10px}.hMore summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 4px;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
 .hMore summary::-webkit-details-marker{display:none}.hMore summary:after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s}
@@ -398,6 +398,8 @@ footer{font-size:13px!important;line-height:1.55!important}
 
 
 @media (prefers-reduced-motion:reduce){.kkRing{animation-duration:2.5s}}
+
+/* 25 Dec 2026: phone taps at least 44px */#kkLang{min-height:44px;min-width:44px}.lnk{min-height:44px;display:inline-flex;align-items:center}.kkAbout{min-height:44px;display:flex;align-items:center;justify-content:center;margin:8px 0 0}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 </style>
 </head>
 <body>
@@ -420,8 +422,8 @@ footer{font-size:13px!important;line-height:1.55!important}
   </div>
   <p class="price1"><b id="lpPrice">XXXX</b><span> a month = </span><b>XX</b><span> videos · First 3 videos free</span></p>
   <div class="feat">
-    <button type="button" class="ft" data-go="video"><b>Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="photo"><b>Photo → video</b>A presenter sells your product<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>AI check</b>Score, hook, what to fix<span class="go">Try free ›</span></button>
   </div>
   <details class="more"><summary>More tools</summary>
@@ -467,7 +469,7 @@ footer{font-size:13px!important;line-height:1.55!important}
   <!-- VIDEO: 3 big steps. Extra settings live in one "More options" block. -->
   <section data-tab="home">
     <div class="hBal hide" id="hBal"></div>
-    <div class="hBig"><button type="button" class="hb main" data-kk="video"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg><span>Make my video speak another language</span></button><button type="button" class="hb" data-kk="photo2"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg><span>Turn a photo into a talking video</span></button></div><button type="button" class="hp hide" id="hpLast" data-kk="last"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>Use my last video</span></button>
+    <div class="hBig"><button type="button" class="hb main" data-kk="photo2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z"/></svg><span>Upload a product photo, get a selling video</span></button><button type="button" class="hb sec2" data-kk="video"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg><span>Make my video speak another language</span></button></div><button type="button" class="hp hide" id="hpLast" data-kk="last"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>Use my last video</span></button>
     <div class="hHead"><h3>Example videos</h3><button type="button" class="lnk" data-kk="contoh">See all</button></div>
     <div class="hEx"><button type="button" class="exv" data-kk="contoh" data-c="MY"><img src="/kolabku/s_MY.jpg" alt="" loading="lazy"><span class="tag">MY</span></button><button type="button" class="exv" data-kk="contoh" data-c="ID"><img src="/kolabku/s_ID.jpg" alt="" loading="lazy"><span class="tag">ID</span></button><button type="button" class="exv" data-kk="contoh" data-c="PH"><img src="/kolabku/s_PH.jpg" alt="" loading="lazy"><span class="tag">PH</span></button><button type="button" class="exv" data-kk="contoh" data-c="TH"><img src="/kolabku/s_TH.jpg" alt="" loading="lazy"><span class="tag">TH</span></button><button type="button" class="exv" data-kk="contoh" data-c="VN"><img src="/kolabku/s_VN.jpg" alt="" loading="lazy"><span class="tag">VN</span></button><button type="button" class="exv" data-kk="contoh" data-c="BR"><img src="/kolabku/s_BR.jpg" alt="" loading="lazy"><span class="tag">BR</span></button><button type="button" class="exv" data-kk="contoh" data-c="IN"><img src="/kolabku/s_IN.jpg" alt="" loading="lazy"><span class="tag">IN</span></button></div>
     <details class="hMore"><summary>More tools</summary>
@@ -809,7 +811,15 @@ function openTab(t){placeCountry(t);document.querySelectorAll("#tabs button").fo
 document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){openTab(b.dataset.t)}});
 function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);kkTN(c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
 /* Tamil Nadu: TikTok is not available in India, so videos are for Instagram / YouTube / Facebook Reels; no Premium voice (English/other-language voice only). */
-function kkTN(c){try{var tn=c==="ta-IN";document.body.classList.toggle("kkTN",tn);var t=document.querySelector('#plat .pill[data-p="tt"]');if(t)t.classList.toggle("hide",tn);if(tn&&S.plat==="tt"){S.plat="ig";document.querySelectorAll("#plat .pill").forEach(function(x){x.classList.toggle("on",x.dataset.p==="ig")})}}catch(e){}}
+function kkTN(c){try{var tn=c==="ta-IN";document.body.classList.toggle("kkTN",tn);try{kkTT(tn)}catch(e){}var t=document.querySelector('#plat .pill[data-p="tt"]');if(t)t.classList.toggle("hide",tn);if(tn&&S.plat==="tt"){S.plat="ig";document.querySelectorAll("#plat .pill").forEach(function(x){x.classList.toggle("on",x.dataset.p==="ig")})}}catch(e){}}
+/* 25 Dec 2026: TikTok is not available in India. While Tamil Nadu (ta-IN) is on, remove TikTok from every text on screen
+   (after the menus are translated) and put it back if the seller picks another country. */
+var kkTT=(function(){var on=false,orig=new WeakMap(),oa=new WeakMap(),ob=null,tm=0,t0=document.title;
+ function fix(s){return s.replace(/TikTok Shop,\s*/g,"").replace(/,\s*TikTok Shop/g,"").replace(/TikTok\s*·\s*/g,"").replace(/TikTok\s*\/\s*/g,"").replace(/TikTok,\s*/g,"").replace(/,\s*TikTok\b/g,"").replace(/TikTok Shop/g,"online shop").replace(/TikTok/g,"Instagram Reels")}
+ function walk(r){if(!r)return;var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n=r;while(n){if(n.nodeType===3){var v=n.nodeValue;if(v&&v.indexOf("TikTok")>=0){if(!orig.has(n))orig.set(n,v);n.nodeValue=fix(v)}}else if(n.nodeType===1){["placeholder","title","aria-label","alt"].forEach(function(k){var v=n.getAttribute&&n.getAttribute(k);if(v&&v.indexOf("TikTok")>=0){var m=oa.get(n)||{};if(!(k in m))m[k]=v;oa.set(n,m);n.setAttribute(k,fix(v))}})}n=w.nextNode()}}
+ function all(){walk(document.body);if(document.title.indexOf("TikTok")>=0)document.title=fix(document.title)}
+ return function(tn){if(tn===on)return;on=tn;if(tn){all();ob=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(all,40)});ob.observe(document.body,{childList:true,subtree:true,characterData:true});return}
+  if(ob)ob.disconnect();ob=null;document.title=t0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n;while((n=w.nextNode())){if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}var m=oa.get(n);if(m){for(var k in m)n.setAttribute(k,m[k]);oa.delete(n)}}}})();
 try{kkTN(S.country)}catch(e){}
 try{var _ab=document.querySelector(".kkAbout");if(_ab)_ab.href=S.country==="ta-IN"?"/kolabku/in/":/^(MY|ID|PH|TH|VN|BR)$/.test(S.country)?"/kolabku/?c="+S.country:"/kolabku/"}catch(e){}
 function kkIndiaUI(){try{var ok=!!(ME&&ME.india&&ME.india.open&&ME.india.open.indexOf("ta-IN")>=0);var p=$("tnPill");if(p)p.classList.toggle("hide",!ok);if(!ok&&S.country==="ta-IN")setCountry("MY")}catch(e){}}
@@ -1582,8 +1592,8 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;window.kkApi=api;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta.js?v=13" defer></script>
-<script src="/kolabku/i18n.js?v=46" defer></script>
+<script src="/kolabku/i18n-ta.js?v=14" defer></script>
+<script src="/kolabku/i18n.js?v=47" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
