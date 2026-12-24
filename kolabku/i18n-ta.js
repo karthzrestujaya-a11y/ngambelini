@@ -384,5 +384,14 @@ window.KK_TA = {
  "Reply to the first comments fast. It helps more people see your video.": "முதல் கமெண்ட்களுக்கு விரைவாகப் பதில் சொல்லுங்கள். அதிகமானோர் உங்கள் வீடியோவைப் பார்க்க உதவும்.",
  "Show the product price in your caption. People buy faster.": "கேப்ஷனில் பொருளின் விலையைக் குறிப்பிடுங்கள். மக்கள் விரைவாக வாங்குவார்கள்.",
  "Post the same video on every ticked platform. Each one gets its own caption.": "தேர்வு செய்த ஒவ்வொரு தளத்திலும் அதே வீடியோவைப் பதிவிடுங்கள். ஒவ்வொன்றுக்கும் தனி கேப்ஷன் உண்டு.",
- "On TikTok, add your product in TikTok Shop when you post.": "TikTok-ல் பதிவிடும்போது உங்கள் பொருளை TikTok Shop-ல் சேர்க்கவும்."
+ "On TikTok, add your product in TikTok Shop when you post.": "TikTok-ல் பதிவிடும்போது உங்கள் பொருளை TikTok Shop-ல் சேர்க்கவும்.",
+ "All sizes": "எல்லா size",
+ "Make square (1:1) and wide (16:9) copies for Instagram, Facebook and YouTube.": "Instagram, Facebook, YouTube-க்கு square (1:1), wide (16:9) copy எடுங்க.",
+ "Make all sizes": "எல்லா size-ம் எடு",
+ "Making sizes…": "Size எடுத்துக்கிட்டு இருக்கு…",
+ "Portrait 9:16": "Portrait 9:16",
+ "Square 1:1": "Square 1:1",
+ "Wide 16:9": "Wide 16:9",
+ "Download all": "எல்லாம் download",
+ "Could not make the other sizes on this phone. Try Chrome or Safari.": "இந்த phone-ல மற்ற size எடுக்க முடியல. Chrome அல்லது Safari-ல try பண்ணுங்க."
 };
