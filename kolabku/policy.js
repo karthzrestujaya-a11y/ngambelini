@@ -121,12 +121,15 @@
     if (!hasResult(c) || c.querySelector(".kkRep")) return;
     var rid = c.id + "-" + Date.now().toString(36), at = new Date().toISOString();
     var bar = document.createElement("div"); bar.className = "kkRep"; bar.setAttribute("data-rid", rid);
-    bar.innerHTML = '<span class="kkAiB">AI-generated</span><a class="kkRepB" target="_blank" rel="noopener">' + ICON.flag + '<span>Report this AI output</span></a>';
-    var a = bar.querySelector("a");
-    a.href = mailto("KolabKu: report AI output " + rid,
-      "I want to report this AI output (wrong, offensive, harmful or breaks someone's rights).\n\nResult ID: " + rid + "\nTool: " + TOOLS[c.id] +
-      "\nMade at: " + at + "\nUser ID: " + (uid() || "-") + "\nApp language: " + (document.documentElement.lang || "en") + "\n\nWhat is wrong:\n");
-    a.addEventListener("click", function () { setTimeout(function () { say("Thank you. We will check this result."); }, 300); });
+    bar.innerHTML = '<span class="kkAiB">AI-generated</span><button type="button" class="kkRepB">' + ICON.flag + '<span>Report this AI output</span></button>';
+    var btn = bar.querySelector("button");
+    // sent from inside the app (Play rule: reporting must not leave the app); saved by the server as a "client" log row
+    btn.addEventListener("click", function () {
+      if (btn.disabled || !window.kkApi) return;
+      btn.disabled = true;
+      window.kkApi("client_log", { msg: "AI_REPORT " + rid + " tool=" + TOOLS[c.id] + " at=" + at + " lang=" + (document.documentElement.lang || "en") })
+        .then(function () { say("Thank you. We will check this result."); }, function () { btn.disabled = false; say("Could not send. Please try again."); });
+    });
     c.appendChild(bar);
   }
   function watchResults() {
