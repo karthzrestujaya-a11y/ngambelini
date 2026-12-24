@@ -1,31 +1,41 @@
-/* KolabKu watermark (7 Dec 2026).
-   Every video gets a small "KolabKu · ngambelini.com" tag.
-   Paying users (any row in kk_payments) can switch it off in More. */
+/* KolabKu watermark. Every video gets a small "KolabKu · AI · ngambelini.com" tag.
+   Paying users (any row in kk_payments) can switch the KolabKu tag off in More,
+   but a small "AI-generated" mark always stays (AI content must be labelled). */
 (function () {
   var SB_URL = "https://okotkpoagvnrktpsftap.supabase.co", SB_KEY = "sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
   var sb = window.supabase.createClient(SB_URL, SB_KEY);
   var PAID = false;
   var TXT = {
-    en: ["Remove KolabKu tag from my videos", "Paid plans only. Free videos always carry a small KolabKu tag.", "Adding KolabKu tag…"],
-    ms: ["Buang tag KolabKu dari video saya", "Untuk pelan berbayar sahaja. Video percuma sentiasa ada tag kecil KolabKu.", "Menambah tag KolabKu…"],
-    id: ["Hapus tag KolabKu dari video saya", "Khusus paket berbayar. Video gratis selalu ada tag kecil KolabKu.", "Menambahkan tag KolabKu…"],
-    fil: ["Alisin ang KolabKu tag sa mga video ko", "Para lang sa may bayad na plan. Laging may maliit na KolabKu tag ang libreng video.", "Nilalagay ang KolabKu tag…"],
-    th: ["เอาแท็ก KolabKu ออกจากวิดีโอของฉัน", "เฉพาะแพ็กเกจที่จ่ายเงินเท่านั้น วิดีโอฟรีจะมีแท็ก KolabKu เล็กๆ เสมอ", "กำลังใส่แท็ก KolabKu…"],
-    vi: ["Bỏ nhãn KolabKu khỏi video của tôi", "Chỉ dành cho gói trả phí. Video miễn phí luôn có nhãn KolabKu nhỏ.", "Đang thêm nhãn KolabKu…"],
-    pt: ["Remover a marca KolabKu dos meus vídeos", "Só nos planos pagos. Vídeos grátis sempre têm uma pequena marca KolabKu.", "Adicionando a marca KolabKu…"]
+    en: ["Remove KolabKu tag from my videos", "Paid plans only. Free videos always carry a small KolabKu tag. A small “AI-generated” mark always stays.", "Adding KolabKu tag…"],
+    ms: ["Buang tag KolabKu dari video saya", "Untuk pelan berbayar sahaja. Video percuma sentiasa ada tag kecil KolabKu. Tanda kecil “AI-generated” sentiasa kekal.", "Menambah tag KolabKu…"],
+    id: ["Hapus tag KolabKu dari video saya", "Khusus paket berbayar. Video gratis selalu ada tag kecil KolabKu. Tanda kecil “AI-generated” selalu tetap ada.", "Menambahkan tag KolabKu…"],
+    fil: ["Alisin ang KolabKu tag sa mga video ko", "Para lang sa may bayad na plan. Laging may maliit na KolabKu tag ang libreng video. Laging may maliit na “AI-generated” na marka.", "Nilalagay ang KolabKu tag…"],
+    th: ["เอาแท็ก KolabKu ออกจากวิดีโอของฉัน", "เฉพาะแพ็กเกจที่จ่ายเงินเท่านั้น วิดีโอฟรีจะมีแท็ก KolabKu เล็กๆ เสมอ เครื่องหมาย “AI-generated” เล็กๆ จะยังอยู่เสมอ", "กำลังใส่แท็ก KolabKu…"],
+    vi: ["Bỏ nhãn KolabKu khỏi video của tôi", "Chỉ dành cho gói trả phí. Video miễn phí luôn có nhãn KolabKu nhỏ. Dấu nhỏ “AI-generated” luôn được giữ lại.", "Đang thêm nhãn KolabKu…"],
+    pt: ["Remover a marca KolabKu dos meus vídeos", "Só nos planos pagos. Vídeos grátis sempre têm uma pequena marca KolabKu. Uma pequena marca “AI-generated” sempre fica.", "Adicionando a marca KolabKu…"]
   };
   function t() { var l = (document.documentElement.lang || "en"); return TXT[l] || TXT[l.slice(0, 2)] || TXT.en; }
   function tagOn() { return !(PAID && localStorage.getItem("kk-notag") === "1"); }
   window.kkTagOn = tagOn;
 
   // Draw the tag on any canvas frame (top-left, clear of TikTok's right-side buttons and bottom caption).
+  function drawAiOnly(cx, W) {
+    var s = W / 1080, pad = 18 * s, x = 36 * s, y = 150 * s, h = 46 * s, txt = "AI-generated";
+    cx.save(); cx.textAlign = "left"; cx.textBaseline = "middle";
+    cx.font = "700 " + Math.round(26 * s) + "px system-ui,Segoe UI,Roboto,sans-serif";
+    var w = cx.measureText(txt).width + pad * 2, r = h / 2;
+    cx.globalAlpha = 0.8; cx.fillStyle = "rgba(0,0,0,.55)";
+    cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); cx.fill();
+    cx.globalAlpha = 0.95; cx.fillStyle = "#fff"; cx.fillText(txt, x + pad, y + h / 2 + 1);
+    cx.restore();
+  }
   function drawTag(cx, W, H) {
-    if (!tagOn()) return;
+    if (!tagOn()) { drawAiOnly(cx, W); return; }
     var s = W / 1080, pad = 22 * s, x = 36 * s, y = 150 * s;
     cx.save();
     cx.textAlign = "left"; cx.textBaseline = "middle";
     cx.font = "800 " + Math.round(34 * s) + "px system-ui,Segoe UI,Roboto,sans-serif";
-    var a = "KolabKu", b = " · ngambelini.com";
+    var a = "KolabKu", b = " · AI · ngambelini.com";
     var wa = cx.measureText(a).width;
     cx.font = "600 " + Math.round(28 * s) + "px system-ui,Segoe UI,Roboto,sans-serif";
     var wb = cx.measureText(b).width, h = 58 * s;
@@ -69,11 +79,11 @@
     return new File([blob], "KolabKu_" + Date.now() + (type.indexOf("mp4") >= 0 ? ".mp4" : ".webm"), { type: type });
   }
 
-  // When an AI photo->video result appears, swap in a tagged copy (unless tag is off).
+  // When an AI photo->video result appears, swap in a tagged copy (with the tag off, the “AI-generated” mark is still burnt in).
   function watchPhotoVideo() {
     var out = document.getElementById("pOut"); if (!out) return;
     new MutationObserver(async function () {
-      var vid = out.querySelector("video:not([data-kk])"); if (!vid || !tagOn()) return;
+      var vid = out.querySelector("video:not([data-kk])"); if (!vid) return;
       vid.setAttribute("data-kk", "1");
       var a = out.querySelector("a[download]"), url = vid.src;
       if (a) { a.style.opacity = ".5"; a.style.pointerEvents = "none"; a.textContent = "⏳ " + t()[2]; }
