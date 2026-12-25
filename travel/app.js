@@ -103,7 +103,6 @@ function showPassOffer(reason) {
   const c = state.cfg.pass; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
   const why = { days: L("Plan lebih 3 hari perlukan Pas Trip.", "Plans longer than 3 days need the Trip Pass."), plans: L("Plan percuma anda sudah digunakan. Trip baharu perlukan Pas Trip.", "Your free plan is used. A new trip needs the Trip Pass."),
     scans: L("3 imbasan percuma sudah habis.", "Your 3 free scans are used."), translations: L("Terjemahan percuma sudah habis.", "Free translations are used."), photo_posts: L("2 foto percuma sudah habis.", "Your 2 free photos are used."), convoy: L("Mod konvoi & chat kumpulan dalam Pas Trip.", "Convoy mode & group chat are in the Trip Pass.") }[reason] || "";
-  if (window.NBN_PLAY) return modal(`<h2>${L("Had percuma dicapai", "Free limit reached")}</h2><p>${L("Ciri ini tidak boleh dibeli dalam app ini.", "This can't be bought in this app.")}</p>`);
   modal(`<h2>${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
     <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b> ${c.launch_promo_active ? `<s class="muted" style="font-size:16px">RM${c.normal_price.toFixed(2)}</s> <span class="badge b-cert">${L("Promo pelancaran", "Launch promo")}</span>` : ""}</p>
     <p class="muted">${L("Sah 7 hari", "Valid 7 days")}</p>
@@ -112,17 +111,24 @@ function showPassOffer(reason) {
     <div class="card"><b>${L("Pek foto", "Photo pack")}: ${state.cfg.photo_pack.photos} ${L("foto", "photos")} RM${state.cfg.photo_pack.price.toFixed(2)}</b><br><button class="btn small ghost" id="buyPhotos" style="margin-top:6px">${L("Beli pek foto", "Buy photo pack")}</button></div>
     <p class="small muted">${L("Tempahan hotel, tour & eSIM sentiasa percuma untuk semua.", "Hotel, tour & eSIM booking links are always free for everyone.")}</p>`, (m) => {
     $("#buyPass", m).onclick = () => checkout("pass"); $("#buyPhotos", m).onclick = () => checkout("photo_pack");
+    if (window.NBN_PLAY && window.NBN_PLAYBILL) { /* Play app: prices + payment come from Google Play (same MYR price) */
+      window.NBN_PLAYBILL.prices().then((pr) => { try {
+        const pp = pr[window.NBN_PLAYBILL.sku.pass], ph = pr[window.NBN_PLAYBILL.sku.photo_pack];
+        const big = m.querySelector(".card.frame p b"); if (pp && big) big.textContent = pp;
+        const pk = $("#buyPhotos", m) && $("#buyPhotos", m).parentNode.querySelector("b"); if (ph && pk) pk.textContent = pk.textContent.replace(/RM[0-9.]+/, ph);
+      } catch (e) {} });
+    }
   });
 }
 async function checkout(product) {
-  if (window.NBN_PLAY) return showPassOffer("");
   if (!state.me) return askLogin(() => checkout(product));
+  if (window.NBN_PLAY) return window.NBN_PLAYBILL ? window.NBN_PLAYBILL.buy(product) : null;
   try {
     const r = await api("/api/checkout", { product, demo: state.cfg.demo ? 1 : 0 });
     if (r.url) { toast(L("Membuka halaman bayaran…", "Opening payment page…")); location.href = r.url; return; }
     if (r.me) { state.me = r.me; closeModal(); toast(L("Berjaya! (mod ujian)", "Done! (test mode)")); return route(); }
     modal(`<h2>${L("Bayar dengan DuitNow", "Pay with DuitNow")}</h2><div class="card frame"><p>${L("Jumlah", "Amount")}: <b>RM${r.pay.amount.toFixed(2)}</b></p><p>${L("Nama penerima", "Recipient")}: <b>${esc(r.pay.name)}</b></p><p>${L("Rujukan (wajib tulis)", "Reference (must write)")}: <b style="font-size:20px">${esc(r.pay.reference)}</b></p></div>
-      <p class="muted small">${L("Pas aktif selepas bayaran disahkan. Kad kredit (Stripe) akan datang.", "Your pass activates once payment is confirmed. Card payment (Stripe) coming soon.")}</p>`);
+      <p class="muted small">${L("Pas aktif selepas bayaran disahkan.", "Your pass activates once payment is confirmed.")}</p>`);
   } catch (e) { handleErr(e); }
 }
 

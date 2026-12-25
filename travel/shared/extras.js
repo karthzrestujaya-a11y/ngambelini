@@ -44,6 +44,7 @@
   }
   async function checkout(ctx, product) {
     if (!ctx.me) return ctx.askLogin();
+    if (window.NBN_PLAY) return window.NBN_PLAYBILL ? window.NBN_PLAYBILL.buy(product) : null;
     try {
       var r = await ctx.api("/api/checkout", { product: product, country: ctx.country });
       if (r && r.url) { location.href = r.url; return; }
@@ -106,7 +107,6 @@
     return '<div class="quota"><span>' + (q.pass ? "🎫 " + T(ctx, "Pas aktif", "Pass active") : T(ctx, "Percuma", "Free")) + "</span><span>🖼 " + (q.photo_posts_left || 0) + " " + T(ctx, "foto lagi", "photos left") + "</span></div>";
   }
   async function payBox(ctx, box) {
-    if (window.NBN_PLAY) { box.innerHTML = '<div class="card frame"><b>' + T(ctx, "Foto percuma sudah habis.", "Free photos used up.") + "</b></div>"; return; }
     var cfg = await getCfg(ctx); var pp = cfg.photo_pack || { price: 3.94, photos: 10 };
     var pass = cfg.pass || { launch_promo_active: true, launch_price: 5.92 }; var pr = pass.launch_promo_active ? pass.launch_price : pass.normal_price;
     box.innerHTML = '<div class="card frame"><b>' + T(ctx, "Foto percuma sudah habis.", "Free photos used up.") + '</b><p class="small">' +
@@ -114,6 +114,11 @@
       '</button><button class="btn ghost" id="xBuyPass">🎫 ' + T(ctx, "Pas Trip 7 hari", "7-day Trip Pass") + " RM" + Number(pr).toFixed(2) + "</button></div></div>";
     $("#xBuyPhotos", box).onclick = function () { checkout(ctx, "photo_pack"); };
     $("#xBuyPass", box).onclick = function () { checkout(ctx, "pass"); };
+    if (window.NBN_PLAY && window.NBN_PLAYBILL) window.NBN_PLAYBILL.prices().then(function (p) { try {
+      var a = p[window.NBN_PLAYBILL.sku.photo_pack], b = p[window.NBN_PLAYBILL.sku.pass];
+      if (a) $("#xBuyPhotos", box).textContent = $("#xBuyPhotos", box).textContent.replace(/RM[0-9.]+/, a);
+      if (b) $("#xBuyPass", box).textContent = $("#xBuyPass", box).textContent.replace(/RM[0-9.]+/, b);
+    } catch (e) {} });
   }
   async function viewShare(el, ctx) {
     if (!ctx.me) { el.innerHTML = '<h1>🖼 ' + T(ctx, "Buat post foto", "Make a photo post") + '</h1><p class="muted">' + T(ctx, "Log masuk dahulu.", "Please log in first.") + "</p>"; return ctx.askLogin(); }

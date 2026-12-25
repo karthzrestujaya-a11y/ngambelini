@@ -75,9 +75,9 @@
     if (introSeen() || document.getElementById("nbnIntro")) return;
     var where = CC === "MY" ? "" : CC === "ID" ? " Indonesia" : " Thailand";
     var S = [
-      ["community.jpg", "🛒💰", "Beli seperti biasa, dapat ganjaran", "Shop as usual and earn Shopee rewards."],
-      [CC === "MY" ? "eat.jpg" : "plan.jpg", "✈️🍛", "Jalan-jalan" + where + " tanpa stress", "Halal food, border queues and a free AI trip plan."],
-      ["road.jpg", "🎉", "Semua percuma. Jom mula!", "Everything is free. Let's start!"]
+      ["community.jpg", "🛒💰", Lx("Beli seperti biasa, dapat ganjaran", "Shop as usual, earn rewards"), Lx("Tampal link Shopee dalam NBN, beli macam biasa, ganjaran masuk akaun anda.", "Paste a Shopee link in NBN, buy as usual, and the reward goes to your account.")],
+      [CC === "MY" ? "eat.jpg" : "plan.jpg", "✈️🍛", Lx("Jalan-jalan" + where + " tanpa stress", "Travel" + where + " without stress"), Lx("Makanan halal, barisan sempadan dan plan trip AI percuma.", "Halal food, border queues and a free AI trip plan.")],
+      ["road.jpg", "🎉", Lx("Semua percuma. Jom mula!", "Everything is free. Let's start!"), Lx("Susila.ai sedia membantu di WhatsApp bila-bila masa.", "Susila.ai is ready to help on WhatsApp any time.")]
     ];
     var ov = document.createElement("div"); ov.id = "nbnIntro"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "NBN");
     ov.innerHTML = '<button type="button" class="ni-skip">' + esc(Lx("Langkau", "Skip")) + '</button><div class="ni-track">' +
