@@ -11,12 +11,15 @@ export const COUNTS_AS_NUDGE = (k: Kind) => k !== "reward_ready";
 export const WEEK_CAP = 2;
 export const DAY_CAP = 1;
 export const PAUSE_DAYS = 14;
+export const MIN_WITHDRAW = 5;          // DuitNow payout minimum (same as the rewards page)
+export const STOP_ALARM = 0.02;         // >2% of a day's sends replied STOP -> pause everything, tell admin
 export const PAUSE_AFTER_UNANSWERED = 2;
 const H = 3600e3, D = 24 * H;
 
 export type Member = {
   id: string; name: string; phone: string; lang: Lang;
   optedIn: boolean; stoppedAt?: number | null; pausedUntil?: number | null;
+  lessAt?: number | null;               // replied KURANG: 1 message a month, reward-ready only
   unansweredStreak: number; joinedAt: number; lastSeen?: number | null;
 };
 export type Facts = {
@@ -44,6 +47,10 @@ export function decide(m: Member, f: Facts, log: Sent[], now: number, links: { r
   if (!isMyPhone(m.phone)) return { act: "skip", why: "not a Malaysian number" };
   const lastWeek = log.filter((s) => now - s.at < 7 * D).length;
   const lastDay = log.filter((s) => now - s.at < D).length;
+  if (m.lessAt) {
+    const lastMonth = log.filter((s) => now - s.at < 30 * D).length;
+    if (lastMonth >= 1) return { act: "skip", why: "KURANG: 1 a month" };
+  }
   if (lastWeek >= WEEK_CAP) return { act: "skip", why: "weekly cap" };
   if (lastDay >= DAY_CAP) return { act: "skip", why: "daily cap" };
   const h = mytHour(now);
@@ -61,8 +68,9 @@ export function decide(m: Member, f: Facts, log: Sent[], now: number, links: { r
 
   // 1. reward ready: their own money, so it goes first and still goes during a pause (caps and quiet hours apply).
   //    It does not count as an unanswered nudge.
-  if (f.ready && f.ready.amount > 0 && !sentKey("reward_ready", f.ready.key))
+  if (f.ready && f.ready.amount >= MIN_WITHDRAW && !sentKey("reward_ready", f.ready.key))
     return go("reward_ready", f.ready.key, { amount: rm(f.ready.amount), link: links.rewards });
+  if (m.lessAt) return { act: "skip", why: "KURANG: reward-ready only" };
   if (m.pausedUntil && now < m.pausedUntil) return { act: "skip", why: "paused" };
   if (m.unansweredStreak >= PAUSE_AFTER_UNANSWERED) return { act: "pause", until: now + PAUSE_DAYS * D, why: "2 unanswered in a row" };
   // 2. welcome: day 1, then one more on day 3 only if they have not come back
@@ -88,10 +96,21 @@ export function decide(m: Member, f: Facts, log: Sent[], now: number, links: { r
   return { act: "skip", why: "nothing useful to say" };
 }
 
-// Member's reply on WhatsApp. STOP (any case, with or without words around it in ms/en) -> stop.
-export function readReply(text: string): "stop" | "answered" {
-  const t = String(text || "").trim().toLowerCase();
-  return /^(stop|berhenti|unsubscribe|henti)\b/.test(t) ? "stop" : "answered";
+// Member's reply on WhatsApp (typed text or a quick-reply button). Any case, anywhere in the message.
+// STOP wins over KURANG when both appear (safer for the member and for our number).
+const STOP_RE = /\b(stop|berhenti|henti|unsubscribe|unsub)\b|jangan\s+hantar|tak\s*nak\s+(mesej|terima)|don'?t\s+(send|message)/i;
+const LESS_RE = /\b(kurang|kurangkan|less|fewer)\b/i;
+export function readReply(text: string): "stop" | "less" | "answered" {
+  const t = String(text || "").trim();
+  if (STOP_RE.test(t)) return "stop";
+  if (LESS_RE.test(t)) return "less";
+  return "answered";
+}
+
+// Early warning: if more than 2% of today's sends got a STOP, pause ALL nudges and flag admin.
+export function healthCheck(sentToday: number, stopsToday: number): { pauseAll: boolean; rate: number } {
+  const rate = sentToday > 0 ? stopsToday / sentToday : 0;
+  return { pauseAll: sentToday > 0 && rate > STOP_ALARM, rate };
 }
 
 function hash(s: string) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }

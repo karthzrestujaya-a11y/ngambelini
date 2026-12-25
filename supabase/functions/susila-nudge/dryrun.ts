@@ -1,8 +1,13 @@
-// Dry run: 6 sample members over 14 days, hourly ticks. Shows who would get what and when. Sends nothing.
+// Dry run: 7 sample members (siti replied KURANG earlier) over 14 days, hourly ticks. Shows who would get what and when. Sends nothing.
 // deno run dryrun.ts
+import { tripTip } from "./feeds.ts";
 import { decide, COUNTS_AS_NUDGE, Member, Sent, Facts } from "./rules.ts";
 const H = 3600e3, D = 24 * H;
 const T0 = Date.UTC(2026, 11, 25, 0, 0); // 25 Dec 08:00 MYT
+// real NBN travel guide data (same files the Travel pages show)
+const EV = JSON.parse(Deno.readTextFileSync(new URL("../../../travel/data/events.json", import.meta.url))).events;
+const PL = JSON.parse(Deno.readTextFileSync(new URL("../../../travel/data/places.json", import.meta.url)));
+const trip = (town: string) => { const t = tripTip(town, "ms", T0, EV, PL); return t ? { place: town, deal: t.deal, link: L.app, key: town + t.key } : null; };
 const L = { rewards: "https://ngambelini.com/?shop=1&tab=wallet", app: "https://ngambelini.com/" };
 type S = { m: Member; facts: (t: number) => Facts; log: Sent[]; replies?: number[]; stopAt?: number };
 const mk = (o: Partial<Member>): Member => ({ id: "x", name: "x", phone: "60123456789", lang: "ms", optedIn: true, unansweredStreak: 0, joinedAt: T0 - 60 * D, lastSeen: T0, ...o });
@@ -10,13 +15,15 @@ const users: S[] = [
   { m: mk({ id: "aisyah", name: "Aisyah", joinedAt: T0 - 2 * H, lastSeen: T0 - 2 * H }), facts: () => ({}), log: [] },
   { m: mk({ id: "ravi", name: "Ravi", lang: "en", lastSeen: T0 - D }), facts: (t) => ({
       waiting: { amount: 1.8, item: "rice cooker", since: T0 - 6 * D, key: "w11" },
-      ready: t > T0 + 4 * D ? { amount: 1.8, key: "r11" } : null }), log: [] },
-  { m: mk({ id: "mei", name: "Mei Ling", lastSeen: T0 - 9 * D }), facts: () => ({ comebackDeal: { deal: "baucar Shopee RM5 hujung minggu ni", link: L.app, key: "cb1" } }), log: [] },
+      ready: t > T0 + 4 * D ? { amount: 6.4, key: "r11" } : null }), log: [] },
+  { m: mk({ id: "mei", name: "Mei Ling", lastSeen: T0 - 9 * D }), facts: () => ({ comebackDeal: { deal: "periuk nasi 1.8L sekarang RM89.00 (sebelum ni RM109.00)", link: L.app, key: "top7:89" } }), log: [] },
   { m: mk({ id: "hafiz", name: "Hafiz" }), facts: () => ({ priceDrop: { item: "kipas berdiri", old: 129, now: 99, link: L.app, key: "p3" },
-      trip: { place: "Hat Yai", deal: "pasar terapung Khlong Hae buka petang Sabtu", link: L.app, key: "t5" } }), log: [], replies: [] },
+      trip: trip("Hat Yai") }), log: [], replies: [] },
   { m: mk({ id: "kumar", name: "Kumar", lastSeen: T0 - 10 * D }), facts: () => ({ priceDrop: { item: "kasut sukan", old: 150, now: 110, link: L.app, key: "p8" },
-      trip: { place: "Penang", deal: "feri pagi kurang sesak", link: L.app, key: "t9" }, comebackDeal: { deal: "x", link: L.app, key: "cb9" } }), log: [], stopAt: T0 + 2 * D },
-  { m: mk({ id: "sg_user", name: "Tan", phone: "6591234567" }), facts: () => ({ ready: { amount: 3, key: "r1" } }), log: [] },
+      trip: trip("Penang"), comebackDeal: { deal: "periuk nasi 1.8L sekarang RM89.00 (sebelum ni RM109.00)", link: L.app, key: "top7:89" } }), log: [], stopAt: T0 + 2 * D },
+  { m: mk({ id: "sg_user", name: "Tan", phone: "6591234567" }), facts: () => ({ ready: { amount: 8, key: "r1" } }), log: [] },
+  { m: mk({ id: "siti", name: "Siti", lessAt: T0 - 60 * D }), facts: (t) => ({ trip: { place: "Hat Yai", deal: "x", link: L.app, key: "t1" },
+      ready: t > T0 + 3 * D ? { amount: 5.5, key: "r21" } : null }), log: [] },
 ];
 const rows: string[] = [];
 for (let t = T0; t < T0 + 14 * D; t += H) {

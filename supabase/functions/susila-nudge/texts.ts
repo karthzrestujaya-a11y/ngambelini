@@ -8,7 +8,13 @@ export type Kind = "reward_ready" | "reward_waiting" | "price_drop" | "trip" | "
 export type Lang = "ms" | "en";
 
 export const SIGN = "(Susila.ai)";
-export const STOP_LINE: Record<Lang, string> = { ms: "Balas STOP untuk berhenti", en: "Reply STOP to stop" };
+// Make stopping easier than blocking (a block hurts the 016 number's Meta quality rating; STOP / KURANG do not).
+export const STOP_LINE: Record<Lang, string> = {
+  ms: "Balas STOP untuk berhenti · KURANG untuk 1 mesej sebulan",
+  en: "Reply STOP to stop · LESS for 1 message a month",
+};
+// Quick-reply buttons on every template (allowed on Marketing and Utility templates).
+export const BUTTONS: Record<Lang, [string, string]> = { ms: ["Berhenti", "Kurangkan"], en: ["Stop", "Less"] };
 
 // {name} {amount} {item} {old} {new} {place} {deal} {link}
 const V: Record<Kind, Record<Lang, string[]>> = {
@@ -104,7 +110,7 @@ export function render(k: Kind, l: Lang, variant: number, f: Record<string, unkn
 export function templateOf(k: Kind, l: Lang, variant: number) {
   const tpl = V[k][l][variant], order: string[] = [];
   const text = tpl.replace(/\{(\w+)\}/g, (_, f) => { order.push(f); return `{{${order.length}}}`; });
-  return { name: `nbn_${k}_${variant + 1}`, lang: l, text: `${text}\n\n${STOP_LINE[l]}\n${SIGN}`, order };
+  return { name: `nbn_${k}_${variant + 1}`, lang: l, text: `${text}\n\n${STOP_LINE[l]}\n${SIGN}`, order, buttons: BUTTONS[l] };
 }
 export const allTemplates = () => (Object.keys(V) as Kind[]).flatMap((k) => (["ms", "en"] as Lang[]).flatMap((l) => V[k][l].map((_, i) => templateOf(k, l, i))));
 
