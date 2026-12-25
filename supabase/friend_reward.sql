@@ -12,6 +12,25 @@
 --     Same device or same internet connection (IP) as the inviter = flagged for admin (admin can cancel).
 --   * Paid out with the normal DuitNow payout once the member's total reaches RM5 (existing admin_payouts / admin_pay_user).
 
+-- 0. Stop early with a clear message if referral.sql / coinbox.sql have not been run.
+do $chk$
+declare miss text := '';
+begin
+  if to_regclass('public.referral_budget') is null then miss := miss || ' referral_budget'; end if;
+  if to_regclass('public.referral_payouts') is null then miss := miss || ' referral_payouts'; end if;
+  if to_regclass('public.clicks') is null then miss := miss || ' clicks'; end if;
+  if to_regclass('public.listings') is null then miss := miss || ' listings'; end if;
+  if not exists (select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='referred_by') then miss := miss || ' profiles.referred_by'; end if;
+  if not exists (select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='duitnow') then miss := miss || ' profiles.duitnow'; end if;
+  if not exists (select 1 from information_schema.columns where table_schema='public' and table_name='clicks' and column_name='platform') then miss := miss || ' clicks.platform'; end if;
+  if not exists (select 1 from information_schema.columns where table_schema='public' and table_name='clicks' and column_name='confirmed_at') then miss := miss || ' clicks.confirmed_at'; end if;
+  if not exists (select 1 from information_schema.columns where table_schema='public' and table_name='listings' and column_name='platform') then miss := miss || ' listings.platform'; end if;
+  if not exists (select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='sub_id') then miss := miss || ' profiles.sub_id'; end if;
+  if not exists (select 1 from information_schema.columns where table_schema='public' and table_name='profiles' and column_name='referred_at') then miss := miss || ' profiles.referred_at'; end if;
+  if to_regprocedure('public.is_admin()') is null then miss := miss || ' is_admin()'; end if;
+  if miss <> '' then raise exception 'Missing first:%', miss; end if;
+end $chk$;
+
 -- 1. Signals used to spot duplicate accounts. Only a hash of the IP is kept, never the IP itself.
 create table if not exists public.member_signals (
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -72,10 +91,20 @@ returns text language sql immutable as $$
     from (select lower(trim(coalesce(p,''))) as e) x
 $$;
 
-create or replace view public.member_phones as
-  select u.id as user_id, public._norm_phone(u.phone) as phone from auth.users u where coalesce(u.phone,'') <> ''
-  union select n.user_id, public._norm_phone(n.phone) from public.nudge_prefs n where coalesce(n.phone,'') <> ''
-  union select p.id, public._norm_phone(p.duitnow) from public.profiles p where p.duitnow ~ '^\+?6?0?1\d[\d -]{6,10}$';
+do $mp$
+begin
+  -- nudge_prefs only exists once the Susila.ai nudges SQL is run; leave it out until then.
+  if to_regclass('public.nudge_prefs') is not null then
+    execute $v$create or replace view public.member_phones as
+      select u.id as user_id, public._norm_phone(u.phone) as phone from auth.users u where coalesce(u.phone,'') <> ''
+      union select n.user_id, public._norm_phone(n.phone) from public.nudge_prefs n where coalesce(n.phone,'') <> ''
+      union select p.id, public._norm_phone(p.duitnow) from public.profiles p where p.duitnow ~ '^\+?6?0?1\d[\d -]{6,10}$'$v$;
+  else
+    execute $v$create or replace view public.member_phones as
+      select u.id as user_id, public._norm_phone(u.phone) as phone from auth.users u where coalesce(u.phone,'') <> ''
+      union select p.id, public._norm_phone(p.duitnow) from public.profiles p where p.duitnow ~ '^\+?6?0?1\d[\d -]{6,10}$'$v$;
+  end if;
+end $mp$;
 revoke all on public.member_phones from anon, authenticated;
 
 create or replace view public.member_logins as
