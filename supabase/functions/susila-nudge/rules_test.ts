@@ -1,4 +1,6 @@
-import { decide, readReply, Member, Sent, isMyPhone } from "./rules.ts";
+import { decide, readReply, healthCheck, type Member, type Sent, isMyPhone } from "./rules.ts";
+import { repliesFrom } from "./webhook.ts";
+import { tripTip } from "./feeds.ts";
 import { BANNED, render, variantCount, allTemplates, type Kind, type Lang } from "./texts.ts";
 
 const ok = (c: unknown, m: string) => { if (!c) throw new Error(m); };
@@ -8,7 +10,7 @@ const NOON = Date.UTC(2026, 11, 25, 3, 0);
 const L = { rewards: "https://ngambelini.com/?shop=1&tab=wallet", app: "https://ngambelini.com/" };
 const base = (o: Partial<Member> = {}): Member => ({ id: "u1", name: "Aisyah Rahman", phone: "60123456789", lang: "ms",
   optedIn: true, unansweredStreak: 0, joinedAt: NOON - 30 * D, lastSeen: NOON - 2 * D, ...o });
-const ready = { ready: { amount: 4.2, key: "r9" } };
+const ready = { ready: { amount: 6.4, key: "r9" } };
 
 Deno.test("not opted in / STOP / foreign number / paused -> nothing", () => {
   ok(decide(base({ optedIn: false }), ready, [], NOON, L).act === "skip", "optin");
@@ -40,7 +42,8 @@ Deno.test("2 unanswered in a row -> pause 14 days", () => {
 
 Deno.test("reward ready goes first, once per key, with name and amount", () => {
   const d = decide(base(), { ...ready, waiting: { amount: 1, item: "kasut", since: NOON - 9 * D, key: "w1" } }, [], NOON, L);
-  ok(d.act === "send" && d.kind === "reward_ready" && d.text.includes("Aisyah") && d.text.includes("RM4.20"), "ready first");
+  ok(d.act === "send" && d.kind === "reward_ready" && d.text.includes("Aisyah") && d.text.includes("RM6.40"), "ready first");
+  ok(decide(base(), { ready: { amount: 4.2, key: "r4" } }, [], NOON, L).act === "skip", "below RM5 minimum: not withdrawable yet, no message");
   const five = decide(base(), { ready: { amount: 5, key: "r5" } }, [], NOON, L);
   ok(five.act === "send" && five.text.includes("RM5 "), "ready first");
   const again = decide(base(), ready, [{ kind: "reward_ready", key: "r9", variant: 0, at: NOON - 8 * D }], NOON, L);
@@ -68,7 +71,7 @@ Deno.test("welcome day 1, then day 3 only if they did not come back", () => {
 Deno.test("wording changes: never the same version twice in a row", () => {
   const log: Sent[] = [{ kind: "reward_ready", key: "r1", variant: 0, at: NOON - 10 * D }];
   for (let i = 0; i < 20; i++) {
-    const d = decide(base({ id: "u" + i }), { ready: { amount: 3, key: "r" + (i + 2) } }, log, NOON, L);
+    const d = decide(base({ id: "u" + i }), { ready: { amount: 6, key: "r" + (i + 2) } }, log, NOON, L);
     ok(d.act === "send" && d.variant !== 0, "variant repeat " + i);
   }
 });
@@ -79,7 +82,7 @@ Deno.test("every version: STOP line, signed, no banned words, max one '!', no em
     for (const l of ["ms", "en"] as Lang[])
       for (let v = 0; v < variantCount(k, l); v++) {
         const t = render(k, l, v, f);
-        ok(/Balas STOP untuk berhenti|Reply STOP to stop/.test(t) && t.endsWith("(Susila.ai)"), "stop/sign " + k);
+        ok(/Balas STOP untuk berhenti · KURANG untuk 1 mesej sebulan|Reply STOP to stop · LESS for 1 message a month/.test(t) && t.endsWith("(Susila.ai)"), "stop/sign " + k);
         ok(!BANNED.test(t), "banned " + k + v);
         ok((t.match(/!/g) || []).length <= 1, "exclaim " + k);
         ok(!/\p{Extended_Pictographic}/u.test(t), "emoji " + k);
@@ -87,15 +90,51 @@ Deno.test("every version: STOP line, signed, no banned words, max one '!', no em
       }
 });
 
-Deno.test("STOP reply", () => {
-  ok(readReply("STOP") === "stop" && readReply(" stop please") === "stop" && readReply("Berhenti") === "stop", "stop");
+Deno.test("STOP / KURANG replies, any case, typed or button", () => {
+  for (const t of ["STOP", " stop please", "Berhenti", "UNSUBSCRIBE", "jangan hantar lagi", "Jangan Hantar", "tak nak mesej", "stop dan kurang"])
+    ok(readReply(t) === "stop", "stop: " + t);
+  for (const t of ["KURANG", "kurangkan", "Less", "less please"]) ok(readReply(t) === "less", "less: " + t);
+  for (const t of ["ok terima kasih", "berapa harga?", "Hentikan"]) ok(readReply(t) !== "less", "not less: " + t);
   ok(readReply("ok terima kasih") === "answered", "answered");
+});
+
+Deno.test("KURANG: only reward-ready, at most 1 a month", () => {
+  const m = base({ lessAt: NOON - 40 * D });
+  ok(decide(m, { trip: { place: "Hat Yai", deal: "x", link: "y", key: "t" } }, [], NOON, L).act === "skip", "no trip tip");
+  const d = decide(m, ready, [], NOON, L); ok(d.act === "send" && d.kind === "reward_ready", "reward still");
+  ok(decide(m, ready, [{ kind: "reward_ready", key: "old", variant: 0, at: NOON - 20 * D }], NOON, L).act === "skip", "1 a month");
+});
+
+Deno.test("early warning: >2% STOP today pauses everything", () => {
+  ok(!healthCheck(100, 2).pauseAll && healthCheck(100, 3).pauseAll, "2% ok, 3% pauses");
+  ok(!healthCheck(0, 0).pauseAll, "no sends");
+  ok(healthCheck(10, 1).pauseAll, "1 of 10");
+});
+
+Deno.test("webhook: typed text, template button, interactive button", () => {
+  const p = { entry: [{ changes: [{ value: { messages: [
+    { from: "60123456789", type: "text", text: { body: "stop" } },
+    { from: "60198765432", type: "button", button: { text: "Kurangkan", payload: "KURANG" } },
+    { from: "60111111111", type: "interactive", interactive: { button_reply: { id: "x", title: "Berhenti" } } }] } }] }] };
+  const r = repliesFrom(p);
+  ok(r.length === 3 && readReply(r[0].text) === "stop" && readReply(r[1].text) === "less" && readReply(r[2].text) === "stop", JSON.stringify(r));
+  ok(repliesFrom({}).length === 0 && repliesFrom(null).length === 0, "empty");
+});
+
+Deno.test("trip tip from guide data only; nothing when the town has no data", () => {
+  const ev = [{ id: "e1", name_ms: "Pesta Air", start: "2027-01-10", towns: ["Hat Yai"] }];
+  const pl = [{ id: "P2", name: "Pasar Kim Yong", category: "night_market", town: "Hat Yai" }];
+  const now = Date.UTC(2026, 11, 25);
+  ok(tripTip("Hat Yai", "ms", now, ev, pl)?.deal === "Pesta Air mula 10 Jan", "event first");
+  ok(tripTip("Hat Yai", "ms", now, [], pl)?.deal === "pasar malam Pasar Kim Yong", "place next");
+  ok(tripTip("Ipoh", "ms", now, ev, pl) === null, "no data -> null");
 });
 
 Deno.test("WhatsApp template rules: no template starts with a variable; names unique per language", () => {
   const seen = new Set<string>();
   for (const t of allTemplates()) {
     ok(!t.text.startsWith("{{"), "starts with variable " + t.name);
+    ok(t.buttons.length === 2 && t.buttons[0].length <= 20 && t.buttons[1].length <= 20, "2 quick replies " + t.name);
     ok(!seen.has(t.name + t.lang), "dup " + t.name); seen.add(t.name + t.lang);
   }
 });
