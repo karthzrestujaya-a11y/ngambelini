@@ -29,6 +29,8 @@
   var REC = ["Penang", "Sabah", "Bandung", "Ipoh", "Padang", "Sarawak"];
 
   function ctx() { return window.FX(); }
+  // 25 Dec 2026: 10-country place search (/travel/world/)
+  function WORLD() { var x = ctx(), L = x.L; return '<a class="ex-card ex-ctry" href="/travel/world/"><span style="display:flex;align-items:center;justify-content:center;height:122px;border-radius:12px;margin-bottom:8px;background:#8B1A1A;font-size:44px" aria-hidden="true">\ud83c\udf0f</span><b>' + esc(L("10 negara", "10 countries")) + "</b><small>" + esc(L("Cari tempat", "Find places")) + "</small></a>"; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var ALIAS = { "Sabah": "Kota Kinabalu", "Sarawak": "Kuching" };
   function townOf(name, x) {
@@ -62,7 +64,7 @@
       '<div class="ex-hrow"><h2 class="ex-h">' + esc(L("Negara", "Countries")) + "</h2></div>" +
       '<div class="ex-row">' + COUNTRIES.map(function (k) {
         return '<a class="ex-card ex-ctry' + (k.c === C ? " on" : "") + '" href="' + (k.c === C ? "#country" : SITE[k.c] + "#country") + '"><img loading="lazy" alt="" src="' + BASE + k.img + '.jpg"><b>' + esc(L(k.ms, k.en)) + "</b><small>" + esc(L(k.sub_ms, k.sub_en)) + "</small></a>";
-      }).join("") + "</div>" +
+      }).join("") + WORLD() + "</div>" +
       '<div class="ex-hrow"><h2 class="ex-h">' + esc(L("Lokasi popular", "Popular locations")) + '</h2><a href="#popular">' + esc(L("Lihat semua \u203a", "See all \u203a")) + "</a></div>" +
       '<div class="ex-row">' + popular.map(function (p) {
         return '<a class="ex-card" href="' + placeHref(p) + '"' + placeAttrs(p) + '><img loading="lazy" alt="" src="' + BASE + p[2] + '.jpg"><b>' + esc(p[0]) + "</b><small>" + esc(L(cName(p[1]).ms, cName(p[1]).en)) + "</small></a>";
@@ -114,7 +116,7 @@
       '<h2 class="ex-h">' + esc(L("Negara", "Countries")) + "</h2>" +
       '<div class="ex-row">' + COUNTRIES.map(function (k) {
         return '<a class="ex-card ex-ctry" href="' + (k.c === C ? "#country" : SITE[k.c] + "#country") + '"><img loading="lazy" alt="" src="' + BASE + k.img + '.jpg"><b>' + esc(L(k.ms, k.en)) + "</b><small>" + esc(L(k.sub_ms, k.sub_en)) + "</small></a>";
-      }).join("") + "</div>" +
+      }).join("") + WORLD() + "</div>" +
       '<div class="ex-hrow"><h2 class="ex-h">' + esc(L("Lokasi popular", "Popular locations")) + '</h2><a href="#popular">' + esc(L("Lihat semua \u203a", "See all \u203a")) + "</a></div>" +
       '<div class="ex-row">' + popular.slice(0, 6).map(function (p) {
         return '<a class="ex-pop exf-pop" href="' + placeHref(p) + '"' + placeAttrs(p) + ' style="background-image:linear-gradient(180deg,transparent 35%,#091224d0),url(' + BASE + p[2] + '.jpg)"><b>' + esc(p[0]) + "</b><small>" + esc(L(cName(p[1]).ms, cName(p[1]).en) + " \u00b7 " + L(p[3], p[4])) + "</small></a>";
