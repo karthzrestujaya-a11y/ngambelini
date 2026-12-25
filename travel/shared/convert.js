@@ -57,7 +57,8 @@
     waErr: { ms: "Tidak dapat mula. Cuba lagi atau guna emel.", en: "Couldn't start. Try again or use email.", zh: "无法开始，请重试或使用电邮。", ta: "தொடங்க முடியவில்லை. மீண்டும் முயலவும் அல்லது மின்னஞ்சல் பயன்படுத்தவும்." },
     wa: { ms: "Chat dengan kami di WhatsApp", en: "Chat with us on WhatsApp", zh: "WhatsApp 联系我们", ta: "WhatsApp-இல் எங்களுடன் பேசுங்கள்" },
     waText: { ms: "Hai NBN Travel, saya ada soalan tentang trip ke ", en: "Hi NBN Travel, I have a question about a trip to ", zh: "你好 NBN Travel，我想问关于去以下地方旅行的问题：", ta: "வணக்கம் NBN Travel, இந்தப் பயணம் பற்றி கேள்வி உள்ளது: " },
-    waNote: { ms: "Kami balas waktu pejabat. Kami tidak akan mesej anda dahulu.", en: "We reply in office hours. We never message you first.", zh: "我们在办公时间回复，绝不会主动发信息给您。", ta: "அலுவலக நேரத்தில் பதிலளிப்போம். நாங்கள் முதலில் உங்களுக்குச் செய்தி அனுப்ப மாட்டோம்." }
+    waNote: { ms: "Kami balas waktu pejabat. Kami hanya mesej anda jika anda setuju.", en: "We reply in office hours. We only message you if you said yes.", zh: "我们在办公时间回复。只有在您同意后才会发信息给您。", ta: "அலுவலக நேரத்தில் பதிலளிப்போம். நீங்கள் ஒப்புக்கொண்டால் மட்டுமே செய்தி அனுப்புவோம்." },
+    optin: { ms: "Ya, hantar update ganjaran & tip berguna ke WhatsApp saya (maks 2 seminggu, balas STOP untuk berhenti)", en: "Yes, send my reward updates & useful tips to my WhatsApp (max 2 a week, reply STOP to stop)", zh: "是的，把奖励更新和实用提示发到我的 WhatsApp（每周最多2条，回复 STOP 停止）", ta: "ஆம், என் வெகுமதி புதுப்பிப்புகளையும் பயனுள்ள குறிப்புகளையும் WhatsApp-க்கு அனுப்பவும் (வாரம் அதிகபட்சம் 2, நிறுத்த STOP என பதிலளிக்கவும்)" },
   };
   var CNAME = { TH: { ms: "Thailand", en: "Thailand", zh: "泰国", ta: "தாய்லாந்து" }, MY: { ms: "Malaysia", en: "Malaysia", zh: "马来西亚", ta: "மலேசியா" }, ID: { ms: "Indonesia", en: "Indonesia", zh: "印尼", ta: "இந்தோனேசியா" } };
   function t(k) { var o = S[k] || {}; return o[lang()] || o.en || k; }
@@ -86,8 +87,16 @@
   }
 
   // ---------- after a sign-in: log join/login once, welcome email, save the free plan ----------
+  // WhatsApp opt-in for Susila.ai updates (unticked by default). Saved to nudge_prefs once signed in.
+  // supabase/susila_nudge.sql must be run first; until then the call fails quietly and is retried next visit.
+  var K_OPT = "nbn-wa-optin";
+  function syncOptin(sb) {
+    var v = rd(K_OPT, null); if (v == null || rd(K_OPT + "-sent", null) === v || !sb || !sb.rpc) return;
+    sb.rpc("nudge_optin", { p_on: v === 1, p_lang: lang() === "en" ? "en" : "ms" }).then(function (r) { if (!r.error) wr(K_OPT + "-sent", v); }, function () {});
+  }
   function onSession(s) {
     if (!s || !s.user) return;
+    try { syncOptin(window.NBN_SB); } catch (e) {}
     var u = s.user, key = "nbn-joinlog-" + u.id, pend = rd(K_PEND, null);
     if (pend && Date.now() - (pend.at || 0) > 3600e3) { pend = null; wr(K_PEND, null); }
     var isNew = u.created_at && Date.now() - Date.parse(u.created_at) < 30 * 60e3;
@@ -177,6 +186,7 @@
     o.modal('<h2 class="login-h">' + esc(signup ? t("signupH") : t("loginH")) + "</h2>" +
       (why ? '<p class="small nbn-why">' + esc(why) + "</p>" : "") +
       '<p class="small muted nbn-perks">✓ ' + esc(t("perks")) + "</p>" +
+      '<label class="small nbn-optin" style="display:flex;gap:10px;align-items:flex-start;min-height:44px;margin:8px 0;cursor:pointer"><input type="checkbox" id="waOptin" style="width:22px;height:22px;flex:none;margin-top:1px"' + (rd(K_OPT, 0) === 1 ? " checked" : "") + "><span>" + esc(t("optin")) + "</span></label>" +
       '<button type="button" class="btn nbn-wa-login" id="waLogin">' + WA_ICON + "<span>" + esc(t("waLogin")) + '</span></button><div id="waBox"></div>' +
       (GOOGLE_ON && !INAPP ? googleBtnHtml("gLogin") : "") +
       (INAPP ? '<p class="small nbn-why">' + esc(t("inapp")) + "</p>" : "") +
@@ -189,6 +199,7 @@
       var q = function (s) { return m.querySelector(s); };
       var close = function () { o.closeModal && o.closeModal(); };
       q(".login-later").onclick = close; q(".nbn-legal").onclick = close;
+      if (q("#waOptin")) q("#waOptin").onchange = function () { wr(K_OPT, this.checked ? 1 : 0); wr(K_OPT + "-sent", null); };
       if (q("#gLogin")) q("#gLogin").onclick = startGoogle;
       q("#waLogin").onclick = function () {
         q("#waLogin").hidden = true;
