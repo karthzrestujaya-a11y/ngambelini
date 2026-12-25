@@ -22,6 +22,58 @@
   }
   function tripHash() { return /[?&]trip\b/.test(location.hash); }
 
+  // ---------- 0. First-open intro (25 Dec 2026, Kaarti: one app, many features; people must get it in 5 seconds) ----------
+  var CC = MY ? "MY" : (/\/id(\/|$)/.test(location.pathname) ? "ID" : "TH");
+  var IMG = (MY ? "../" : (CC === "ID" ? "../" : "")) + "img/hub/";
+  function hasView(k) {
+    if (V[k]) return true;
+    var F = window.NBN_FX || {};
+    for (var m in F) { try { if (F[m] && F[m].views && F[m].views[k]) return true; } catch (e) {} }
+    return false;
+  }
+  var ICONS = [["eat", "🍛", "Halal makan", "Halal food"], ["queue", "🚦", "Border jam", "Border queue"], ["plan", "🤖", "AI trip plan", "AI trip plan"], ["cashback", "💰", "Duit balik", "Cash back"]];
+  function iconRow() {
+    var h = ICONS.filter(function (i) { return hasView(i[0]); }).map(function (i) {
+      return '<a class="nbn-ic" href="#' + i[0] + '" data-ic="' + i[0] + '"><span aria-hidden="true">' + i[1] + '</span><b>' + esc(Lx(i[2], i[3])) + '</b></a>';
+    }).join("");
+    return h ? '<nav class="nbn-icons" aria-label="' + esc(Lx("Ciri", "Features")) + '">' + h + "</nav>" : "";
+  }
+  function bindIcons(el) { [].slice.call(el.querySelectorAll(".nbn-ic")).forEach(function (a) { a.addEventListener("click", function () { log("visit", "icon_" + a.dataset.ic); }); }); }
+  var INTRO_KEY = "nbn-intro1";
+  function introSeen() { try { return localStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return true; } }
+  function showIntro() {
+    if (introSeen() || document.getElementById("nbnIntro")) return;
+    var where = CC === "MY" ? "" : CC === "ID" ? " Indonesia" : " Thailand";
+    var S = [
+      ["community.jpg", "🛒💰", "Jimat bila beli, dapat duit balik", "Save when you shop and get Shopee cash back."],
+      [CC === "MY" ? "eat.jpg" : "plan.jpg", "✈️🍛", "Jalan-jalan" + where + " tanpa stress", "Halal food, border queues and a free AI trip plan."],
+      ["road.jpg", "🎉", "Semua percuma. Jom mula!", "Everything is free. Let's start!"]
+    ];
+    var ov = document.createElement("div"); ov.id = "nbnIntro"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "NBN");
+    ov.innerHTML = '<button type="button" class="ni-skip">' + esc(Lx("Langkau", "Skip")) + '</button><div class="ni-track">' +
+      S.map(function (x, i) {
+        return '<section class="ni-s"><div class="ni-img" style="background-image:url(' + IMG + x[0] + ')"><span class="ni-badge" aria-hidden="true">' + x[1] + '</span></div>' +
+          '<h2>' + esc(x[2]) + '</h2><p>' + esc(x[3]) + '</p>' +
+          (i === 2 ? '<button type="button" class="ni-go">' + esc(Lx("Mula", "Start")) + ' ›</button>' : '<button type="button" class="ni-next">' + esc(Lx("Seterusnya", "Next")) + ' ›</button>') + '</section>';
+      }).join("") + '</div><div class="ni-dots">' + S.map(function (x, i) { return '<button type="button" aria-label="' + (i + 1) + '"' + (i ? "" : ' class="on"') + '></button>'; }).join("") + "</div>";
+    document.body.appendChild(ov); document.documentElement.classList.add("nbn-intro-on");
+    var tr = ov.querySelector(".ni-track"), dots = [].slice.call(ov.querySelectorAll(".ni-dots button"));
+    function at() { return Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); }
+    function go(i) { tr.scrollTo({ left: i * tr.clientWidth, behavior: "smooth" }); }
+    tr.addEventListener("scroll", function () { var i = at(); dots.forEach(function (d, j) { d.classList.toggle("on", j === i); }); }, { passive: true });
+    dots.forEach(function (d, j) { d.onclick = function () { go(j); }; });
+    [].slice.call(ov.querySelectorAll(".ni-next")).forEach(function (b) { b.onclick = function () { go(at() + 1); }; });
+    function done(how) {
+      try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) {}
+      ov.remove(); document.documentElement.classList.remove("nbn-intro-on"); log("visit", "intro_" + how);
+      if (location.hash && location.hash !== "#home") location.hash = "#home";
+    }
+    ov.querySelector(".ni-skip").onclick = function () { done("skip"); };
+    ov.querySelector(".ni-go").onclick = function () { done("start"); };
+    ov.querySelector(".ni-next").focus();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showIntro); else showIntro();
+
   // ---------- 1. Malaysia start screen ----------
   var homeOrig = V.home;
   V.home = async function (el) {
@@ -31,9 +83,10 @@
         '<h1>' + esc(Lx("Nak buat apa hari ini?", "What would you like to do?")) + '</h1>' +
         '<a class="st-b st-buy" href="/?shop=1"><span aria-hidden="true">🛒</span><b>Beli Murah</b><small>' + esc(Lx("Banding harga & dapat duit balik Shopee", "Compare prices & get Shopee cash back")) + '</small></a>' +
         '<a class="st-b st-go" href="#home?trip"><span aria-hidden="true">✈️</span><b>Jalan-Jalan</b><small>' + esc(Lx("Plan trip percuma dengan AI, makan halal & tempat menarik", "Free AI trip plan, halal food & places to see")) + '</small></a>' +
-        '<p class="st-note">' + esc(Lx("Percuma. Tak perlu daftar untuk mula.", "Free. No sign-up needed to start.")) + '</p></section>';
+        iconRow() + '<p class="st-note">' + esc(Lx("Percuma. Tak perlu daftar untuk mula.", "Free. No sign-up needed to start.")) + '</p></section>';
       el.querySelector(".st-buy").addEventListener("click", function () { log("visit", "start_buy"); });
       el.querySelector(".st-go").addEventListener("click", function () { log("visit", "start_trip"); });
+      bindIcons(el);
       return;
     }
     el.__nbnStart = false;
@@ -45,6 +98,9 @@
     if (fxPrev) await fxPrev(el);
     try {
       var duo = el.querySelector("#nbnDuo"); if (duo) duo.remove();   // Duit Balik has its own tab now
+    } catch (e) {}
+    try {
+      if (!MY && !el.querySelector(".nbn-icons")) { var w = document.createElement("div"); w.innerHTML = iconRow(); var nav = w.firstChild; if (nav) { var hero = el.querySelector(".exf-hero"); if (hero && hero.parentNode) hero.parentNode.insertBefore(nav, hero.nextSibling); else el.insertBefore(nav, el.firstChild); bindIcons(el); } }
     } catch (e) {}
   };
 
@@ -222,6 +278,24 @@
     ".nbn-sheet .pg-x{display:block;margin:0 0 6px auto;height:36px;min-width:44px;border:0;border-radius:18px;background:#FFE378;color:#14254B;font-weight:800;cursor:pointer}.nbn-sheet>div>h2{margin:0 0 8px}" +
     ".eat-more-top{margin:4px 0 6px;padding:9px 12px;font-size:14px}" +
     ".eat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}" +
+    ".nbn-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0}" +
+    ".nbn-ic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:8px 2px;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(20,40,75,.10);text-decoration:none;color:#0A2A66;text-align:center}" +
+    ".nbn-ic span{font-size:24px;line-height:1}.nbn-ic b{font-size:11.5px;line-height:1.2}" +
+    ".home2 .nbn-icons{margin:10px 0 4px}" +
+    "html.nbn-intro-on,html.nbn-intro-on body{overflow:hidden}" +
+    "#nbnIntro{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(#FFF7E8,#fff);display:flex;flex-direction:column}" +
+    "#nbnIntro .ni-skip{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;min-width:64px;height:44px;border:0;border-radius:22px;background:#14254B1a;color:#14254B;font:800 15px system-ui;cursor:pointer}" +
+    "#nbnIntro .ni-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}#nbnIntro .ni-track::-webkit-scrollbar{display:none}" +
+    "#nbnIntro .ni-s{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:64px 22px 70px;box-sizing:border-box;text-align:center}" +
+    "#nbnIntro .ni-img{position:relative;width:100%;max-width:360px;aspect-ratio:4/3;border-radius:26px;background:#ddd center/cover;box-shadow:0 10px 28px rgba(20,40,75,.18)}" +
+    "#nbnIntro .ni-badge{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);padding:6px 14px;border-radius:24px;background:#fff;font-size:26px;box-shadow:0 4px 14px rgba(20,40,75,.18)}" +
+    "#nbnIntro h2{margin:22px 0 0;font-size:25px;line-height:1.2;color:#0A2A66}#nbnIntro p{margin:0;font-size:15px;color:#55607a;max-width:320px}" +
+    "#nbnIntro .ni-next,#nbnIntro .ni-go{margin-top:8px;min-width:200px;height:52px;border:0;border-radius:26px;background:#0A2A66;color:#fff;font:800 17px system-ui;cursor:pointer}" +
+    "#nbnIntro .ni-go{background:#EE4D2D}" +
+    "#nbnIntro .ni-dots{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}" +
+    "#nbnIntro .ni-dots button{position:relative;width:44px;height:24px;border:0;background:none;padding:0;cursor:pointer}#nbnIntro .ni-dots button::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:4px;background:#14254b33;transition:width .2s}" +
+    "#nbnIntro .ni-dots button.on::after{width:22px;margin-left:-11px;background:#14254B}" +
+    "@media (max-height:700px){#nbnIntro .ni-img{max-width:280px}#nbnIntro h2{font-size:22px}}" +
     "x-unused{}";
   document.head.appendChild(css);
 })();
