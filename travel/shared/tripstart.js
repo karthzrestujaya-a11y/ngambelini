@@ -3,7 +3,7 @@
    #trip then shows everything for that trip on one page:
      stay / getting there / SIM & insurance / things to do (partner links, commission only, no cash back),
      a rough RM cost estimate, "what do you still need?" Shopee list (the only part that earns Tabung cash back),
-     "Send my plan to WhatsApp" (016, Susila), and the full AI day-by-day plan as an optional button.
+     "Send my plan to WhatsApp" (016, Susila.ai), and the full AI day-by-day plan as an optional button.
    Every step is logged to the events table so we can see where people drop off. */
 (function () {
   var WA = "60164413310";
@@ -30,6 +30,7 @@
   var SUB = "guest";
   try { var aj = new URLSearchParams(location.search).get("ajak"); if (aj && /^[a-z0-9]{6,12}$/i.test(aj)) localStorage.setItem("nbn-ajak", aj.toLowerCase()); } catch (e) {}
   var claimed = false;
+  function nbnDev() { try { var d = localStorage.getItem("nbn-dev"); if (!d) { d = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem("nbn-dev", d); } return d; } catch (e) { return ""; } }
   function whoami() { // NBN_SB is created after this file loads, so ask at use time
     try {
       if (!window.NBN_SB) return Promise.resolve(SUB);
@@ -37,7 +38,8 @@
         var u = r && r.data && r.data.session && r.data.session.user; if (!u) return SUB;
         SUB = u.id.replace(/-/g, "").slice(0, 12);
         var code = localStorage.getItem("nbn-ajak");
-        if (code && !claimed) { claimed = true; window.NBN_SB.rpc("set_referrer", { p_code: code }).then(function () { localStorage.removeItem("nbn-ajak"); log("ref_claim", code); }, function () {}); }
+        if (code && !claimed) { claimed = true; window.NBN_SB.rpc("set_referrer", { p_code: code, p_device: nbnDev() }).then(function () { localStorage.removeItem("nbn-ajak"); log("ref_claim", code); }, function () {}); }
+        try { var sk = "nbn-sig-" + new Date().toISOString().slice(0, 10); if (!localStorage.getItem(sk)) { localStorage.setItem(sk, "1"); window.NBN_SB.rpc("note_signal", { p_device: nbnDev() }).then(function () {}, function () {}); } } catch (e) {}
         return SUB;
       }, function () { return SUB; });
     } catch (e) { return Promise.resolve(SUB); }
@@ -209,7 +211,7 @@
 
       (t.who === "family" ? '<a class="ts-nl" href="https://nestlearn.one/?utm_source=nbn_trip" target="_blank" rel="noopener"><b>' + esc(L("🎮 Anak bosan dalam perjalanan? Main kuiz NestLearn", "🎮 Kids bored on the trip? Play NestLearn quizzes")) + "</b><small>" + esc(L("Darjah 4–6, ikut silibus SK, SJKC & SJKT. Daftar percuma, cuba seminggu.", "Standard 4–6, follows the SK, SJKC & SJKT syllabus. Free sign-up, try for a week.")) + "</small></a>" : "") +
       '<button class="ts-wa" type="button">' + esc(L("📲 Hantar plan saya ke WhatsApp", "📲 Send my plan to WhatsApp")) + "</button>" +
-      '<p class="ts-fine" style="text-align:center">' + esc(L("Susila (016-441 3310) hantar plan & senarai anda. Percuma.", "Susila (016-441 3310) sends your plan & list. Free.")) + "</p>" +
+      '<p class="ts-fine" style="text-align:center">' + esc(L("Susila.ai (016-441 3310) hantar plan & senarai anda. Percuma.", "Susila.ai (016-441 3310) sends your plan & list. Free.")) + "</p>" +
       '<button class="ts-share" type="button">' + esc(L("👨‍👩‍👧 Kongsi dengan kawan & keluarga", "👨‍👩‍👧 Share with friends & family")) + "</button>" +
       '<p class="ts-fine" style="text-align:center">' + esc(L("Setiap kawan yang daftar = 1 plan AI percuma lagi untuk anda.", "Every friend who signs up = 1 more free AI plan for you.")) + "</p>" +
       '<a class="ts-full" href="#plan">' + esc(L("✨ Buat plan penuh hari demi hari (AI)", "✨ Make a full day-by-day plan (AI)")) + "</a>" +
@@ -238,7 +240,7 @@
   function sendWA(ctx, t, town, E) {
     var L = ctx.L;
     var items = NEED.filter(function (n) { return (t.need || []).indexOf(n[0]) > -1; }).map(function (n) { return n[3]; });
-    var msg = "Hi Susila, please send my NBN Travel plan:\n" +
+    var msg = "Hi Susila.ai, please send my NBN Travel plan:\n" +
       "📍 " + town.name + "\n📅 " + (t.from ? t.from + (t.to ? " to " + t.to : "") : "dates not set") +
       "\n👥 " + E.pax + " people (" + t.who + ")\n🍽️ " + (t.food === "halal" ? "Halal only" : "Any food") +
       "\n💰 Budget: " + t.budget + " (estimate " + rm(E.total) + ")" +

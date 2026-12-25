@@ -47,6 +47,10 @@ body.has-title .pagetitle{display:block}#wallet>h1,#me>h1{display:none}
 #wSeg{grid-template-columns:1fr 1fr!important;width:100%;background:#F1EBD3;border-radius:12px;padding:4px;gap:4px}#wSeg button{flex:1 1 0!important;justify-content:center;white-space:nowrap;border:0;border-radius:9px;padding:9px 6px;font-weight:700;font-size:14px;background:transparent;color:#5D6B62}#wSeg button.on{background:#fff;color:#0A2A66;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .admseg{grid-template-columns:repeat(3,1fr)!important}
 .jars{display:flex;flex-direction:column;gap:10px}.jar{background:#fff;border:1.5px solid #ecdca5;border-radius:16px;padding:10px;display:grid;grid-template-columns:96px 1fr;gap:2px 14px;align-items:center;text-align:left}.jar h4{margin:0;font-size:14px;grid-column:2;grid-row:1}.jar .glass{grid-row:1/4;grid-column:1;position:relative;height:96px;width:96px;margin:0;border:0!important;background:none!important;overflow:visible!important;border:3px solid #0A2A66;border-radius:10px 10px 26px 26px;overflow:hidden;background:#fffaf0}.jar .fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#f2c94c,#C9A227);height:0;transition:height .8s}.jar.ok .fill{background:linear-gradient(#5B8FDB,#1E4A8A)}.jar b{display:block;font-family:var(--display);font-size:24px;color:#0A2A66;grid-column:2}.jar small{grid-column:2}.jar small{font-size:11px;color:var(--muted)}
+/* admin dashboard 25 Dec 2026 */
+.gr-kpi{min-width:0;overflow-wrap:anywhere}#frKpis .gr-kpi b{font-size:16px}
+.adm-dash{display:grid;grid-template-columns:1fr;gap:10px}.ad-card{background:#fff;border:1.5px solid #ecdca5;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}.ad-card h3{margin:0;font-size:15px;color:#0A2A66}.ad-n{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.ad-n div{background:#FBF7EA;border-radius:12px;padding:8px}.ad-n b{display:block;font-size:19px;color:#0A2A66;font-family:var(--display)}.ad-n small{font-size:11.5px;color:var(--muted)}.ad-n .warn{background:#FDECEC}.ad-card .sbtn{min-height:44px}.ad-chk{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}.ad-chk .ok{color:#1F7A44;list-style:'✓  '}.adm-more>summary{cursor:pointer;font-weight:800;color:#0A2A66;padding:12px;background:#fff;border:1.5px dashed #d9cfa8;border-radius:14px;min-height:44px;box-sizing:border-box}.fr-row{background:#fff;border:1.5px solid #ecdca5;border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.fr-row .st{font-weight:800}.fr-row .sp{flex:1;min-width:150px;overflow-wrap:anywhere}.fr-row button{min-height:44px}
+@media (min-width:900px){.adm-dash{grid-template-columns:repeat(3,1fr)}.ad-wide{grid-column:1/-1}.ad-n{grid-template-columns:repeat(4,1fr)}}
 .gr-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gr-kpi{background:#fff;border:1.5px solid #ecdca5;border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}.gr-kpi b{font-family:var(--display);font-size:20px;color:#0A2A66}.gr-kpi small{font-size:11px;color:var(--muted)}.gr-kpi .i{font-size:18px}.gr-kpi.warn{border-color:#C8102E;background:#FDECEC}
 .gr-alarm{background:#FDECEC;border:1.5px solid #C8102E;color:#8a0f22;border-radius:12px;padding:10px;font-weight:700;font-size:13.5px}
 .gr-t{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:13.5px}.gr-bar{height:12px;background:#F1EBD3;border-radius:999px;overflow:hidden}.gr-bar i{display:block;height:100%;background:linear-gradient(90deg,#1E4A8A,#C9A227);border-radius:999px}
@@ -996,6 +1000,17 @@ body.on-cats .tabbar{z-index:70!important}
     <div class="seg admseg" hidden role="tablist"><button type="button" id="segGrowth" class="on">📈 Growth</button><button type="button" id="segPrices">Prices</button><button type="button" id="segCash">Rewards</button><button type="button" id="segRep">Reported</button><button type="button" id="segStats">Stats</button><button type="button" id="segSnap">Snaps</button><button type="button" id="segUsers">👥 Users</button></div>
     <div id="admGrowth" style="display:flex;flex-direction:column;gap:10px">
       <div id="grAlarm" class="gr-alarm" hidden></div>
+      <!-- 25 Dec 2026 (Kaarti: admin "really messy"): one simple dashboard first. Same RPCs, no data or logic change. -->
+      <div id="admDash" class="adm-dash">
+        <div class="ad-card"><h3>📅 Today</h3><div class="ad-n" id="adToday"></div></div>
+        <div class="ad-card"><h3>👥 Members</h3><div class="ad-n" id="adMem"></div></div>
+        <div class="ad-card"><h3>🎁 Member rewards</h3><div class="ad-n" id="adRw"></div><button type="button" class="sbtn" data-adgo="tapList">✅ Approve orders ›</button></div>
+        <div class="ad-card"><h3>💸 Payouts (DuitNow)</h3><div class="ad-n" id="adPay"></div><button type="button" class="sbtn" data-adgo="payList">Pay members ›</button></div>
+        <div class="ad-card"><h3>✈️ Travel passes sold</h3><div class="ad-n" id="adPass"></div></div>
+        <div class="ad-card"><h3>🤝 Friend reward (RM500 budget)</h3><div class="ad-n" id="adFr"></div><button type="button" class="sbtn ghost" data-adgo="frAdm">See invites ›</button></div>
+        <div class="ad-card ad-wide"><h3>⚠️ Things to check</h3><ul id="adChk" class="ad-chk"></ul></div>
+      </div>
+      <details class="adm-more"><summary>More numbers &amp; charts</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
       <div class="card" id="aiCard"><b>🤖 AI ads overview</b> <select id="aiDays" style="float:right;font-size:13px"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="365">All</option></select><div class="gr-kpis" id="aiKpis" style="margin-top:8px"></div><div id="aiCamp" style="display:flex;flex-direction:column;gap:4px;margin-top:8px"></div><div id="aiUsers" style="display:flex;flex-direction:column;gap:2px;margin-top:8px"></div><p class="fine" style="margin:4px 0 0">People who came from our AI ads (links with utm_source=ai_…). They stay marked even if they sign up later.</p></div>
       <div class="gr-kpis" id="grKpis"></div>
       <div class="card" id="grTargets"></div>
@@ -1003,18 +1018,23 @@ body.on-cats .tabbar{z-index:70!important}
       <div class="card"><b>Last 7 days</b><div id="grChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#7A8CA5">■</span> visitors &nbsp; <span style="color:#1E4A8A">■</span> new sign-ups &nbsp; <span style="color:#C9A227">■</span> photo searches &nbsp; <span style="color:#EE4D2D">■</span> Buy taps (all visitors)</p></div>
       <div class="card" id="moSocial"><b>📣 Facebook &amp; TikTok</b><div class="gr-kpis" id="moSoKpis" style="margin-top:8px"></div><div id="moSoChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#1877F2">■</span> Facebook followers &nbsp; <span style="color:#111">■</span> TikTok followers</p>
         <details style="margin-top:6px"><summary class="fine">Update today's numbers</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input id="moFbF" type="number" placeholder="FB followers"><input id="moFbV" type="number" placeholder="FB views (total)"><input id="moTtF" type="number" placeholder="TikTok followers"><input id="moTtV" type="number" placeholder="TikTok views (total)"></div><button type="button" class="sbtn" id="moSave" style="margin-top:6px">Save</button></details></div>
+      </div></details>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sbtn" id="grRefresh">↻ Refresh</button><button type="button" class="sbtn ghost" id="a4Stats">📈 Detailed stats</button></div>
     </div>
     <div id="admMoney" hidden style="display:flex;flex-direction:column;gap:10px">
       <div class="card"><b>🏺 NBN money jars (our 60% share)</b><div class="jars" id="jars" style="margin-top:8px"></div><p class="fine" style="margin:6px 0 0">Target RM10,000 each. Top jar fills when you confirm an order; the bottom jar is the estimate for orders still waiting (4% of listed price × 60%).</p></div>
       <div class="card"><b>💰 Earnings (last 30 days)</b><div class="gr-kpis" id="erKpis" style="margin-top:8px"></div><div id="erChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#1E4A8A">■</span> commission confirmed (Shopee report) &nbsp; <span style="color:#C9A227">■</span> money received</p><p class="fine" style="margin:2px 0 0">NBN keeps 60%, members get 40% rewards. Shopee confirms orders 1–2 months after purchase.</p></div>
       <div class="card" id="moMoney"><b>💵 Money pipeline</b><div id="moPipe" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div><div id="moBatches" style="margin-top:8px"></div><p class="fine" style="margin:4px 0 0">Expected pay dates are estimates (confirmed date + <span id="moPd">45</span> days). Check the Shopee Affiliate dashboard for the exact date.</p></div>
+      <div class="card" id="frAdm"><b>🤝 Friend reward · RM5 to the inviter</b><div id="frAlarm" class="gr-alarm" hidden style="margin-top:8px"></div><div class="gr-kpis" id="frKpis" style="margin-top:8px"></div>
+        <p class="fine" style="margin:6px 0">Rules: friend's first Shopee order through NBN of RM30+, confirmed by Shopee · max 3 rewarded friends per inviter per week · RM500 budget, stops by itself · same phone or same login = not rewarded · ⚑ = same device or same internet connection as the inviter (check, then cancel if it is the same person).</p>
+        <div class="seg" role="tablist"><button type="button" class="on" data-frf="flag">⚑ Flagged</button><button type="button" data-frf="sedia">Ready</button><button type="button" data-frf="menunggu">Waiting</button><button type="button" data-frf="all">All</button></div>
+        <div id="frList" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div></div>
       <h2 style="font-size:17px;margin:6px 0 0">Rewards to members</h2>
     </div>
     <div id="admUsers" hidden style="display:flex;flex-direction:column;gap:10px">
       <div class="card"><b>👥 Members &amp; payments</b> <select id="usDays" style="float:right;font-size:13px"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="3650">All</option></select>
         <div class="gr-kpis" id="usKpis" style="margin-top:8px"></div><div id="usProd" style="margin-top:6px"></div>
-        <p class="fine" style="margin:6px 0 0">Everyone who joined or logged in during the period, plus everyone who has paid. Pas Trip and photo packs come from NBN Travel (toyyibPay).</p></div>
+        <p class="fine" style="margin:6px 0 0">Everyone who joined or logged in during the period, plus everyone who has paid. Pas Trip and photo packs come from NBN Travel (toyyibPay on the web, Google Play in the app).</p></div>
       <input id="usFind" type="search" placeholder="Search email or name" style="font-size:16px;padding:10px;border-radius:12px;border:1px solid #ddd">
       <div class="seg" role="tablist" style="flex-wrap:wrap"><button type="button" class="on" data-usf="all">All</button><button type="button" data-usf="paid">Paid</button><button type="button" data-usf="pass">Pass active</button><button type="button" data-usf="ads">From ads</button></div>
       <div id="usList" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -1480,16 +1500,17 @@ function renderTabung(rows){
   const wait = real.filter(isOrd).reduce((a,c)=>a+share(c),0); /* 30 Oct: a tap alone ('waiting') is NOT cash back; only counts once the order is confirmed */
   const conf = real.filter(c=>c.status==='received').reduce((a,c)=>a+share(c),0);
   const paid = real.filter(c=>c.status==='paid').reduce((a,c)=>a+share(c),0);
-  const RF = window.__ref || {}, rfReady = Number(RF.ready_rm||0), rfPaid = Number(RF.paid_rm||0);
-  const total = wait+conf+paid+rfReady+rfPaid;
+  const RF = window.__ref || {}, rfReady = Number(RF.ready_rm||0), rfPaid = Number(RF.paid_rm||0), rfWait = Number(RF.pending_rm||0);
+  /* 25 Dec 2026 friend reward v2: RM5 per invited friend shows as 'menunggu' until their first Shopee order (RM30+) is confirmed */
+  const total = wait+rfWait+conf+paid+rfReady+rfPaid;
   const prev = Number(lsGet('nbn-tb-total')||0);
   window.__tbDrop = total > prev + 0.0049 && prev >= 0 && !!USER && lsGet('nbn-tb-total') !== null;
   lsSet('nbn-tb-total', String(total));
   $('tbTotal').textContent = rm(total); $('tbWait').textContent = rm(wait); $('tbConf').textContent = rm(conf+rfReady); 
   if($('savedMini')) $('savedMini').textContent = rm(total); if($('retMini')) $('retMini').textContent = rm(wait);
   /* 25 Dec 2026: one clear rewards view (rewards.js) - waiting / ready / paid, last values kept for the travel home line */
-  window.__tbSplit = { w: wait, r: conf+rfReady, p: paid+rfPaid, ref: rfReady+rfPaid, t: total, u: !!USER };
-  try{ if(USER) lsSet('nbn-rw', JSON.stringify({ w: wait, r: conf+rfReady, p: paid+rfPaid, t: total, at: Date.now() })); }catch(_){}
+  window.__tbSplit = { w: wait+rfWait, r: conf+rfReady, p: paid+rfPaid, ref: rfReady+rfPaid, t: total, u: !!USER };
+  try{ if(USER) lsSet('nbn-rw', JSON.stringify({ w: wait+rfWait, r: conf+rfReady, p: paid+rfPaid, t: total, at: Date.now() })); }catch(_){}
   try{ if(window.nbnRewardsPaint) window.nbnRewardsPaint(); }catch(_){}
   $('tbJar').innerHTML = tbJarSvg(Math.min(12, Math.round(total/1.5)));
   if(window.__tbDrop){ $('tbPing').hidden=false; setTimeout(()=>{ $('tbPing').hidden=true; }, 2600); }
@@ -1958,7 +1979,7 @@ async function loadMonitor(){
 $('moSave').onclick = async () => { const v = id => $(id).value === '' ? null : Number($(id).value);
   const { error } = await sb.rpc('admin_social_set', { p_day: null, p_fb_followers: v('moFbF'), p_fb_views: v('moFbV'), p_tt_followers: v('moTtF'), p_tt_views: v('moTtV') });
   toast(error ? error.message : 'Saved'); if(!error){ ['moFbF','moFbV','moTtF','moTtV'].forEach(i => $(i).value = ''); loadMonitor(); } };
-$('grRefresh').onclick = () => { loadGrowth(); loadEarnings(); loadMonitor(); loadFunnel(); loadAiAds(); };
+$('grRefresh').onclick = () => { loadDash(); loadGrowth(); loadEarnings(); loadMonitor(); loadFunnel(); loadAiAds(); };
 async function loadAiAds(){
   const K = $('aiKpis'), C = $('aiCamp'), U = $('aiUsers'); K.innerHTML = ''; C.innerHTML = ''; U.innerHTML = '';
   const { data: a, error } = await sb.rpc('admin_ai_users', { p_days: Number($('aiDays').value) || 30 });
@@ -2030,6 +2051,63 @@ $('segUsers').onclick = () => seg('users');
 $('adminBtn').onclick = () => { show('admin'); seg('growth'); };
 $('segGrowth').onclick = () => seg('growth'); $('segPrices').onclick = () => seg('prices'); $('segCash').onclick = () => seg('cash'); $('segRep').onclick = () => seg('rep'); $('segStats').onclick = () => seg('stats'); $('segSnap').onclick = () => seg('snap');
 
+
+// ===== Admin dashboard (25 Dec 2026): simple summary on top of Today, same RPCs as before =====
+async function loadDash(){
+  const rm = v => 'RM' + Number(v||0).toFixed(2), N = v => v == null ? '–' : Number(v).toLocaleString();
+  const box = (id, items) => { const B = $(id); if(!B) return; B.innerHTML = ''; items.forEach(([v, l, w]) => { const d = el('div', null, w ? 'warn' : ''); d.appendChild(el('b', String(v))); d.appendChild(el('small', l)); B.appendChild(d); }); };
+  const call = async (f, a) => { try { const r = await sb.rpc(f, a); return r.error ? null : r.data; } catch(e){ return null; } };
+  const [g, m, u, p, f] = await Promise.all([call('admin_growth'), call('admin_monitor'), call('admin_users', { p_days: 30 }), call('admin_payouts'), call('admin_referral_summary')]);
+  const chk = [];
+  if(g){ box('adToday', [[N(g.users_today), 'users today'], ['+' + N(g.signups_today), 'sign-ups today'], [N(g.taps_today), 'Shopee taps today'], [N(g.online_now), 'online now']]);
+    const aiPct = Math.round((g.photos_today + g.snaps_today) * 100 / (g.ai_limit || 1000)); if(aiPct >= 70) chk.push('AI photo searches at ' + aiPct + '% of the daily limit');
+    if(g.members >= g.cap * 0.9) chk.push('Members ' + g.members + ' of the ' + g.cap + ' sign-up cap'); }
+  else box('adToday', [['–', 'not loaded']]);
+  box('adMem', [[N(g && g.members), 'members'], [N(u && u.payers), 'paying members'], [N(u && u.active_today), 'logged in today'], [N(u && u.users_period), 'new, last 30 days']]);
+  if(m){ box('adRw', [[N(m.waiting_n), 'orders to confirm', m.waiting_n > 0], [rm(m.confirmed_rm), 'confirmed by Shopee'], [rm(m.owed_members_rm), 'ready for members'], [rm(m.paid_members_rm), 'paid to members']]);
+    if(m.waiting_n > 0) chk.push(m.waiting_n + ' Shopee taps waiting for you to confirm (Money tab)'); }
+  else box('adRw', [['–', 'not loaded']]);
+  const due = (p || []).filter(x => Number(x.due_rm) >= 5);
+  box('adPay', [[due.length, 'members to pay (RM5+)', due.length > 0], [rm(due.reduce((a, x) => a + Number(x.due_rm), 0)), 'total to pay']]);
+  if(due.length) chk.push(due.length + ' member(s) ready for a DuitNow payout');
+  const bp = (u && u.by_product) || [], pass = bp.find(x => x.product === 'pass') || {}, ph = bp.find(x => x.product === 'photo_pack') || {};
+  box('adPass', [[N(pass.orders || 0), 'Trip Passes sold'], [rm(pass.amount), 'from passes'], [N(ph.orders || 0), 'photo packs'], [rm(ph.amount), 'from photo packs']]);
+  if(f){ box('adFr', [[rm(f.earned_rm) + ' / ' + rm(f.budget_rm), 'budget used', f.stopped], [N(f.waiting), 'friends waiting'], [rm(f.ready_rm), 'ready to pay'], [N(f.flagged), '⚑ flagged sign-ups', f.flagged > 0]]);
+    if(f.stopped) chk.push('Friend reward budget used up: rewards have stopped'); if(f.flagged > 0) chk.push(f.flagged + ' flagged friend sign-up(s) to check (same device or connection)'); }
+  else box('adFr', [['–', 'set-up needed: run friend_reward.sql']]);
+  try { const n = Number($('a4n') && $('a4n').textContent) || 0; if(n) chk.push(n + ' item(s) waiting in the Approve tab'); } catch(e){}
+  const C = $('adChk'); C.innerHTML = ''; if(!chk.length){ C.appendChild(el('li', 'Nothing urgent. All good.', 'ok')); } else chk.forEach(t => C.appendChild(el('li', t)));
+}
+document.querySelectorAll('[data-adgo]').forEach(b => b.onclick = () => { adm4('money'); const t = $(b.dataset.adgo); if(t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); });
+let frData = [], frFilter = 'flag';
+async function loadFriendAdm(){
+  const K = $('frKpis'), L = $('frList'), A = $('frAlarm'); if(!K) return; K.innerHTML = ''; L.innerHTML = '';
+  const rm = v => 'RM' + Number(v||0).toFixed(2);
+  const [s, l] = await Promise.all([sb.rpc('admin_referral_summary'), sb.rpc('admin_referral_list')]);
+  if(s.error || !s.data){ L.appendChild(el('p', 'Setting up: run supabase/friend_reward.sql first.', 'fine')); return; }
+  const d = s.data, kpi = (v, t, w) => { const x = el('div', null, 'gr-kpi' + (w ? ' warn' : '')); x.appendChild(el('b', String(v))); x.appendChild(el('small', t)); K.appendChild(x); };
+  kpi(rm(d.budget_left_rm), 'budget left of ' + rm(d.budget_rm), d.stopped); kpi(d.joined, 'friends joined'); kpi(d.waiting, 'waiting for 1st order');
+  kpi(rm(d.ready_rm), 'ready to pay'); kpi(rm(d.paid_rm), 'paid'); kpi(d.flagged, '⚑ flagged', d.flagged > 0);
+  A.hidden = !d.stopped; A.textContent = d.stopped ? '⚠️ Budget used up: friend rewards have stopped automatically. New friends still join, but no RM5 is given.' : '';
+  frData = (l && l.data) || []; drawFriendAdm();
+}
+const FR_ST = { menunggu: 'Waiting', sedia: 'Ready', dibayar: 'Paid', had_minggu: 'Over 3/week', bajet_habis: 'Budget used up', tidak_layak: 'Not rewarded' };
+function drawFriendAdm(){
+  const L = $('frList'); if(!L) return; L.innerHTML = '';
+  const list = frData.filter(r => frFilter === 'all' ? true : frFilter === 'flag' ? r.flagged && r.status !== 'tidak_layak' : r.status === frFilter);
+  if(!list.length){ L.appendChild(el('p', 'Nothing here.', 'fine')); return; }
+  list.slice(0, 80).forEach(r => { const d = el('div', null, 'fr-row');
+    d.appendChild(el('span', (r.flagged ? '⚑ ' : '') + (FR_ST[r.status] || r.status), 'st'));
+    d.appendChild(el('span', (r.friend_email || '?') + ' ← invited by ' + (r.inviter_email || '?') + (r.reason ? ' · ' + r.reason : '') + (r.flagged ? ' · ' + [r.same_device ? 'same device' : '', r.same_ip ? 'same connection' : ''].filter(Boolean).join(', ') : ''), 'sp'));
+    if(r.status !== 'dibayar'){ const b = el('button', r.status === 'tidak_layak' && /admin|device|cancel/i.test(r.reason || '') ? 'Restore' : 'Cancel', 'sbtn ghost');
+      const undo = b.textContent === 'Restore';
+      b.onclick = async () => { const why = undo ? null : prompt('Reason (shown to admins only):', 'same person'); if(!undo && why === null) return;
+        const { error } = await sb.rpc('admin_referral_cancel', { p_friend: r.friend, p_reason: why, p_undo: undo }); toast(error ? error.message : undo ? 'Restored' : 'Cancelled'); loadFriendAdm(); };
+      d.appendChild(b); }
+    L.appendChild(d); });
+}
+document.querySelectorAll('[data-frf]').forEach(b => b.onclick = () => { frFilter = b.dataset.frf; document.querySelectorAll('[data-frf]').forEach(x => x.classList.toggle('on', x === b)); drawFriendAdm(); });
+
 // ===== Admin: 4 simple tabs (14 Dec 2026) =====
 const A4_PANELS = ['admGrowth','admMoney','admCash','admUsers','admRep','admSnap','admTravel','admPrices','admStats'];
 const A4_ORDER = { approve: ['admRep','admSnap','admTravel','admPrices'] };
@@ -2038,8 +2116,8 @@ function adm4(t){
   A4_PANELS.forEach(id => { if($(id)) $(id).hidden = true; });
   const sec = $('admin');
   const safe = f => { try { const r = f(); if(r && r.catch) r.catch(e => console.warn(e)); } catch(e){ console.warn(e); } };
-  if(t === 'today'){ $('admGrowth').hidden = false; [loadGrowth, loadMonitor, loadFunnel, loadAiAds].forEach(safe); }
-  if(t === 'money'){ $('admMoney').hidden = false; $('admCash').hidden = false; [loadJars, loadEarnings, loadMonitor, loadCash].forEach(safe); }
+  if(t === 'today'){ $('admGrowth').hidden = false; [loadDash, loadGrowth, loadMonitor, loadFunnel, loadAiAds].forEach(safe); }
+  if(t === 'money'){ $('admMoney').hidden = false; $('admCash').hidden = false; [loadJars, loadEarnings, loadMonitor, loadCash, loadFriendAdm].forEach(safe); }
   if(t === 'members'){ $('admUsers').hidden = false; safe(loadUsers); }
   if(t === 'approve'){
     A4_ORDER.approve.forEach(id => { $(id).hidden = false; sec.appendChild($(id)); });
@@ -2274,7 +2352,9 @@ renderHome(); boot().catch(()=>{ show('home'); });
   if(paste || tab) history.replaceState(null, '', location.pathname + '?shop=1');
   if(paste) setTimeout(()=>{ const q=$('q'); if(q){ q.value=paste; const f=$('searchForm'); if(f&&f.requestSubmit) f.requestSubmit(); else search(paste); } }, 900);
   if(tab==='wallet') setTimeout(()=>{ const b=$('tabSave'); if(b) b.click(); }, 1200);
-  if(sessionStorage.getItem('nbn-shop')){ const a=document.createElement('a'); a.href='/travel/'; a.id='backTravel'; a.textContent='✈️ NBN Travel'; a.onclick=()=>{ try{ sessionStorage.removeItem('nbn-shop'); }catch(_){} }; a.style.cssText='position:fixed;right:12px;top:14px;z-index:60;background:#0A2A66;color:#fff;padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.2)'; document.body.appendChild(a); }
+  if(sessionStorage.getItem('nbn-shop')){ const a=document.createElement('a'); a.href='/travel/'; a.id='backTravel'; a.textContent='✈️ NBN Travel'; a.onclick=()=>{ try{ sessionStorage.removeItem('nbn-shop'); }catch(_){} }; a.style.cssText='position:fixed;right:12px;top:14px;z-index:60;background:#0A2A66;color:#fff;padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.2);min-height:44px;box-sizing:border-box;display:flex;align-items:center;transition:opacity .2s'; document.body.appendChild(a); const sw0=document.getElementById('shopSwitch'); if(sw0) sw0.style.display='none'; /* same link, it sat under this button on phones */
+    /* 25 Dec 2026: fade out once the page scrolls or on admin, so it never covers headings */
+    const fit=()=>{ const off = scrollY > 40 || (document.getElementById('admin') && !document.getElementById('admin').hidden); a.style.opacity = off ? '0' : '1'; a.style.pointerEvents = off ? 'none' : ''; }; addEventListener('scroll', fit, {passive:true}); setInterval(fit, 800); fit(); }
 }catch(e){} })();
 loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reachable)'; renderHome(); });
 </script>
@@ -2305,7 +2385,7 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
   ['savedMini','retMini'].forEach(function(id){ var e=$(id); if(e) new MutationObserver(prog).observe(e,{childList:true,characterData:true,subtree:true}); });
 })();
 </script>
-<script src="/extras.js?v=2612251400"></script>
+<script src="/extras.js?v=2612251700"></script>
 <script src="/cbjar.js?v=2612251400"></script>
 <script src="/rewards.js?v=2612251400"></script>
 <script src="/offline.js"></script>

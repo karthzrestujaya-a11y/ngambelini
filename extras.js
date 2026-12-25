@@ -36,9 +36,13 @@ const lsS = (k, v) => { try{ v == null ? localStorage.removeItem(k) : localStora
 
 // ---- Referral code from invite link (?ajak=CODE) ----
 try{ const a = new URLSearchParams(location.search).get('ajak'); if(a && /^[a-z0-9]{6,12}$/i.test(a)) lsS('nbn-ajak', a.toLowerCase()); }catch(e){}
+/* 25 Dec 2026 friend reward v2: a random device id (no personal data) so admin can spot duplicate accounts */
+function nbnDevice(){ let d = lsG('nbn-dev'); if(!d){ d = Math.random().toString(36).slice(2,12) + Date.now().toString(36); lsS('nbn-dev', d); } return d; }
+window.nbnDevice = nbnDevice;
+async function noteSignal(){ if(!sb || !USER) return; const k = 'nbn-sig-' + new Date().toISOString().slice(0,10); if(lsG(k)) return; lsS(k, '1'); try{ await sb.rpc('note_signal', { p_device: nbnDevice() }); }catch(e){} }
 async function claimReferral(){
   const code = lsG('nbn-ajak'); if(!code || !sb || !USER) return;
-  try{ await sb.rpc('set_referrer', { p_code: code }); }catch(e){}
+  try{ await sb.rpc('set_referrer', { p_code: code, p_device: nbnDevice() }); }catch(e){}
   lsS('nbn-ajak', null);
 }
 
@@ -51,6 +55,7 @@ window.show = function(view){
   else if($('banding')) $('banding').hidden = true;
   if(T[view]){ $('pageTitle').textContent = tt(T[view]); document.body.classList.add('has-title'); }
   if(USER && lsG('nbn-ajak')) claimReferral();
+  if(USER) noteSignal();
 };
 
 // ---- Home: Banding button under the savings card ----
@@ -233,25 +238,28 @@ window.show = function(view){
 };
 
 // ---- 22 Oct: choose language after first log in + new "How to use" video ----
-add('en', { howBtn:'▶️ How to use NBN (short video)', howT:'How to use NBN', pickT:'Choose your language' });
-add('ms', { howBtn:'▶️ Cara guna NBN (video pendek)', howT:'Cara guna NBN', pickT:'Pilih bahasa anda' });
-add('ta', { howBtn:'▶️ How to use NBN (short video)', howT:'How to use NBN', pickT:'Choose your language' });
-add('zh', { howBtn:'▶️ How to use NBN (short video)', howT:'How to use NBN', pickT:'Choose your language' });
+/* 25 Dec 2026: the v4 video still says the old 'cash back' words, so 'How to use' now shows the new picture guide (same as the PDF) until a new video is made */
+add('en', { howBtn:'📖 How to use NBN (picture guide)', howT:'How to use NBN', pickT:'Choose your language' });
+add('ms', { howBtn:'📖 Cara guna NBN (panduan bergambar)', howT:'Cara guna NBN', pickT:'Pilih bahasa anda' });
+add('ta', { howBtn:'📖 NBN-ஐ எப்படிப் பயன்படுத்துவது (படங்களுடன்)', howT:'NBN-ஐ எப்படிப் பயன்படுத்துவது', pickT:'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்' });
+add('zh', { howBtn:'📖 如何使用 NBN（图文指南）', howT:'如何使用 NBN', pickT:'选择语言' });
 const HOWV = 4; // bump when the video files change
 const howSrc = () => '/howto/NBN_howto_v' + HOWV + '_' + (['ms','ta','zh'].includes(LANG) ? LANG : 'en') + '.mp4';
 // old login-page video (18 Oct) is retired
 if($('howto')) $('howto').remove();
 
 function openHow(src, poster, title){
-  if(typeof src!=='string'){ src=howSrc(); poster='/howto/poster_v'+HOWV+'_'+(['ms','ta','zh'].includes(LANG)?LANG:'en')+'.jpg'; title=tt('howT'); }
+  const guide = typeof src!=='string';
+  if(guide){ const g=(['ms','ta','zh'].includes(LANG)?LANG:'en'); title=tt('howT'); src='/howto/guide_'+g+'_'; }
   const o = mk('div', 'nbnHow', `<div class="nbnHowBox"><div class="nbnHowTop"><b>${title}</b><button type="button" aria-label="Close">✕</button></div>
-    <video controls playsinline autoplay src="${src}" poster="${poster}"></video></div>`);
+    ${guide ? `<div class="nbnHowG" style="overflow-y:auto;max-height:76vh;display:flex;flex-direction:column;gap:8px;border-radius:12px"><img src="${src}1.webp" alt="" style="width:100%;display:block;border-radius:10px"><img src="${src}2.webp" alt="" style="width:100%;display:block;border-radius:10px"></div>` : `<video controls playsinline autoplay src="${src}" poster="${poster}"></video>`}</div>`);
   o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(10,30,70,.82);display:flex;align-items:center;justify-content:center;padding:16px';
   const box = o.firstChild; box.style.cssText = 'background:#fff;border-radius:18px;padding:12px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px';
   const top = box.firstChild; top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;color:#0A2A66;font-size:16px';
   top.lastChild.style.cssText = 'border:0;background:#F3EED9;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer';
-  const v = box.querySelector('video'); v.style.cssText = 'width:100%;border-radius:12px;background:#0A2A66;aspect-ratio:9/16;max-height:70vh';
-  const close = () => { try{ v.pause(); }catch(e){} o.remove(); };
+  const v = box.querySelector('video'); if(v) v.style.cssText = 'width:100%;border-radius:12px;background:#0A2A66;aspect-ratio:9/16;max-height:70vh';
+  if(guide) box.style.maxWidth = '560px';
+  const close = () => { try{ if(v) v.pause(); }catch(e){} o.remove(); };
   top.lastChild.onclick = close; o.onclick = e => { if(e.target === o) close(); };
   document.body.appendChild(o);
 }

@@ -14,6 +14,7 @@
     "html.nbn-pg #view{position:fixed;left:0;right:0;top:var(--pg-top,64px);bottom:var(--pg-bot,72px);padding:0!important;margin:0!important;overflow:hidden;max-width:none!important}" +
     "#view .pg-track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}" +
     "#view .pg-track::-webkit-scrollbar{display:none}" +
+    "#view .pg-scr.pg-y{overflow-y:auto;-webkit-overflow-scrolling:touch}" +
     "#view .pg-scr{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;padding:10px 14px 58px;box-sizing:border-box;overscroll-behavior:contain}" +
     "#view .pg-dots{position:absolute;left:0;right:0;bottom:30px;display:flex;align-items:center;justify-content:center;gap:7px;pointer-events:none}" +
     "#view .pg-dots button{pointer-events:auto;width:8px;height:8px;padding:0;border:0;border-radius:6px;background:#14254b33;transition:width .2s,background .2s}" +
@@ -197,6 +198,15 @@
           }
           // almost empty screen: open up the next block instead of moving it away
           var usedH = kids[cut].getBoundingClientRect().top - s.getBoundingClientRect().top;
+          /* 25 Dec 2026: short phones (e.g. 360x720) - a block that only just does not fit stays on this screen,
+             which scrolls a little, instead of leaving a big empty space and moving to the next screen */
+          var over = kids[cut].getBoundingClientRect().bottom + (parseFloat(getComputedStyle(kids[cut]).marginBottom) || 0) - lim;
+          if (cut >= 1 && over < s.clientHeight * 0.25 && usedH < s.clientHeight * 0.6) {
+            s.classList.add("pg-y");
+            var nx0 = track.children[i + 1];
+            if (kids.length > cut + 1) { if (!nx0) { nx0 = newScr(); track.appendChild(nx0); } var r0 = nx0.firstChild; kids.slice(cut + 1).forEach(function (m) { nx0.insertBefore(m, r0); }); }
+            break;
+          }
           if (usedH < s.clientHeight * 0.4 && !kids[cut].matches(".card,.place,section,header,.pg-eat")) {
             var pcs = split(kids[cut]);
             if (pcs) { var rf = kids[cut].nextSibling; pcs.forEach(function (pc) { s.insertBefore(pc, rf); }); continue; }

@@ -68,6 +68,11 @@
     rwSusG:'NBN வழியாக வாங்குங்கள், உங்கள் வெகுமதியை நான் கண்காணிப்பேன்.', rwCel:'{a} உங்களுக்குத் தயார்', rwCelS:'ஒரே தட்டலில் DuitNow-க்கு எடுங்கள்',
     rwT1:'நீங்கள் வாங்குகிறீர்கள்', rwT2:'Shopee உறுதி', rwT3:'தயார்', rwT4:'செலுத்தப்பட்டது', rwSteps:'எப்படி வேலை செய்கிறது', rwChW:'காத்திருப்பு', rwChR:'தயார்', rwChP:'செலுத்தப்பட்டது' });
 
+  /* 25 Dec 2026 friend reward v2 (Kaarti approved): RM5 to the inviter, shown in-app only */
+  add('en', { frT:'Invite a friend, get a RM5 Ganjaran', frS:'Your friend joins with your link. When their first Shopee order through NBN (RM30 or more) is confirmed by Shopee, RM5 is added to your rewards.', frW:'Waiting', frWs:'{n} friend(s) joined', frR:'Ready', frWk:'This week: {n}/3', frBtn:'Invite on WhatsApp', frLogin:'Log in to get your invite link', frOff:'The friend reward has ended (budget used up). Thank you!', frRules:'Max 3 rewarded friends a week · RM5 for you, the inviter · Shopee orders only · new accounts only · free AI trip plan stays', frMsg:'Hi! I use *NBN – Ngam Beli Ni* 🛒✈️\nShop on Shopee as usual and get *Ganjaran*, plus free travel guides.\n👉 {link}', frTnc:'Terms' });
+  add('ms', { frT:'Ajak kawan, dapat Ganjaran RM5', frS:'Kawan daftar guna link anda. Bila pesanan Shopee pertama mereka melalui NBN (RM30 ke atas) disahkan Shopee, RM5 masuk ke ganjaran anda.', frW:'Menunggu', frWs:'{n} kawan sudah daftar', frR:'Sedia', frWk:'Minggu ini: {n}/3', frBtn:'Ajak di WhatsApp', frLogin:'Log masuk untuk dapat link jemputan anda', frOff:'Ganjaran ajak kawan sudah tamat (bajet habis). Terima kasih!', frRules:'Maksimum 3 kawan seminggu · RM5 untuk anda yang mengajak · pesanan Shopee sahaja · akaun baharu sahaja · plan trip AI percuma kekal', frMsg:'Hi! Aku guna *NBN – Ngam Beli Ni* 🛒✈️\nBeli kat Shopee macam biasa dan dapat *Ganjaran*, plus panduan melancong percuma.\n👉 {link}', frTnc:'Terma' });
+  add('zh', { frT:'邀请好友，获得 RM5 奖励', frS:'好友通过您的链接注册。当他们通过 NBN 的第一笔 Shopee 订单（RM30 或以上）获 Shopee 确认后，RM5 将加入您的奖励。', frW:'等待中', frWs:'{n} 位好友已注册', frR:'可提取', frWk:'本周：{n}/3', frBtn:'在 WhatsApp 邀请', frLogin:'登录以获取您的邀请链接', frOff:'邀请好友奖励已结束（预算已用完）。谢谢！', frRules:'每周最多 3 位好友 · RM5 给邀请人 · 仅限 Shopee 订单 · 仅限新账户 · 免费 AI 行程保留', frMsg:'Hi! 我在用 *NBN – Ngam Beli Ni* 🛒✈️\n照常在 Shopee 购物即可获得*奖励*，还有免费旅游指南。\n👉 {link}', frTnc:'条款' });
+  add('ta', { frT:'நண்பரை அழையுங்கள், RM5 வெகுமதி பெறுங்கள்', frS:'உங்கள் லிங்க் மூலம் நண்பர் பதிவு செய்கிறார். NBN வழியாக அவரது முதல் Shopee ஆர்டர் (RM30 அல்லது அதற்கு மேல்) Shopee உறுதி செய்தவுடன், RM5 உங்கள் வெகுமதியில் சேரும்.', frW:'காத்திருப்பு', frWs:'{n} நண்பர்(கள்) சேர்ந்தனர்', frR:'தயார்', frWk:'இந்த வாரம்: {n}/3', frBtn:'WhatsApp-இல் அழையுங்கள்', frLogin:'உங்கள் அழைப்பு லிங்க் பெற உள்நுழையுங்கள்', frOff:'நண்பர் வெகுமதி முடிந்தது (பட்ஜெட் தீர்ந்தது). நன்றி!', frRules:'வாரம் அதிகபட்சம் 3 நண்பர்கள் · RM5 அழைப்பவருக்கு · Shopee ஆர்டர்கள் மட்டும் · புதிய கணக்குகள் மட்டும் · இலவச AI பயணத் திட்டம் தொடரும்', frMsg:'Hi! நான் *NBN – Ngam Beli Ni* பயன்படுத்துகிறேன் 🛒✈️\nShopee-இல் வழக்கம் போல் வாங்கி *வெகுமதி* பெறுங்கள், இலவச பயண வழிகாட்டிகளும் உண்டு.\n👉 {link}', frTnc:'விதிமுறைகள்' });
   function lang(){ try{ return (typeof LANG !== 'undefined' && L[LANG]) ? LANG : 'en'; }catch(e){ return 'en'; } }
   function tx(k, o){ var s = (L[lang()] && L[lang()][k]) || L.en[k] || ''; if(o) for(var q in o) s = s.split('{'+q+'}').join(o[q]); return s; }
   function rm(n){ return 'RM' + (Number(n) || 0).toFixed(2); }
@@ -141,6 +146,12 @@
     '.rw-st.s1{background:linear-gradient(90deg,#FFF8E8,#fff 70%)}.rw-st.s2{background:linear-gradient(90deg,#EAFBF1,#fff 70%);border:2px solid #1FA35B}.rw-st.s3{background:linear-gradient(90deg,#EEF5FE,#fff 70%)}',
     '.rw-ref{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#5B3FA8;background:#F3EEFF;border-radius:14px;padding:10px 12px}',
     '.rw-note{margin:0;font-size:12.5px;color:#5B6B82;text-align:center;line-height:1.45}',
+    '.rw-fr{background:linear-gradient(135deg,#FFF6E0,#fff 60%);border:2px solid #E9C46A;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}',
+    '.rw-fr h3{margin:0;font-size:17px;color:#14254B;font-weight:900}.rw-fr p{margin:0;font-size:13.5px;color:#3B4A63;line-height:1.45}',
+    '.rw-fr .frs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rw-fr .frs div{background:#fff;border-radius:14px;padding:9px 8px;text-align:center;box-shadow:0 2px 6px rgba(20,37,73,.08)}',
+    '.rw-fr .frs b{display:block;font-size:17px;color:#14254B}.rw-fr .frs span{font-size:11.5px;color:#5B6B82;font-weight:700}',
+    '.rw-fr .frb{min-height:48px;border:0;border-radius:14px;background:#1FA35B;color:#fff;font-weight:900;font-size:16px;cursor:pointer}',
+    '.rw-fr .frr{font-size:11.5px;color:#6B5A2E}.rw-fr .frr a{color:#14254B;font-weight:800}',
     '@media (min-width:700px){.rw-sts{grid-template-columns:repeat(3,1fr)}.rw-st{flex-direction:column;align-items:flex-start;padding:14px}.rw-st b{font-size:22px}.rw-hero{padding:26px 26px 22px}.rw-hero .rw-jarimg{width:170px;right:24px}.rw-hero .big{font-size:54px}.rw-tl li{font-size:13px}}',
     '@media (max-width:370px){.rw-hero .rw-jarimg{width:108px}.rw-hero .big{font-size:38px}.rw-hero .sub{max-width:calc(100% - 104px)}.rw-tl li{font-size:11px}}'
   ].join('');
@@ -166,6 +177,28 @@
   }
 
   function step(s){ if(s.p > 0 && s.r <= 0 && s.w <= 0) return 4; if(s.r > 0) return 3; if(s.w > 0) return 2; return 1; }
+
+  function friendCard(){
+    var u = loggedIn(), R = window.__ref || null;
+    if(!u) return '<div class="rw-fr" id="rwFr"><h3>' + esc(tx('frT')) + '</h3><p>' + esc(tx('frS')) + '</p><button type="button" class="frb" id="frLogin">' + esc(tx('frLogin')) + '</button><div class="frr">' + esc(tx('frRules')) + ' · <a href="/terms.html#kawan">' + esc(tx('frTnc')) + '</a></div></div>';
+    if(R && R.open === false) return '<div class="rw-fr" id="rwFr"><h3>' + esc(tx('frT')) + '</h3><p>' + esc(tx('frOff')) + '</p></div>';
+    var pend = R ? Number(R.pending || 0) : 0, ready = R ? Number(R.ready_rm || 0) : 0, wk = R ? Number(R.week_used || 0) : 0;
+    return '<div class="rw-fr" id="rwFr"><h3>' + esc(tx('frT')) + '</h3><p>' + esc(tx('frS')) + '</p>' +
+      '<div class="frs"><div><b class="num">' + rm(pend * 5) + '</b><span>' + esc(tx('frW')) + '</span></div>' +
+      '<div><b class="num">' + rm(ready) + '</b><span>' + esc(tx('frR')) + '</span></div>' +
+      '<div><b class="num">' + wk + '/3</b><span>' + esc(tx('frWk', { n: wk }).split(':')[0]) + '</span></div></div>' +
+      '<p style="font-size:12.5px;color:#5B6B82">' + esc(tx('frWs', { n: R ? Number(R.joined || 0) : 0 })) + '</p>' +
+      '<button type="button" class="frb" id="frInvite">' + esc(tx('frBtn')) + ' ›</button>' +
+      '<div class="frr">' + esc(tx('frRules')) + ' · <a href="/terms.html#kawan">' + esc(tx('frTnc')) + '</a></div></div>';
+  }
+  function wireFriend(){
+    var b = document.getElementById('frInvite');
+    if(b) b.onclick = function(){ var R = window.__ref || {}; var link = 'https://ngambelini.com/' + (R.code ? '?ajak=' + R.code : '');
+      try{ if(typeof track === 'function') track('join', 'invite_sent'); }catch(e){}
+      window.open('https://wa.me/?text=' + encodeURIComponent(tx('frMsg', { link: link })), '_blank'); };
+    var l = document.getElementById('frLogin');
+    if(l) l.onclick = function(){ try{ if(typeof goLogin === 'function') goLogin(); else if(typeof show === 'function') show('join'); }catch(e){} };
+  }
 
   function paintPage(s){
     var tb = document.getElementById('tabung'); if(!tb) return;
@@ -201,8 +234,8 @@
         '<div class="rw-st s1"><img src="' + IMG + 'rw-s1.webp" alt=""><span class="t">' + esc(tx('rwS1')) + '<small>' + esc(tx('rwS1s')) + '</small></span><b class="num">' + rm(s.w) + '</b></div>' +
         '<div class="rw-st s2"><img src="' + IMG + 'rw-s2.webp" alt=""><span class="t">' + esc(tx('rwS2')) + '<small>' + esc(tx('rwS2s')) + '</small></span><b class="num">' + rm(s.r) + '</b></div>' +
         '<div class="rw-st s3"><img src="' + IMG + 'rw-s3.webp" alt=""><span class="t">' + esc(tx('rwS3')) + '<small>' + esc(tx('rwS3s')) + '</small></span><b class="num">' + rm(s.p) + '</b></div>' +
-      '</div>' ;
-    if(box.__h !== h){ box.innerHTML = h; box.__h = h;
+      '</div>' + friendCard();
+    if(box.__h !== h){ box.innerHTML = h; box.__h = h; wireFriend();
       /* payout rules unchanged: opens the existing DuitNow settings (hidden #tbSet) */
       var b = document.getElementById('rwBtn'); if(b) b.onclick = function(){ var o = document.getElementById('tbSet'); if(o) o.click(); };
     }

@@ -37,7 +37,7 @@
     var need = cs.filter(function (x) { return !BY[x]; });
     if (!need.length) { DATA = []; cs.forEach(function (x) { DATA = DATA.concat(BY[x]); }); return cb(); }
     $("list").innerHTML = '<div class="empty">' + esc(L("Memuat tempat…", "Loading places…")) + "</div>"; $("count").textContent = "";
-    Promise.all(need.map(function (x) { return LOADING[x] || (LOADING[x] = fetch("data/places-" + x + ".json?v=2612251400").then(function (r) { return r.json(); }).then(function (d) { BY[x] = d; })); }))
+    Promise.all(need.map(function (x) { return LOADING[x] || (LOADING[x] = fetch("data/places-" + x + ".json?v=2612251700").then(function (r) { return r.json(); }).then(function (d) { BY[x] = d; })); }))
       .then(function () { load(c, cb); })
       .catch(function () { $("list").innerHTML = '<div class="empty">' + esc(L("Gagal memuat. Cuba lagi.", "Could not load. Try again.")) + "</div>"; });
   }
@@ -125,5 +125,5 @@
   var tm; $("q").oninput = function () { var v = this.value; clearTimeout(tm); tm = setTimeout(function () { st.q = v; st.n = 40; drawList(); }, 150); };
   var qs = new URLSearchParams(location.search); if (qs.get("c")) st.c = qs.get("c").toUpperCase(); if (qs.get("q")) { st.q = qs.get("q"); $("q").value = st.q; }
   applyLang();
-  Promise.all([fetch("data/counts.json?v=2612251400").then(function (r) { return r.json(); }), fetch("data/info.json?v=2612251400").then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (a) { CNT = a[0]; INFO = a[1]; drawHalal(); drawCtry(); drawInfo(); load(st.c, drawAll); }).catch(function () { $("list").innerHTML = '<div class="empty">' + esc(L("Gagal memuat. Cuba lagi.", "Could not load. Try again.")) + "</div>"; });
+  Promise.all([fetch("data/counts.json?v=2612251700").then(function (r) { return r.json(); }), fetch("data/info.json?v=2612251700").then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (a) { CNT = a[0]; INFO = a[1]; drawHalal(); drawCtry(); drawInfo(); load(st.c, drawAll); }).catch(function () { $("list").innerHTML = '<div class="empty">' + esc(L("Gagal memuat. Cuba lagi.", "Could not load. Try again.")) + "</div>"; });
 })();

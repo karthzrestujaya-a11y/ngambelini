@@ -1,6 +1,9 @@
 // NBN Travel Thailand: toyyibPay checkout for the 7-day Trip Pass and the 10-photo pack.
 // Secret needed: TOYYIBPAY_SECRET_KEY (Supabase > Edge Functions > Secrets).
 // Prices already include the RM1 toyyibPay fee (agreed 30 Nov 2026), so fees are charged to the bill owner.
+// Google Play app (25 Dec 2026): action "play" checks a Play purchase token with the Google Play Developer API.
+//   Secrets: PLAY_SA_JSON (service account key JSON with "View financial data" + "Manage orders" in Play Console),
+//   PLAY_PACKAGE (default com.ngambelini.app). Products: nbn_trip_pass_week (pass), nbn_photo_pack_10 (photo_pack).
 // Deploy with "Verify JWT" OFF: toyyibPay's callback has no Supabase token. User calls are checked in code.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -74,6 +77,46 @@ async function settle(db: ReturnType<typeof admin>, orderId: string) {
   return { status: "paid", product: o.product };
 }
 
+// ---- Google Play purchase check (server side; the app's word is never trusted) ----
+const PLAY_SKU: Record<string, "pass" | "photo_pack"> = { nbn_trip_pass_week: "pass", nbn_photo_pack_10: "photo_pack" };
+const PLAY_PKG = () => Deno.env.get("PLAY_PACKAGE") || "com.ngambelini.app";
+const b64u = (b: ArrayBuffer | Uint8Array | string) => {
+  const bytes = typeof b === "string" ? new TextEncoder().encode(b) : new Uint8Array(b as ArrayBuffer);
+  let s = ""; bytes.forEach((x) => (s += String.fromCharCode(x)));
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+let playTok: { t: string; exp: number } | null = null;
+async function playToken() {
+  if (playTok && playTok.exp > Date.now() + 60000) return playTok.t;
+  const sa = JSON.parse(Deno.env.get("PLAY_SA_JSON") || "{}");
+  if (!sa.client_email || !sa.private_key) throw new Error("play_not_configured");
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64u(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const claim = b64u(JSON.stringify({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/androidpublisher", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }));
+  const pem = String(sa.private_key).replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(head + "." + claim));
+  const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST",
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: head + "." + claim + "." + b64u(sig) }) });
+  const j = await r.json();
+  if (!j.access_token) throw new Error("play_auth");
+  playTok = { t: j.access_token, exp: Date.now() + (Number(j.expires_in) || 3000) * 1000 };
+  return playTok.t;
+}
+async function playCheck(productId: string, token: string) {
+  const at = await playToken();
+  const base = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PLAY_PKG()}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
+  const r = await fetch(base, { headers: { Authorization: "Bearer " + at } });
+  if (!r.ok) return null;
+  const p = await r.json();
+  if (Number(p.purchaseState) !== 0) return null; // 0 = purchased (1 cancelled, 2 pending)
+  if (Number(p.acknowledgementState) === 0) {
+    await fetch(base + ":acknowledge", { method: "POST", headers: { Authorization: "Bearer " + at, "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
+  }
+  return p;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const db = admin();
@@ -107,6 +150,28 @@ Deno.serve(async (req) => {
     const { data: o } = await db.from("travel_orders").select("id").eq("user_id", user.id).eq("bill_code", String(body.billcode || "")).maybeSingle();
     if (!o) return json({ status: "unknown" });
     return json(await settle(db, o.id));
+  }
+
+
+  if (body.action === "play") {
+    const productId = String(body.productId || ""), token = String(body.purchaseToken || "");
+    const product = PLAY_SKU[productId];
+    if (!product || !token || token.length > 1000) return json({ error: "bad_purchase" }, 400);
+    let p: any = null;
+    try { p = await playCheck(productId, token); } catch (e) { return json({ error: String((e as Error).message || "play") }, 503); }
+    if (!p) return json({ error: "not_paid" }, 402);
+    const ref = "play:" + String(p.orderId || token.slice(0, 40));
+    const { data: had } = await db.from("travel_orders").select("id, user_id, status").eq("bill_code", ref).maybeSingle();
+    if (had) {
+      if (had.user_id !== user.id) return json({ error: "used" }, 409);
+      if (had.status !== "paid") await db.rpc("travel_fulfil", { p_order: had.id, p_refno: String(p.orderId || ""), p_channel: "google_play" });
+      return json({ ok: true, product, again: true });
+    }
+    const { data: o, error } = await db.from("travel_orders")
+      .insert({ user_id: user.id, product, amount: PRODUCTS[product].amount, bill_code: ref }).select().single();
+    if (error) return json({ error: "db" }, 500);
+    await db.rpc("travel_fulfil", { p_order: o.id, p_refno: String(p.orderId || ""), p_channel: "google_play" });
+    return json({ ok: true, product });
   }
 
   if (body.action === "create") {

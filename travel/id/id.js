@@ -60,10 +60,12 @@ function showPassOffer(reason) {
     <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b></p><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
     <ul><li>${L("Plan AI sehingga 7 hari", "AI plans up to 7 days")}</li><li>${L("Lebih banyak soalan & imbasan AI", "More AI questions & scans")}</li></ul>
     <button class="btn" id="buyPass">${L("Beli Pas", "Buy Pass")}</button></div>
-    <p class="small muted">${L("Pautan tempahan hotel, tiket & eSIM sentiasa percuma.", "Hotel, ticket & eSIM booking links are always free.")}</p>`, (m) => { $("#buyPass", m).onclick = checkout; });
+    <p class="small muted">${L("Pautan tempahan hotel, tiket & eSIM sentiasa percuma.", "Hotel, ticket & eSIM booking links are always free.")}</p>`, (m) => { $("#buyPass", m).onclick = checkout;
+    if (window.NBN_PLAY && window.NBN_PLAYBILL) window.NBN_PLAYBILL.prices().then((pr) => { const v = pr[window.NBN_PLAYBILL.sku.pass], b = m.querySelector(".card.frame p b"); if (v && b) b.textContent = v; }).catch(() => {}); });
 }
 async function checkout() {
   if (!state.me) return askLogin();
+  if (window.NBN_PLAY) return window.NBN_PLAYBILL ? window.NBN_PLAYBILL.buy("pass") : null; /* Play app: Google Play Billing, same price */
   try { const r = await api("/api/checkout", { product: "pass", country: "ID" }); if (r.url) { location.href = r.url; return; } toast(L("Ralat bayaran.", "Payment error.")); } catch (e) { handleErr(e); }
 }
 

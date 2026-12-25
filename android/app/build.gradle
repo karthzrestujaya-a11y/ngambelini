@@ -57,8 +57,8 @@ android {
         applicationId "com.ngambelini.app"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 2
-        versionName "1.0.1"
+        versionCode 3
+        versionName "1.1.0"
 
         // The name for the application
         resValue "string", "appName", twaManifest.name
@@ -147,9 +147,25 @@ android {
 
         
     }
+    // Upload key (25 Dec 2026): put android/keystore.properties next to this project (never commit it):
+    //   storeFile=/path/nbn-upload.jks  storePassword=...  keyAlias=...  keyPassword=...
+    def ksFile = rootProject.file('keystore.properties')
+    def ks = new Properties()
+    if (ksFile.exists()) { ksFile.withInputStream { ks.load(it) } }
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
+            if (ksFile.exists()) { signingConfig signingConfigs.release }
         }
     }
     compileOptions {
@@ -206,5 +222,7 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     
         implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4'
+        // 25 Dec 2026: Google Play Billing for the Trip Pass / photo pack (Digital Goods API in the TWA; billing 1.2.0 = Play Billing Library 8.3.0, required for 2026 updates)
+        implementation 'com.google.androidbrowserhelper:billing:1.2.0'
     
 }

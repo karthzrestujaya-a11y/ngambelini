@@ -78,11 +78,13 @@ function showPassOffer(reason) {
   modal(`<h2>${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
     <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b></p><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
     <ul><li>${L("Plan AI road trip tanpa had (guna adil)", "Unlimited AI road-trip plans (fair use)")}</li><li>${L("Plan sehingga 14 hari", "Plans up to 14 days")}</li><li>${L("Lebih banyak soalan AI", "More AI questions")}</li></ul>
-    <button class="btn" id="buyPass">${L("Bayar dengan DuitNow QR / FPX", "Pay with DuitNow QR / FPX")}</button></div>
-    <p class="small muted">${L("Panduan, tempat anak-anak, makanan & hotel sentiasa percuma.", "Guides, kids' spots, food & hotels are always free.")}</p>`, (m) => { $("#buyPass", m).onclick = checkout; });
+    <button class="btn" id="buyPass">${window.NBN_PLAY ? L("Beli dengan Google Play", "Buy with Google Play") : L("Bayar dengan DuitNow QR / FPX", "Pay with DuitNow QR / FPX")}</button></div>
+    <p class="small muted">${L("Panduan, tempat anak-anak, makanan & hotel sentiasa percuma.", "Guides, kids' spots, food & hotels are always free.")}</p>`, (m) => { $("#buyPass", m).onclick = checkout;
+    if (window.NBN_PLAY && window.NBN_PLAYBILL) window.NBN_PLAYBILL.prices().then((pr) => { const v = pr[window.NBN_PLAYBILL.sku.pass], b = m.querySelector(".card.frame p b"); if (v && b) b.textContent = v; }).catch(() => {}); });
 }
 async function checkout() {
   if (!state.me) return askLogin();
+  if (window.NBN_PLAY) return window.NBN_PLAYBILL ? window.NBN_PLAYBILL.buy("pass") : null; /* Play app: Google Play Billing, same price */
   try { const r = await api("/api/checkout", { product: "pass", country: "MY" }); if (r.url) { location.href = r.url; return; } toast(L("Ralat bayaran.", "Payment error.")); } catch (e) { handleErr(e); }
 }
 const P = () => (state.cfg && state.cfg.partners) || {};

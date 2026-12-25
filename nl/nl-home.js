@@ -99,7 +99,7 @@
     try { var t = +localStorage.getItem(K); if (t && Date.now() - t < 30 * 864e5) return; } catch (e) {}
     if (document.getElementById("nlxAn")) return;
     var a = document.createElement("div"); a.className = "nlx-an off"; a.id = "nlxAn"; a.setAttribute("role", "region"); a.setAttribute("aria-label", "Pengumuman / Announcement");
-    a.innerHTML = '<a href="https://ngambelini.com/balik-sekolah/?utm_source=nestlearn" target="_blank" rel="noopener"><i aria-hidden="true">🎒</i><span><b>Balik Sekolah 2027 / Back to School</b><small>Senarai barang sekolah di Shopee + duit balik ke Tabung NBN ›</small></span></a>' +
+    a.innerHTML = '<a href="https://ngambelini.com/balik-sekolah/?utm_source=nestlearn" target="_blank" rel="noopener"><i aria-hidden="true">🎒</i><span><b>Balik Sekolah 2027 / Back to School</b><small>Senarai barang sekolah di Shopee + Ganjaran di NBN ›</small></span></a>' +
       '<button type="button" aria-label="Tutup / Close">✕</button>';
     document.body.appendChild(a);
     a.querySelector("a").onclick = function () { log("nl_bts_click"); };

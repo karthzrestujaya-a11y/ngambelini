@@ -1,5 +1,5 @@
 // Set when the page runs inside the Google Play app (TWA). Play does not allow selling digital passes there
-// through toyyibPay, so purchase buttons and prices are hidden (the pass still works if bought elsewhere).
+// through toyyibPay, so in the app the Trip Pass and photo pack are bought with Google Play Billing (travel/shared/playbill.js).
 (function () {
   var p = false;
   try {
