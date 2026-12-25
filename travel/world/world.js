@@ -87,7 +87,12 @@
       return true;
     });
     $("count").textContent = r.length + " " + L("tempat", "places");
-    if (!r.length) { $("list").innerHTML = '<div class="empty">' + esc(L("Tiada tempat dijumpai. Cuba perkataan lain" + (HAL ? " atau matikan Halal." : "."), "No places found. Try another word" + (HAL ? " or turn Halal off." : "."))) + "</div>"; return; }
+    if (!r.length) {
+      var all = q && st.c !== "ALL" ? '<button class="chip more" id="allc">\ud83c\udf0f ' + esc(L("Cari di semua negara", "Search all countries")) + "</button>" : "";
+      $("list").innerHTML = '<div class="empty">' + esc(L("Tiada tempat dijumpai. Cuba perkataan lain" + (HAL ? " atau matikan Halal." : "."), "No places found. Try another word" + (HAL ? " or turn Halal off." : "."))) + "</div>" + all;
+      var ab = $("allc"); if (ab) ab.onclick = function () { st.c = "ALL"; st.town = ""; st.n = 40; drawHalal(); drawCtry(); drawInfo(); load("ALL", drawAll); };
+      return;
+    }
     $("list").innerHTML = r.slice(0, st.n).map(function (p) {
       var K = KIND[p.k];
       return '<div class="card"><div class="ic" aria-hidden="true">' + K[2] + '</div><div class="tx"><b>' + esc(p.n) + "</b>" +
