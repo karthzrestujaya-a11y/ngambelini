@@ -17,7 +17,7 @@ h1{font-size:22px;margin:8px 0 4px}p.sub{margin:0 0 12px;color:#6b4f33;font-size
 .halal{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:2px solid #1d7a3a;border-radius:14px;padding:10px 14px;margin-bottom:10px}
 .halal.off{border-color:#999}.halal span{font-size:15px}.halal small{display:block;color:#6b4f33;font-size:12px}
 .sw{position:relative;width:64px;height:36px;border-radius:18px;background:#1d7a3a;border:0;cursor:pointer;flex:none}
-.sw::after{content:"";position:absolute;top:4px;left:32px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
+.sw::before{content:"";position:absolute;inset:-4px}.sw::after{content:"";position:absolute;top:4px;left:32px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
 .sw[aria-checked=false]{background:#aaa}.sw[aria-checked=false]::after{left:4px}
 .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
 .row .chip{flex:none}
@@ -35,6 +35,12 @@ h1{font-size:22px;margin:8px 0 4px}p.sub{margin:0 0 12px;color:#6b4f33;font-size
 .acts a.ghost{background:#fff;color:#8B1A1A;border:1px solid #8B1A1A}
 .more{display:block;width:100%;margin-top:6px}.empty{text-align:center;color:#6b4f33;padding:30px 0}
 .back{color:#8B1A1A;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.info{background:#fff;border:2px solid #B8860B;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.info h2{font-size:16px;margin:0 0 6px}.info dl{margin:0;display:grid;grid-template-columns:28px 1fr;gap:6px 6px;font-size:14px}
+.info dt{font-size:18px;line-height:1.2}.info dd{margin:0;overflow-wrap:anywhere}.info dd b{display:block;font-size:12px;color:#7a5a3a}
+.info .warn{color:#8B1A1A;font-weight:700}.info .src{font-size:12px;color:#6b4f33;margin-top:8px;overflow-wrap:anywhere}.info .src a{color:#8B1A1A}
+.info .acts a{font-size:13px}.info .src a{display:inline-block;min-width:44px;min-height:44px;line-height:44px;text-align:center}
+header>a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 </style>
 </head>
 <body>
@@ -50,6 +56,7 @@ h1{font-size:22px;margin:8px 0 4px}p.sub{margin:0 0 12px;color:#6b4f33;font-size
   <p class="sub" data-ms="Makan, masjid, tarikan, beli-belah dan pengangkutan. Tekan Peta untuk buka di Google Maps." data-en="Food, mosques, attractions, shopping and transport. Tap Map to open in Google Maps.">Makan, masjid, tarikan, beli-belah dan pengangkutan. Tekan Peta untuk buka di Google Maps.</p>
   <div class="halal" id="hbox"><div><span id="hlab">🟢 <b>Halal</b></span><small id="hsub"></small></div><button class="sw" id="hsw" role="switch" aria-checked="true" aria-label="Halal"></button></div>
   <div class="row" id="ctry"></div>
+  <div id="info"></div>
   <div class="f">
     <input id="q" type="search" autocomplete="off" aria-label="Search">
     <select id="town" aria-label="Town"></select>
@@ -58,6 +65,6 @@ h1{font-size:22px;margin:8px 0 4px}p.sub{margin:0 0 12px;color:#6b4f33;font-size
   <div class="count" id="count"></div>
   <div id="list"></div>
 </main>
-<script src="world.js?v=2612251200"></script>
+<script src="world.js?v=2612251300"></script>
 </body>
 </html>
