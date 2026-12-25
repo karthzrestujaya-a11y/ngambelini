@@ -1,0 +1,13 @@
+25 Dec 08:00  aisyah   welcome        v0  Hai Aisyah, terima kasih daftar NBN. Caranya senang: tampal link Shopee dalam NBN, beli macam biasa, ganjaran masuk akaun awak. https://ngambelini.com/
+25 Dec 08:00  ravi     reward_waiting v1  Hello Ravi, your rice cooker order is recorded. RM1.80 is waiting for Shopee to confirm, usually after the item arrives.
+25 Dec 08:00  mei      comeback       v1  Salam Mei, ada satu benda saya rasa awak suka: baucar Shopee RM5 hujung minggu ni. https://ngambelini.com/
+25 Dec 08:00  hafiz    price_drop     v1  Salam Hafiz, harga kipas berdiri sekarang RM99 (sebelum ni RM129). Saya ingat awak ada tengok: https://ngambelini.com/
+25 Dec 08:00  kumar    price_drop     v0  Hai Kumar, kasut sukan yang awak tengok hari tu dah turun dari RM150 ke RM110. Kalau masih nak: https://ngambelini.com/
+26 Dec 08:00  hafiz    trip           v1  Salam Hafiz, tengah rancang Hat Yai? Satu tip: pasar terapung Khlong Hae buka petang Sabtu. https://ngambelini.com/
+26 Dec 08:00  kumar    trip           v1  Salam Kumar, tengah rancang Penang? Satu tip: feri pagi kurang sesak. https://ngambelini.com/
+27 Dec 08:00  kumar    replied STOP -> opted out
+28 Dec 08:00  aisyah   welcome        v1  Salam Aisyah, selamat datang. Sebelum beli di Shopee, tampal link dalam NBN dulu, lepas tu ganjaran dikira untuk awak. https://ngambelini.com/
+29 Dec 09:00  ravi     reward_ready   v1  Hello Ravi, Shopee has confirmed it. RM1.80 is ready for you to withdraw: https://ngambelini.com/?shop=1&tab=wallet
+01 Jan 08:00  aisyah   PAUSED 14 days (2 unanswered)
+
+aisyah: 2 message(s) | ravi: 2 message(s) | mei: 1 message(s) | hafiz: 2 message(s) | kumar: 2 message(s) | sg_user: 0 message(s)
