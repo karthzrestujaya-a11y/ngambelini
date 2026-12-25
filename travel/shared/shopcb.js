@@ -15,10 +15,10 @@
     return '<form class="cb-card" id="cbCard" autocomplete="off">' +
       '<p class="cb-kick">🛒 ' + esc(L("REWARDS ON SHOPEE", "REWARDS ON SHOPEE")) + "</p>" +
       '<h3 class="cb-h">' + esc(L("Beli kat Shopee? Dapat ganjaran.", "Buying on Shopee? Get money back.")) + "</h3>" +
-      '<p class="cb-p">' + esc(L("Tampal link produk Shopee di sini. Kami tunjuk ganjaran, beli macam biasa, ganjaran masuk Tabung anda.", "Paste a Shopee product link here. We show the rewards, you buy as usual, money goes into your Tabung.")) + "</p>" +
+      '<p class="cb-p">' + esc(L("Tampal link produk Shopee di sini. Kami tunjuk ganjaran, beli macam biasa, ganjaran masuk ke Ganjaran saya.", "Paste a Shopee product link here. We show the rewards, you buy as usual, rewards go into My Rewards.")) + "</p>" +
       '<div class="cb-row"><input class="cb-in" name="u" type="url" inputmode="url" placeholder="https://shopee.com.my/..." aria-label="Shopee link">' +
       '<button class="cb-go" type="submit">' + esc(L("Semak", "Check")) + "</button></div>" +
-      '<div class="cb-links"><a href="/?shop=1&amp;tab=wallet" class="cb-tab">💰 ' + esc(L("Tabung saya", "My Tabung")) + ' ›</a>' +
+      '<div class="cb-links"><a href="/?shop=1&amp;tab=wallet" class="cb-tab">💰 ' + esc(L("Ganjaran saya", "My Rewards")) + ' ›</a>' +
       '<a href="/?shop=1" class="cb-all">' + esc(L("Cari barang lain", "Search other items")) + " ›</a></div></form>";
   }
   var prevHome = window.fxHome;
@@ -67,7 +67,7 @@
       '<h2 class="cbx-h2">' + esc(L("Macam mana?", "How it works")) + '</h2><ol class="cbx-steps">' +
       step(1, "Tampal link produk Shopee dan tekan Semak.", "Paste a Shopee product link and tap Check.") +
       step(2, "Tekan Beli dan beli macam biasa di Shopee.", "Tap Buy and shop on Shopee as usual.") +
-      step(3, "Bila Shopee sahkan order, ganjaran masuk Tabung anda (dibayar melalui DuitNow).", "When Shopee confirms the order, rewards go into your Tabung (paid by DuitNow).") +
+      step(3, "Bila Shopee sahkan order, ganjaran masuk ke Ganjaran saya, kemudian dikeluarkan ke DuitNow.", "When Shopee confirms the order, rewards go into My Rewards, then you withdraw to DuitNow.") +
       '</ol></section>';
     var card = el.querySelector("#cbCard");
     card.onsubmit = function (e) {
