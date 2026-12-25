@@ -39,7 +39,34 @@
     return h ? '<nav class="nbn-icons" aria-label="' + esc(Lx("Ciri", "Features")) + '">' + h + "</nav>" : "";
   }
   function bindIcons(el) { [].slice.call(el.querySelectorAll(".nbn-ic")).forEach(function (a) { a.addEventListener("click", function () { log("visit", "icon_" + a.dataset.ic); }); }); }
+  /* 25 Dec 2026: rewards on the Malaysia home in plain words. Last amounts are saved by the shop app (/rewards.js, key nbn-rw).
+     Logged in with a saved amount: "Ganjaran anda: RM2.40 menunggu · RM5.00 sedia" -> opens My Rewards. Otherwise: how it works. */
+  function rwLine() {
+    var d = null, auth = false;
+    try { d = JSON.parse(localStorage.getItem("nbn-rw") || "null"); } catch (e) {}
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { auth = true; break; } } } catch (e) {}
+    var rm = function (n) { return "RM" + (Number(n) || 0).toFixed(2); };
+    if (auth && d && (d.t > 0 || d.w > 0 || d.r > 0)) {
+      return '<a class="st-rw" href="/?shop=1&tab=wallet"><span aria-hidden="true">💰</span><b>' +
+        esc(Lx("Ganjaran anda: " + rm(d.w) + " menunggu · " + rm(d.r) + " sedia", "Your rewards: " + rm(d.w) + " waiting · " + rm(d.r) + " ready")) + '</b><i aria-hidden="true">›</i></a>';
+    }
+    return '<a class="st-rw g" href="#cashback"><span aria-hidden="true">💰</span><b>' +
+      esc(Lx("Beli melalui NBN → Shopee sahkan → keluarkan ke DuitNow", "Buy through NBN → Shopee confirms → withdraw to DuitNow")) + '</b><i aria-hidden="true">›</i></a>';
+  }
   var INTRO_KEY = "nbn-intro1";
+  /* 25 Dec 2026: the Indonesia app uses "Hadiah" (natural Indonesian) wherever the shared Malay text says "Ganjaran". */
+  if (CC === "ID") {
+    var hd = function (root) {
+      try {
+        var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), n;
+        while ((n = w.nextNode())) { if (/ganjaran/i.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Ganjaran/g, "Hadiah").replace(/ganjaran/g, "hadiah").replace(/GANJARAN/g, "HADIAH"); }
+        [].slice.call((root || document.body).querySelectorAll("[aria-label]")).forEach(function (e) { var a = e.getAttribute("aria-label"); if (/ganjaran/i.test(a)) e.setAttribute("aria-label", a.replace(/Ganjaran/g, "Hadiah").replace(/ganjaran/g, "hadiah")); });
+      } catch (e) {}
+    };
+    var hdGo = function () { if (document.body) { hd(document.body); new MutationObserver(function () { hd(document.body); }).observe(document.body, { childList: true, subtree: true }); } };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hdGo); else hdGo();
+  }
+
   function introSeen() { try { return localStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return true; } }
   function showIntro() {
     if (introSeen() || document.getElementById("nbnIntro")) return;
@@ -83,7 +110,7 @@
         '<h1>' + esc(Lx("Nak buat apa hari ini?", "What would you like to do?")) + '</h1>' +
         '<a class="st-b st-buy" href="/?shop=1"><span aria-hidden="true">🛒</span><b>' + esc(Lx("Beli & Dapat Ganjaran", "Shop & Earn Rewards")) + '</b><small>' + esc(Lx("Banding harga & dapat ganjaran Shopee", "Compare prices & earn Shopee rewards")) + '</small></a>' +
         '<a class="st-b st-go" href="#home?trip"><span aria-hidden="true">✈️</span><b>Jalan-Jalan</b><small>' + esc(Lx("Plan trip percuma dengan AI, makan halal & tempat menarik", "Free AI trip plan, halal food & places to see")) + '</small></a>' +
-        iconRow() + '<p class="st-note">' + esc(Lx("Percuma. Tak perlu daftar untuk mula.", "Free. No sign-up needed to start.")) + '</p></section>';
+        rwLine() + iconRow() + '<p class="st-note">' + esc(Lx("Percuma. Tak perlu daftar untuk mula.", "Free. No sign-up needed to start.")) + '</p></section>';
       el.querySelector(".st-buy").addEventListener("click", function () { log("visit", "start_buy"); });
       el.querySelector(".st-go").addEventListener("click", function () { log("visit", "start_trip"); });
       bindIcons(el);
@@ -205,7 +232,7 @@
           ol.innerHTML = [["📋", L("Tampal link", "Paste link")], ["🔎", L("Semak", "Check")], ["💰", L("Lihat ganjaran", "See rewards")], ["🛒", L("Beli di Shopee", "Buy on Shopee")]]
             .map(function (s, i) { return '<li><span>' + s[0] + '</span><b>' + (i + 1) + '. ' + esc(s[1]) + '</b></li>'; }).join("");
           var note = document.createElement("p"); note.className = "cbx-note";
-          note.textContent = L("Ganjaran masuk Tabung anda bila Shopee sahkan order, dibayar melalui DuitNow.", "Rewards go into your Tabung when Shopee confirms the order, paid by DuitNow.");
+          note.textContent = L("Ganjaran masuk ke Ganjaran saya bila Shopee sahkan order, kemudian dikeluarkan ke DuitNow.", "Rewards go into My Rewards when Shopee confirms the order, then you withdraw to DuitNow.");
           ol.parentNode.insertBefore(note, ol.nextSibling);
         }
         var p = sec.querySelector(".cb-p"); if (p) p.textContent = L("Tampal link produk Shopee, tekan Semak. Kami tunjuk ganjaran dan butang Beli.", "Paste a Shopee product link and tap Check. We show the rewards and the Buy button.");
@@ -235,6 +262,8 @@
     ".st-b b{font-size:28px;line-height:1.1}.st-b small{font-size:14.5px;line-height:1.35;opacity:.95;max-width:280px}" +
     ".st-buy{background:#EE4D2D;color:#fff}.st-go{background:#0A2A66;color:#fff}" +
     ".st-note{margin:0;text-align:center;font-size:13px;color:#55607a}" +
+    ".st-rw{display:flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;padding:10px 14px;border-radius:16px;background:#FFF6D6;border:2px solid #F2BA25;color:#0A2A66;text-decoration:none}.st-rw span{font-size:22px}.st-rw b{flex:1;font-size:15px;line-height:1.3}.st-rw i{font-style:normal;font-size:22px;font-weight:800}.st-rw.g{background:#F1F5FB;border-color:#D5DEEE}.st-rw.g b{font-size:13.5px;font-weight:700}" +
+    "@media (min-width:601px){.st-rw{grid-column:1/-1}}" +
     "@media (min-width:601px){.nbn-start{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:0;padding-top:28px}.nbn-start h1,.nbn-start .st-note{grid-column:1/-1}.st-b{min-height:300px}}" +
     // Duit Balik on one screen
     ".cbx.cbx1{padding:12px 16px 24px}.cbx1 h1{font-size:21px}.cbx1 .cbx-sub{margin:0 0 10px}" +
