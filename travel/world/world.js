@@ -12,6 +12,7 @@
   var KIND = {
     halal: ["Makanan halal", "Halal food", "🍛", "halal", "Halal", "Halal"],
     food: ["Makanan bukan halal", "Non-halal food", "🍜", "nonhalal", "Bukan halal", "Non-halal"],
+    eat: ["Makanan (halal belum disahkan)", "Food (halal not confirmed)", "🍽️", "other", "Halal belum disahkan", "Halal not confirmed"],
     pub: ["Pub & hiburan malam", "Pubs & nightlife", "🍸", "pub", "Pub", "Pub"],
     mosque: ["Masjid", "Mosques", "🕌", "mosque", "Masjid", "Mosque"],
     prayer: ["Surau / bilik solat", "Prayer rooms", "🧎", "mosque", "Surau", "Prayer"],
@@ -22,14 +23,24 @@
     transport: ["Pengangkutan", "Transport", "✈️", "other", "Pengangkutan", "Transport"]
   };
   var ON_KINDS = ["halal", "mosque", "prayer", "attraction", "shopping", "transport"];
-  var INFO = {}, DATA = [], st = { c: "ALL", town: "", kind: "", q: "", n: 40 };
+  var INFO = {}, CNT = {}, BY = {}, LOADING = {}, DATA = [], st = { c: "TH", town: "", kind: "", q: "", n: 40 };
   var $ = function (id) { return document.getElementById(id); };
   function L(ms, en) { return LANG === "en" ? en : ms; }
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function cname(c) { var x = CTRY.find(function (k) { return k[0] === c; }); return x ? L(x[1], x[2]) : c; }
   function visible(p) { return HAL ? ON_KINDS.indexOf(p.k) >= 0 : true; }
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-  function pool() { return DATA.filter(function (p) { return visible(p) && (st.c === "ALL" || p.c === st.c); }); }
+  function pool() { var src = st.c === "ALL" ? DATA : (BY[st.c] || []); return src.filter(function (p) { return visible(p); }); }
+  function nVis(c) { var o = CNT[c] || {}, n = 0; for (var k in o) if (!HAL || ON_KINDS.indexOf(k) >= 0) n += o[k]; return n; }
+  function load(c, cb) {
+    var cs = c === "ALL" ? CTRY.slice(1).map(function (k) { return k[0]; }) : [c];
+    var need = cs.filter(function (x) { return !BY[x]; });
+    if (!need.length) { DATA = []; cs.forEach(function (x) { DATA = DATA.concat(BY[x]); }); return cb(); }
+    $("list").innerHTML = '<div class="empty">' + esc(L("Memuat tempat…", "Loading places…")) + "</div>"; $("count").textContent = "";
+    Promise.all(need.map(function (x) { return LOADING[x] || (LOADING[x] = fetch("data/places-" + x + ".json?v=2612251400").then(function (r) { return r.json(); }).then(function (d) { BY[x] = d; })); }))
+      .then(function () { load(c, cb); })
+      .catch(function () { $("list").innerHTML = '<div class="empty">' + esc(L("Gagal memuat. Cuba lagi.", "Could not load. Try again.")) + "</div>"; });
+  }
   function applyLang() {
     document.documentElement.lang = LANG;
     document.querySelectorAll("[data-ms]").forEach(function (e) { e.textContent = e.getAttribute("data-" + LANG); });
@@ -46,11 +57,11 @@
   }
   function drawCtry() {
     $("ctry").innerHTML = CTRY.map(function (k) {
-      var n = DATA.filter(function (p) { return visible(p) && (k[0] === "ALL" || p.c === k[0]); }).length;
+      var n = k[0] === "ALL" ? CTRY.slice(1).reduce(function (s, x) { return s + nVis(x[0]); }, 0) : nVis(k[0]);
       return '<button class="chip' + (st.c === k[0] ? " on" : "") + '" data-c="' + k[0] + '">' + k[3] + " " + esc(L(k[1], k[2])) + " (" + n + ")</button>";
     }).join("");
     $("ctry").querySelectorAll("[data-c]").forEach(function (b) {
-      b.onclick = function () { st.c = b.dataset.c; st.town = ""; st.n = 40; drawAll(); };
+      b.onclick = function () { st.c = b.dataset.c; st.town = ""; st.n = 40; drawHalal(); drawCtry(); drawInfo(); load(st.c, drawAll); };
     });
   }
   function drawSelects() {
@@ -109,6 +120,5 @@
   var tm; $("q").oninput = function () { var v = this.value; clearTimeout(tm); tm = setTimeout(function () { st.q = v; st.n = 40; drawList(); }, 150); };
   var qs = new URLSearchParams(location.search); if (qs.get("c")) st.c = qs.get("c").toUpperCase(); if (qs.get("q")) { st.q = qs.get("q"); $("q").value = st.q; }
   applyLang();
-  Promise.all([fetch("data/places.json?v=2612251300").then(function (r) { return r.json(); }), fetch("data/info.json?v=2612251300").then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (a) { DATA = a[0]; INFO = a[1]; drawAll(); })
-    .catch(function () { $("list").innerHTML = '<div class="empty">' + esc(L("Gagal memuat. Cuba lagi.", "Could not load. Try again.")) + "</div>"; });
+  Promise.all([fetch("data/counts.json?v=2612251400").then(function (r) { return r.json(); }), fetch("data/info.json?v=2612251400").then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (a) { CNT = a[0]; INFO = a[1]; drawHalal(); drawCtry(); drawInfo(); load(st.c, drawAll); }).catch(function () { $("list").innerHTML = '<div class="empty">' + esc(L("Gagal memuat. Cuba lagi.", "Could not load. Try again.")) + "</div>"; });
 })();
