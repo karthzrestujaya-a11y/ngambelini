@@ -537,6 +537,8 @@ footer{font-size:13px!important;line-height:1.55!important}
             <label class="ck"><input type="checkbox" id="oEdit" checked> Edited copy (cut dead air, hook title, CTA end)</label>
             <div class="small mute" style="margin-top:12px">Video length (AI keeps the best parts)</div>
             <div class="pills" id="cutLen"><div class="pill on" data-n="0">Full</div><div class="pill" data-n="60">60s</div><div class="pill" data-n="30">30s</div><div class="pill" data-n="15">15s</div></div>
+            <div class="small mute" style="margin-top:12px">Price or offer on the video (optional)</div>
+            <input type="text" id="oOffer" maxlength="28" placeholder="e.g. RM29 · 50% off today" style="width:100%;min-height:44px;margin-top:6px">
             <div class="hide" id="bgWrap"><div class="small mute" style="margin-top:12px">Background for wide video</div>
             <div class="bgRow" id="bgRow"><div class="bgSw on" data-bg="blur"><i style="background:linear-gradient(135deg,#6b5a8a,#2b3f5c,#8a6a4a);filter:blur(1.5px)"></i><span>Blurred</span></div><div class="bgSw" data-bg="black"><i style="background:#000"></i><span>Black</span></div><div class="bgSw" data-bg="white"><i style="background:#fff"></i><span>White</span></div><div class="bgSw" data-bg="pink"><i style="background:#ff3d6e"></i><span>Pink</span></div></div></div>
           </div>
@@ -1009,6 +1011,9 @@ function isAr(s){return AR_RE.test(String(s||""))}
 /* Arabic: Noto Sans Arabic first so letters shape and join; direction rtl for bidi */
 function fnt(w,px,s){return w+" "+px+"px "+(isAr(s)?"'Noto Sans Arabic','Plus Jakarta Sans',Arial":"'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial")}
 function setDir(s){try{cx.direction=isAr(s)?"rtl":"ltr"}catch(e){}}
+function kkFit(ctx,w,px,text,maxW,maxL){var f=px,l;for(;f>=26;f-=4){ctx.font=fnt(w,f,text);l=wrap(ctx,text,maxW);if(l.length<=maxL&&l.every(function(x){return ctx.measureText(x).width<=maxW}))return{px:f,lines:l}}window.__kkOverflow=(window.__kkOverflow||0)+1;return{px:f+4,lines:l}}
+function kkBal(ctx,lines,maxW){if(lines.length!==2)return lines;var w=toks(lines.join(" ")),best=lines,bd=1e9;for(var i=1;i<w.length;i++){var a=w.slice(0,i).join("").trim(),b=w.slice(i).join("").trim(),wa=ctx.measureText(a).width,wb=ctx.measureText(b).width;if(wa<=maxW&&wb<=maxW&&Math.abs(wa-wb)<bd){bd=Math.abs(wa-wb);best=[a,b]}}return best}
+function kkBuyTxt(c){return{MY:"Beli sekarang",ID:"Beli sekarang",PH:"Bilhin na",TH:"ซื้อเลย",VN:"Mua ngay",BR:"Compre já","ta-IN":"இப்போதே வாங்குங்கள்",MX:"Cómpralo ya",CO:"Cómpralo ya",SA:"اشترِ الآن",AE:"اشترِ الآن",EG:"اشترِ دلوقتي",TR:"Hemen al",TW:"立即購買",BD:"এখনই কিনুন",LK:"இப்போதே வாங்குங்கள்"}[c]||"Buy now"}
 function wrap(ctx,text,maxW){var w=toks(text),lines=[],cur="";w.forEach(function(x){var t=cur+x;if(ctx.measureText(t.trim()).width>maxW&&cur){lines.push(cur.trim());cur=x}else cur=t});if(cur.trim())lines.push(cur.trim());return lines}
 var BGC={black:"#000",white:"#fff",pink:"#ff3d6e"};
 function drawFrame(o){
@@ -1024,14 +1029,14 @@ function drawFrame(o){
   if(o.dim){cx.fillStyle="rgba(0,0,0,"+o.dim+")";cx.fillRect(0,0,W,H)}
   cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";
   if(o.title){ // hook title
-    cx.font=fnt(800,58,o.title);setDir(o.title);var tl=wrap(cx,o.title.toUpperCase(),W-120),ty=H*0.17,a=Math.min(1,o.titleT*4);
+    var tf=kkFit(cx,800,58,o.title.toUpperCase(),W-120,2);cx.font=fnt(800,tf.px,o.title);setDir(o.title);var tl=kkBal(cx,tf.lines,W-120),ty=H*0.17,a=Math.min(1,o.titleT*4);
     cx.save();cx.globalAlpha=a;cx.translate(W/2,ty);cx.scale(0.85+0.15*a,0.85+0.15*a);
-    tl.forEach(function(l,i){var y=(i-(tl.length-1)/2)*70,w=cx.measureText(l).width+36;cx.fillStyle="#ff3d6e";roundRect(-w/2,y-36,w,72,14);cx.fillStyle="#fff";cx.fillText(l,0,y+2)});cx.restore();setDir("");
+    var lh=tf.px*1.2;tl.forEach(function(l,i){var y=(i-(tl.length-1)/2)*lh,w=cx.measureText(l).width+36;cx.fillStyle="#ff3d6e";roundRect(-w/2,y-lh/2,w,lh,14);cx.fillStyle="#fff";cx.fillText(l,0,y+2)});cx.restore();setDir("");
   }
   var sp=(o.sub&&o.bub&&o.sub.line&&window.KKS&&!isAr(o.sub.text))?KKS.speaker(S.scans,o.sub.line):null;
   if(sp){KKS.bubble(cx,R,W,H,o.sub.text,sp,o.sub.t,wrap,fnt)}
   else if(o.sub){
-    var ar=isAr(o.sub.text);cx.font=fnt(800,46,o.sub.text);setDir(o.sub.text);var sl=wrap(cx,o.sub.text,W-110),sy=H*0.79,pop=Math.min(1,o.sub.t*8);
+    var ar=isAr(o.sub.text);var sf=kkFit(cx,800,46,o.sub.text,W-110,2);cx.font=fnt(800,sf.px,o.sub.text);setDir(o.sub.text);var sl=sf.lines,sy=H*0.79,pop=Math.min(1,o.sub.t*8);
     var words=toks(o.sub.text),act=Math.min(words.length-1,Math.floor(o.sub.p*words.length)),idx=0;
     cx.save();cx.translate(W/2,sy);cx.scale(0.9+0.1*pop,0.9+0.1*pop);
     sl.forEach(function(l,i){var y=(i-(sl.length-1)/2)*56,lw=toks(l),full=cx.measureText(l).width,x=ar?full/2:-full/2;
@@ -1039,12 +1044,19 @@ function drawFrame(o){
       cx.textAlign=ar?"right":"left";lw.forEach(function(wd){var ww=cx.measureText(wd).width;wd=wd.trim();cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(wd,x,y);cx.fillStyle=idx===act?"#ffd23f":"#fff";cx.fillText(wd,x,y);x+=ar?-ww:ww;idx++})});
     cx.restore();cx.textAlign="center";setDir("");
   }
+  var off=o.offer!=null?o.offer:((($("oOffer")||{}).value)||"").trim();
+  if(off&&!o.cta){var op=1+0.04*Math.sin((o.titleT||0)*6);cx.save();var of=kkFit(cx,900,44,off,W-160,1);cx.font=fnt(900,of.px,off);setDir(off);var ow=cx.measureText(of.lines[0]).width+48,oh=of.px*1.5,ox=W-ow-30,oy=H*0.60;cx.translate(ox+ow/2,oy+oh/2);cx.scale(op,op);cx.rotate(-0.05);cx.fillStyle="#ffd23f";roundRect(-ow/2,-oh/2,ow,oh,oh/2);cx.lineWidth=5;cx.strokeStyle="#1E1B2E";cx.stroke();cx.fillStyle="#1E1B2E";cx.fillText(of.lines[0],0,2);cx.restore();setDir("")}
   if(window.kkTag)window.kkTag(cx,W,H);
   if(o.ai&&!o.cta){cx.save();cx.font="700 22px 'Plus Jakarta Sans',Arial";var at="Edited by AI",aw=cx.measureText(at).width+26;cx.fillStyle="rgba(0,0,0,.45)";roundRect(18,22,aw,36,18);cx.fillStyle="#fff";cx.textAlign="left";cx.fillText(at,31,41);cx.restore();cx.textAlign="center";cx.textBaseline="middle"}
   if(o.cta){
     var a2=Math.min(1,o.ctaT*3);cx.save();cx.globalAlpha=a2;
-    cx.font=fnt(800,60,o.cta);setDir(o.cta);var cl=wrap(cx,o.cta,W-120);
-    cl.forEach(function(l,i){var y=H*0.42+(i-(cl.length-1)/2)*72;cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(l,W/2,y);cx.fillStyle="#fff";cx.fillText(l,W/2,y)});
+    var cf=kkFit(cx,800,54,o.cta,W-180,3),cl=cf.lines,clh=cf.px*1.25,buy=(S.res&&S.res.kind==="sell")||!!o.offer,bh=buy?96:0,offTxt=o.offer||"";
+    var ch=cl.length*clh+60+bh+(offTxt?70:0),cw=W-90,cy0=H*0.40-ch/2,sl2=(1-a2)*40;cx.translate(0,sl2);
+    cx.fillStyle="rgba(255,255,255,.96)";roundRect(45,cy0,cw,ch,34);
+    cx.font=fnt(800,cf.px,o.cta);setDir(o.cta);cx.fillStyle="#1E1B2E";cl.forEach(function(l,i){cx.fillText(l,W/2,cy0+40+clh/2+i*clh)});
+    var yy=cy0+40+cl.length*clh;
+    if(offTxt){cx.font=fnt(900,40,offTxt);cx.fillStyle="#E0335F";cx.fillText(offTxt,W/2,yy+32);yy+=70}
+    if(buy){var bt=kkBuyTxt(S.country);cx.font=fnt(800,40,bt);var bw=Math.min(cw-80,cx.measureText(bt).width+120);cx.fillStyle="#E0335F";roundRect(W/2-bw/2,yy+6,bw,76,38);cx.fillStyle="#fff";cx.fillText(bt+"  \u2192",W/2,yy+46)}
     setDir("");
     cx.restore();
   }
@@ -1053,7 +1065,7 @@ function drawFrame(o){
 function roundRect(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();cx.fill()}
 function subAt(subs,t){for(var i=0;i<subs.length;i++){var s=subs[i];if(t>=s.start&&t<s.end)return{text:s.text,t:t-s.start,p:(t-s.start)/(s.end-s.start),line:s}}return null}
 function drawStill(){if(!S.res)return;var c=S.country,t=vid.currentTime||0;drawFrame({sub:$("oSubs").checked?(subAt(subsFor(c),t)||(subsFor(c)[0]?{text:subsFor(c)[0].text,t:1,p:0}:null)):null,title:($("oEdit").checked&&!S.res.has_top_text)?(S.res.title||{})[c]:"",titleT:1,bub:$("oBub").checked,ai:false})}
-["oSubs","oEdit"].forEach(function(id){$(id).addEventListener("change",drawStill)});
+["oSubs","oEdit"].forEach(function(id){$(id).addEventListener("change",drawStill)});if($("oOffer"))$("oOffer").addEventListener("input",function(){if(S.res&&!RUN)drawStill()});
 
 /* ---------- dub audio ---------- */
 var AC=null;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();return AC}
@@ -1184,7 +1196,7 @@ async function run(record){
       var seg=P.keep[si];
       vid.currentTime=seg.start;await new Promise(function(r){var f=function(){vid.removeEventListener("seeked",f);r()};vid.addEventListener("seeked",f);setTimeout(r,1500)});
       P.lines.forEach(function(s,i){if(s.start>=seg.start-0.05)delete started[i]});
-      if(rec){if(rec.state==="inactive"){rec.start(250);if(MIX)MIX.rt0=performance.now();var w0=performance.now();await new Promise(function(r){(function wl(){if(performance.now()-w0>600){r();return}drawFrame({zoom:1,title:"",titleT:0,sub:""});requestAnimationFrame(wl)})()})}else{rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}}
+      if(rec){if(rec.state==="inactive"){var wr=performance.now();while(vid.readyState<2&&performance.now()-wr<2500)await new Promise(function(r){setTimeout(r,40)});drawFrame({zoom:1,title:P.title||"",titleT:1,sub:subAt(P.subs,vid.currentTime||0),bub:P.bub,ai:P.ai});rec.start(250);if(MIX)MIX.rt0=performance.now();var w0=performance.now();await new Promise(function(r){(function wl(){if(performance.now()-w0>250){r();return}drawFrame({zoom:1,title:P.title||"",titleT:1,sub:subAt(P.subs,vid.currentTime||0),bub:P.bub,ai:P.ai});requestAnimationFrame(wl)})()})}else{rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}}
       await Promise.race([vid.play(),new Promise(function(_,rj){setTimeout(function(){rj(new Error("This phone did not start the video. Tap the button again."))},4000)})]);
       if(MIX)MIX.segs.push({o:recClock()-(vid.currentTime-seg.start),s:seg.start,e:seg.end});
       var zoom=(si%2)?1.06:1.0;
@@ -1192,7 +1204,7 @@ async function run(record){
         (function loop(){
           if(RUN.stop||vid.currentTime>=seg.end-0.02||vid.ended){vid.pause();res();return}
           var t=vid.currentTime,o=outT+(t-seg.start);startDubFor(t);if(P.dub&&bufs){var inL=P.lines.some(function(L){return t>=L.start-0.15&&t<Math.max(L.end,L._dend||0)+0.15});vg.gain.setTargetAtTime(inL?0:1,ctx.currentTime,0.05)}
-          drawFrame({zoom:zoom,title:P.title&&o<2.6?P.title:"",titleT:o,sub:subAt(P.subs,t),bub:P.bub,ai:P.ai&&o<2.5});
+          drawFrame({zoom:zoom,title:P.title&&o<2.6?P.title:"",titleT:Math.max(o,done?0:1),sub:subAt(P.subs,t),bub:P.bub,ai:P.ai&&o<2.5});
           var pr=(done+(t-seg.start))/total;if(record){$("rBar").style.width=Math.min(99,pr*100)+"%";if(!RUN.ask)btn.innerHTML=kkTxt("making",Math.min(99,Math.round(pr*100)))}
           requestAnimationFrame(loop);
         })();
@@ -1202,7 +1214,7 @@ async function run(record){
     }
     if(P.cta&&!RUN.stop&&!SRV){
       if(rec){rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}var t0=performance.now();
-      await new Promise(function(res){(function loop(){var e=(performance.now()-t0)/1000;if(RUN.stop||e>2.2){res();return}drawFrame({dim:.45,cta:P.cta,ctaT:e});if(record)$("rBar").style.width=Math.min(99,(done+e)/total*100)+"%";requestAnimationFrame(loop)})()});
+      await new Promise(function(res){(function loop(){var e=(performance.now()-t0)/1000;if(RUN.stop||e>2.2){res();return}drawFrame({dim:.45,cta:P.cta,ctaT:e,offer:(($("oOffer")||{}).value||"").trim()});if(record)$("rBar").style.width=Math.min(99,(done+e)/total*100)+"%";requestAnimationFrame(loop)})()});
     }
   }catch(err){clog('render fail: '+(err&&(err.name+' '+err.message)));toast('Video making stopped: '+((err&&err.message)||'error')+'. Try again in Chrome or Safari.')}finally{
     srcs.forEach(function(n){try{n.stop()}catch(e){}});vid.pause();
@@ -1316,7 +1328,7 @@ async function kkIosMux(vblob,MIX,P){
   var tok=S.session&&S.session.access_token;
   var r=await fetch(KK_CONVERT_URL.replace(/\/$/,"")+"/mux?return=file",{method:"POST",headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/octet-stream","x-video-bytes":String(vb.length)},body:body});
   if(!r.ok)throw new Error("server "+r.status);
-  var out=await r.blob();clog("ios mux ok lines="+MIX.lines.length+" segs="+MIX.segs.length+" orig="+(orig?1:0)+" "+Math.round((performance.now()-t0)/100)/10+"s");
+  var out=await r.blob();if(out.size<Math.min(20000,vb.length/4)||/json|text|html/.test(out.type||""))throw new Error("bad mux reply "+out.size+" "+out.type);clog("ios mux ok lines="+MIX.lines.length+" segs="+MIX.segs.length+" orig="+(orig?1:0)+" "+Math.round((performance.now()-t0)/100)/10+"s");
   return new Blob([out],{type:"video/mp4"});
 }
 function kkFree(){return !!(ME&&ME.paid===false&&!ME.admin)}
@@ -1596,8 +1608,8 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;window.kkApi=api;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta.js?v=16" defer></script>
-<script src="/kolabku/i18n.js?v=49" defer></script>
+<script src="/kolabku/i18n-ta.js?v=17" defer></script>
+<script src="/kolabku/i18n.js?v=50" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
@@ -1608,7 +1620,8 @@ new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last)
 <script src="/kolabku/policy.js?v=1" defer></script>
 <script>window.KK_SRV={url:"https://66-42-61-124.sslip.io",mode:"test"}</script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
-<script src="/kolabku/allsizes.js?v=1" defer></script>
+<script src="/kolabku/allsizes.js?v=3" defer></script>
+<script src="/kolabku/kkqc.js?v=1" defer></script>
 <script src="/attrib.js?v=2612041230"></script>
 <script src="/kolabku/kk-track.js?v=2612202040" defer></script>
 <script>

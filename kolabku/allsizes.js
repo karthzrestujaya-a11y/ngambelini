@@ -72,8 +72,11 @@
     }
     v.currentTime = 0;
     await new Promise(function (r) { if (v.readyState >= 2) r(); else v.oncanplay = r; });
-    draw();
+    await new Promise(function (r) { var d = false; function f() { if (d) return; d = true; r(); } v.addEventListener("seeked", f, { once: true }); setTimeout(f, 800); });
+    // paint the first picture a few times before recording, so the copies never start on a black frame
+    for (var wi = 0; wi < 4; wi++) { draw(); await new Promise(function (r) { requestAnimationFrame(r); }); }
     jobs.forEach(function (j) { j.rec.start(1000); });
+    for (var wj = 0; wj < 3; wj++) { draw(); await new Promise(function (r) { requestAnimationFrame(r); }); }
     if (ac && ac.state === "suspended") { try { await ac.resume(); } catch (e) {} }
     await v.play();
     await new Promise(function (res) {
@@ -135,6 +138,8 @@
           a.appendChild(ic); a.appendChild(document.createTextNode(T(f.label))); row.appendChild(a); f.a = a;
         });
         w.appendChild(row);
+        // quality check each size before it can be downloaded
+        if (window.kkQC) { files.forEach(function (f) { f.a.style.opacity = ".5"; f.a.style.pointerEvents = "none"; }); for (var qi = 0; qi < files.length; qi++) { var f = files[qi], dim = f.k === "11" ? { w: 1, h: 1 } : f.k === "169" ? { w: 16, h: 9 } : { w: 9, h: 16 }; var q = await window.kkQC(f.blob, dim); f.qc = q; f.a.style.opacity = ""; f.a.style.pointerEvents = ""; var m = el("span", null, q.ok ? "\u2713" : "\u26a0"); m.style.cssText = "font-size:12px;color:" + (q.ok ? "#1d7a46" : "#b3261e"); f.a.appendChild(m); } window.__kkSizesQC = files.map(function (f) { return [f.k, f.qc && f.qc.ok, f.qc && f.qc.info, f.qc && f.qc.fails]; }); }
         var all = el("button", "kkAsAll", T("Download all")); all.type = "button"; w.appendChild(all);
         all.onclick = function () {
           try { if (window.track) window.track("kk_download_all"); } catch (e) {}

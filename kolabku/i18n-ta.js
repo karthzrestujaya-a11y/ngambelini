@@ -221,6 +221,8 @@ window.KK_TA = {
  "Could not open your last video. Please upload it again.": "உங்கள் கடைசி வீடியோவைத் திறக்க முடியவில்லை. மீண்டும் பதிவேற்றுங்கள்.",
  "This video has a TikTok/app logo on it. For a clean result, upload the original video from your phone gallery (not one downloaded from TikTok).": "இந்த வீடியோவில் TikTok/செயலி லோகோ உள்ளது. சுத்தமான முடிவுக்கு, உங்கள் போன் கேலரியில் உள்ள அசல் வீடியோவைப் பதிவேற்றுங்கள் (TikTok-ல் இருந்து பதிவிறக்கியதை அல்ல).",
  "Show them as speech bubbles beside the speaker": "பேசுபவரின் பக்கத்தில் பேச்சுக் குமிழிகளாகக் காட்டு",
+ "Price or offer on the video (optional)": "வீடியோவில் விலை அல்லது சலுகை (விருப்பம்)",
+ "e.g. RM29 · 50% off today": "எ.கா. ₹299 · இன்று 50% தள்ளுபடி",
  "Video length (AI keeps the best parts)": "வீடியோ நீளம் (AI சிறந்த பகுதிகளை வைத்துக்கொள்ளும்)",
  "Full": "முழுவதும்",
  "left": "மீதம்",

@@ -56,7 +56,7 @@
     var box = document.getElementById("kkPlayPlans"); if (!box) return;
     var t = L[lang()], d = await getSvc();
     if (d && !Object.keys(prices).length) {
-      try { (await d.getDetails(SKU.map(function (x) { return x[0]; }))).forEach(function (it) { prices[it.itemId] = it.price ? new Intl.NumberFormat(undefined, { style: "currency", currency: it.price.currency }).format(+it.price.value) : ""; }); } catch (e) {}
+      try { (await d.getDetails(SKU.map(function (x) { return x[0]; }))).forEach(function (it) { prices[it.itemId] = it.price ? new Intl.NumberFormat(undefined, { style: "currency", currency: it.price.currency, currencyDisplay: "narrowSymbol" }).format(+it.price.value) : ""; }); } catch (e) {}
     }
     if (!d) { box.innerHTML = '<h2>' + t.t + '</h2><p class="small mute">' + t.na + '</p>'; return; }
     box.innerHTML = '<h2>' + t.t + '</h2>' + SKU.map(function (x) {
