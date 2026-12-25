@@ -46,12 +46,15 @@
     try { d = JSON.parse(localStorage.getItem("nbn-rw") || "null"); } catch (e) {}
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { auth = true; break; } } } catch (e) {}
     var rm = function (n) { return "RM" + (Number(n) || 0).toFixed(2); };
+    var J = '<img class="st-rwj" src="/img/rw/rw-jar.webp" alt="" width="48" height="40">';
     if (auth && d && (d.t > 0 || d.w > 0 || d.r > 0)) {
-      return '<a class="st-rw" href="/?shop=1&tab=wallet"><span aria-hidden="true">💰</span><b>' +
-        esc(Lx("Ganjaran anda: " + rm(d.w) + " menunggu · " + rm(d.r) + " sedia", "Your rewards: " + rm(d.w) + " waiting · " + rm(d.r) + " ready")) + '</b><i aria-hidden="true">›</i></a>';
+      var pc = Math.max(0, Math.min(100, (Number(d.r) || 0) / 5 * 100));
+      return '<a class="st-rw" href="/?shop=1&tab=wallet">' + J + '<span class="st-rwb"><small>' + esc(Lx("Ganjaran saya", "My Rewards")) + '</small><b>' + rm(d.t) +
+        '</b><span class="st-rwc"><em class="w">' + esc(rm(d.w) + " " + Lx("menunggu", "waiting")) + '</em><em class="r">' + esc(rm(d.r) + " " + (CC === "ID" ? "siap" : Lx("sedia", "ready"))) +
+        '</em></span><span class="st-rwp"><u style="width:' + pc + '%"></u></span></span><i aria-hidden="true">›</i></a>';
     }
-    return '<a class="st-rw g" href="#cashback"><span aria-hidden="true">💰</span><b>' +
-      esc(Lx("Beli melalui NBN → Shopee sahkan → keluarkan ke DuitNow", "Buy through NBN → Shopee confirms → withdraw to DuitNow")) + '</b><i aria-hidden="true">›</i></a>';
+    return '<a class="st-rw g" href="#cashback">' + J + '<span class="st-rwb"><small>' + esc(Lx("Ganjaran saya", "My Rewards")) + '</small><b class="s">' +
+      esc(Lx("Beli melalui NBN → Shopee sahkan → keluarkan ke DuitNow", "Buy through NBN → Shopee confirms → withdraw to DuitNow")) + '</b></span><i aria-hidden="true">›</i></a>';
   }
   var INTRO_KEY = "nbn-intro1";
   /* 25 Dec 2026: the Indonesia app uses "Hadiah" (natural Indonesian) wherever the shared Malay text says "Ganjaran". */
@@ -128,6 +131,9 @@
     } catch (e) {}
     try {
       if (!MY && !el.querySelector(".nbn-icons")) { var w = document.createElement("div"); w.innerHTML = iconRow(); var nav = w.firstChild; if (nav) { var hero = el.querySelector(".exf-hero"); if (hero && hero.parentNode) hero.parentNode.insertBefore(nav, hero.nextSibling); else el.insertBefore(nav, el.firstChild); bindIcons(el); } }
+    } catch (e) {}
+    try {   /* v2 25 Dec 2026: Indonesia home shows the same rewards card ("Hadiah" via the ID text swap) */
+      if (CC === "ID" && !el.querySelector(".st-rw")) { var w2 = document.createElement("div"); w2.innerHTML = rwLine(); var card = w2.firstChild; if (card) { card.style.margin = "12px 0"; var ic = el.querySelector(".nbn-icons"); if (ic && ic.parentNode) ic.parentNode.insertBefore(card, ic.nextSibling); else el.insertBefore(card, el.firstChild); } }
     } catch (e) {}
   };
 
@@ -262,7 +268,7 @@
     ".st-b b{font-size:28px;line-height:1.1}.st-b small{font-size:14.5px;line-height:1.35;opacity:.95;max-width:280px}" +
     ".st-buy{background:#EE4D2D;color:#fff}.st-go{background:#0A2A66;color:#fff}" +
     ".st-note{margin:0;text-align:center;font-size:13px;color:#55607a}" +
-    ".st-rw{display:flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;padding:10px 14px;border-radius:16px;background:#FFF6D6;border:2px solid #F2BA25;color:#0A2A66;text-decoration:none}.st-rw span{font-size:22px}.st-rw b{flex:1;font-size:15px;line-height:1.3}.st-rw i{font-style:normal;font-size:22px;font-weight:800}.st-rw.g{background:#F1F5FB;border-color:#D5DEEE}.st-rw.g b{font-size:13.5px;font-weight:700}" +
+    ".st-rw{display:flex;align-items:center;gap:12px;min-height:64px;box-sizing:border-box;padding:12px 14px;border-radius:20px;background:radial-gradient(110% 90% at 100% 0%,#2F6FD6 0%,rgba(47,111,214,0) 55%),linear-gradient(155deg,#16408A,#0A2A66 60%,#071C47);color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(10,42,102,.25)}.st-rwj{width:48px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}.st-rwb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.st-rwb small{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#FFE38A}.st-rwb b{font-size:24px;font-weight:900;line-height:1.05}.st-rwb b.s{font-size:13.5px;font-weight:700;line-height:1.35;color:#E3ECFF}.st-rwc{display:flex;flex-wrap:wrap;gap:6px}.st-rwc em{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}.st-rwc .w{background:#FFF1D2;color:#8A5300}.st-rwc .r{background:#DDF6E6;color:#0F6B37}.st-rwp{height:6px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}.st-rwp u{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFD54A,#3DDC84);min-width:6px}.st-rw i{font-style:normal;font-size:24px;font-weight:800;color:#FFE38A}" +
     "@media (min-width:601px){.st-rw{grid-column:1/-1}}" +
     "@media (min-width:601px){.nbn-start{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:0;padding-top:28px}.nbn-start h1,.nbn-start .st-note{grid-column:1/-1}.st-b{min-height:300px}}" +
     // Duit Balik on one screen

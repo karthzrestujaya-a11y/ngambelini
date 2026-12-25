@@ -483,17 +483,17 @@ const msCard = document.querySelector('#soon .soon-card'); if(msCard){ msCard.st
 })();
 
 
-// ---- 27 Oct 2026: more attractive home: money first, guide Dayang, welcome moment ----
+// ---- 27 Oct 2026: more attractive home: money first, guide Susila.ai, welcome moment ----
 const A27 = {
- en:{ topT:'🔥 Top rewards today', topSub:'Tap Buy. We track your rewards.', gHi:'Paste your Shopee link above 👆 then buy as usual. I track your rewards!', gName:'Dayang · AI guide', wT:'Welcome to NBN 🎉', wB:"Hi, I'm Dayang! Paste a Shopee link and buy as usual. We track your rewards and it fills this jar.", wGo:"Let's go", wInv:'🤝 Invite a friend: get RM5 when their first order (min RM30) is confirmed.', wInvB:'Invite friends, get RM5' },
- ms:{ topT:'🔥 Ganjaran tinggi hari ni', topSub:'Tekan Beli. Ganjaran kita track untuk anda.', gHi:'Tampal link Shopee kat atas 👆 lepas tu beli macam biasa. Saya track ganjaran anda!', gName:'Dayang · Panduan AI', wT:'Selamat datang ke NBN 🎉', wB:'Hai, saya Dayang! Tampal link Shopee, beli macam biasa. Ganjaran kita track dan masuk dalam tabung ni.', wGo:'Jom mula', wInv:'🤝 Ajak kawan: dapat RM5 bila pesanan pertama mereka (min RM30) disahkan.', wInvB:'Ajak kawan, dapat RM5' } };
+ en:{ topT:'🔥 Top rewards today', topSub:'Tap Buy. We track your rewards.', gHi:'Paste your Shopee link above 👆 then buy as usual. I track your rewards!', gName:'Susila.ai · AI guide', wT:'Welcome to NBN 🎉', wB:"Hi, I'm Susila.ai! Paste a Shopee link and buy as usual. We track your rewards and it fills this jar.", wGo:"Let's go", wInv:'🤝 Invite a friend: get RM5 when their first order (min RM30) is confirmed.', wInvB:'Invite friends, get RM5' },
+ ms:{ topT:'🔥 Ganjaran tinggi hari ni', topSub:'Tekan Beli. Ganjaran kita track untuk anda.', gHi:'Tampal link Shopee kat atas 👆 lepas tu beli macam biasa. Saya track ganjaran anda!', gName:'Susila.ai · Panduan AI', wT:'Selamat datang ke NBN 🎉', wB:'Hai, saya Susila.ai! Tampal link Shopee, beli macam biasa. Ganjaran kita track dan masuk dalam tabung ni.', wGo:'Jom mula', wInv:'🤝 Ajak kawan: dapat RM5 bila pesanan pertama mereka (min RM30) disahkan.', wInvB:'Ajak kawan, dapat RM5' } };
 add('en', Object.assign({google:'Continue with Google', orEmail:'or use your email'}, A27.en)); add('ms', {google:'Teruskan dengan Google', orEmail:'atau guna e-mel'}); add('ms', A27.ms);
-add('ta', { google:'Google மூலம் தொடரவும்', orEmail:'அல்லது மின்னஞ்சல் பயன்படுத்தவும்', topT:'🔥 இன்று அதிக கேஷ் பேக்', topSub:'வாங்கு அழுத்துங்கள். உங்கள் கேஷ் பேக்கை நாங்கள் கண்காணிக்கிறோம்.', gHi:'மேலே Shopee லிங்கை ஒட்டுங்கள் 👆 பிறகு வழக்கம் போல் வாங்குங்கள். உங்கள் கேஷ் பேக்கை நான் கண்காணிக்கிறேன்!', gName:'Dayang · AI வழிகாட்டி', wT:'NBN-க்கு வரவேற்கிறோம் 🎉', wB:'வணக்கம், நான் Dayang! Shopee லிங்கை ஒட்டி வழக்கம் போல் வாங்குங்கள். உங்கள் கேஷ் பேக்கை நாங்கள் கண்காணிக்கிறோம்; அது இந்த ஜாடியில் நிரம்பும்.', wGo:'தொடங்குவோம்' });
-add('zh', { google:'使用 Google 继续', orEmail:'或使用电子邮件', topT:'🔥 今日高奖励', topSub:'点“购买”，我们帮你追踪奖励。', gHi:'在上方粘贴 Shopee 链接 👆 然后照常下单。我帮你追踪奖励！', gName:'Dayang · AI 向导', wT:'欢迎来到 NBN 🎉', wB:'你好，我是 Dayang！粘贴 Shopee 链接并照常下单。我们会追踪你的奖励，并装进这个存钱罐。', wGo:'开始吧' });
+add('ta', { google:'Google மூலம் தொடரவும்', orEmail:'அல்லது மின்னஞ்சல் பயன்படுத்தவும்', topT:'🔥 இன்று அதிக வெகுமதி', topSub:'வாங்கு அழுத்துங்கள். உங்கள் வெகுமதிகை நாங்கள் கண்காணிக்கிறோம்.', gHi:'மேலே Shopee லிங்கை ஒட்டுங்கள் 👆 பிறகு வழக்கம் போல் வாங்குங்கள். உங்கள் வெகுமதிகை நான் கண்காணிக்கிறேன்!', gName:'Susila.ai · AI வழிகாட்டி', wT:'NBN-க்கு வரவேற்கிறோம் 🎉', wB:'வணக்கம், நான் Susila.ai! Shopee லிங்கை ஒட்டி வழக்கம் போல் வாங்குங்கள். உங்கள் வெகுமதிகை நாங்கள் கண்காணிக்கிறோம்; அது இந்த ஜாடியில் நிரம்பும்.', wGo:'தொடங்குவோம்' });
+add('zh', { google:'使用 Google 继续', orEmail:'或使用电子邮件', topT:'🔥 今日高奖励', topSub:'点“购买”，我们帮你追踪奖励。', gHi:'在上方粘贴 Shopee 链接 👆 然后照常下单。我帮你追踪奖励！', gName:'Susila.ai · AI 向导', wT:'欢迎来到 NBN 🎉', wB:'你好，我是 Susila.ai！粘贴 Shopee 链接并照常下单。我们会追踪你的奖励，并装进这个存钱罐。', wGo:'开始吧' });
 
 const dGuide = mk('div', '', ''); dGuide.id = 'dayangGuide';
 dGuide.style.cssText = 'display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #EDE3C3;border-radius:16px;padding:8px 12px 8px 8px';
-function drawGuide(){ dGuide.innerHTML = `<img src="/icons/dayang.webp" alt="" width="46" height="46" style="border-radius:50%;flex:none;border:2px solid #C9A227;object-fit:cover"><div style="flex:1"><div style="font-size:13.5px;color:#1d2a22;line-height:1.35;font-weight:600">${tt('gHi')}</div><div style="font-size:11px;color:#8a948d;margin-top:2px">${tt('gName')}</div></div>`; }
+function drawGuide(){ dGuide.innerHTML = `<img src="/icons/susila.jpg" alt="" width="46" height="46" style="border-radius:50%;flex:none;border:2px solid #C9A227;object-fit:cover"><div style="flex:1"><div style="font-size:13.5px;color:#1d2a22;line-height:1.35;font-weight:600">${tt('gHi')}</div><div style="font-size:11px;color:#8a948d;margin-top:2px">${tt('gName')}</div></div>`; }
 if($('linkHint')) $('linkHint').after(dGuide);
 drawGuide();
 
@@ -525,7 +525,7 @@ function welcome(){
   o.style.cssText = 'position:fixed;inset:0;z-index:9996;background:rgba(10,40,25,.55);display:flex;align-items:center;justify-content:center;padding:20px';
   let jar = ''; try{ window.__tbDrop = true; jar = tbJarSvg(1); }catch(e){}
   o.innerHTML = `<div style="background:#FFFBEF;border-radius:22px;padding:18px;max-width:340px;width:100%;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3)">
-    <img src="/icons/dayang.webp" alt="" width="64" height="64" style="border-radius:50%;border:3px solid #C9A227;object-fit:cover">
+    <img src="/icons/susila.jpg" alt="" width="64" height="64" style="border-radius:50%;border:3px solid #C9A227;object-fit:cover">
     <div style="font-weight:900;color:#0A2A66;font-size:20px;margin:8px 0 2px">${tt('wT')}</div>
     <div style="width:120px;margin:4px auto">${jar}</div>
     <p style="margin:6px 0 14px;color:#3b4a41;font-size:14.5px;line-height:1.45">${tt('wB')}</p>

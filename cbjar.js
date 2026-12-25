@@ -15,7 +15,7 @@
     cjBlocks:'Setiap syiling = RM1. Isi 5 untuk tunai.' });
   add('zh', { v2title:'粘贴 Shopee 链接，获得奖励。', v2chipslab:'即将推出：更多商店', cjLeft:'再 {a} 即可提现', cjReady:'Shopee 付款后即可提现',
     cjGuest:'登录开始存钱', cjBlocks:'每个硬币 = RM1，集满 5 个即可提现。' });
-  add('ta', { v2title:'Shopee லிங்கை ஒட்டுங்கள். கேஷ் பேக் பெறுங்கள்.', v2chipslab:'விரைவில்: மேலும் கடைகள்', cjLeft:'பணமாக்க இன்னும் {a}',
+  add('ta', { v2title:'Shopee லிங்கை ஒட்டுங்கள். வெகுமதி பெறுங்கள்.', v2chipslab:'விரைவில்: மேலும் கடைகள்', cjLeft:'பணமாக்க இன்னும் {a}',
     cjReady:'Shopee எங்களுக்கு செலுத்தியதும் பணமாக்கலாம்', cjGuest:'உள்நுழைந்து உங்கள் ஜாடியை நிரப்புங்கள்',
     cjBlocks:'ஒரு நாணயம் = RM1. 5 நிரப்பினால் பணமாக்கலாம்.' });
 

@@ -17,7 +17,7 @@
     storesNote:'Today NBN works with Shopee. Other shops will be added step by step.', storesActive:'Active',
     catSub:'Popular items. Tap to buy on Shopee.', catCb:'⭐ Popular', catCbNo:'⭐ Popular', c_xtra:'Hot today',
     topT:'Hot deals today', topSub:'Tap Buy to shop on Shopee.', gHi:'Paste your Shopee link above, then buy as usual!',
-    wB:"Hi, I'm Dayang! Paste a Shopee link and buy as usual. Going on a trip? Open Travel for free guides.",
+    wB:"Hi, I'm Susila.ai! Paste a Shopee link and buy as usual. Going on a trip? Open Travel for free guides.",
     wInv:'🤝 Invite a friend to NBN.', wInvB:'Invite friends'
   };
   var MS = {
@@ -33,7 +33,7 @@
     storesNote:'Buat masa ini NBN guna Shopee. Kedai lain akan ditambah satu demi satu.', storesActive:'Aktif',
     catSub:'Barang popular. Tekan untuk beli di Shopee.', catCb:'⭐ Popular', catCbNo:'⭐ Popular', c_xtra:'Hangat hari ni',
     topT:'Hangat hari ni', topSub:'Tekan Beli untuk beli di Shopee.', gHi:'Tampal link Shopee kat atas, lepas tu beli macam biasa!',
-    wB:'Hai, saya Dayang! Tampal link Shopee, beli macam biasa. Nak melancong? Buka Travel untuk panduan percuma.',
+    wB:'Hai, saya Susila.ai! Tampal link Shopee, beli macam biasa. Nak melancong? Buka Travel untuk panduan percuma.',
     wInv:'🤝 Ajak kawan guna NBN.', wInvB:'Ajak kawan'
   };
   var ZH = Object.assign({}, EN, {
