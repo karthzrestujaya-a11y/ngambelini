@@ -35,10 +35,10 @@
     var h = document.createElement("b"); h.style.fontSize = "16px";
     h.textContent = T("🎁 Daftar percuma, 10 saat", "🎁 Sign up free, 10 seconds", "🎁 免费注册，只需10秒", "🎁 இலவசப் பதிவு, 10 வினாடி");
     var p = document.createElement("div"); p.style.cssText = "font-size:14px;margin:4px 0 10px";
-    p.textContent = T("Rancang trip dengan AI, kumpul mata & lencana, dan dapat cashback Shopee dengan NBN.",
-                      "Plan trips with AI, earn points & badges, and get Shopee cash back with NBN.",
-                      "用AI规划行程、赚积分和徽章，并通过NBN获得Shopee返现。",
-                      "AI மூலம் பயணத் திட்டம், புள்ளிகள் & பதக்கங்கள், NBN மூலம் Shopee cash back.");
+    p.textContent = T("Rancang trip dengan AI, kumpul mata & lencana, dan dapat ganjaran Shopee dengan NBN.",
+                      "Plan trips with AI, earn points & badges, and earn Shopee rewards with NBN.",
+                      "用AI规划行程、赚积分和徽章，并通过NBN获得Shopee奖励。",
+                      "AI மூலம் பயணத் திட்டம், புள்ளிகள் & பதக்கங்கள், NBN மூலம் Shopee வெகுமதி.");
     var go = document.createElement("button"); go.type = "button"; go.className = "btn";
     go.textContent = T("Daftar percuma", "Sign up free", "免费注册", "இலவசப் பதிவு");
     go.onclick = function () { if (window.askLogin) window.askLogin(); };
@@ -58,10 +58,10 @@
       // order:1 keeps this right under the title (the login sheet moves every p.small to the bottom)
       var why = document.createElement("p"); why.className = "gate-why";
       why.style.cssText = "order:1;margin:-4px 0 0;font-size:13.5px;line-height:1.45;color:#455374";
-      why.textContent = T("Anda sudah lihat beberapa halaman. Daftar percuma untuk buka semua panduan, plan trip AI dan cashback Shopee.",
-                          "You've seen a few pages. Sign up free to open every guide, the AI trip planner and Shopee cash back.",
-                          "您已浏览了几个页面。免费注册即可打开所有指南、AI行程规划和Shopee返现。",
-                          "நீங்கள் சில பக்கங்களைப் பார்த்துவிட்டீர்கள். அனைத்து வழிகாட்டிகள், AI பயணத் திட்டம், Shopee cash back பெற இலவசமாகப் பதிவு செய்யுங்கள்.");
+      why.textContent = T("Anda sudah lihat beberapa halaman. Daftar percuma untuk buka semua panduan, plan trip AI dan ganjaran Shopee.",
+                          "You've seen a few pages. Sign up free to open every guide, the AI trip planner and Shopee rewards.",
+                          "您已浏览了几个页面。免费注册即可打开所有指南、AI行程规划和Shopee奖励。",
+                          "நீங்கள் சில பக்கங்களைப் பார்த்துவிட்டீர்கள். அனைத்து வழிகாட்டிகள், AI பயணத் திட்டம், Shopee வெகுமதி பெற இலவசமாகப் பதிவு செய்யுங்கள்.");
       h.parentNode.insertBefore(why, h.nextSibling);
     }
     var later = body && body.querySelector(".login-later");

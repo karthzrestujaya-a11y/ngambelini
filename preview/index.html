@@ -2,9 +2,9 @@
 <html lang="en" data-theme="light"><head>
 <meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ngam Beli Ni</title>
-<meta name="description" content="Rezeki kita, kita kongsi. Tampal link Shopee, beli macam biasa, dapat duit balik untuk pesanan yang layak. Percuma.">
+<meta name="description" content="Rezeki kita, kita kongsi. Tampal link Shopee, beli macam biasa, dapat ganjaran untuk pesanan yang layak. Percuma.">
 <meta property="og:title" content="NBN – Ngam Beli Ni · Rezeki kita, kita kongsi 🤝">
-<meta property="og:description" content="Tampal link Shopee, beli macam biasa, dapat duit balik ke DuitNow. Percuma.">
+<meta property="og:description" content="Tampal link Shopee, beli macam biasa, dapat ganjaran ke DuitNow. Percuma.">
 <meta property="og:image" content="https://ngambelini.com/preview/og.png">
 <meta property="og:url" content="https://ngambelini.com/">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -351,12 +351,12 @@ body.no-tabs .tabbar{display:none}
       <li><i>1</i><span class="si">📋</span><b data-t="st1">Copy Shopee link</b></li>
       <li><i>2</i><span class="si">📥</span><b data-t="st2">Paste here</b></li>
       <li><i>3</i><span class="si">🛒</span><b data-t="st3">Buy on Shopee</b></li>
-      <li><span class="si">💰</span><b data-t="st4">Get cash back</b></li>
+      <li><span class="si">💰</span><b data-t="st4">Earn rewards</b></li>
     </ol>
-    <div id="guestBar" class="note" hidden style="display:flex;align-items:center;gap:10px;justify-content:space-between"><span id="guestTxt">💰 Try it free. Log in only when you want cash back.</span><button class="sbtn" type="button" id="guestLogin">Log in</button></div>
-    <button type="button" class="minisave" id="miniSave" aria-label="Your savings and cash back">
+    <div id="guestBar" class="note" hidden style="display:flex;align-items:center;gap:10px;justify-content:space-between"><span id="guestTxt">💰 Try it free. Log in only when you want rewards.</span><button class="sbtn" type="button" id="guestLogin">Log in</button></div>
+    <button type="button" class="minisave" id="miniSave" aria-label="Your savings and rewards">
       <span class="ms-top"><span class="ms-coin">💰</span><span style="display:flex;flex-direction:column;align-items:flex-start"><span class="ml" data-t="savedMonth">You saved this month</span><span class="mv num" id="savedMini">RM0.00</span></span></span>
-      <span class="ms-row"><span class="k" data-t="cbReward">🎁 Cash back reward</span><span class="v num" id="retMini">RM0.00</span></span>
+      <span class="ms-row"><span class="k" data-t="cbReward">🎁 Your reward</span><span class="v num" id="retMini">RM0.00</span></span>
       <span class="ms-cta" data-t="startSaving">Start saving ›</span>
     </button>
     <div id="scanner" hidden>
@@ -399,7 +399,7 @@ body.no-tabs .tabbar{display:none}
   <!-- SAVINGS -->
   <section id="wallet" class="view" hidden style="flex-direction:column;gap:16px">
     <h1 style="font-size:24px"><span data-t="yourSavings">Your earnings</span> <span id="savMonth" style="font-size:14px;font-weight:600;color:var(--muted)"></span></h1>
-    <div class="seg wseg" id="wSeg"><button type="button" id="wsCash" class="on">💸 Cash back</button><button type="button" id="wsSnap" hidden>📸 Snap &amp; Earn</button></div>
+    <div class="seg wseg" id="wSeg"><button type="button" id="wsCash" class="on">💸 Rewards</button><button type="button" id="wsSnap" hidden>📸 Snap &amp; Earn</button></div>
     <div class="snapcard" id="snapCard" hidden>
       <div class="sc-head"><b>📸 Snap &amp; Earn</b><i class="betatag">BETA</i></div>
       <p class="fine" style="margin:0">Snap shelf price tags in shops. <b>10 pts</b> per approved photo · 1,000 pts = RM1 · paid by DuitNow by the 14th.</p>
@@ -422,21 +422,21 @@ body.no-tabs .tabbar{display:none}
       <div class="return">
         <div style="display:flex;flex-direction:column;gap:2px">
           <span style="font-size:13px;font-weight:700" class="num" id="ret">Return money: RM0.00 pending</span>
-          <span style="font-size:12px;color:var(--navy-muted)" id="retPaid">Your cash back reward 🎁</span>
+          <span style="font-size:12px;color:var(--navy-muted)" id="retPaid">Your reward 🎁</span>
         </div>
         <span style="font-size:11px;font-weight:700;color:#14563A;background:var(--gold);padding:4px 8px;border-radius:999px" data-t="pilot">Pilot</span>
       </div>
     </div>
 
     <div class="note warn" style="line-height:1.5">
-      <b data-t="cbTitle">Shop smart. Earn cash back! 💰</b>
+      <b data-t="cbTitle">Shop smart. Earn rewards! 💰</b>
       <ol style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
         <li>🛒 <b data-t="cb1a">Tap Buy:</b> <span data-t="cb1b">shop through NBN, same price, nothing extra</span></li>
         <li>✅ <b data-t="cb2a">Order confirmed:</b> <span data-t="cb2b">Shopee confirms it, usually in 1–2 months</span></li>
-        <li>💸 <b data-t="cb3a">Get paid:</b> <span data-t="cb3b">your cash back goes straight to your DuitNow (from RM5)</span></li>
+        <li>💸 <b data-t="cb3a">Get paid:</b> <span data-t="cb3b">your rewards go straight to your DuitNow (from RM5)</span></li>
       </ol>
       <p class="fine" style="margin-top:6px"><i data-t="pilotTerms">Pilot terms may change.</i> <button type="button" class="link" id="cbMore" data-t="moreInfo">More info ›</button></p>
-      <p class="fine" id="cbMoreText" hidden data-t="cbMore">Savings show as "on the way" right after you tap Buy, and become confirmed when Shopee confirms your order. We pay by DuitNow monthly once your cash back reaches RM5 and Shopee has paid us (usually 1–2 months after delivery); smaller amounts carry forward.</p>
+      <p class="fine" id="cbMoreText" hidden data-t="cbMore">Savings show as "on the way" right after you tap Buy, and become confirmed when Shopee confirms your order. We pay by DuitNow monthly once your rewards reach RM5 and Shopee has paid us (usually 1–2 months after delivery); smaller amounts carry forward.</p>
     </div>
   </section>
 
@@ -445,11 +445,11 @@ body.no-tabs .tabbar{display:none}
     <h1 style="font-size:24px" data-t="me">Me</h1>
     <div class="list">
       <div class="item" style="cursor:default"><div class="t"><span class="sub" data-t="loggedInAs">Logged in as</span><span class="name" id="meEmail" data-t="notLoggedIn">Not logged in</span></div></div>
-      <div class="item" style="cursor:default"><div class="t"><span class="sub" data-t="cbPaidTo">Cash back paid to</span><span class="name" data-t="duitnowNo">DuitNow phone number (for all payouts)</span><div class="sc-dn" id="snapDn" style="display:flex;gap:6px;margin-top:6px"><input id="snapDnIn" inputmode="tel" placeholder="012xxxxxxx"><button type="button" class="sbtn" id="snapDnSave">Save</button></div></div></div>
+      <div class="item" style="cursor:default"><div class="t"><span class="sub" data-t="cbPaidTo">Rewards paid to</span><span class="name" data-t="duitnowNo">DuitNow phone number (for all payouts)</span><div class="sc-dn" id="snapDn" style="display:flex;gap:6px;margin-top:6px"><input id="snapDnIn" inputmode="tel" placeholder="012xxxxxxx"><button type="button" class="sbtn" id="snapDnSave">Save</button></div></div></div>
       <div class="item" style="cursor:default"><div class="t"><span class="sub" data-t="plan">Plan</span><span class="name" data-t="planFree">Free (pilot) · ⭐ Premium coming soon</span></div></div>
       <div class="item" style="cursor:default"><div class="t"><span class="sub" data-t="language">Language</span><span class="langs" id="langs"></span></div></div>
     </div>
-    <button class="btn-wide" type="button" id="adminBtn" hidden>Admin: prices and cash back</button>
+    <button class="btn-wide" type="button" id="adminBtn" hidden>Admin: prices and rewards</button>
     <button class="btn-wide" type="button" id="loginBtn" hidden data-t="login">Log in</button>
     <button class="btn-wide" type="button" id="logoutBtn" style="background:var(--soft);color:var(--fg)" data-t="logout">Log out</button>
     <button class="link" type="button" data-go="privacy" style="align-self:flex-start" data-t="privacy">Privacy notice</button>
@@ -474,14 +474,14 @@ body.no-tabs .tabbar{display:none}
   <section id="admin" class="view" hidden style="flex-direction:column;gap:14px">
     <button class="back" type="button" data-go="me">‹ Back</button>
     <h1 style="font-size:24px">Admin</h1>
-    <div class="seg admseg" role="tablist"><button type="button" id="segGrowth" class="on">📈 Growth</button><button type="button" id="segPrices">Prices</button><button type="button" id="segCash">Cash back</button><button type="button" id="segRep">Reported</button><button type="button" id="segStats">Stats</button><button type="button" id="segSnap">Snaps</button></div>
+    <div class="seg admseg" role="tablist"><button type="button" id="segGrowth" class="on">📈 Growth</button><button type="button" id="segPrices">Prices</button><button type="button" id="segCash">Rewards</button><button type="button" id="segRep">Reported</button><button type="button" id="segStats">Stats</button><button type="button" id="segSnap">Snaps</button></div>
     <div id="admGrowth" style="display:flex;flex-direction:column;gap:10px">
       <div id="grAlarm" class="gr-alarm" hidden></div>
       <div class="gr-kpis" id="grKpis"></div>
       <div class="card" id="grTargets"></div>
       <div class="card" id="fnCard"><b>🚦 Visitor funnel (last 7 days)</b><div class="gr-kpis" id="fnKpis" style="margin-top:8px"></div><div id="fnSrc" style="display:flex;flex-direction:column;gap:4px;margin-top:8px"></div><p class="fine" style="margin:4px 0 0">Unique browsers at each step. Tracking started 20 Oct 2026.</p></div>
       <div class="card"><b>Last 7 days</b><div id="grChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#14774A">■</span> new sign-ups &nbsp; <span style="color:#C9A227">■</span> photo searches &nbsp; <span style="color:#EE4D2D">■</span> Shopee taps</p></div>
-      <div class="card"><b>💰 Earnings (last 30 days)</b><div class="gr-kpis" id="erKpis" style="margin-top:8px"></div><div id="erChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#14774A">■</span> commission confirmed (Shopee report) &nbsp; <span style="color:#C9A227">■</span> money received</p><p class="fine" style="margin:2px 0 0">NBN keeps 60%, members get 40% cash back. Shopee confirms orders 1–2 months after purchase.</p></div>
+      <div class="card"><b>💰 Earnings (last 30 days)</b><div class="gr-kpis" id="erKpis" style="margin-top:8px"></div><div id="erChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#14774A">■</span> commission confirmed (Shopee report) &nbsp; <span style="color:#C9A227">■</span> money received</p><p class="fine" style="margin:2px 0 0">NBN keeps 60%, members get 40% rewards. Shopee confirms orders 1–2 months after purchase.</p></div>
       <div class="card" id="moSocial"><b>📣 Facebook &amp; TikTok</b><div class="gr-kpis" id="moSoKpis" style="margin-top:8px"></div><div id="moSoChart" class="gr-chart"></div><p class="fine" style="margin:4px 0 0"><span style="color:#1877F2">■</span> Facebook followers &nbsp; <span style="color:#111">■</span> TikTok followers</p>
         <details style="margin-top:6px"><summary class="fine">Update today's numbers</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input id="moFbF" type="number" placeholder="FB followers"><input id="moFbV" type="number" placeholder="FB views (total)"><input id="moTtF" type="number" placeholder="TikTok followers"><input id="moTtV" type="number" placeholder="TikTok views (total)"></div><button type="button" class="sbtn" id="moSave" style="margin-top:6px">Save</button></details></div>
       <div class="card" id="moMoney"><b>💵 Money pipeline</b><div id="moPipe" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div><div id="moBatches" style="margin-top:8px"></div><p class="fine" style="margin:4px 0 0">Expected pay dates are estimates (confirmed date + <span id="moPd">45</span> days). Check the Shopee Affiliate dashboard for the exact date.</p></div>
@@ -541,10 +541,10 @@ body.no-tabs .tabbar{display:none}
     <ul>
       <li><b>Your email address and invite code</b> — to log you in and keep the pilot to invited members.</li>
       <li><b>What you search</b> (typed words, pasted links, scanned barcodes) — to show results and learn which products to add.</li>
-      <li><b>Buy taps</b> — the product, price and time when you tap a Buy button, so we can match your order and pay your cash back.</li>
+      <li><b>Buy taps</b> — the product, price and time when you tap a Buy button, so we can match your order and pay your rewards.</li>
       <li><b>Photos you choose to search with</b> — sent once to Google's Gemini service to read the product name. We keep only what it reads (product name, and for shop screenshots the price, shop and pack size), never the photo. Prices you share this way may be used to update our price list.</li>
       <li><b>Shop links you paste</b> — the Shopee product link, so we can show the product and add it to our price list.</li>
-      <li><b>Your DuitNow ID</b> (only when you claim cash back) — to pay you.</li>
+      <li><b>Your DuitNow ID</b> (only when you claim rewards) — to pay you.</li>
     </ul>
     <h2>What we do not collect</h2>
     <p>No IC number, no bank card, no Shopee password, no contacts, no location.</p>
@@ -555,11 +555,11 @@ body.no-tabs .tabbar{display:none}
       <li>We do not sell your data or use it for other companies' advertising.</li>
     </ul>
     <h2>How long we keep it</h2>
-    <p>For as long as you are a member, and up to 7 years for cash-back payment records. Delete your account and we remove the rest within 30 days.</p>
+    <p>For as long as you are a member, and up to 7 years for reward payment records. Delete your account and we remove the rest within 30 days.</p>
     <h2>Your choices</h2>
     <p>You can ask to see, correct or delete your data, or stop using NBN at any time. Email <a href="mailto:hello@ngambelini.com">hello@ngambelini.com</a> and we will reply within 21 days.</p>
     <h2>Commission</h2>
-    <p>We may earn a commission when you buy through our links. You never pay extra. A share of what we earn on your confirmed orders comes back to you as cash back.</p>
+    <p>We may earn a commission when you buy through our links. You never pay extra. A share of what we earn on your confirmed orders comes back to you as rewards.</p>
   </section>
 
   <!-- COMPARE -->
@@ -585,7 +585,7 @@ const FALLBACK = [
   {id:'nestle', tag:'MILK', name:'NESTLÉ EVERYDAY Family Milk Powder', size:'1.5kg', unit:'kg',
    keys:'nestle everyday milk powder susu tepung family',
    offers:[{p:'Shopee', price:48.86, qty:1.5, note:'30k+ sold'},{p:'Lazada', price:52.90, qty:1.5, note:'6k+ sold'}],
-   hidden:'1 cheaper listing hidden: expired stock (EXP Feb 2026)'},
+   hidden:'1 listing hidden: expired stock (EXP Feb 2026)'},
   {id:'anlene', tag:'MILK', name:'ANLENE Actifit 3X Milk Powder', size:'950g', unit:'kg',
    keys:'anlene actifit milk susu tepung adult',
    offers:[{p:'Shopee', price:32.06, qty:0.95},{p:'Lazada', price:33.60, qty:0.95}]},
@@ -859,9 +859,9 @@ const SRC = (()=>{ try{ const p = new URLSearchParams(location.search); let v = 
   return (v || 'direct').toLowerCase().slice(0,30); }catch(e){ return 'direct'; } })();
 function track(ev, detail){ try{ if(!sb) return; sb.from('events').insert({ sid: SID, ev, src: SRC, detail: detail ? String(detail).slice(0,120) : null, user_id: USER ? USER.id : null }).then(()=>{}); }catch(e){} }
 track('visit', location.pathname);
-const GUEST_TXT = { en:'💰 Try it free. Log in only when you want cash back.', ms:'💰 Cuba percuma. Log masuk hanya bila nak duit balik.', ta:'💰 இலவசமாக முயற்சி செய்யுங்கள். பணம் திரும்ப வேண்டுமெனில் மட்டும் உள்நுழையவும்.', zh:'💰 免费试用。要拿回扣时再登录。' };
-const GUEST_CB = { en:'Log in to get cash back on this order', ms:'Log masuk untuk dapat duit balik pesanan ini', ta:'இந்த ஆர்டருக்கு பணம் திரும்பப் பெற உள்நுழையவும்', zh:'登录即可获得此订单回扣' };
-const GUEST_TOAST = { en:'Opening Shopee. Log in next time to get cash back.', ms:'Buka Shopee. Log masuk lain kali untuk dapat duit balik.', ta:'Shopee திறக்கிறது. அடுத்த முறை உள்நுழைந்து பணம் திரும்பப் பெறுங்கள்.', zh:'正在打开 Shopee。下次登录即可拿回扣。' };
+const GUEST_TXT = { en:'💰 Try it free. Log in only when you want rewards.', ms:'💰 Cuba percuma. Log masuk hanya bila nak ganjaran.', ta:'💰 இலவசமாக முயற்சி செய்யுங்கள். வெகுமதி வேண்டுமெனில் மட்டும் உள்நுழையவும்.', zh:'💰 免费试用。要拿奖励时再登录。' };
+const GUEST_CB = { en:'Log in to earn rewards on this order', ms:'Log masuk untuk dapat ganjaran pesanan ini', ta:'இந்த ஆர்டருக்கு வெகுமதி பெற உள்நுழையவும்', zh:'登录即可获得此订单奖励' };
+const GUEST_TOAST = { en:'Opening Shopee. Log in next time to earn rewards.', ms:'Buka Shopee. Log masuk lain kali untuk dapat ganjaran.', ta:'Shopee திறக்கிறது. அடுத்த முறை உள்நுழைந்து வெகுமதி பெறுங்கள்.', zh:'正在打开 Shopee。下次登录即可拿奖励。' };
 const CUSTOMER_SHARE = 0.40;
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -1231,8 +1231,8 @@ async function loadMonitor(){
   row('3 · Confirmed by Shopee, not yet paid to us', rm(m.confirmed_rm) + ' (' + m.confirmed_n + ')');
   row('4 · Received from Shopee', rm(m.received_rm));
   row('   Your 60% of received', rm(m.received_rm * 0.6));
-  row('5 · Cash back owed to members (40%)', rm(m.owed_members_rm));
-  row('   Cash back already paid to members', rm(m.paid_members_rm));
+  row('5 · Rewards owed to members (40%)', rm(m.owed_members_rm));
+  row('   Rewards already paid to members', rm(m.paid_members_rm));
   $('moPd').textContent = m.pay_days;
   if((m.batches||[]).length){ B.appendChild(el('b', 'Expected from Shopee')); (m.batches).forEach(b => { const r = el('div', null, 'mo-row'); r.style.marginTop = '6px';
     r.appendChild(el('span', new Date(b.month).toLocaleDateString('en-MY', {month:'short', year:'numeric'}) + ' · ' + b.n + ' orders')); r.appendChild(el('b', rm(b.rm) + ' ~ ' + new Date(b.expected).toLocaleDateString('en-MY', {day:'numeric', month:'short'}))); B.appendChild(r); }); }
@@ -1440,7 +1440,7 @@ async function loadStats(){
   // Cash back pipeline
   const pipe = document.createElement('div'); pipe.className = 'card';
   const stg = [['waiting','Tapped, waiting for order'],['confirmed','Order completed, to receive'],['received','Received, to pay members'],['paid','Paid to members'],['expired','No order']];
-  pipe.innerHTML = `<div class="r1"><b>Cash back pipeline (all time)</b></div><table><tr><th>Stage</th><th>Taps</th><th>Commission</th><th>Members' 40%</th></tr>${stg.map(([k,l]) => { const v = st[k]||{n:0,commission_rm:0};
+  pipe.innerHTML = `<div class="r1"><b>Rewards pipeline (all time)</b></div><table><tr><th>Stage</th><th>Taps</th><th>Commission</th><th>Members' 40%</th></tr>${stg.map(([k,l]) => { const v = st[k]||{n:0,commission_rm:0};
     return `<tr><td>${l}</td><td>${nf(v.n)}</td><td>${k==='waiting'||k==='expired' ? '–' : rm(Number(v.commission_rm))}</td><td>${k==='waiting'||k==='expired' ? '–' : rm(Number(v.commission_rm)*0.40)}</td></tr>`; }).join('')}</table>`;
   box.appendChild(pipe);
   // Categories
