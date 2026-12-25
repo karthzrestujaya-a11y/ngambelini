@@ -22,7 +22,7 @@
     transport: ["Pengangkutan", "Transport", "✈️", "other", "Pengangkutan", "Transport"]
   };
   var ON_KINDS = ["halal", "mosque", "prayer", "attraction", "shopping", "transport"];
-  var DATA = [], st = { c: "ALL", town: "", kind: "", q: "", n: 40 };
+  var INFO = {}, DATA = [], st = { c: "ALL", town: "", kind: "", q: "", n: 40 };
   var $ = function (id) { return document.getElementById(id); };
   function L(ms, en) { return LANG === "en" ? en : ms; }
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -87,7 +87,21 @@
     }).join("") + (r.length > st.n ? '<button class="chip more" id="more">' + esc(L("Tunjuk lagi", "Show more")) + " (" + (r.length - st.n) + ")</button>" : "");
     var m = $("more"); if (m) m.onclick = function () { st.n += 40; drawList(); };
   }
-  function drawAll() { drawHalal(); drawCtry(); drawSelects(); drawList(); }
+  function drawInfo() {
+    var x = INFO[st.c], el = $("info");
+    if (!x) { el.innerHTML = ""; return; }
+    var i = LANG === "en" ? 1 : 0;
+    el.innerHTML = '<div class="info"><h2>' + esc(cname(st.c)) + " · " + esc(L("Info penting", "Key info")) + "</h2><dl>" +
+      "<dt>🛂</dt><dd><b>" + esc(L("Masuk negara", "Entry")) + "</b>" + esc(x.entry[i]) + "</dd>" +
+      "<dt>☪️</dt><dd><b>" + esc(L("Badan halal", "Halal body")) + "</b>" + esc(x.halal[i]) + "</dd>" +
+      "<dt>💳</dt><dd><b>" + esc(L("Mata wang & bayar", "Money & paying")) + "</b>" + esc(x.cur) + ". " + esc(x.pay[i]) + "</dd>" +
+      "<dt>⚠️</dt><dd><b>" + esc(L("Keselamatan", "Safety")) + '</b><span class="' + (x.warn ? "warn" : "") + '">' + esc(x.safe[i]) + "</span></dd></dl>" +
+      '<div class="acts"><a target="_blank" rel="noopener" href="' + esc(x.link) + '">🔗 ' + esc(L("Laman rasmi / borang", "Official site / form")) + "</a>" +
+      '<a class="ghost" target="_blank" rel="noopener" href="' + esc(x.adv) + '">Wisma Putra</a></div>' +
+      '<div class="src">' + esc(L("Sumber:", "Sources:")) + " " + x.src.map(function (u, n) { return '<a target="_blank" rel="noopener" href="' + esc(u) + '">' + (n + 1) + "</a>"; }).join(" · ") +
+      " · " + esc(L("Semak semula sebelum terbang.", "Check again before you fly.")) + "</div></div>";
+  }
+  function drawAll() { drawHalal(); drawCtry(); drawInfo(); drawSelects(); drawList(); }
   $("hsw").onclick = function () { HAL = !HAL; localStorage.setItem("nbn-world-halal", HAL ? "1" : "0"); st.n = 40; drawAll(); };
   $("lang").onclick = function () { LANG = LANG === "en" ? "ms" : "en"; try { localStorage.setItem("nbn_lang", LANG); localStorage.setItem("nbnt_lang", JSON.stringify(LANG)); } catch (e) {} applyLang(); drawAll(); };
   $("town").onchange = function () { st.town = this.value; st.n = 40; drawList(); };
@@ -95,6 +109,6 @@
   var tm; $("q").oninput = function () { var v = this.value; clearTimeout(tm); tm = setTimeout(function () { st.q = v; st.n = 40; drawList(); }, 150); };
   var qs = new URLSearchParams(location.search); if (qs.get("c")) st.c = qs.get("c").toUpperCase(); if (qs.get("q")) { st.q = qs.get("q"); $("q").value = st.q; }
   applyLang();
-  fetch("data/places.json?v=2612251200").then(function (r) { return r.json(); }).then(function (d) { DATA = d; drawAll(); })
+  Promise.all([fetch("data/places.json?v=2612251300").then(function (r) { return r.json(); }), fetch("data/info.json?v=2612251300").then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (a) { DATA = a[0]; INFO = a[1]; drawAll(); })
     .catch(function () { $("list").innerHTML = '<div class="empty">' + esc(L("Gagal memuat. Cuba lagi.", "Could not load. Try again.")) + "</div>"; });
 })();

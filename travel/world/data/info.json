@@ -1,0 +1,258 @@
+{
+"TH": {
+"cur": "Baht (THB)",
+"entry": [
+"Bebas visa. Isi Kad Ketibaan Digital (TDAC) percuma, dalam 3 hari sebelum tiba.",
+"Visa-free. Fill the free Thailand Digital Arrival Card (TDAC) within 3 days before arrival."
+],
+"link": "https://tdac.immigration.go.th",
+"halal": [
+"CICOT (Majlis Pusat Islam Thailand)",
+"CICOT (Central Islamic Council of Thailand)"
+],
+"pay": [
+"Imbas QR PromptPay dengan app bank DuitNow anda.",
+"Scan PromptPay QR with your DuitNow bank app."
+],
+"safe": [
+"Wisma Putra: nasihat perjalanan untuk Pattani, Yala dan Narathiwat.",
+"Wisma Putra: travel advisory for Pattani, Yala and Narathiwat."
+],
+"warn": true,
+"src": [
+"https://www.malaymail.com/news/malaysia/2026/12/03/visa-free-doesnt-mean-form-free-what-malaysians-must-sort-out-before-flying-overseas/244989",
+"https://www.thestar.com.my/business/business-news/2026/10/28/malaysians-can-now-make-qr-payments-in-five-asian-markets-via-local-banking-apps",
+"https://www.kln.gov.my/web/guest/travel-advisory"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+},
+"ID": {
+"cur": "Rupiah (IDR)",
+"entry": [
+"Bebas visa hingga 30 hari. Isi pengisytiharan ketibaan (sebelum atau semasa tiba).",
+"Visa-free up to 30 days. Fill the arrival declaration (before or on arrival)."
+],
+"link": "https://www.malaymail.com/news/malaysia/2026/12/03/visa-free-doesnt-mean-form-free-what-malaysians-must-sort-out-before-flying-overseas/244989",
+"halal": [
+"BPJPH (logo Halal Indonesia)",
+"BPJPH (Halal Indonesia logo)"
+],
+"pay": [
+"Imbas QR QRIS dengan app bank DuitNow anda.",
+"Scan QRIS with your DuitNow bank app."
+],
+"safe": [
+"Tiada nasihat Wisma Putra khas.",
+"No specific Wisma Putra advisory."
+],
+"src": [
+"https://www.malaymail.com/news/malaysia/2026/12/03/visa-free-doesnt-mean-form-free-what-malaysians-must-sort-out-before-flying-overseas/244989",
+"https://www.thestar.com.my/business/business-news/2026/10/28/malaysians-can-now-make-qr-payments-in-five-asian-markets-via-local-banking-apps"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+},
+"SG": {
+"cur": "Dolar Singapura (SGD)",
+"entry": [
+"Bebas visa. Isi SG Arrival Card dalam 3 hari sebelum tiba.",
+"Visa-free. Fill the SG Arrival Card within 3 days before arrival."
+],
+"link": "https://eservices.ica.gov.sg/sgarrivalcard",
+"halal": [
+"MUIS (Majlis Ugama Islam Singapura)",
+"MUIS (Islamic Religious Council of Singapore)"
+],
+"pay": [
+"Imbas QR NETS dengan app bank DuitNow anda.",
+"Scan NETS QR with your DuitNow bank app."
+],
+"safe": [
+"Tiada nasihat Wisma Putra khas.",
+"No specific Wisma Putra advisory."
+],
+"src": [
+"https://www.malaymail.com/news/malaysia/2026/12/03/visa-free-doesnt-mean-form-free-what-malaysians-must-sort-out-before-flying-overseas/244989",
+"https://www.thestar.com.my/business/business-news/2026/10/28/malaysians-can-now-make-qr-payments-in-five-asian-markets-via-local-banking-apps"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+},
+"BN": {
+"cur": "Dolar Brunei (BND)",
+"entry": [
+"Bebas visa hingga 30 hari. Isi Brunei Arrival Card sebelum terbang.",
+"Visa-free up to 30 days. Fill the Brunei Arrival Card before flying."
+],
+"link": "https://www.imm.gov.bn",
+"halal": [
+"Bahagian Kawalan Makanan Halal, Jabatan Hal Ehwal Syariah",
+"Halal Food Control Division, Syariah Affairs Department"
+],
+"pay": [
+"Tiada pautan QR DuitNow. Guna kad atau tunai.",
+"No DuitNow QR link. Use card or cash."
+],
+"safe": [
+"Tiada nasihat Wisma Putra khas.",
+"No specific Wisma Putra advisory."
+],
+"src": [
+"https://my.trip.com/guide/arrival/brunei-arrival-card.html",
+"https://cosmetic.chemlinked.com/expert-article/malaysias-list-of-recognized-foreign-halal-certification-bodies"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+},
+"VN": {
+"cur": "Dong (VND)",
+"entry": [
+"Bebas visa hingga 30 hari. Lebih lama: e-visa. Pengisytiharan awal mula di lapangan terbang Tan Son Nhat (HCMC).",
+"Visa-free up to 30 days. Longer: e-visa. Pre-arrival declaration started at Tan Son Nhat airport (HCMC)."
+],
+"link": "https://evisa.xuatnhapcanh.gov.vn",
+"halal": [
+"Halal Certification Agency (HCA) Vietnam",
+"Halal Certification Agency (HCA) Vietnam"
+],
+"pay": [
+"Tiada pautan QR DuitNow. Guna kad atau tunai.",
+"No DuitNow QR link. Use card or cash."
+],
+"safe": [
+"Tiada nasihat Wisma Putra khas.",
+"No specific Wisma Putra advisory."
+],
+"src": [
+"https://my.trip.com/guide/arrival/vietnam-arrival-card.html",
+"https://cosmetic.chemlinked.com/expert-article/malaysias-list-of-recognized-foreign-halal-certification-bodies"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+},
+"KH": {
+"cur": "Riel (KHR) / USD",
+"entry": [
+"Bebas visa hingga 30 hari. Isi Cambodia e-Arrival hingga 7 hari sebelum terbang.",
+"Visa-free up to 30 days. Fill Cambodia e-Arrival up to 7 days before flying."
+],
+"link": "https://arrival.gov.kh",
+"halal": [
+"Tiada badan tunggal. Cari kedai komuniti Muslim Cham.",
+"No single body yet. Look for Cham Muslim community eateries."
+],
+"pay": [
+"Imbas QR KHQR dengan app bank DuitNow anda.",
+"Scan KHQR with your DuitNow bank app."
+],
+"safe": [
+"Tiada nasihat Wisma Putra khas.",
+"No specific Wisma Putra advisory."
+],
+"src": [
+"https://my.trip.com/guide/arrival/cambodia-arrival-card.html",
+"https://www.thestar.com.my/business/business-news/2026/10/28/malaysians-can-now-make-qr-payments-in-five-asian-markets-via-local-banking-apps",
+"https://phnompenhpost.com/business/govt-process-setting-halal-certification-body"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+},
+"JP": {
+"cur": "Yen (JPY)",
+"entry": [
+"Bebas visa hingga 90 hari. Tiada borang awal diperlukan.",
+"Visa-free up to 90 days. No advance form needed."
+],
+"link": "https://www.my.emb-japan.go.jp/itpr_en/visit.html",
+"halal": [
+"JMA, JIT, NAHA, JHA dan lain-lain (diiktiraf JAKIM)",
+"JMA, JIT, NAHA, JHA and others (JAKIM-recognised)"
+],
+"pay": [
+"Tiada pautan QR DuitNow. Guna kad atau tunai.",
+"No DuitNow QR link. Use card or cash."
+],
+"safe": [
+"Tiada nasihat Wisma Putra khas.",
+"No specific Wisma Putra advisory."
+],
+"src": [
+"https://www.malaymail.com/news/malaysia/2026/12/03/visa-free-doesnt-mean-form-free-what-malaysians-must-sort-out-before-flying-overseas/244989",
+"https://cosmetic.chemlinked.com/expert-article/malaysias-list-of-recognized-foreign-halal-certification-bodies"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+},
+"KR": {
+"cur": "Won (KRW)",
+"entry": [
+"Perlu K-ETA sebelum naik pesawat (kira-kira KRW10,000, sah 3 tahun).",
+"K-ETA needed before boarding (about KRW10,000, valid 3 years)."
+],
+"link": "https://www.k-eta.go.kr",
+"halal": [
+"Korea Muslim Federation (KMF), Korea Halal Authority (KHA)",
+"Korea Muslim Federation (KMF), Korea Halal Authority (KHA)"
+],
+"pay": [
+"Imbas QR Alipay+ dengan app Maybank, CIMB atau Hong Leong.",
+"Scan Alipay+ QR with the Maybank, CIMB or Hong Leong app."
+],
+"safe": [
+"Tiada nasihat untuk Korea Selatan (larangan hanya untuk Korea Utara).",
+"No advisory for South Korea (ban is for North Korea only)."
+],
+"src": [
+"https://www.malaymail.com/news/malaysia/2026/12/03/visa-free-doesnt-mean-form-free-what-malaysians-must-sort-out-before-flying-overseas/244989",
+"https://cosmetic.chemlinked.com/expert-article/malaysias-list-of-recognized-foreign-halal-certification-bodies",
+"https://www.thestar.com.my/business/business-news/2026/10/28/malaysians-can-now-make-qr-payments-in-five-asian-markets-via-local-banking-apps"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+},
+"CN": {
+"cur": "Yuan (CNY)",
+"entry": [
+"Bebas visa hingga 30 hari setiap lawatan (maks. 90 hari dalam 180 hari). Isi kad ketibaan.",
+"Visa-free up to 30 days per visit (max 90 days in 180). Fill the arrival card."
+],
+"link": "https://www.malaymail.com/news/malaysia/2026/12/03/visa-free-doesnt-mean-form-free-what-malaysians-must-sort-out-before-flying-overseas/244989",
+"halal": [
+"Badan wilayah, cth. Shandong Halal, Linxia (Gansu), HCS Chongqing",
+"Regional bodies, e.g. Shandong Halal, Linxia (Gansu), HCS Chongqing"
+],
+"pay": [
+"Imbas QR Alipay+ dengan app Maybank, CIMB atau Hong Leong.",
+"Scan Alipay+ QR with the Maybank, CIMB or Hong Leong app."
+],
+"safe": [
+"Tiada nasihat Wisma Putra khas.",
+"No specific Wisma Putra advisory."
+],
+"src": [
+"https://www.malaymail.com/news/malaysia/2026/12/03/visa-free-doesnt-mean-form-free-what-malaysians-must-sort-out-before-flying-overseas/244989",
+"https://cosmetic.chemlinked.com/expert-article/malaysias-list-of-recognized-foreign-halal-certification-bodies",
+"https://www.thestar.com.my/business/business-news/2026/10/28/malaysians-can-now-make-qr-payments-in-five-asian-markets-via-local-banking-apps"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+},
+"IN": {
+"cur": "Rupee (INR)",
+"entry": [
+"e-Visa Pelancong 30 hari PERCUMA untuk rakyat Malaysia hingga 31 Dis 2026. Mohon dalam talian.",
+"FREE 30-day e-Tourist Visa for Malaysians until 31 Dec 2026. Apply online."
+],
+"link": "https://indianvisaonline.gov.in/evisa/",
+"halal": [
+"Halal India, Jamiat Ulama-i-Hind Halal Trust",
+"Halal India, Jamiat Ulama-i-Hind Halal Trust"
+],
+"pay": [
+"Pautan QR DuitNow–UPI baru ditandatangani, belum aktif. Guna kad atau tunai.",
+"DuitNow–UPI QR link signed, not live yet. Use card or cash."
+],
+"safe": [
+"Tiada nasihat Wisma Putra khas.",
+"No specific Wisma Putra advisory."
+],
+"src": [
+"https://www.thestar.com.my/aseanplus/aseanplus-news/2025/07/29/india-extends-free-etourist-visa-for-malaysians-till-dec-31-next-year",
+"https://cosmetic.chemlinked.com/expert-article/malaysias-list-of-recognized-foreign-halal-certification-bodies",
+"https://paynet.my/about-us/media-centre/press-release/payments-network-malaysia-and-india-npci-international-sign-agreement-to-enable-cross-border-qr-payments.html"
+],
+"adv": "https://www.kln.gov.my/web/guest/travel-advisory"
+}
+}
