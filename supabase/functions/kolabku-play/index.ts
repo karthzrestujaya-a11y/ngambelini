@@ -1,4 +1,4 @@
-// KolabKu Google Play Billing verify (25 Dec 2026). NOT DEPLOYED.
+// KolabKu Google Play Billing verify (25 Dec 2026).
 // The Android app (TWA com.restujaaya.kolabku) buys through Google Play (Digital Goods API).
 // The page sends the purchase token here; we check it with the Google Play Developer API,
 // acknowledge it, and add credits once per order (kk_payments.ref unique), same amounts as kolabku-pay.
