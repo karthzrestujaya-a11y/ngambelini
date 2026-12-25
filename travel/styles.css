@@ -629,5 +629,5 @@ body.is-plan #view .row>label:empty{display:none}
 @media (min-width:601px){html body section.nbn-start>.nbn-icons{grid-column:1/-1;width:100%;max-width:560px;justify-self:center}}
 @media (min-width:700px){html body #plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}html body #plist>.card{margin:0}}
 /* phone + tablet: small buttons get an invisible 44px touch area (look unchanged) */
-.chip,.cb-tab,.cb-all,.eat-act,.btn.small,.seg button,.gps-btn,.place a.small{position:relative}
-.chip::after,.cb-tab::after,.cb-all::after,.eat-act::after,.btn.small::after,.seg button::after,.gps-btn::after,.place a.small::after,.gear::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.chip,.cb-tab,.cb-all,.eat-act,.btn.small,.seg button,.gps-btn,.place a.small,.pg-lp button{position:relative}
+.chip::after,.cb-tab::after,.cb-all::after,.eat-act::after,.btn.small::after,.seg button::after,.gps-btn::after,.place a.small::after,.pg-lp button::after,.gear::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
