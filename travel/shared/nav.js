@@ -24,7 +24,7 @@
   var TABS = [ /* 14 Dec 2026 (Kaarti): 5 tabs = Utama · Tempah · Duit Balik · Makan · Saya. Map, Community, Border etc. stay in the Menu. */
     { k: "home", icon: "home", ms: "Utama", en: "Home", also: ["country", "popular", "place", "plan", "group", "talk", "help", "map", "guide", "kids", "cal", "events", "cross", "safe", "queue", "customs", "entry", "road", "alerts"] },
     { k: "deals", icon: "trip", ms: "Tempah", en: "Book", also: ["shop", "docs"] },
-    { k: "cashback", icon: "coin", ms: "Duit Balik", en: "Cash Back", also: [], centre: 1 },
+    { k: "cashback", icon: "coin", ms: "Ganjaran", en: "Rewards", also: [], centre: 1 },
     { k: "eat", icon: "eat", ms: "Makan", en: "Eat", also: ["scan", "jumaat", "ramadan"] },
     { k: "hunter", icon: "user", ms: "Saya", en: "Me", also: ["profile", "community", "forum", "stories", "challenges", "post", "convoy", "share", "invite", "pass", "paid", "merchant", "legal"] }
   ];

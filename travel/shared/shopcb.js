@@ -13,9 +13,9 @@
   }
   function cardHTML(L, esc) {
     return '<form class="cb-card" id="cbCard" autocomplete="off">' +
-      '<p class="cb-kick">🛒 ' + esc(L("CASH BACK SHOPEE", "SHOPEE CASH BACK")) + "</p>" +
-      '<h3 class="cb-h">' + esc(L("Beli kat Shopee? Dapat duit balik.", "Buying on Shopee? Get money back.")) + "</h3>" +
-      '<p class="cb-p">' + esc(L("Tampal link produk Shopee di sini. Kami tunjuk cash back, beli macam biasa, duit balik masuk Tabung anda.", "Paste a Shopee product link here. We show the cash back, you buy as usual, money goes into your Tabung.")) + "</p>" +
+      '<p class="cb-kick">🛒 ' + esc(L("REWARDS ON SHOPEE", "REWARDS ON SHOPEE")) + "</p>" +
+      '<h3 class="cb-h">' + esc(L("Beli kat Shopee? Dapat ganjaran.", "Buying on Shopee? Get money back.")) + "</h3>" +
+      '<p class="cb-p">' + esc(L("Tampal link produk Shopee di sini. Kami tunjuk ganjaran, beli macam biasa, ganjaran masuk Tabung anda.", "Paste a Shopee product link here. We show the rewards, you buy as usual, money goes into your Tabung.")) + "</p>" +
       '<div class="cb-row"><input class="cb-in" name="u" type="url" inputmode="url" placeholder="https://shopee.com.my/..." aria-label="Shopee link">' +
       '<button class="cb-go" type="submit">' + esc(L("Semak", "Check")) + "</button></div>" +
       '<div class="cb-links"><a href="/?shop=1&amp;tab=wallet" class="cb-tab">💰 ' + esc(L("Tabung saya", "My Tabung")) + ' ›</a>' +
@@ -43,9 +43,9 @@
       /* 14 Dec 2026 (Kaarti): both offers side by side at the top, so Shopee cash back is not hidden under the trip form */
       if (!el.querySelector("#nbnDuo")) {
         var duo = document.createElement("div"); duo.id = "nbnDuo"; duo.className = "nbn-duo";
-        duo.innerHTML = '<p class="duo-h">' + esc(L("Jalan-jalan + Duit Balik", "Travel + Cash Back")) + '</p>' +
+        duo.innerHTML = '<p class="duo-h">' + esc(L("Jalan-jalan + Ganjaran", "Travel + Rewards")) + '</p>' +
           '<div class="duo-row"><a href="#tsCard" class="duo-b duo-trip"><span>✈️</span><b>' + esc(L("Plan trip", "Plan a trip")) + '</b><small>' + esc(L("Percuma, guna AI", "Free, with AI")) + '</small></a>' +
-          '<a href="#cbCard" class="duo-b duo-cb"><span>🛒</span><b>' + esc(L("Duit balik Shopee", "Shopee cash back")) + '</b><small>' + esc(L("Beli biasa, dapat duit", "Buy as usual, get money")) + '</small></a></div>';
+          '<a href="#cbCard" class="duo-b duo-cb"><span>🛒</span><b>' + esc(L("Ganjaran Shopee", "Shopee rewards")) + '</b><small>' + esc(L("Beli biasa, dapat duit", "Buy as usual, get money")) + '</small></a></div>';
         var ts = el.querySelector("#tsCard");
         var at = ts || card;
         at.parentNode.insertBefore(duo, at);
@@ -56,18 +56,18 @@
       }
     } catch (e) { console.warn("shopcb", e); }
   };
-  /* 14 Dec 2026: "Duit Balik" tab (#cashback) - its own page in the 5-tab bar, same card + how it works */
+  /* 14 Dec 2026: "Ganjaran" tab (#cashback) - its own page in the 5-tab bar, same card + how it works */
   window.NBN_FX = window.NBN_FX || {};
   window.NBN_FX.cashback = { views: { cashback: function (el, ctx) {
     var L = ctx.L, esc = ctx.esc;
     var step = function (n, ms, en) { return '<li><b>' + n + '</b><span>' + esc(L(ms, en)) + '</span></li>'; };
-    el.innerHTML = '<section class="cbx"><h1>' + esc(L("Duit Balik Shopee", "Shopee Cash Back")) + '</h1>' +
-      '<p class="cbx-sub">' + esc(L("Beli macam biasa kat Shopee, dapat duit balik. Percuma.", "Buy on Shopee as usual and get money back. Free.")) + '</p>' +
+    el.innerHTML = '<section class="cbx"><h1>' + esc(L("Ganjaran Shopee", "Rewards on Shopee")) + '</h1>' +
+      '<p class="cbx-sub">' + esc(L("Beli macam biasa kat Shopee, dapat ganjaran. Percuma.", "Buy on Shopee as usual and get money back. Free.")) + '</p>' +
       cardHTML(L, esc) +
       '<h2 class="cbx-h2">' + esc(L("Macam mana?", "How it works")) + '</h2><ol class="cbx-steps">' +
       step(1, "Tampal link produk Shopee dan tekan Semak.", "Paste a Shopee product link and tap Check.") +
       step(2, "Tekan Beli dan beli macam biasa di Shopee.", "Tap Buy and shop on Shopee as usual.") +
-      step(3, "Bila Shopee sahkan order, duit balik masuk Tabung anda (dibayar melalui DuitNow).", "When Shopee confirms the order, cash back goes into your Tabung (paid by DuitNow).") +
+      step(3, "Bila Shopee sahkan order, ganjaran masuk Tabung anda (dibayar melalui DuitNow).", "When Shopee confirms the order, rewards go into your Tabung (paid by DuitNow).") +
       '</ol></section>';
     var card = el.querySelector("#cbCard");
     card.onsubmit = function (e) {

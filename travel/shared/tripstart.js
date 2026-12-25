@@ -197,14 +197,14 @@
       sec("🚌", "Pergi ke sana", "Getting there", go) +
       sec("📶", "SIM & insurans", "SIM & insurance", sim) +
       sec("🎡", "Aktiviti", "Things to do", todo) +
-      '<p class="ts-fine ts-nocb">' + esc(L("Tempahan hotel, bas & tour tiada cash back. Cash back Tabung hanya untuk belian Shopee di bawah.", "Hotel, bus & tour bookings have no cash back. Tabung cash back is for Shopee buys below only.")) + "</p>" +
+      '<p class="ts-fine ts-nocb">' + esc(L("Tempahan hotel, bas & tour tiada ganjaran. Ganjaran Tabung hanya untuk belian Shopee di bawah.", "Hotel, bus & tour bookings have no rewards. Tabung rewards are for Shopee buys below only.")) + "</p>" +
 
       '<section class="ts-sec ts-need"><h3>🎒 ' + esc(L("Apa yang anda belum ada?", "What do you still need?")) + "</h3>" +
         '<p class="ts-fine">' + esc(L("Tanda yang belum ada, kami tunjuk di Shopee.", "Tick what you don't have and we'll show it on Shopee.")) + "</p>" +
         '<div class="ts-needs">' + NEED.map(function (n) {
           var has = need.indexOf(n[0]) > -1;
           return '<div class="ts-need-row' + (has ? " on" : "") + '"><label><input type="checkbox" data-n="' + n[0] + '"' + (has ? " checked" : "") + "> " + n[1] + " " + esc(L(n[2], n[3])) + "</label>" +
-            (has ? '<a class="ts-shop" href="' + shopee(n[4]) + '" target="_blank" rel="noopener sponsored" data-n="' + n[0] + '">' + esc(L("Lihat di Shopee", "See on Shopee")) + ' <span class="ts-cb">💰 ' + esc(L("Cash back ke Tabung", "Cash back to Tabung")) + "</span></a>" : "") + "</div>";
+            (has ? '<a class="ts-shop" href="' + shopee(n[4]) + '" target="_blank" rel="noopener sponsored" data-n="' + n[0] + '">' + esc(L("Lihat di Shopee", "See on Shopee")) + ' <span class="ts-cb">💰 ' + esc(L("Ganjaran ke Tabung", "Rewards to Tabung")) + "</span></a>" : "") + "</div>";
         }).join("") + "</div></section>" +
 
       (t.who === "family" ? '<a class="ts-nl" href="https://nestlearn.one/?utm_source=nbn_trip" target="_blank" rel="noopener"><b>' + esc(L("🎮 Anak bosan dalam perjalanan? Main kuiz NestLearn", "🎮 Kids bored on the trip? Play NestLearn quizzes")) + "</b><small>" + esc(L("Darjah 4–6, ikut silibus SK, SJKC & SJKT. Daftar percuma, cuba seminggu.", "Standard 4–6, follows the SK, SJKC & SJKT syllabus. Free sign-up, try for a week.")) + "</small></a>" : "") +

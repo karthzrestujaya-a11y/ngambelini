@@ -2,27 +2,27 @@
 (function(){
 const L = window.NBN_LANGS || {};
 const add = (lang, o) => { L[lang] = Object.assign(L[lang] || {}, o); };
-add('en', { yourSavings:'Duit balik keluarga NBN', ttlItem:'Item', ttlBand:'⚖️ Compare per unit', ttlJoin:'Log in',
+add('en', { yourSavings:'Ganjaran keluarga NBN', ttlItem:'Item', ttlBand:'⚖️ Compare per unit', ttlJoin:'Log in',
   bandBtn:'⚖️ Compare size / shop (price per unit)', bandAdd:'➕ Another size or shop? Add a link to compare',
   bandSub:'Paste 2–3 Shopee links, then type each price and size.', bandLink:'Shopee link (optional)', bandPrice:'Price (RM)', bandSize:'Size',
   bandMore:'➕ Add link 3', bandBest:'Best value', bandBuy:'👉 Buy link {n}', bandSave:'Save {a} per {u}', bandNeed:'Fill in price and size for at least 2 links.',
-  bandBuyBtn:'Buy on Shopee through NBN', cbAvail:'✅ Cash back available for this item', howCb:'❓ How cash back works',
-  tabCash:'💸 Cash back', tabAjak:'🤝 Invite friends', ajakT:'🤝 Invite friends, share the rezeki', ajakSub:'RM1 thank-you when your friend buys for the first time (min RM20, max 5 a day)',
+  bandBuyBtn:'Buy on Shopee through NBN', cbAvail:'✅ Rewards available for this item', howCb:'❓ How rewards work',
+  tabCash:'💸 Rewards', tabAjak:'🤝 Invite friends', ajakT:'🤝 Invite friends, share the rezeki', ajakSub:'RM1 thank-you when your friend buys for the first time (min RM20, max 5 a day)',
   ajakPh:'Friend\'s phone: 01x-xxxxxxx', ajakSend:'📲 Send invite on WhatsApp', ajakPick:'or choose a friend in WhatsApp', ajakToday:'Today: {n}/5', ajakJoined:'Joined: {n}', ajakReward:'Reward: {a}',
   ajakLogin:'Log in to get your invite link', ajakMax:'You have sent 5 invites today. Try again tomorrow 🙏', ajakHowT:'How it works',
   ajakH1:'Send an invite to a friend', ajakH2:'Your friend signs up and buys for the first time (min RM20)', ajakH3:'When Shopee confirms the order, you get RM1',
-  ajakMsg:'Hi! I use *NBN – Ngam Beli Ni* 🛒\nShop on Shopee as usual, but get *cash back*. Free!\n👉 {link}\nRezeki kita, kita kongsi 🤝', smallNote:'Pilot. Prices checked by hand. We share part of our commission with you.' });
-add('ms', { yourSavings:'Duit balik keluarga NBN', ttlItem:'Barang', ttlBand:'⚖️ Banding harga seunit', ttlJoin:'Log masuk',
+  ajakMsg:'Hi! I use *NBN – Ngam Beli Ni* 🛒\nShop on Shopee as usual, but get *rewards*. Free!\n👉 {link}\nRezeki kita, kita kongsi 🤝', smallNote:'Pilot. Prices checked by hand. We share part of our commission with you.' });
+add('ms', { yourSavings:'Ganjaran keluarga NBN', ttlItem:'Barang', ttlBand:'⚖️ Banding harga seunit', ttlJoin:'Log masuk',
   bandBtn:'⚖️ Banding saiz / kedai (harga seunit)', bandAdd:'➕ Ada saiz / kedai lain? Tambah link untuk banding',
   bandSub:'Tampal 2–3 link Shopee, kemudian taip harga dan saiz.', bandLink:'Link Shopee (pilihan)', bandPrice:'Harga (RM)', bandSize:'Saiz',
   bandMore:'➕ Tambah link ke-3', bandBest:'Paling jimat', bandBuy:'👉 Beli link {n}', bandSave:'Jimat {a} se{u}', bandNeed:'Isi harga dan saiz untuk sekurang-kurangnya 2 link.',
-  bandBuyBtn:'Beli di Shopee melalui NBN', cbAvail:'✅ Duit balik tersedia untuk barang ini', howCb:'❓ Macam mana duit balik berfungsi',
-  tabCash:'💸 Duit balik', tabAjak:'🤝 Ajak kawan', ajakT:'🤝 Ajak kawan, kongsi rezeki', ajakSub:'RM1 terima kasih bila kawan anda beli kali pertama (min RM20, maks 5 sehari)',
+  bandBuyBtn:'Beli di Shopee melalui NBN', cbAvail:'✅ Ganjaran tersedia untuk barang ini', howCb:'❓ Macam mana ganjaran berfungsi',
+  tabCash:'💸 Ganjaran', tabAjak:'🤝 Ajak kawan', ajakT:'🤝 Ajak kawan, kongsi rezeki', ajakSub:'RM1 terima kasih bila kawan anda beli kali pertama (min RM20, maks 5 sehari)',
   ajakPh:'No. telefon kawan: 01x-xxxxxxx', ajakSend:'📲 Hantar jemputan di WhatsApp', ajakPick:'atau pilih kawan dalam WhatsApp', ajakToday:'Hari ini: {n}/5', ajakJoined:'Berjaya: {n}', ajakReward:'Ganjaran: {a}',
   ajakLogin:'Log masuk untuk dapat link jemputan anda', ajakMax:'Anda dah hantar 5 jemputan hari ini. Cuba esok 🙏', ajakHowT:'Macam mana ia berfungsi',
   ajakH1:'Hantar jemputan kepada kawan', ajakH2:'Kawan daftar & beli kali pertama (min RM20)', ajakH3:'Bila Shopee sahkan pesanan, anda dapat RM1',
-  ajakMsg:'Hi! Aku guna *NBN – Ngam Beli Ni* 🛒\nBeli kat Shopee macam biasa, tapi dapat *duit balik*. Percuma!\n👉 {link}\nRezeki kita, kita kongsi 🤝', smallNote:'Pilot. Harga disemak dengan tangan. Kami kongsi sebahagian komisen dengan anda.' });
-['ta','zh'].forEach(l => add(l, { yourSavings:'Duit balik keluarga NBN' }));
+  ajakMsg:'Hi! Aku guna *NBN – Ngam Beli Ni* 🛒\nBeli kat Shopee macam biasa, tapi dapat *ganjaran*. Percuma!\n👉 {link}\nRezeki kita, kita kongsi 🤝', smallNote:'Pilot. Harga disemak dengan tangan. Kami kongsi sebahagian komisen dengan anda.' });
+['ta','zh'].forEach(l => add(l, { yourSavings:'Ganjaran keluarga NBN' }));
 
 const $ = id => document.getElementById(id);
 const tt = (k, v) => t(k, v);
@@ -110,7 +110,7 @@ window.openBanding = function(pre){
   show('banding'); calc(); try{ track('compare', 'banding'); }catch(e){}
 };
 
-// ---- Earnings: "how cash back works" collapsed, + Ajak kawan tab ----
+// ---- Earnings: "how rewards work" collapsed, + Ajak kawan tab ----
 const steps = document.querySelector('#wallet .note.warn');
 const how = mk('button', 'howrow', `<span>${tt('howCb')}</span><span>›</span>`); how.type = 'button';
 steps.before(how); steps.style.display = 'none'; how.onclick = () => { steps.style.display = steps.style.display === 'none' ? '' : 'none'; };
@@ -148,9 +148,9 @@ window.loadSnap = function(){};
 
 // ---- Paste any Shopee link -> item page with Buy through NBN (21 Oct 2026) ----
 add('en', { pasteBtn:'📋 Paste Shopee link', pasteHelp:'Tap and hold the box, then tap Paste.', linkTitle:'Your Shopee item', linkSub:'Buy on Shopee as usual. Same price, same seller.',
-  gateT:'Log in to get your cash back', gateS:'Takes 1 minute. No password, just a code to your email.', gateLogin:'Log in', gateSkip:'Continue without cash back', ttlLink:'Item', notShopee:'Please paste a Shopee link.' });
+  gateT:'Log in to get your rewards', gateS:'Takes 1 minute. No password, just a code to your email.', gateLogin:'Log in', gateSkip:'Continue without rewards', ttlLink:'Item', notShopee:'Please paste a Shopee link.' });
 add('ms', { pasteBtn:'📋 Tampal link Shopee', pasteHelp:'Tekan lama dalam kotak, kemudian tekan Paste.', linkTitle:'Barang Shopee anda', linkSub:'Beli di Shopee macam biasa. Harga sama, kedai sama.',
-  gateT:'Log masuk untuk dapat duit balik', gateS:'1 minit sahaja. Tiada kata laluan, hanya kod ke emel anda.', gateLogin:'Log masuk', gateSkip:'Teruskan tanpa duit balik', ttlLink:'Barang', notShopee:'Sila tampal link Shopee.' });
+  gateT:'Log masuk untuk dapat ganjaran', gateS:'1 minit sahaja. Tiada kata laluan, hanya kod ke emel anda.', gateLogin:'Log masuk', gateSkip:'Teruskan tanpa ganjaran', ttlLink:'Barang', notShopee:'Sila tampal link Shopee.' });
 
 const lp = mk('section', 'view', ''); lp.id = 'linkpage'; lp.hidden = true; lp.style.cssText = 'flex-direction:column;gap:12px';
 sec.after(lp);
@@ -262,11 +262,11 @@ if($('joinForm')){ const hj = hb.cloneNode(true); hj.onclick = () => openHow(); 
   hj.after(bi); bi.after(ba); }
 
 // ---- 22 Oct: "Kedai lain" page (coming soon), split by cash back ----
-add('en', { storesBtn:'🏬 Other shops (coming soon)', storesT:'Other shops', storesLive:'Live now', storesCb:'✅ With cash back · coming soon', storesNo:'❌ No cash back · price check only · coming soon',
-  storesNote:'Today NBN works with Shopee only. Other shops will be added step by step. Cash back depends on each shop\'s rules.', storesActive:'Cash back · active', storesSoon:'Coming soon' });
-add('ms', { storesBtn:'🏬 Kedai lain (akan datang)', storesT:'Kedai lain', storesLive:'Aktif sekarang', storesCb:'✅ Ada duit balik · akan datang', storesNo:'❌ Tiada duit balik · semak harga sahaja · akan datang',
-  storesNote:'Buat masa ini NBN guna Shopee sahaja. Kedai lain akan ditambah satu demi satu. Duit balik ikut peraturan setiap kedai.', storesActive:'Duit balik · aktif', storesSoon:'Akan datang' });
-['ta','zh'].forEach(l => add(l, { storesBtn:'🏬 Other shops (coming soon)', storesT:'Other shops', storesLive:'Live now', storesCb:'✅ With cash back · coming soon', storesNo:'❌ No cash back · price check only · coming soon', storesNote:'Today NBN works with Shopee only. Other shops will be added step by step. Cash back depends on each shop\'s rules.', storesActive:'Cash back · active', storesSoon:'Coming soon' }));
+add('en', { storesBtn:'🏬 Other shops (coming soon)', storesT:'Other shops', storesLive:'Live now', storesCb:'✅ With rewards · coming soon', storesNo:'❌ No rewards · price check only · coming soon',
+  storesNote:'Today NBN works with Shopee only. Other shops will be added step by step. Rewards depend on each shop\'s rules.', storesActive:'Rewards · active', storesSoon:'Coming soon' });
+add('ms', { storesBtn:'🏬 Kedai lain (akan datang)', storesT:'Kedai lain', storesLive:'Aktif sekarang', storesCb:'✅ Ada ganjaran · akan datang', storesNo:'❌ Tiada ganjaran · semak harga sahaja · akan datang',
+  storesNote:'Buat masa ini NBN guna Shopee sahaja. Kedai lain akan ditambah satu demi satu. Ganjaran ikut peraturan setiap kedai.', storesActive:'Ganjaran · aktif', storesSoon:'Akan datang' });
+['ta','zh'].forEach(l => add(l, { storesBtn:'🏬 Other shops (coming soon)', storesT:'Other shops', storesLive:'Live now', storesCb:'✅ With rewards · coming soon', storesNo:'❌ No rewards · price check only · coming soon', storesNote:'Today NBN works with Shopee only. Other shops will be added step by step. Rewards depend on each shop\'s rules.', storesActive:'Rewards · active', storesSoon:'Coming soon' }));
 const STORES_CB = [['TikTok Shop','#111111'],["Lotus's",'#00A19B'],['Watsons','#00A3AD'],['Sephora','#111111'],['Zalora','#111111'],['Uniqlo','#E60012'],['H&M','#E50010'],['iHerb','#458500'],['Xiaomi','#FF6900'],['Pets Wonderland','#7A3E9D'],['AliExpress','#E62E04'],['Shein','#111111']];
 const STORES_NO = [['Lazada','#0F146D']];
 function storeChip(n, c, soon){ return `<div style="display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #EDE3C3;border-radius:14px;padding:10px 12px">
@@ -291,13 +291,13 @@ sb2.style.marginTop = '10px'; sb2.onclick = openStores; hb.after(sb2);
 bb.style.display = 'none'; sb2.style.display = 'none';
 
 // ---- 22 Oct: Shop by category (items picked from Shopee affiliate offers, data in /cats.json) ----
-add('en', { catT:'🛒 Shop by category', catSub:'Popular items with cash back. Tap to buy on Shopee.', catNote:'Prices from Shopee, checked {d}. Price may change: Shopee shows the final price. Cash back is an estimate, paid after Shopee confirms the order.',
-  catCb:'💸 Est. cash back ~{a}', catCbNo:'💸 Cash back available', catBuy:'Buy on Shopee', catSold:'{n} sold', catLoad:'Loading…', catErr:'Could not load. Check your internet and try again.',
-  c_xtra:'🔥 Highest cash back', c_laris:'⭐ Best sellers', c_dapur:'🍚 Kitchen', c_bayi:'👶 Baby & kids', c_rumah:'🏠 Home', c_cantik:'💄 Health & beauty', c_elektrik:'⚡ Appliances', c_dobi:'🧺 Laundry & cleaning', c_kereta:'🚗 Car', c_sekolah:'🎒 School', c_raya:'🪔 Deepavali' });
-add('ms', { catT:'🛒 Beli ikut kategori', catSub:'Barang popular yang ada duit balik. Tekan untuk beli di Shopee.', catNote:'Harga dari Shopee, disemak {d}. Harga boleh berubah: harga akhir ikut Shopee. Duit balik ialah anggaran, dibayar selepas Shopee sahkan pesanan.',
-  catCb:'💸 Anggaran duit balik ~{a}', catCbNo:'💸 Ada duit balik', catBuy:'Beli di Shopee', catSold:'{n} terjual', catLoad:'Sedang buka…', catErr:'Tak dapat buka. Semak internet dan cuba lagi.',
-  c_xtra:'🔥 Duit balik tinggi', c_laris:'⭐ Paling laris', c_dapur:'🍚 Dapur', c_bayi:'👶 Bayi & kanak-kanak', c_rumah:'🏠 Rumah', c_cantik:'💄 Kesihatan & kecantikan', c_elektrik:'⚡ Elektrik', c_dobi:'🧺 Dobi & cuci', c_kereta:'🚗 Kereta', c_sekolah:'🎒 Sekolah', c_raya:'🪔 Deepavali' });
-['ta','zh'].forEach(l => add(l, Object.assign({}, L.en, L[l] || {}, { yourSavings:'Duit balik keluarga NBN' })));
+add('en', { catT:'🛒 Shop by category', catSub:'Popular items with rewards. Tap to buy on Shopee.', catNote:'Prices from Shopee, checked {d}. Price may change: Shopee shows the final price. Rewards are an estimate, paid after Shopee confirms the order.',
+  catCb:'💸 Est. rewards ~{a}', catCbNo:'💸 Rewards available', catBuy:'Buy on Shopee', catSold:'{n} sold', catLoad:'Loading…', catErr:'Could not load. Check your internet and try again.',
+  c_xtra:'🔥 Highest rewards', c_laris:'⭐ Best sellers', c_dapur:'🍚 Kitchen', c_bayi:'👶 Baby & kids', c_rumah:'🏠 Home', c_cantik:'💄 Health & beauty', c_elektrik:'⚡ Appliances', c_dobi:'🧺 Laundry & cleaning', c_kereta:'🚗 Car', c_sekolah:'🎒 School', c_raya:'🪔 Deepavali' });
+add('ms', { catT:'🛒 Beli ikut kategori', catSub:'Barang popular yang ada ganjaran. Tekan untuk beli di Shopee.', catNote:'Harga dari Shopee, disemak {d}. Harga boleh berubah: harga akhir ikut Shopee. Ganjaran ialah anggaran, dibayar selepas Shopee sahkan pesanan.',
+  catCb:'💸 Anggaran ganjaran ~{a}', catCbNo:'💸 Ada ganjaran', catBuy:'Beli di Shopee', catSold:'{n} terjual', catLoad:'Sedang buka…', catErr:'Tak dapat buka. Semak internet dan cuba lagi.',
+  c_xtra:'🔥 Ganjaran tinggi', c_laris:'⭐ Paling laris', c_dapur:'🍚 Dapur', c_bayi:'👶 Bayi & kanak-kanak', c_rumah:'🏠 Rumah', c_cantik:'💄 Kesihatan & kecantikan', c_elektrik:'⚡ Elektrik', c_dobi:'🧺 Dobi & cuci', c_kereta:'🚗 Kereta', c_sekolah:'🎒 Sekolah', c_raya:'🪔 Deepavali' });
+['ta','zh'].forEach(l => add(l, Object.assign({}, L.en, L[l] || {}, { yourSavings:'Ganjaran keluarga NBN' })));
 const CATS = ['xtra','laris','dapur','bayi','rumah','cantik','elektrik','dobi'];
 let CATDATA = null;
 const rm = v => 'RM' + (v < 10 ? v.toFixed(2) : v.toFixed(v % 1 ? 2 : 0));

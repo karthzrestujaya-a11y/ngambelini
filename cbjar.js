@@ -5,15 +5,15 @@
 (function(){
   var L = window.NBN_LANGS || {};
   var add = function(l, o){ L[l] = Object.assign(L[l] || {}, o); };
-  add('en', { v2title:'Paste your Shopee link. Get cash back.', v2chipslab:'Coming soon: more shops',
-    cjEx:'Example: {n} {p} → ≈ {a} back. Paste yours to see!', cjFirst:'🎉 Your first coin is in the jar!', tbName:'Your cash back jar', tbOpen:'Open jar ›',
+  add('en', { v2title:'Paste your Shopee link. Earn rewards.', v2chipslab:'Coming soon: more shops',
+    cjEx:'Example: {n} {p} → ≈ {a} back. Paste yours to see!', cjFirst:'🎉 Your first coin is in the jar!', tbName:'Your rewards jar', tbOpen:'Open jar ›',
     cjLeft:'{a} more to cash out', cjReady:'Ready to cash out once Shopee pays us', cjGuest:'Log in and start filling your jar',
     cjBlocks:'Each coin = RM1. Fill 5 to cash out.' });
-  add('ms', { v2title:'Tampal link Shopee. Dapat duit balik.', v2chipslab:'Akan datang: lebih banyak kedai',
-    cjEx:'Contoh: {n} {p} → ≈ {a} balik. Tampal link anda!', cjFirst:'🎉 Syiling pertama anda dah masuk tabung!', tbName:'Tabung duit balik anda', tbOpen:'Buka tabung ›',
+  add('ms', { v2title:'Tampal link Shopee. Dapat ganjaran.', v2chipslab:'Akan datang: lebih banyak kedai',
+    cjEx:'Contoh: {n} {p} → ≈ {a} balik. Tampal link anda!', cjFirst:'🎉 Syiling pertama anda dah masuk tabung!', tbName:'Tabung ganjaran anda', tbOpen:'Buka tabung ›',
     cjLeft:'{a} lagi untuk tunai', cjReady:'Sedia ditunaikan bila Shopee bayar kami', cjGuest:'Log masuk dan mula isi tabung anda',
     cjBlocks:'Setiap syiling = RM1. Isi 5 untuk tunai.' });
-  add('zh', { v2title:'粘贴 Shopee 链接，获得返现。', v2chipslab:'即将推出：更多商店', cjLeft:'再 {a} 即可提现', cjReady:'Shopee 付款后即可提现',
+  add('zh', { v2title:'粘贴 Shopee 链接，获得奖励。', v2chipslab:'即将推出：更多商店', cjLeft:'再 {a} 即可提现', cjReady:'Shopee 付款后即可提现',
     cjGuest:'登录开始存钱', cjBlocks:'每个硬币 = RM1，集满 5 个即可提现。' });
   add('ta', { v2title:'Shopee லிங்கை ஒட்டுங்கள். கேஷ் பேக் பெறுங்கள்.', v2chipslab:'விரைவில்: மேலும் கடைகள்', cjLeft:'பணமாக்க இன்னும் {a}',
     cjReady:'Shopee எங்களுக்கு செலுத்தியதும் பணமாக்கலாம்', cjGuest:'உள்நுழைந்து உங்கள் ஜாடியை நிரப்புங்கள்',

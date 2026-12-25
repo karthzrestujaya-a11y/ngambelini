@@ -2,7 +2,7 @@
    Loaded after the country script (app.js / my.js / id.js) and before pager.js.
    1. Malaysia opens on a start screen with two big buttons: Beli Murah and Jalan-Jalan.
       Jalan-Jalan opens the travel home (#home?trip). Thailand and Indonesia open travel-first as before.
-   2. The travel home is short: the duplicate "Plan trip / Duit balik" pair is gone (Duit Balik has its own tab).
+   2. The travel home is short: the duplicate "Plan trip / Ganjaran" pair is gone (Duit Balik has its own tab).
    3. Makan: every city gets the search box, small cards, pages and the tap-for-details sheet (pager.js),
       because the cards are gathered into one #plist like the Thailand page.
    4. Duit Balik: one screen. Paste a Shopee link, tap Check, the cash back page shows the cash back and Buy.
@@ -31,7 +31,7 @@
     for (var m in F) { try { if (F[m] && F[m].views && F[m].views[k]) return true; } catch (e) {} }
     return false;
   }
-  var ICONS = [["eat", "🍛", "Halal makan", "Halal food"], ["queue", "🚦", "Border jam", "Border queue"], ["plan", "🤖", "AI trip plan", "AI trip plan"], ["cashback", "💰", "Duit balik", "Cash back"]];
+  var ICONS = [["eat", "🍛", "Halal makan", "Halal food"], ["queue", "🚦", "Border jam", "Border queue"], ["plan", "🤖", "AI trip plan", "AI trip plan"], ["cashback", "💰", "Ganjaran", "Rewards"]];
   function iconRow() {
     var h = ICONS.filter(function (i) { return hasView(i[0]); }).map(function (i) {
       return '<a class="nbn-ic" href="#' + i[0] + '" data-ic="' + i[0] + '"><span aria-hidden="true">' + i[1] + '</span><b>' + esc(Lx(i[2], i[3])) + '</b></a>';
@@ -45,7 +45,7 @@
     if (introSeen() || document.getElementById("nbnIntro")) return;
     var where = CC === "MY" ? "" : CC === "ID" ? " Indonesia" : " Thailand";
     var S = [
-      ["community.jpg", "🛒💰", "Jimat bila beli, dapat duit balik", "Save when you shop and get Shopee cash back."],
+      ["community.jpg", "🛒💰", "Beli seperti biasa, dapat ganjaran", "Shop as usual and earn Shopee rewards."],
       [CC === "MY" ? "eat.jpg" : "plan.jpg", "✈️🍛", "Jalan-jalan" + where + " tanpa stress", "Halal food, border queues and a free AI trip plan."],
       ["road.jpg", "🎉", "Semua percuma. Jom mula!", "Everything is free. Let's start!"]
     ];
@@ -81,7 +81,7 @@
       el.__nbnStart = true;
       el.innerHTML = '<section class="nbn-start">' +
         '<h1>' + esc(Lx("Nak buat apa hari ini?", "What would you like to do?")) + '</h1>' +
-        '<a class="st-b st-buy" href="/?shop=1"><span aria-hidden="true">🛒</span><b>Beli Murah</b><small>' + esc(Lx("Banding harga & dapat duit balik Shopee", "Compare prices & get Shopee cash back")) + '</small></a>' +
+        '<a class="st-b st-buy" href="/?shop=1"><span aria-hidden="true">🛒</span><b>' + esc(Lx("Beli & Dapat Ganjaran", "Shop & Earn Rewards")) + '</b><small>' + esc(Lx("Banding harga & dapat ganjaran Shopee", "Compare prices & earn Shopee rewards")) + '</small></a>' +
         '<a class="st-b st-go" href="#home?trip"><span aria-hidden="true">✈️</span><b>Jalan-Jalan</b><small>' + esc(Lx("Plan trip percuma dengan AI, makan halal & tempat menarik", "Free AI trip plan, halal food & places to see")) + '</small></a>' +
         iconRow() + '<p class="st-note">' + esc(Lx("Percuma. Tak perlu daftar untuk mula.", "Free. No sign-up needed to start.")) + '</p></section>';
       el.querySelector(".st-buy").addEventListener("click", function () { log("visit", "start_buy"); });
@@ -202,13 +202,13 @@
         var ol = sec.querySelector(".cbx-steps");
         if (ol) {
           ol.className = "cbx-flow";
-          ol.innerHTML = [["📋", L("Tampal link", "Paste link")], ["🔎", L("Semak", "Check")], ["💰", L("Lihat duit balik", "See cash back")], ["🛒", L("Beli di Shopee", "Buy on Shopee")]]
+          ol.innerHTML = [["📋", L("Tampal link", "Paste link")], ["🔎", L("Semak", "Check")], ["💰", L("Lihat ganjaran", "See rewards")], ["🛒", L("Beli di Shopee", "Buy on Shopee")]]
             .map(function (s, i) { return '<li><span>' + s[0] + '</span><b>' + (i + 1) + '. ' + esc(s[1]) + '</b></li>'; }).join("");
           var note = document.createElement("p"); note.className = "cbx-note";
-          note.textContent = L("Duit balik masuk Tabung anda bila Shopee sahkan order, dibayar melalui DuitNow.", "Cash back goes into your Tabung when Shopee confirms the order, paid by DuitNow.");
+          note.textContent = L("Ganjaran masuk Tabung anda bila Shopee sahkan order, dibayar melalui DuitNow.", "Rewards go into your Tabung when Shopee confirms the order, paid by DuitNow.");
           ol.parentNode.insertBefore(note, ol.nextSibling);
         }
-        var p = sec.querySelector(".cb-p"); if (p) p.textContent = L("Tampal link produk Shopee, tekan Semak. Kami tunjuk duit balik dan butang Beli.", "Paste a Shopee product link and tap Check. We show the cash back and the Buy button.");
+        var p = sec.querySelector(".cb-p"); if (p) p.textContent = L("Tampal link produk Shopee, tekan Semak. Kami tunjuk ganjaran dan butang Beli.", "Paste a Shopee product link and tap Check. We show the rewards and the Buy button.");
         var kick = sec.querySelector(".cb-kick"); if (kick) kick.remove();
         // a Paste button: one tap puts the copied link in the box
         var row = sec.querySelector(".cb-row"), inp = sec.querySelector(".cb-in");

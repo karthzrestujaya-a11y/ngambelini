@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Senarai Balik Sekolah 2027 – NBN Ngam Beli Ni</title>
-<meta name="description" content="Senarai barang sekolah 2027: baju, kasut, beg, alat tulis. Beli di Shopee melalui NBN dan dapat cash back ke Tabung anda.">
+<meta name="description" content="Senarai barang sekolah 2027: baju, kasut, beg, alat tulis. Beli di Shopee melalui NBN dan dapat ganjaran ke Tabung anda.">
 <meta name="theme-color" content="#FFC21A">
 <link rel="icon" href="/icons/icon-192.png">
 <style>
@@ -41,13 +41,13 @@
     <h1 data-ms="Balik Sekolah 2027 🎒" data-en="Back to School 2027 🎒">Balik Sekolah 2027 🎒</h1>
     <p data-ms="Semua barang sekolah di satu tempat. Tekan, beli di Shopee macam biasa." data-en="Everything for school in one place. Tap and buy on Shopee as usual.">Semua barang sekolah di satu tempat. Tekan, beli di Shopee macam biasa.</p>
   </section>
-  <div class="tab" id="tabNote" data-ms="💰 Log masuk NBN dulu, kemudian beli melalui pautan di sini. Cash back masuk <b>Tabung</b> anda selepas pesanan disahkan." data-en="💰 Log in to NBN first, then buy through the links here. Cash back goes into your <b>Tabung</b> after the order is confirmed.">💰 Log masuk NBN dulu, kemudian beli melalui pautan di sini. Cash back masuk <b>Tabung</b> anda selepas pesanan disahkan.</div>
+  <div class="tab" id="tabNote" data-ms="💰 Log masuk NBN dulu, kemudian beli melalui pautan di sini. Ganjaran masuk <b>Tabung</b> anda selepas pesanan disahkan." data-en="💰 Log in to NBN first, then buy through the links here. Rewards go into your <b>Tabung</b> after the order is confirmed.">💰 Log masuk NBN dulu, kemudian beli melalui pautan di sini. Ganjaran masuk <b>Tabung</b> anda selepas pesanan disahkan.</div>
   <div id="list"></div>
   <a class="nl" href="https://nestlearn.one/" target="_blank" rel="noopener" id="nl">
     <b data-ms="📚 Anak Tahun 4–6? Cuba NestLearn One" data-en="📚 Child in Standard 4–6? Try NestLearn One">📚 Anak Tahun 4–6? Cuba NestLearn One</b>
     <small data-ms="Latihan ikut silibus SK, SJKC & SJKT. Seminggu percuma." data-en="Practice that follows the SK, SJKC & SJKT syllabus. One week free.">Latihan ikut silibus SK, SJKC & SJKT. Seminggu percuma.</small>
   </a>
-  <p class="fine" data-ms="Kami mungkin dapat komisen kecil apabila anda beli melalui pautan kami. Anda tidak bayar lebih. Cash back hanya untuk belian Shopee yang disahkan. Harga & stok ditentukan oleh penjual di Shopee." data-en="We may earn a small commission when you buy through our links. You never pay extra. Cash back is for confirmed Shopee orders only. Prices & stock are set by Shopee sellers.">Kami mungkin dapat komisen kecil apabila anda beli melalui pautan kami. Anda tidak bayar lebih. Cash back hanya untuk belian Shopee yang disahkan. Harga & stok ditentukan oleh penjual di Shopee.</p>
+  <p class="fine" data-ms="Kami mungkin dapat komisen kecil apabila anda beli melalui pautan kami. Anda tidak bayar lebih. Ganjaran hanya untuk belian Shopee yang disahkan. Harga & stok ditentukan oleh penjual di Shopee." data-en="We may earn a small commission when you buy through our links. You never pay extra. Rewards is for confirmed Shopee orders only. Prices & stock are set by Shopee sellers.">Kami mungkin dapat komisen kecil apabila anda beli melalui pautan kami. Anda tidak bayar lebih. Ganjaran hanya untuk belian Shopee yang disahkan. Harga & stok ditentukan oleh penjual di Shopee.</p>
 </main>
 <script src="/vendor/supabase.js"></script>
 <script src="/attrib.js?v=2612041230"></script>
@@ -95,7 +95,7 @@
     document.getElementById("list").innerHTML = GROUPS.map(function (g) {
       return "<h2>" + g[0] + " " + esc(L(g[1], g[2])) + '</h2><div class="grid">' + g[3].map(function (it) {
         return '<a class="it" href="' + link(it[3]) + '" target="_blank" rel="noopener sponsored" data-k="' + esc(it[3]) + '"><span class="e">' + it[0] + "</span><b>" + esc(L(it[1], it[2])) +
-          '</b><span class="cb">💰 ' + esc(L("Cash back ke Tabung", "Cash back to Tabung")) + '</span><span class="go">' + esc(L("Lihat di Shopee ›", "See on Shopee ›")) + "</span></a>";
+          '</b><span class="cb">💰 ' + esc(L("Ganjaran ke Tabung", "Rewards to Tabung")) + '</span><span class="go">' + esc(L("Lihat di Shopee ›", "See on Shopee ›")) + "</span></a>";
       }).join("") + "</div>";
     }).join("");
   }
