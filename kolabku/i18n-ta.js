@@ -28,7 +28,7 @@ window.KK_TA = {
  "Tap for sound": "ஒலிக்கத் தட்டவும்",
  "From": "தொடக்கம்",
  "a month =": "ஒரு மாதத்துக்கு =",
- "videos · First 3 videos free": "வீடியோக்கள் · முதல் 3 வீடியோ இலவசம்",
+ "videos · First photo video + 3 dubs free": "வீடியோக்கள் · முதல் photo video + 3 dub இலவசம்",
  "/month · start free": "/மாதம் · இலவசமாகத் தொடங்குங்கள்",
  "More tools": "மேலும் கருவிகள்",
  "Your short video,": "உங்கள் சிறு வீடியோ,",
@@ -300,7 +300,7 @@ window.KK_TA = {
  "Turn a photo into a talking video": "புகைப்படத்தை பேசும் வீடியோவாக மாற்றுங்கள்",
  "Continue with LINE": "LINE மூலம் தொடருங்கள்",
  "Tip: add music when you post. In TikTok tap Add sound. Business accounts must pick from Commercial Sounds.": "குறிப்பு: பதிவிடும்போது இசையைச் சேர்க்கவும். TikTok-ல் ஒலியைச் சேர் என்பதைத் தட்டுங்கள். வணிகக் கணக்குகள் Commercial Sounds-ல் இருந்தே தேர்ந்தெடுக்க வேண்டும்.",
- "Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs and 1 AI photo-video free.": "இலவசம்: AI சோதனைகள், வசனங்கள், திருத்திய பிரதிகள், ஸ்கிரிப்ட்கள், டிரெண்டுகள், பதில்கள், திட்டமிடல். புதிய கணக்குகளுக்கு 3 பேச்சு வழக்கு குரல் டப்கள், 1 AI புகைப்பட வீடியோ இலவசம்.",
+ "Upload 1 product photo, get a talking selling video. New accounts get 1 photo video + 3 slang voice dubs free. AI checks, subtitles and scripts are always free.": "1 product photo upload பண்ணுங்க, பேசி விக்கிற video கிடைக்கும். புது account-க்கு 1 photo video + 3 slang voice dub free. AI check, captions, script எப்பவும் free.",
  /* new video layout with Susila.ai (Dec 2026) */
  "Show Susila.ai": "Susila.ai-ஐக் காட்டு",
  "Hide Susila.ai": "Susila.ai-ஐ மறை",
