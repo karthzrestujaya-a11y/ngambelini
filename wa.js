@@ -14,7 +14,7 @@
       "#waSusila{position:fixed;left:14px;bottom:88px;z-index:9990;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;border:none;border-radius:28px;padding:10px 14px;font:600 14px/1.1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;text-decoration:none}" +
       "#waSusila svg{width:22px;height:22px;flex:none}" +
       "#waSusila .t,#waSusila .t2{white-space:nowrap}#waSusila .t2{display:none}#waSusila{min-height:48px;box-sizing:border-box;padding:6px 14px 6px 6px}#waSusila .av{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}#waSusila svg{width:18px;height:18px}" +
-      "@media(max-width:420px){#waSusila .t{display:none}#waSusila .t2{display:block;position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#0A2A66;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;line-height:1.3}#waSusila{padding:0;width:52px;height:52px;min-height:52px;border-radius:50%;justify-content:center;gap:0}#waSusila .av{width:46px;height:46px}#waSusila svg{position:absolute;right:-4px;top:-4px;width:20px;height:20px;background:#25D366;border-radius:50%;padding:3px;box-sizing:border-box;border:2px solid #fff}}" +
+      "#waSusila .t{display:none}#waSusila .t2{display:block;position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#0A2A66;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;line-height:1.3}#waSusila{padding:0;width:52px;height:52px;min-height:52px;border-radius:50%;justify-content:center;gap:0}#waSusila .av{width:46px;height:46px}#waSusila svg{position:absolute;right:-4px;top:-4px;width:20px;height:20px;background:#25D366;border-radius:50%;padding:3px;box-sizing:border-box;border:2px solid #fff}" +
       "#waQR{position:fixed;left:14px;bottom:146px;z-index:9991;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);padding:14px;width:230px;text-align:center;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0B2A55}" +
       "#waQR img{width:180px;height:180px;display:block;margin:6px auto}" +
       "#waQR a{color:#128C7E;font-weight:600}" +
@@ -45,5 +45,41 @@
       });
     }
     (document.body || document.documentElement).appendChild(b);
+    /* 25 Dec 2026: dock the button at the right end of the bottom nav, inside the nav's own footprint (the nav is
+       narrowed by the button's width), so it never covers more of the page than the nav already did.
+       Pages without a bottom nav: bottom-right corner, with page padding so the last content clears it. */
+    var navOf = function () {
+      var best = null;
+      [].slice.call(document.querySelectorAll("nav,#tabbar,.tabbar,[class*=tabbar],[class*=bottom-nav],[class*=bnav]")).forEach(function (e) {
+        var cs = getComputedStyle(e), r = e.getBoundingClientRect();
+        if (cs.position === "fixed" && r.height > 30 && r.width > 200 && r.top > innerHeight * 0.6 && (!best || r.width > best.getBoundingClientRect().width)) best = e;
+      });
+      return best;
+    };
+    var dock = function () {
+      try {
+        if (!b.offsetWidth) { document.documentElement.style.setProperty("--wa-pad", "0px"); return; }   /* hidden on this page */
+        var n = navOf(), S = 52, G = 10;
+        b.style.left = "auto"; b.style.right = "auto"; b.style.top = "auto";
+        if (n) {
+          ["left", "right", "width", "max-width", "transform", "margin"].forEach(function (k) { n.style.removeProperty(k); });
+          var o = n.getBoundingClientRect();               /* the nav's own footprint: we stay inside it */
+          n.style.setProperty("left", Math.round(o.left) + "px", "important"); n.style.setProperty("right", "auto", "important");
+          n.style.setProperty("transform", "none", "important"); n.style.setProperty("margin", "0", "important");
+          n.style.setProperty("max-width", "none", "important"); n.style.setProperty("width", Math.round(o.width - S - G) + "px", "important");
+          var bh = b.offsetHeight || S;
+          b.style.left = Math.round(o.right - S) + "px";
+          b.style.bottom = Math.max(4, Math.round(innerHeight - o.bottom + (o.height - bh) / 2)) + "px";
+          document.documentElement.style.setProperty("--wa-pad", Math.round(innerHeight - o.top + 12) + "px");
+        } else {
+          b.style.right = "14px"; b.style.bottom = "16px";
+          document.documentElement.style.setProperty("--wa-pad", (16 + (b.offsetHeight || S) + 16) + "px");
+        }
+      } catch (e) {}
+    };
+    var pad = document.createElement("style");
+    pad.textContent = "body{padding-bottom:max(var(--wa-pad,0px),env(safe-area-inset-bottom))!important}#waSusila{transition:none}";
+    document.head.appendChild(pad);
+    dock(); setTimeout(dock, 600); setTimeout(dock, 2000); addEventListener("resize", dock);
   } catch (e) {}
 })();
