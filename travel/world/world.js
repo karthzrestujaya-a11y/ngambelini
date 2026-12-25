@@ -2,7 +2,7 @@
    Halal OFF = everything (all food, pubs, temples, churches, mosques ...). */
 (function () {
   var LANG = (function () { try { return ((localStorage.getItem("nbn_lang") || localStorage.getItem("nbnt_lang") || "ms").replace(/"/g, "")) === "en" ? "en" : "ms"; } catch (e) { return "ms"; } })();
-  var HAL = localStorage.getItem("nbn-world-halal") !== "0";
+  var HAL = true; try { HAL = localStorage.getItem("nbn-world-halal") !== "0"; } catch (e) {}
   var CTRY = [
     ["ALL", "Semua", "All", "🌏"], ["TH", "Thailand", "Thailand", "🇹🇭"], ["ID", "Indonesia", "Indonesia", "🇮🇩"],
     ["SG", "Singapura", "Singapore", "🇸🇬"], ["BN", "Brunei", "Brunei", "🇧🇳"], ["VN", "Vietnam", "Vietnam", "🇻🇳"],
@@ -102,7 +102,7 @@
       " · " + esc(L("Semak semula sebelum terbang.", "Check again before you fly.")) + "</div></div>";
   }
   function drawAll() { drawHalal(); drawCtry(); drawInfo(); drawSelects(); drawList(); }
-  $("hsw").onclick = function () { HAL = !HAL; localStorage.setItem("nbn-world-halal", HAL ? "1" : "0"); st.n = 40; drawAll(); };
+  $("hsw").onclick = function () { HAL = !HAL; try { localStorage.setItem("nbn-world-halal", HAL ? "1" : "0"); } catch (e) {} st.n = 40; drawAll(); };
   $("lang").onclick = function () { LANG = LANG === "en" ? "ms" : "en"; try { localStorage.setItem("nbn_lang", LANG); localStorage.setItem("nbnt_lang", JSON.stringify(LANG)); } catch (e) {} applyLang(); drawAll(); };
   $("town").onchange = function () { st.town = this.value; st.n = 40; drawList(); };
   $("kind").onchange = function () { st.kind = this.value; st.n = 40; drawList(); };
