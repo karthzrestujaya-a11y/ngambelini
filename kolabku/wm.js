@@ -64,12 +64,18 @@
     var mime = ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find(function (m) { return window.MediaRecorder && MediaRecorder.isTypeSupported(m); }) || "";
     var rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8e6 } : {}), chunks = [];
     rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    /* 27 Dec 2026: the copy started with ~0.7 s of black (recording began before the first picture was decoded). Wait for a real frame and paint it before recording. */
+    await new Promise(function (ok) { if (v.readyState >= 2) ok(); else { v.oncanplay = ok; setTimeout(ok, 4000); } });
+    try { v.currentTime = 0; await new Promise(function (ok) { var d = false; function f() { if (!d) { d = true; ok(); } } v.addEventListener("seeked", f, { once: true }); setTimeout(f, 800); }); } catch (e) {}
+    function paint() { if (v.readyState >= 2) { cx.drawImage(v, 0, 0, W, H); drawTag(cx, W, H); } }
+    for (var pi = 0; pi < 4; pi++) { paint(); await new Promise(function (ok) { requestAnimationFrame(ok); }); }
     rec.start(250); await v.play();
     await new Promise(function (ok) {
       (function loop() {
         if (v.ended) { ok(); return; }
-        cx.drawImage(v, 0, 0, W, H); drawTag(cx, W, H); requestAnimationFrame(loop);
+        paint(); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(loop); else requestAnimationFrame(loop);
       })();
+      setTimeout(ok, ((v.duration || 30) + 8) * 1000);
     });
     await new Promise(function (ok) { rec.onstop = ok; rec.stop(); });
     try { ac.close(); } catch (e) {}
@@ -89,9 +95,10 @@
       if (a) { a.style.opacity = ".5"; a.style.pointerEvents = "none"; a.textContent = "⏳ " + t()[2]; }
       try {
         var f = await stamp(url), u = URL.createObjectURL(f);
-        vid.src = u; vid.setAttribute("data-kk", "1");
+        vid.src = u; vid.setAttribute("data-kk", "1"); vid.setAttribute("data-kkdone", "1");
         if (a) { a.href = u; a.download = f.name; a.style.opacity = ""; a.style.pointerEvents = ""; a.textContent = "⬇️ Download video"; }
       } catch (e) {
+        vid.setAttribute("data-kkdone", "1");
         if (a) { a.style.opacity = ""; a.style.pointerEvents = ""; a.textContent = "⬇️ Download video"; }
       }
     }).observe(out, { childList: true, subtree: true });

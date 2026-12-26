@@ -532,7 +532,7 @@ footer{font-size:13px!important;line-height:1.55!important}
           <div class="opts">
             <label class="ck"><input type="checkbox" id="oDub"> Replace voice with slang AI voice <span class="small mute" id="dubLeft"></span></label>
             <label class="ck hide" id="premBox"><input type="checkbox" id="oPrem"> Premium voice (ElevenLabs) — uses 1 premium credit <span class="small mute" id="premLeft"></span></label>
-            <label class="ck"><input type="checkbox" id="oSubs"> Slang subtitles</label>
+            <label class="ck"><input type="checkbox" id="oSubs" checked> Slang subtitles</label>
             <label class="ck hide"><input type="checkbox" id="oBub"> Show them as speech bubbles beside the speaker</label>
             <label class="ck"><input type="checkbox" id="oEdit" checked> Edited copy (cut dead air, hook title, CTA end)</label>
             <div class="small mute" style="margin-top:12px">Video length (AI keeps the best parts)</div>
@@ -847,7 +847,7 @@ function ensureLoc(c){
 }
 document.querySelectorAll("#cPills .pill").forEach(function(p){p.onclick=function(){setCountry(p.dataset.c)}});setCountry(S.country);
 function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(function(p){p.onclick=function(){document.querySelectorAll("#"+id+" .pill").forEach(function(x){x.classList.toggle("on",x===p)});cb(p)}})}
-pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;S.dubBufs=null;kkStopRun()});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
+pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;var g=S.voice==="male"?"m":"f";S.perG={0:g,1:g};S.dubBufs=null;kkStopRun();try{if(window.kkPerSync)kkPerSync()}catch(e){}});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
 S.bg="blur";document.querySelectorAll("#bgRow .bgSw").forEach(function(b){b.addEventListener("click",function(){S.bg=b.dataset.bg;document.querySelectorAll("#bgRow .bgSw").forEach(function(x){x.classList.toggle("on",x===b)});if(S.res&&!RUN)drawStill()})});
 $("oDub").onchange=function(){$("dubVoice").classList.toggle("hide",!this.checked);premUI()};
 function premOK(){if(!S.session)return false;if(!ME||!ME.credits)return true;if(ME.admin)return true;var n=ME.credits.lipsync_credits;return n===undefined||n===null||n>0}
@@ -890,7 +890,7 @@ async function kkLoad(f){if(S.url)URL.revokeObjectURL(S.url);S.file=f;S.url=URL.
 async function startVideo(f){
   if(!/^video\//.test(f.type)&&!/\.(mp4|mov|webm)$/i.test(f.name)){toast("Please choose a video file.");return}
   if(f.size>100*1024*1024){toast("Video is over 100 MB. Please use a shorter one.");return}
-  S.dubBufs=null;S.loc={};
+  S.dubBufs=null;S.loc={};S.perG=null;
   // Fast path (8 Dec): play the phone's own file first; only send it to the converter if this phone can't show the picture.
   var ok=await kkLoad(f);
   if(!ok){clog("no video frames, converting: "+(f.type||f.name));var cf2=await kkConvert(f);if(cf2&&await kkLoad(cf2)){f=cf2;ok=true}}
@@ -920,7 +920,7 @@ function kkSaveLast(f){try{if(!f||f.size>200*1024*1024||!S.res)return;var rec={a
 function kkGetLast(){try{return kkIdb("readonly",function(st){return st.get("v")}).then(function(r){if(r&&r.uid!==kkUid())return null;if(r&&Date.now()-r.at>LAST_MS){kkIdb("readwrite",function(st){return st.delete("v")}).catch(function(){});return null}return r||null}).catch(function(){return null})}catch(e){return Promise.resolve(null)}}
 function kkCheckLast(){kkGetLast().then(function(r){$("bLast").classList.toggle("hide",!r)})}
 async function kkRestoreLast(){var b=$("bLast");var r=await kkGetLast();if(!r){b.classList.add("hide");toast("Your last video has expired. Please upload it again.");return}
-  try{busy(b,true);var f=r.file instanceof File?r.file:new File([r.file],r.name,{type:r.type});S.dubBufs=null;S.loc={};
+  try{busy(b,true);var f=r.file instanceof File?r.file:new File([r.file],r.name,{type:r.type});S.dubBufs=null;S.loc={};S.perG=null;
     var ok=await kkLoad(f);if(!ok){toast("Could not open your last video. Please upload it again.");return}
     S.duration=vid.duration||r.duration||0;S.vad=null;S.scans=null;S.syncC={};
     S.vadP=window.KKS?KKS.voice(f).then(function(v){if(!S.spk)S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;S.spk=null;S.spkP=kkSpeech(f);
@@ -969,6 +969,29 @@ function subsFor(c){var raw=subsRaw(c);if(!raw.length||!window.KKS)return raw;S.
   var k=(S.vad?1:0)+"|"+raw.map(function(x){return x.start+x.text}).join("|");if(S.syncC[c]&&S.syncC[c].k===k)return S.syncC[c].v;
   var tr=S.res.transcript||[];raw.forEach(function(x){if(x.sx==null||!x.g){var b=null,bo=0;tr.forEach(function(t){var o=Math.min(x.end,+t.end)-Math.max(x.start,+t.start);if(o>bo){bo=o;b=t}});if(b){if(x.sx==null&&b.sx!=null)x.sx=+b.sx;if(!x.g&&(b.g==="m"||b.g==="f"))x.g=b.g}}});
   var v=KKS.align(raw,S.vad,S.duration||S.res.duration_s||60,+S.res.outro_start||0);S.syncC[c]={k:k,v:v};return v}
+/* 27 Dec 2026: tap a subtitle line to fix it before making the video. The edited text is what the subtitles show AND what the AI voice says (the voice is made again on the next Make video). */
+function kkSubList(){var c=S.country,L=S.res?subsFor(c):[];$("subList").innerHTML=L.map(function(x){return'<div class="sub-li kkSubE" role="button" tabindex="0" data-oi="'+x.oi+'"><span>'+fmt(x.start)+'</span><b class="kkSubT">'+esc(x.text)+'</b><i class="kkSubPen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m14 6 4 4"/></svg></i></div>'}).join("");try{if(window.kkPerSync)kkPerSync()}catch(e){}}
+function kkSubEdit(li){if(!S.res)return;var c=S.country,oi=+li.getAttribute("data-oi"),arr=(S.res.subs||{})[c];if(!arr||!arr[oi])return;var b=li.querySelector(".kkSubT");if(!b)return;var old=String(arr[oi].text||"");
+  var inp=document.createElement("input");inp.type="text";inp.className="kkSubIn";inp.value=old;inp.maxLength=200;inp.setAttribute("enterkeyhint","done");if(c==="SA")inp.dir="rtl";b.replaceWith(inp);li.classList.add("on");try{inp.focus();inp.select()}catch(e){}
+  var done=false;function save(cancel){if(done)return;done=true;var v=cancel?old:String(inp.value||"").replace(/\s+/g," ").trim();if(!v)v=old;
+    if(v!==old){arr[oi].text=v;S.syncC={};S.dubBufs=null;kkStopRun();clog("sub edit "+c+" "+oi);toast(kkT("Line saved. The subtitles and the AI voice will use your text."))}
+    kkSubList();if(!RUN)drawStill()}
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save()}else if(e.key==="Escape"){e.preventDefault();save(true)}});
+  inp.addEventListener("blur",function(){save()});inp.addEventListener("click",function(e){e.stopPropagation()})}
+$("subList").addEventListener("click",function(e){var li=e.target.closest&&e.target.closest(".kkSubE");if(li&&!li.querySelector("input"))kkSubEdit(li)});
+$("subList").addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var li=e.target.closest&&e.target.closest(".kkSubE");if(li&&e.target===li){e.preventDefault();kkSubEdit(li)}});
+/* 27 Dec 2026: who says each line. P1 = the first person who talks, P2 = the other person. Uses the AI's gender (g) and face position (sx) for each line. */
+function kkSpkOf(c){var L=S.res?subsFor(c):[],sp=[],who=[];
+  L.forEach(function(x){var sx=(x.sx==null||isNaN(x.sx)||x.sx<0)?null:+x.sx,g=x.g||"",k=-1;
+    for(var i=0;i<sp.length;i++){var q=sp[i];if(g&&q.g&&g!==q.g)continue;if(sx!=null&&q.sx!=null){if(Math.abs(q.sx-sx)<0.2){k=i;break}}else{k=i;break}}
+    if(k<0){if(sp.length<2){sp.push({sx:sx,g:g,n:0});k=sp.length-1}else k=(g&&sp[1].g===g&&sp[0].g!==g)||(sx!=null&&sp[0].sx!=null&&sp[1].sx!=null&&Math.abs(sp[1].sx-sx)<Math.abs(sp[0].sx-sx))?1:0}
+    var s=sp[k];s.n++;if(!s.g&&g)s.g=g;if(s.sx==null&&sx!=null)s.sx=sx;who.push(k)});
+  return{who:who,sp:sp}}
+function kkPerG(k,sp){var p=S.perG||{};return p[k]||(sp&&sp[k]&&sp[k].g)||(S.voice==="male"?"m":"f")}
+/* a second voice for P2 when both people get the same gender: shift the pitch, keep the length (resample + the same no-pitch speed change) */
+function kkPitch(b,p){try{if(!b||!window.KKS||!KKS.stretch)return b;var d=b.getChannelData(0),n=Math.floor(d.length/p),o=ac().createBuffer(1,n,b.sampleRate),od=o.getChannelData(0);for(var i=0;i<n;i++){var x=i*p,a=Math.floor(x),f=x-a;od[i]=(d[a]||0)*(1-f)+(d[a+1]||0)*f}return KKS.stretch(ac(),o,1/p)||b}catch(e){clog("pitch: "+(e&&e.message));return b}}
+window.kkSpk={info:function(){var c=S.country,r=kkSpkOf(c);return{n:r.sp.length,sp:r.sp,g:r.sp.map(function(_,k){return kkPerG(k,r.sp)}),ready:!!S.res}},
+  set:function(k,g){var r=kkSpkOf(S.country);S.perG=S.perG||{};[0,1].forEach(function(i){if(S.perG[i]==null)S.perG[i]=kkPerG(i,r.sp)});S.perG[k]=g==="m"?"m":"f";if(k===0)S.voice=S.perG[0]==="m"?"male":"female";S.dubBufs=null;kkStopRun()}};
 /* caption + hashtags for one platform p (tt ig fb yt) in country c */
 function kkCapFor(c,p,o){var r=(o&&o.res)||S.res||{},multi=o&&o.n?o.n>1:kkPlats().length>1;
   var capTxt=((r.caption||{})[c]||"");if(p!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link").replace(/ตะกร้า(สี)?(เหลือง|ส้ม)?/g,"ลิงก์").replace(/giỏ\s*(hàng)?\s*(màu)?\s*(vàng|cam)?/gi,"link").replace(/(carrinho|cestinha|sacolinha)(\s+(laranja|amarel[oa]))?/gi,"link").replace(/(ال)?(سلة|سله)(\s+(ال)?(صفراء|صفرا))?/g,"الرابط");
@@ -988,7 +1011,7 @@ function fillCountry(){
   ["capBox","subList"].forEach(function(id){if(c==="SA")$(id).setAttribute("dir","rtl");else $(id).removeAttribute("dir")});
   var cards=kkCapCards(c),main=cards.filter(function(x){return x.p===S.plat})[0]||cards[0],cap=main.text+"\n\n"+main.tags.join(" ");
   $("capBox").innerHTML=esc(cap)+'<button type="button" id="capCopy">Copy</button>'+(cards.length>1?cards.filter(function(x){return x!==main}).map(function(x){return'<div class="kkCapX"><b>'+esc(x.name)+'</b><br>'+esc(x.text+"\n\n"+x.tags.join(" "))+'</div>'}).join(""):"");$("capCopy").onclick=function(){navigator.clipboard.writeText(cap);toast("Copied")};
-  $("subList").innerHTML=subsFor(c).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("");
+  kkSubList();
   $("cTitle").value=(r.title||{})[c]||"";S.dubBufs=null;
 }
 window.kkAff={S:S,plats:kkPlats,caps:kkCapCards,capFor:kkCapFor,pn:KKPN,fill:function(){fillCountry()},line:kkAffLine,cta:ctaFor,toast:function(m){toast(m)}};
@@ -1075,19 +1098,22 @@ for(var p=44;p+8<=L;p+=2){var a=u[p],b=u[p+1],c=u[p+2],d=u[p+3];if(!(a>64&&a<91|
 if(!cut)return u;cut-=(cut-44)%2;var o=u.slice(0,cut),od=new DataView(o.buffer);od.setUint32(4,cut-8,true);od.setUint32(40,cut-44,true);return o}catch(e){return u}}
 async function getDub(){
   var prem=!!($("oPrem").checked&&!$("premBox").classList.contains("hide"))&&S.country!=="ta-IN";
-  var k=S.country+S.voice+(prem?"|P":"");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
-  var subs=subsFor(S.country);var j=await api("dub",{country:S.country,voice:S.voice,premium:prem,lines:subs.map(function(x){return{start:x.start,end:x.end,text:x.text,g:(S.voice==="male"?"m":"f"),max:x.win?+(x.win*1.15).toFixed(2):0}})});
+  var subs=subsFor(S.country),spk=kkSpkOf(S.country),gOf=function(i){return kkPerG(spk.who[i]||0,spk.sp)},vOf=function(i){return spk.who[i]||0};
+  var two=spk.sp.length>1,same=two&&kkPerG(0,spk.sp)===kkPerG(1,spk.sp);
+  var k=S.country+(prem?"|P":"")+"|"+subs.map(function(x,i){return gOf(i)+vOf(i)+x.text}).join("|");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
+  var mk=function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:gOf(i),v:vOf(i),max:x.win?+(x.win*1.15).toFixed(2):0}};
+  var j=await api("dub",{country:S.country,voice:kkPerG(0,spk.sp)==="m"?"male":"female",premium:prem,lines:subs.map(function(_,i){return mk(i)})});
   for(var rt=0;rt<2&&(j.audio||[]).some(function(a){return !a});rt++){await new Promise(function(r){setTimeout(r,3000)});var miss=[];j.audio.forEach(function(a,i){if(!a)miss.push(i)});
-    var j2=await api("dub",{country:S.country,voice:S.voice,premium:prem&&!j.premium_fallback,lines:miss.map(function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:(S.voice==="male"?"m":"f"),max:x.win?+(x.win*1.15).toFixed(2):0}})}).catch(function(){return{}});
+    var j2=await api("dub",{country:S.country,voice:kkPerG(0,spk.sp)==="m"?"male":"female",premium:prem&&!j.premium_fallback,lines:miss.map(function(i){return mk(i)})}).catch(function(){return{}});
     miss.forEach(function(i,n){if(j2.audio&&j2.audio[n]){j.audio[i]=j2.audio[n];if(j2.texts&&j2.texts[n]){j.texts=j.texts||[];j.texts[i]=j2.texts[n]}}})}
   if(prem&&j.premium_fallback)toast("Premium voice busy — used standard voice, your premium credit was returned.");
   if((j.audio||[]).some(function(a){return !a}))throw new Error("The voice engine is busy. Please tap Make video again in a minute.");
   var nfix=0;(j.texts||[]).forEach(function(t,i){if(t&&subs[i]&&S.res.subs[S.country][subs[i].oi]){S.res.subs[S.country][subs[i].oi].text=t;nfix++}});
-  if(nfix){S.syncC={};$("subList").innerHTML=subsFor(S.country).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("")}
+  if(nfix){S.syncC={};kkSubList()}
   var bufs=await Promise.all(j.audio.map(function(b64){if(!b64)return null;var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);u=kkStripMeta(u);return ac().decodeAudioData(u.buffer).catch(function(){return null})}));
   /* the AI voice arrives at full level and overshoots 0 dB after the browser resamples it (peak +3 dB, ~200 clipped samples per line = crackle): bring every line down to a safe peak first */
   bufs=bufs.map(function(b){try{if(!b)return b;var pk=0;for(var c=0;c<b.numberOfChannels;c++){var d=b.getChannelData(c);for(var i=0;i<d.length;i++){var v=d[i]<0?-d[i]:d[i];if(v>pk)pk=v}}if(pk>0.7){var g=0.7/pk;for(var c2=0;c2<b.numberOfChannels;c2++){var e=b.getChannelData(c2);for(var j=0;j<e.length;j++)e[j]*=g}}}catch(e){}return b});
-  
+  if(same&&!j.multi_voice){var pp=kkPerG(1,spk.sp)==="m"?1.12:0.9;bufs=bufs.map(function(b,i){return vOf(i)===1?kkPitch(b,pp):b});clog("P2 pitch "+pp)}
   var LS=subsFor(S.country);bufs=bufs.map(function(b,i){var L=LS[i],w=L&&L.win;if(!(b&&w&&window.KKS&&KKS.stretch))return b;var f=Math.max(0.6,(L.speechEnd!=null?L.speechEnd:L.start+w-0.3)-L.start),r=b.duration>w?Math.min(1.3,b.duration/w):Math.max(0.85,Math.min(1,b.duration/f));clog("line "+i+" "+b.duration.toFixed(2)+"s fill "+f.toFixed(2)+"s rate "+r.toFixed(2));return KKS.stretch(ac(),b,r)});
   /* de-click: every voice line gets a short fade-in and a longer fade-out right in its samples (the speed-up cuts the end of a line off, which clicked) */
   bufs=bufs.map(function(b){try{if(!b)return b;var sr=b.sampleRate,fi=Math.round(sr*0.012),fo=Math.round(sr*0.05);for(var c=0;c<b.numberOfChannels;c++){var d=b.getChannelData(c),n=d.length;for(var i=0;i<fi&&i<n;i++)d[i]*=i/fi;for(var k=0;k<fo&&k<n;k++)d[n-1-k]*=k/fo}}catch(e){}return b});
@@ -1556,9 +1582,9 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;window.kkApi=api;}catch(e){}
     if(items.length>20){items.slice(20).forEach(function(y){del(y.id)});items=items.slice(0,20)}
     put(x);render();
   }
-  function watch(id,find){var o=$(id);if(!o)return;new MutationObserver(function(){var f=find(o);if(f)save(f.k,f.s)}).observe(o,{childList:true,subtree:true})}
+  function watch(id,find){var o=$(id);if(!o)return;new MutationObserver(function(){var f=find(o);if(f)save(f.k,f.s)}).observe(o,{childList:true,subtree:true,attributes:true,attributeFilter:["src","data-kkdone"]})}
   watch("eOut",function(o){var i=o.querySelector("img.cover");return i&&i.getAttribute("src")?{k:"photo",s:i.getAttribute("src")}:null});
-  watch("pOut",function(o){var v=o.querySelector("video[src]");return v?{k:"video",s:v.getAttribute("src")}:null});
+  watch("pOut",function(o){var v=o.querySelector("video[src]");if(!v)return null;/* wm.js swaps in a tagged copy: wait for it, so Recent keeps one entry */if(window.kkTag&&!v.hasAttribute("data-kkdone"))return null;return{k:"video",s:v.getAttribute("src")}});
   var n=$("rcNone");if(n)new MutationObserver(none).observe(n,{attributes:true,attributeFilter:["class"]});
   all().then(function(a){items=a;render()});
   setInterval(render,60000);
@@ -1608,15 +1634,15 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;window.kkApi=api;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta.js?v=17" defer></script>
-<script src="/kolabku/i18n.js?v=50" defer></script>
+<script src="/kolabku/i18n-ta.js?v=18" defer></script>
+<script src="/kolabku/i18n.js?v=51" defer></script>
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
 function last(){if(sec.lastElementChild!==end)sec.appendChild(end)}
 new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last).observe(sec,{childList:true});wa();last()})();</script>
 <script>window.KK_EARLY_BIRD=true</script><script>if(document.documentElement.classList.contains("kk-play")){var g=document.createElement("script");g.src="/kolabku/play-billing.js?v=1";document.body.appendChild(g)}else{var k=document.createElement("script");k.src="/kolabku/pay.js?v=4";document.body.appendChild(k)}</script>
-<script src="/kolabku/wm.js?v=3" defer></script>
+<script src="/kolabku/wm.js?v=4" defer></script>
 <script src="/kolabku/policy.js?v=1" defer></script>
 <script>window.KK_SRV={url:"https://66-42-61-124.sslip.io",mode:"test"}</script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
@@ -1647,6 +1673,10 @@ new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last)
     if(k==="last"){openTab("video");var l=$("bLast");if(l)l.click();return}
     if(k==="contoh"){openTab("contoh");var c=b.getAttribute("data-c"),v=c&&$("cx"+c);if(v)setTimeout(function(){v.scrollIntoView({block:"center"});var x=v.querySelector("video");try{x.play()}catch(_){}},60);return}
     var m=MAP[k];if(m)go(m[0],m[1]);
+    /* 27 Dec 2026: "Shorter video" really picks a short length (15 s) and shows it, instead of the normal full-length flow */
+    if(k==="subs"){var sp=document.querySelector('#cutLen .pill[data-n="15"]');if(sp&&!sp.classList.contains("on"))sp.click();
+      var vr=$("vResult");if(vr&&!vr.classList.contains("hide"))setTimeout(function(){var sc=document.querySelector('section[data-tab="video"]');if(sc&&sc.getAttribute("data-step")!=="3"){var nx=$("kkNext");for(var i=0;i<3&&sc.getAttribute("data-step")!=="3"&&nx&&!nx.disabled;i++)nx.click()}try{$("cutLen").scrollIntoView({behavior:"smooth",block:"center"})}catch(_){}},150);
+      else if(window.kkToast)kkToast(window.kkTr?kkTr("Upload your video. It will be cut to 15 seconds (you can change the length in step 3)."):"Upload your video. It will be cut to 15 seconds (you can change the length in step 3).")}
   });
   $("kkPlus").onclick=function(){sheet(true)};
   function syncLast(){var has=$("bLast")&&!$("bLast").classList.contains("hide");$("hpLast").classList.toggle("hide",!has);$("rcHas").classList.toggle("hide",!has);$("rcNone").classList.toggle("hide",has)}
@@ -1925,22 +1955,26 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   /* 1 subtitles */
   var a=secH(1,"Subtitles (check first)");
   var subList=$("subList");a.appendChild(subList);
-  a.appendChild(el('<p class="kkNote">Check the lines before you make the video. (Editing a line: coming soon.)</p>'));
+  a.appendChild(el('<p class="kkNote">Tap a line to fix a word. The subtitles and the AI voice will use your text.</p>'));
   a.appendChild($("oSubs").closest("label"));a.appendChild($("oBub").closest("label"));
   box.appendChild(a);
   /* 2 voice */
   var b=secH(2,"Voice for each person");
   b.appendChild($("oDub").closest("label"));b.appendChild($("premBox"));
   var per=el('<div id="kkPer"></div>');
-  ["P1","P2"].forEach(function(p){per.appendChild(el('<div class="kkPer"><span class="who">'+p+'</span><button type="button" data-v="female">Female</button><button type="button" data-v="male">Male</button></div>'))});
-  b.appendChild(per);b.appendChild(el('<p class="kkNote" id="kkPerN">One voice for everyone in the video for now.</p>'));
+  ["P1","P2"].forEach(function(p,i){per.appendChild(el('<div class="kkPer" data-k="'+i+'"><span class="who">'+p+'</span><span class="kkPerH"></span><button type="button" data-v="female">Female</button><button type="button" data-v="male">Male</button></div>'))});
+  b.appendChild(per);b.appendChild(el('<p class="kkNote" id="kkPerN">P1 talks first. P2 is the other person. Pick a voice for each.</p>'));
   var dv=$("dubVoice");b.appendChild(dv);dv.style.display="none";
-  function perSync(){var on=dv.querySelector(".pill.on"),v=on?on.dataset.v:"female",d=$("oDub").checked;
-    [].forEach.call(per.querySelectorAll("button"),function(x){x.classList.toggle("on",x.dataset.v===v)});
-    [].forEach.call(per.querySelectorAll(".kkPer"),function(x){x.classList.toggle("off",!d)})}
-  per.addEventListener("click",function(e){var t=e.target.closest("button[data-v]");if(!t)return;var p=dv.querySelector('.pill[data-v="'+t.dataset.v+'"]');if(p)p.click();perSync()});
-  new MutationObserver(perSync).observe(dv,{attributes:true,subtree:true,attributeFilter:["class"]});
+  /* 27 Dec 2026: each person gets their own voice (was: one voice for everyone). P1/P2 come from the AI's speaker check (gender + face position per line). */
+  function perSync(){var d=$("oDub").checked,inf=window.kkSpk?kkSpk.info():{n:1,g:["f"],sp:[]},n=Math.max(1,inf.n);
+    [].forEach.call(per.querySelectorAll(".kkPer"),function(row){var k=+row.getAttribute("data-k"),g=inf.g[k]||"f";row.classList.toggle("hide",k>=n);row.classList.toggle("off",!d);
+      [].forEach.call(row.querySelectorAll("button"),function(x){x.classList.toggle("on",(x.dataset.v==="male"?"m":"f")===g)});
+      var s=inf.sp[k],h=row.querySelector(".kkPerH");if(h)h.textContent=s&&s.sx!=null?(s.sx<0.4?"left":s.sx>0.6?"right":"middle"):""});
+    var nt=$("kkPerN");if(nt)nt.textContent=n>1?"P1 talks first. P2 is the other person. Pick a voice for each.":"One person talks in this video."}
+  window.kkPerSync=perSync;
+  per.addEventListener("click",function(e){var t=e.target.closest("button[data-v]");if(!t||!window.kkSpk)return;var row=t.closest(".kkPer");kkSpk.set(+row.getAttribute("data-k"),t.dataset.v==="male"?"m":"f");perSync()});
   var oDub=$("oDub");oDub.addEventListener("change",perSync);new MutationObserver(perSync).observe(oDub,{attributes:true});
+  new MutationObserver(perSync).observe(subList,{childList:true});
   box.appendChild(b);
   /* 3 length */
   var c=secH(3,"Length");var cl=$("cutLen");cl.classList.add("kkChips");
@@ -1986,6 +2020,16 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   perSync();
 })();
 </script>
+<style id="kkE2eCss">
+#subList .kkSubE{cursor:pointer;display:flex;align-items:center;gap:8px;border-radius:10px}
+#subList .kkSubE:hover,#subList .kkSubE:focus-visible{background:#FDEBEF;outline:none}
+#subList .kkSubE b{font-weight:500;flex:1;min-width:0;overflow-wrap:anywhere}
+#subList .kkSubPen{flex:none;width:28px;height:28px;display:grid;place-items:center;color:#E0335F}
+#subList .kkSubPen svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#subList .kkSubIn{flex:1;min-width:0;min-height:40px;font:inherit;font-size:16px;padding:6px 10px;border:2px solid #E0335F;border-radius:10px}
+#kkPer .kkPerH{font-size:12px;color:#6b6478;min-width:40px}
+#kkPer .kkPer.hide{display:none}
+</style>
 <style id="kkAffCss">
 /* product / affiliate link box + photo page Susila.ai (test app, Dec 2026). UI only. */
 .kkAff{margin:12px 0 4px}
