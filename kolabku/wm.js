@@ -75,6 +75,7 @@
         if (v.ended) { ok(); return; }
         paint(); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(loop); else requestAnimationFrame(loop);
       })();
+      v.addEventListener("ended", function () { ok(); }, { once: true }); /* requestVideoFrameCallback stops at the end, so the loop alone never sees it */
       setTimeout(ok, ((v.duration || 30) + 8) * 1000);
     });
     await new Promise(function (ok) { rec.onstop = ok; rec.stop(); });
