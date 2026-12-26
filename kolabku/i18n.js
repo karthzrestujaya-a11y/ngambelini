@@ -490,7 +490,7 @@
   }
 
   // landing: price + demo video follow the visitor's country
-  var LITE = { MY: "RM9.50", ID: "Rp32.000", PH: "₱131", TH: "฿77", VN: "59.000₫", BR: "R$13,10" };
+  var LITE = { MY: "RM9.95", ID: "Rp32.000", PH: "₱131", TH: "฿77", VN: "59.000₫", BR: "R$13,10" };
   var C_OF = { ms: "MY", id: "ID", fil: "PH", th: "TH", vi: "VN", pt: "BR", en: "MY" };
   function landing() {
     var c = country() || C_OF[LANG] || "MY";
