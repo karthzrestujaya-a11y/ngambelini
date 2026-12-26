@@ -963,7 +963,7 @@ function ctaFor(c){if(kkPlats().length>1)return KKNCTA[c]||KKNCTA.EN;if(S.plat!=
 var KKPLINK={MY:"Link sini: ",ID:"Cek di sini: ",PH:"Dito ang link: ",TH:"กดลิงก์นี้เลย: ",VN:"Link đây nha: ",BR:"Link aqui: ",SA:"الرابط هنا: ","ta-IN":"லிங்க் இதோ: "};
 var KKLCTA={MY:"Link dalam caption! ",ID:"Link ada di caption! ",PH:"Link nasa caption! ",TH:"ลิงก์อยู่ในแคปชันนะ! ",VN:"Link ở caption nha! ",BR:"Link na legenda! ",SA:"الرابط في الوصف! ","ta-IN":"லிங்க் கேப்ஷன்ல இருக்கு! "};
 function kkAffLine(c){var l=window.kkAffLink&&kkAffLink();return l?"\n"+(KKPLINK[c]||"Link: ")+l:""}
-function subsRaw(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x,i){return{oi:i,start:+x.start||0,end:+x.end||0,text:String(x.text||""),g:x.g==="m"||x.g==="f"?x.g:"",sx:x.sx==null?null:+x.sx}}).filter(function(x){return x.text&&x.end>x.start})}
+function subsRaw(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x,i){return{oi:i,start:+x.start||0,end:+x.end||0,text:String(x.text||""),g:x.g==="m"||x.g==="f"?x.g:"",sx:x.sx==null?null:+x.sx,ed:!!x.ed}}).filter(function(x){return x.text&&x.end>x.start})}
 /* timing check: snap each line to when the actor really starts talking (S.vad), give it a time window */
 function subsFor(c){var raw=subsRaw(c);if(!raw.length||!window.KKS)return raw;S.syncC=S.syncC||{};
   var k=(S.vad?1:0)+"|"+raw.map(function(x){return x.start+x.text}).join("|");if(S.syncC[c]&&S.syncC[c].k===k)return S.syncC[c].v;
@@ -974,7 +974,7 @@ function kkSubList(){var c=S.country,L=S.res?subsFor(c):[];$("subList").innerHTM
 function kkSubEdit(li){if(!S.res)return;var c=S.country,oi=+li.getAttribute("data-oi"),arr=(S.res.subs||{})[c];if(!arr||!arr[oi])return;var b=li.querySelector(".kkSubT");if(!b)return;var old=String(arr[oi].text||"");
   var inp=document.createElement("input");inp.type="text";inp.className="kkSubIn";inp.value=old;inp.maxLength=200;inp.setAttribute("enterkeyhint","done");if(c==="SA")inp.dir="rtl";b.replaceWith(inp);li.classList.add("on");try{inp.focus();inp.select()}catch(e){}
   var done=false;function save(cancel){if(done)return;done=true;var v=cancel?old:String(inp.value||"").replace(/\s+/g," ").trim();if(!v)v=old;
-    if(v!==old){arr[oi].text=v;S.syncC={};S.dubBufs=null;kkStopRun();clog("sub edit "+c+" "+oi);toast(kkT("Line saved. The subtitles and the AI voice will use your text."))}
+    if(v!==old){arr[oi].text=v;arr[oi].ed=1;S.syncC={};S.dubBufs=null;kkStopRun();clog("sub edit "+c+" "+oi);toast(kkT("Line saved. The subtitles and the AI voice will use your text."))}
     kkSubList();if(!RUN)drawStill()}
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save()}else if(e.key==="Escape"){e.preventDefault();save(true)}});
   inp.addEventListener("blur",function(){save()});inp.addEventListener("click",function(e){e.stopPropagation()})}
@@ -1101,14 +1101,14 @@ async function getDub(){
   var subs=subsFor(S.country),spk=kkSpkOf(S.country),gOf=function(i){return kkPerG(spk.who[i]||0,spk.sp)},vOf=function(i){return spk.who[i]||0};
   var two=spk.sp.length>1,same=two&&kkPerG(0,spk.sp)===kkPerG(1,spk.sp);
   var k=S.country+(prem?"|P":"")+"|"+subs.map(function(x,i){return gOf(i)+vOf(i)+x.text}).join("|");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
-  var mk=function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:gOf(i),v:vOf(i),max:x.win?+(x.win*1.15).toFixed(2):0}};
+  var mk=function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:gOf(i),v:vOf(i),max:(x.win&&!x.ed)?+(x.win*1.15).toFixed(2):0}};/* a line the seller edited is never rewritten shorter by the server (max 0): the voice says exactly their text */
   var j=await api("dub",{country:S.country,voice:kkPerG(0,spk.sp)==="m"?"male":"female",premium:prem,lines:subs.map(function(_,i){return mk(i)})});
   for(var rt=0;rt<2&&(j.audio||[]).some(function(a){return !a});rt++){await new Promise(function(r){setTimeout(r,3000)});var miss=[];j.audio.forEach(function(a,i){if(!a)miss.push(i)});
     var j2=await api("dub",{country:S.country,voice:kkPerG(0,spk.sp)==="m"?"male":"female",premium:prem&&!j.premium_fallback,lines:miss.map(function(i){return mk(i)})}).catch(function(){return{}});
     miss.forEach(function(i,n){if(j2.audio&&j2.audio[n]){j.audio[i]=j2.audio[n];if(j2.texts&&j2.texts[n]){j.texts=j.texts||[];j.texts[i]=j2.texts[n]}}})}
   if(prem&&j.premium_fallback)toast("Premium voice busy — used standard voice, your premium credit was returned.");
   if((j.audio||[]).some(function(a){return !a}))throw new Error("The voice engine is busy. Please tap Make video again in a minute.");
-  var nfix=0;(j.texts||[]).forEach(function(t,i){if(t&&subs[i]&&S.res.subs[S.country][subs[i].oi]){S.res.subs[S.country][subs[i].oi].text=t;nfix++}});
+  var nfix=0;(j.texts||[]).forEach(function(t,i){if(t&&subs[i]&&!subs[i].ed&&S.res.subs[S.country][subs[i].oi]){S.res.subs[S.country][subs[i].oi].text=t;nfix++}});
   if(nfix){S.syncC={};kkSubList()}
   var bufs=await Promise.all(j.audio.map(function(b64){if(!b64)return null;var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);u=kkStripMeta(u);return ac().decodeAudioData(u.buffer).catch(function(){return null})}));
   /* the AI voice arrives at full level and overshoots 0 dB after the browser resamples it (peak +3 dB, ~200 clipped samples per line = crackle): bring every line down to a safe peak first */
