@@ -251,6 +251,7 @@
     ["Square 1:1", "Segi empat 1:1", "Persegi 1:1", "Square 1:1", "สี่เหลี่ยม 1:1", "Vuông 1:1", "Quadrado 1:1"],
     ["Wide 16:9", "Lebar 16:9", "Lebar 16:9", "Pahiga 16:9", "แนวนอน 16:9", "Ngang 16:9", "Horizontal 16:9"],
     ["Download all", "Muat turun semua", "Unduh semua", "I-download lahat", "ดาวน์โหลดทั้งหมด", "Tải tất cả", "Baixar todos"],
+    ["Download cover", "Muat turun gambar kulit", "Unduh sampul", "I-download ang cover", "ดาวน์โหลดภาพปก", "Tải ảnh bìa", "Baixar capa"],
     ["Could not make the other sizes on this phone. Try Chrome or Safari.", "Tidak dapat buat saiz lain pada telefon ini. Cuba Chrome atau Safari.", "Tidak bisa membuat ukuran lain di HP ini. Coba Chrome atau Safari.", "Hindi magawa ang ibang laki sa phone na ito. Subukan ang Chrome o Safari.", "ทำขนาดอื่นบนโทรศัพท์นี้ไม่ได้ ลองใช้ Chrome หรือ Safari", "Không thể tạo kích thước khác trên điện thoại này. Hãy thử Chrome hoặc Safari.", "Não foi possível criar outros tamanhos neste celular. Tente o Chrome ou o Safari."]
   ];
   T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 países"]);

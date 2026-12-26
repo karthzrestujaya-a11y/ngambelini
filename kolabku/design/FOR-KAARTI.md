@@ -6,11 +6,10 @@ Claude: when Kaarti opens this repo, tell them about any item below that is stil
 
 ## Open
 
-### 1. "Betulkan sari kata" (edit subtitles before making the video)
-- In the mockup: step 3 has a "Betulkan sari kata" button. The user taps a subtitle line, fixes a word, and the video uses the fixed text.
-- Today: `#subList` is read-only. The text comes from `subsFor(c)` and `S.loc` / `S.syncC` inside the main script.
-- Needs a decision: if the AI slang voice is on, the voice is made from the original text on the server, so edited subtitles will no longer match what the voice says. Options are (a) edit the subtitles only and leave the voice as is, (b) remake the voice, which may use a credit, or (c) only allow editing when the AI voice is off.
-- UI is ready to add once the logic is decided: an edit button under "Subtitle lines" and lines you can edit.
+### 1. "Betulkan sari kata" (edit subtitles before making the video): DONE
+- Built (Dec 2026) as option (b): in step 3 the user taps a subtitle line and fixes it. The subtitles, the .srt file and the AI voice all use the edited text. When the AI voice is on, the voice for that line is made again on the next "Make video", which uses the normal voice dub credit. An edited line is never shortened automatically.
+- Tested in Chrome on desktop and with phone emulation, Malaysia and Indonesia.
+- Left open: when both speakers are the same gender, speaker 2 sounds different only because the app shifts the pitch. A real second voice needs the server change in `BACKEND-dub-two-voices.md` (Kaarti's Supabase sign-in).
 
 ### 2. "Terbaru" with more than one video
 - In the mockup: the Recent tab lists several past videos.

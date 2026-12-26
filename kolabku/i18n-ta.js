@@ -403,5 +403,6 @@ window.KK_TA = {
  "Square 1:1": "Square 1:1",
  "Wide 16:9": "Wide 16:9",
  "Download all": "எல்லாம் download",
+ "Download cover": "அட்டைப் படத்தை download",
  "Could not make the other sizes on this phone. Try Chrome or Safari.": "இந்த phone-ல மற்ற size எடுக்க முடியல. Chrome அல்லது Safari-ல try பண்ணுங்க."
 };
