@@ -60,8 +60,8 @@ async function priceFor(plan: string): Promise<string> {
 }
 
 const ADMINS = ["kaarti@rjd7.com", "karthz.restujaya@gmail.com", "kaarthigeyen.ramachandren85@gmail.com", "kaarthigeyen.ramachandren.85@gmail.com"];
-// Lite: RM9.90 / Rp35.000 / ₱129 / ฿79 / 59.000₫ / R$12,90 a month (amounts in Stripe's smallest unit)
-const LITE = { myr: 990, idr: 3500000, php: 12900, thb: 7900, vnd: 59000, brl: 1290 };
+// Lite: RM9.95 / Rp32.000 / ₱131 / ฿77 / 59.000₫ / R$13,10 a month (amounts in Stripe's smallest unit)
+const LITE = { myr: 995, idr: 3200000, php: 13100, thb: 7700, vnd: 59000, brl: 1310 };
 
 const admin = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
