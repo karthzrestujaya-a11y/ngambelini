@@ -32,8 +32,11 @@ h2 small{font-weight:500;color:var(--mute);font-size:12px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-width:0}
 .kpi .l{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .v{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kpi .s{font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{font-size:12px;color:var(--mute);margin-top:2px}
 .kpi.hi{border-color:rgba(255,61,110,.5)}
+.kpi.red{border-color:var(--bad);background:#2a1418}.kpi.red .v{color:var(--bad)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--yel)}.dot.bad{background:var(--bad)}.dot.ok{background:var(--ok)}
+.up{color:var(--ok);font-weight:700}.down{color:var(--bad);font-weight:700}
 .meter{height:6px;background:var(--card2);border-radius:99px;margin-top:6px;overflow:hidden}.meter b{display:block;height:100%;background:var(--yel);border-radius:99px}
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 @media(min-width:720px){.mini{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -86,13 +89,25 @@ td.n,th.n{text-align:right}
   </div>
 
   <div id="dash" class="hide">
+    <div class="card hide" id="demo" style="margin-top:0;border-color:var(--yel);color:var(--yel);font-size:13px;padding:8px 12px">Sample data. These are not real numbers.</div>
     <section class="kpis" aria-label="Key numbers">
+      <div class="kpi"><div class="l">New sign-ups today</div><div class="v" id="kToday">–</div><div class="s" id="kTodayS"></div></div>
       <div class="kpi"><div class="l">Total users</div><div class="v" id="kTotal">–</div><div class="s" id="kTotalS"></div></div>
-      <div class="kpi"><div class="l">New today</div><div class="v" id="kToday">–</div><div class="s" id="kTodayS"></div></div>
       <div class="kpi hi"><div class="l">Paying customers</div><div class="v" id="kPay">–</div><div class="s" id="kPayS"></div></div>
-      <div class="kpi hi"><div class="l">Revenue this month</div><div class="v" id="kRev">–</div><div class="s" id="kRevS"></div></div>
-      <div class="kpi"><div class="l">Early-bird slots used</div><div class="v" id="kEB">–</div><div class="meter"><b id="kEBm" style="width:0"></b></div><div class="s" id="kEBS"></div></div>
-      <div class="kpi"><div class="l">Premium credits outstanding</div><div class="v" id="kPrem">–</div><div class="s" id="kPremS"></div></div>
+      <div class="kpi hi"><div class="l">Money this month</div><div class="v" id="kRev">–</div><div class="s" id="kRevS"></div></div>
+      <div class="kpi"><div class="l">Videos made today</div><div class="v" id="kVid">–</div><div class="s" id="kVidS"></div></div>
+      <div class="kpi" id="kProbBox"><div class="l">Problems</div><div class="v" id="kProb">–</div><div class="s" id="kProbS"></div></div>
+    </section>
+
+    <section class="card" aria-label="Needs you">
+      <h2>Needs you <small id="needN"></small></h2>
+      <ul class="list" id="needs"></ul>
+    </section>
+
+    <section class="card" aria-label="This week vs last week">
+      <h2>This week vs last week <small>last 7 days</small></h2>
+      <div class="tw"><table><thead><tr><th></th><th class="n">This week</th><th class="n">Last week</th><th class="n">Change</th></tr></thead><tbody id="wk"></tbody></table></div>
+      <div class="mini" id="ctry" style="margin-top:10px"></div>
     </section>
 
     <section class="card" aria-label="Daily sign-ups">
@@ -164,8 +179,10 @@ function showGate(kind){
 $("signin").onclick=function(){try{localStorage.setItem("kk_after_login",JSON.stringify({p:"/kolabku/admin/",t:Date.now()}))}catch(e){}location.href="/kolabku/app/"};
 $("signout").onclick=function(){sb.auth.signOut().then(function(){showGate("login")})};
 
+var DEMO=/[?&]demo=1(&|$)/.test(location.search);
 async function load(){
-  if(busy)return;busy=true;$("refresh").disabled=true;$("upd").textContent="Loading…";
+  if(busy)return;busy=true;
+  if(DEMO){busy=false;DATA=sample();render(DATA);$("demo").classList.remove("hide");$("gate").classList.add("hide");$("dash").classList.remove("hide");$("upd").innerHTML="Sample<br>data";return}$("refresh").disabled=true;$("upd").textContent="Loading…";
   try{
     var s=(await sb.auth.getSession()).data.session;
     if(!s){showGate("login");$("upd").textContent="";return}
@@ -186,22 +203,31 @@ $("refresh").onclick=load;
 
 function render(d){
   var u=d.users||{}, p=d.payments||{}, eb=d.early_bird, co=d.credits_outstanding||{};
-  $("kTotal").textContent=fmt(u.total);
-  $("kTotalS").textContent="+"+fmt(u.new_7d)+" in 7 days · "+fmt(u.new_30d)+" in 30";
-  $("kToday").textContent=fmt(u.new_today);
-  $("kTodayS").textContent=fmt(u.active_today)+" active today";
-  $("kPay").textContent=fmt(p.payers);
-  $("kPayS").textContent=fmt(p.count)+" payments · MRR ≈ "+rm(p.mrr_rm);
-  $("kRev").textContent=rm(p.revenue_month_rm);
-  $("kRevS").textContent="≈ all currencies · total "+rm(p.revenue_total_rm);
-  if(eb){
-    $("kEB").textContent=fmt(eb.claimed)+"/"+fmt(eb.cap);
-    $("kEBm").style.width=Math.min(100,eb.cap?eb.claimed/eb.cap*100:0)+"%";
-    $("kEBS").textContent=(eb.enabled?"On":"Off")+" · "+fmt(Math.max(0,eb.cap-eb.claimed))+" left";
-  }else{$("kEB").textContent="–";$("kEBS").textContent="not set up"}
-  $("kPrem").textContent=fmt(co.lipsync);
-  var el=d.elevenlabs||{};
-  $("kPremS").textContent=el.remaining!=null?"ElevenLabs: "+fmt(el.remaining)+" chars left":"premium dubs owed";
+  var days=u.daily_30d||[], sum=function(a){return a.reduce(function(t,x){return t+(Number(x.n)||0)},0)};
+  var wk=sum(days.slice(-7)), pwk=sum(days.slice(-14,-7)), us=d.usage||{}, vid=us.render_saved||{today:0,d7:0};
+  var dub=us.dub||{today:0,d7:0}, al=d.alerts||[], el=d.elevenlabs||{};
+  $("kToday").textContent=fmt(u.new_today);$("kTodayS").textContent=fmt(u.active_today)+" people used it today";
+  $("kTotal").textContent=fmt(u.total);$("kTotalS").textContent="+"+fmt(u.new_7d)+" this week · +"+fmt(u.new_30d)+" in 30 days";
+  $("kPay").textContent=fmt(p.payers);$("kPayS").textContent=fmt(p.count)+" payments · monthly ≈ "+rm(p.mrr_rm);
+  $("kRev").textContent=rm(p.revenue_month_rm);$("kRevS").textContent="all currencies in RM (estimate)";
+  $("kVid").textContent=fmt(vid.today);$("kVidS").textContent=fmt(vid.d7)+" this week · "+fmt(dub.d7)+" voice dubs";
+  var N=[];
+  var al24=al.filter(function(x){return x.at&&Date.now()-new Date(x.at).getTime()<864e5});
+  if(al24.length)N.push(["bad",al24.length+" premium voice"+(al24.length>1?"s":"")+" fell back to the Google voice in the last 24 hours. Check ElevenLabs."]);
+  if(el.remaining!=null&&el.remaining<20000)N.push(["bad","ElevenLabs has only "+fmt(el.remaining)+" characters left. Top up before premium dubs stop."]);
+  if(co.lipsync)N.push(["warn",fmt(co.lipsync)+" premium dub credit"+(co.lipsync>1?"s":"")+" owed to customers."]);
+  if(eb&&eb.enabled&&eb.cap&&eb.claimed/eb.cap>=0.8)N.push(["warn","Early-bird slots almost full: "+fmt(eb.claimed)+" of "+fmt(eb.cap)+"."]);
+  if(u.new_today===0&&new Date().getHours()>=18)N.push(["warn","No new sign-ups today yet."]);
+  if(wk<pwk)N.push(["warn","Sign-ups are down this week ("+fmt(wk)+" vs "+fmt(pwk)+" last week)."]);
+  if(p.last&&p.last[0]&&Date.now()-new Date(p.last[0].at).getTime()<864e5)N.push(["ok","New payment today: "+esc(p.last[0].currency)+" "+esc(Number(p.last[0].amount).toLocaleString("en-MY"))+" ("+esc(p.last[0].plan)+")."]);
+  var probs=N.filter(function(x){return x[0]==="bad"}).length;
+  $("kProb").textContent=fmt(probs);$("kProbBox").classList.toggle("red",probs>0);$("kProbS").textContent=probs?"see Needs you":"all fine";
+  $("needN").textContent=N.length?N.length+" item"+(N.length>1?"s":""):"";
+  $("needs").innerHTML=N.length?N.map(function(x){return'<li><span><span class="dot '+x[0]+'"></span>'+x[1]+"</span></li>"}).join(""):'<li><span><span class="dot ok"></span>Nothing needs you right now.</span></li>';
+  var chg=function(a,b){if(a===b)return'<span class="mute">same</span>';if(!b)return'<span class="up">new</span>';var q=Math.round((a-b)/b*100);return'<span class="'+(q>0?"up":"down")+'">'+(q>0?"▲ +":"▼ ")+q+"%</span>"};
+  $("wk").innerHTML=[["New sign-ups",wk,pwk]].map(function(r){return"<tr><td>"+r[0]+'</td><td class="n"><b>'+fmt(r[1])+'</b></td><td class="n">'+fmt(r[2])+'</td><td class="n">'+chg(r[1],r[2])+"</td></tr>"}).join("")+
+    [["Videos made",vid.d7],["Voice dubs",dub.d7],["AI checks",(us.analyse||{}).d7],["Active people",u.active_7d]].map(function(r){return"<tr><td>"+r[0]+'</td><td class="n"><b>'+fmt(r[1])+'</b></td><td class="n mute">–</td><td class="n mute">–</td></tr>'}).join("");
+  var bcc=u.by_country||{};$("ctry").innerHTML=Object.keys(bcc).sort(function(a,b){return bcc[b]-bcc[a]}).slice(0,8).map(function(k){return"<div>"+esc(k==="?"?"Unknown":k)+"<b>"+fmt(bcc[k])+"</b></div>"}).join("");
   chart(u.daily_30d||[]);
   var bt=u.by_type||{}, bc=u.by_country||{};
   var ctry=Object.keys(bc).sort(function(a,b){return bc[b]-bc[a]}).map(function(k){return esc(k==="?"?"unknown":k)+" "+bc[k]}).join(" · ")||"–";
@@ -281,6 +307,12 @@ function alerts(a){
   $("alerts").innerHTML=a.length?a.map(function(x){return '<li><span><b>'+esc(x.reason||x.kind||"alert")+'</b>'+(x.country?' <span class="tag">'+esc(x.country)+'</span>':'')+(x.remaining!=null?' <span class="mute small">'+fmt(x.remaining)+' left</span>':'')+(x.err?'<br><span class="mute small">'+esc(x.err)+'</span>':'')+'</span><span class="mute small">'+esc(dt(x.at,true))+'</span></li>'}).join(""):'<li class="empty">No alerts. ElevenLabs is fine.</li>';
 }
 
+function sample(){var D=864e5,n=Date.now(),days=[];for(var i=29;i>=0;i--){days.push({day:new Date(n-i*D).toISOString().slice(0,10),n:[3,5,2,6,4,8,7,5,9,6,4,7,10,8,6,9,11,7,8,12,9,10,7,13,11,9,14,12,10,6][29-i]})}
+  return{ok:true,users:{total:842,new_today:6,new_7d:72,new_30d:251,active_today:58,active_7d:310,all_accounts:911,daily_30d:days,by_type:{google:520,whatsapp:290,email:32},by_country:{MY:430,ID:150,PH:98,TH:64,VN:41,BR:33,IN:26}},
+    payments:{payers:37,count:52,mrr_rm:612.4,revenue_month_rm:745.6,revenue_total_rm:1890.2,per_currency:{myr:{count:30,total:540.5},idr:{count:12,total:612000}},last:[{plan:"Starter",at:new Date(n-3*36e5).toISOString(),currency:"MYR",amount:18.95}]},
+    early_bird:{enabled:true,claimed:86,cap:100},credits_outstanding:{dub:120,lipsync:9,video:40,photo:22},elevenlabs:{remaining:15400},
+    usage:{dub:{today:44,d7:301},dub_premium:{today:9,d7:61},render_saved:{today:21,d7:154},analyse:{today:30,d7:212},photo_video:{today:5,d7:33}},
+    alerts:[{reason:"ElevenLabs quota",country:"MY",at:new Date(n-2*36e5).toISOString()}],customers:[]}}
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(DATA)chart(DATA.users.daily_30d||[])},150)});
 sb.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_OUT"){DATA=null;showGate("login")}});
 timer=setInterval(function(){if(!document.hidden&&!$("dash").classList.contains("hide"))load()},REFRESH_MS);
