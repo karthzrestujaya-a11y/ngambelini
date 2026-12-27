@@ -6,6 +6,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { makeVoicer, isPremium, creditCol, REFUND_ON_FALLBACK, elRemaining, minCredits } from "./eleven.ts"; // premium voice (ElevenLabs) + Google fallback
 import { stats } from "./stats.ts"; // admin-only owner dashboard numbers
+import { parseLines, speakerGenders, useAlt, altGoogleVoice, multiVoice } from "./voices.ts"; // second voice for same-gender P2
 
 const G = "https://generativelanguage.googleapis.com";
 const TEXT_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3-flash-preview"];
@@ -297,25 +298,28 @@ Return ONLY JSON: {"subs":[{"start":0,"end":0,"g":"m","text":""}],"title":"","ct
 
 async function dub(sb: any, u: any, b: any) {
   const c = ctry(b.country);
-  const lines: { start: number; end: number; text: string; g: string; max: number }[] = (Array.isArray(b.lines) ? b.lines : []).slice(0, 30).map((l: any) => ({ start: +l.start || 0, end: +l.end || 0, text: s(l.text, 200), g: l.g === "m" || l.g === "f" ? l.g : "", max: Math.max(0, Math.min(30, +l.max || 0)) })).filter((l: any) => l.text);
+  const lines = parseLines(b.lines, s); // same as before + v (0 = P1, 1 = P2; old clients send none -> all P1)
   if (!lines.length) throw new E(400, "bad_input", "Nothing to dub.");
   const vFor = (m: boolean) => isIN(c) ? IN_VOICES[c][m ? "m" : "f"] : m ? "Algenib" : (c === "PH" || c === "BR" ? "Aoede" : "Kore"); const voice = vFor(b.voice === "male");
+  const { sameG } = speakerGenders(lines, b.voice); // P1 and P2 same gender -> P2 gets a second voice
   const premium = isPremium(b) && !isIN(c), col = creditCol(premium); // Premium jobs spend lipsync_credits (1 per dub); standard jobs dub_credits
-  const googleTts = async (text: string, g: string, plain = false) => { // standard voice (Gemini TTS) — also the premium fallback
+  const googleTts = async (text: string, g: string, plain = false, p2 = false) => { // standard voice (Gemini TTS) — also the premium fallback
     const prompt = plain ? text : `Say casually in a steady ${ACCENT[c]} voice: ${text}`;
-    const r = await gen([{ text: prompt }], { models: TTS_MODELS, cfg: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: g ? vFor(g === "m") : voice } } } }, timeout: 60000 });
+    const base = g ? vFor(g === "m") : voice, alt = p2 && !!g, voiceName = alt ? altGoogleVoice(g, base) : base;
+    const r = await gen([{ text: prompt }], { models: TTS_MODELS, cfg: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } }, timeout: 60000 });
     const raw = (r as any).inline?.data ? b64d((r as any).inline.data) : null;
-    return raw ? { raw, rate: +((r as any).inline?.mimeType?.match(/rate=(\d+)/)?.[1] || 24000) } : null;
+    return raw ? { raw, rate: +((r as any).inline?.mimeType?.match(/rate=(\d+)/)?.[1] || 24000), alt } : null;
   };
-  const voicer = makeVoicer({ premium, country: c, sb, uid: u.id, google: (t: string, g: string) => googleTts(t, g), deps: { apiKey: Deno.env.get("ELEVENLABS_API_KEY") || null } });
+  const voicer = makeVoicer({ premium, country: c, sb, uid: u.id, google: (t: string, g: string, p2?: boolean) => googleTts(t, g, false, !!p2), deps: { apiKey: Deno.env.get("ELEVENLABS_API_KEY") || null } });
   await spend(sb, u, col);
   try {
-    const out: (string | null)[] = new Array(lines.length).fill(null), secs: number[] = new Array(lines.length).fill(0), prov: string[] = new Array(lines.length).fill("");
+    const out: (string | null)[] = new Array(lines.length).fill(null), secs: number[] = new Array(lines.length).fill(0), prov: string[] = new Array(lines.length).fill(""), altUsed: boolean[] = new Array(lines.length).fill(false);
     // expected spoken length: ~0.42s/word, or ~13 chars/s for scripts without spaces (TH/VN)
     const est = (s: string) => Math.max(0.8, (/[\u0E00-\u0E7F]/.test(s) ? s.length / 13 : s.split(/\s+/).filter(Boolean).length * 0.42));
     // force = Google only (re-voice after a premium fallback); plain = Google with the bare line (no instruction)
     const say = async (k: number, text = lines[k].text, force = false, plain = false) => {
-      const au = force || plain ? await googleTts(text, lines[k].g, plain).then((x) => x && { ...x, provider: "google" as const }) : await voicer.say(text, lines[k].g);
+      const p2 = useAlt(lines[k], sameG);
+      const au = force || plain ? await googleTts(text, lines[k].g, plain, p2).then((x) => x && { ...x, provider: "google" as const }) : await voicer.say(text, lines[k].g, p2);
       if (!au) return;
       const rate = au.rate, raw = au.raw;
       const riff = raw[0] === 82 && raw[1] === 73 && raw[2] === 70 && raw[3] === 70;
@@ -331,6 +335,7 @@ async function dub(sb: any, u: any, b: any) {
       secs[k] = sec;
       out[k] = b64e(wav(pcm, rate));
       prov[k] = au.provider;
+      altUsed[k] = !!au.alt;
     };
     const texts: (string | null)[] = new Array(lines.length).fill(null), alt: Record<number, string> = {};
     const pool = async (ids: number[], force = false) => { let i = 0; const w = async () => { while (i < ids.length) { const k = ids[i++]; try { await say(k, force ? lines[k].text : alt[k], force); } catch (e) { console.error("[kolabku] tts", e); } } }; await Promise.all([w(), w()]); }; // 2 workers: Gemini TTS rate-limits hard
@@ -352,9 +357,10 @@ async function dub(sb: any, u: any, b: any) {
     if (voicer.state.fellBack) { const mixed = lines.map((_, k) => k).filter((k) => prov[k] === "elevenlabs"); if (mixed.length) await pool(mixed, true); }
     const vEngine = prov.some((p) => p === "elevenlabs") ? "elevenlabs" : "google";
     const fellBack = premium && vEngine !== "elevenlabs";
+    const mv = multiVoice(lines, sameG, out, altUsed); // true only if every voiced P2 line got the second voice (app then skips its pitch shift)
     if (fellBack && REFUND_ON_FALLBACK) await refund(sb, u, col); // premium voice not delivered -> lipsync credit back
-    await log(sb, u.id, "dub", { country: c, n: lines.length, shortened: texts.filter(Boolean).length, premium, voice: vEngine, fallback: voicer.state.reason, el_chars: voicer.state.elChars });
-    return { ok: true, audio: out, texts, secs: secs.map((x) => +x.toFixed(2)), voice: vEngine, premium, premium_fallback: fellBack };
+    await log(sb, u.id, "dub", { country: c, n: lines.length, shortened: texts.filter(Boolean).length, premium, voice: vEngine, fallback: voicer.state.reason, el_chars: voicer.state.elChars, same_gender: sameG, multi_voice: mv });
+    return { ok: true, audio: out, texts, secs: secs.map((x) => +x.toFixed(2)), voice: vEngine, premium, premium_fallback: fellBack, multi_voice: mv };
   } catch (e) { await refund(sb, u, col); throw e; }
 }
 

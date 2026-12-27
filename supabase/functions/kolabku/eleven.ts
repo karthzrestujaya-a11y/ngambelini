@@ -24,8 +24,14 @@ export const EL_VOICES: Record<string, { m: string; f: string; model: string | n
   // SA not in the premium list -> always Google
 };
 
+// Second ElevenLabs voice per country, used for P2 only when P1 and P2 are the same gender (27 Dec 2026).
+// EMPTY on purpose: no second voices have been picked and listened to yet. While a slot is empty, P2 keeps the
+// base voice (say() reports alt: false), so the app keeps its own pitch shift for P2. Fill in real Voice Library
+// ids after a listening test, e.g. MY: { m: "<id>", f: "<id>" }.
+export const EL_ALT_VOICES: Record<string, { m?: string; f?: string }> = {};
+
 export type Audio = { raw: Uint8Array; rate: number };
-export type Said = Audio & { provider: "elevenlabs" | "google" };
+export type Said = Audio & { provider: "elevenlabs" | "google"; alt?: boolean };
 export type Deps = { apiKey?: string | null; now?: () => number };
 
 /** Premium = request says so. Premium jobs spend lipsync_credits, standard jobs spend dub_credits. */
@@ -106,7 +112,7 @@ export async function elSpeak(apiKey: string, voiceId: string, model: string, te
  */
 export function makeVoicer(o: {
   premium: boolean; country: string; sb: any; deps?: Deps; uid?: string;
-  google: (text: string, g: string) => Promise<Audio | null>;
+  google: (text: string, g: string, p2?: boolean) => Promise<(Audio & { alt?: boolean }) | null>;
 }) {
   const now = o.deps?.now || Date.now;
   const state = { fellBack: false, reason: null as string | null, elChars: 0, elLines: 0 };
@@ -114,29 +120,32 @@ export function makeVoicer(o: {
     if (!state.fellBack) { state.fellBack = true; state.reason = reason; }
     await alert(o.sb, reason, { country: o.country, user_id: o.uid ?? null, ...detail }, now());
   };
-  const google = async (text: string, g: string): Promise<Said | null> => {
-    const a = await o.google(text, g);
-    return a ? { ...a, provider: "google" } : null;
+  const google = async (text: string, g: string, p2 = false): Promise<Said | null> => {
+    const a = await o.google(text, g, p2);
+    return a ? { ...a, provider: "google", alt: !!a.alt } : null;
   };
-  async function say(text: string, g: string): Promise<Said | null> {
-    if (!o.premium || state.fellBack) return google(text, g);
+  // p2 = this line should use the second voice (same-gender P2). Old callers omit it -> unchanged behaviour.
+  async function say(text: string, g: string, p2 = false): Promise<Said | null> {
+    const google_ = (t: string, gg: string) => google(t, gg, p2);
+    if (!o.premium || state.fellBack) return google_(text, g);
     const cfg = EL_VOICES[o.country];
-    const voice = cfg ? (g === "m" ? cfg.m : cfg.f) : "";
-    if (!cfg || !cfg.model || !voice || voice.startsWith("TODO")) { await fallBack("voice_not_set", { g }); return google(text, g); }
+    const altId = p2 ? EL_ALT_VOICES[o.country]?.[g === "m" ? "m" : "f"] || "" : "";
+    const voice = altId || (cfg ? (g === "m" ? cfg.m : cfg.f) : "");
+    if (!cfg || !cfg.model || !voice || voice.startsWith("TODO")) { await fallBack("voice_not_set", { g }); return google_(text, g); }
     const apiKey = o.deps?.apiKey;
-    if (!apiKey) { await fallBack("no_key"); return google(text, g); }
+    if (!apiKey) { await fallBack("no_key"); return google_(text, g); }
     let remaining: number;
-    try { remaining = await elRemaining(apiKey, now()); } catch (e) { await fallBack("subscription_check_failed", { err: String((e as Error).message) }); return google(text, g); }
+    try { remaining = await elRemaining(apiKey, now()); } catch (e) { await fallBack("subscription_check_failed", { err: String((e as Error).message) }); return google_(text, g); }
     const min = await minCredits(o.sb, now());
-    if (remaining < min) { await fallBack("low_credits", { remaining, min }); return google(text, g); }
+    if (remaining < min) { await fallBack("low_credits", { remaining, min }); return google_(text, g); }
     try {
       const a = await elSpeak(apiKey, voice, cfg.model, text);
       if (sub) sub.remaining -= text.length; // keep the cached figure roughly honest between checks (1 credit / char)
       state.elChars += text.length; state.elLines++;
-      return { ...a, provider: "elevenlabs" };
+      return { ...a, provider: "elevenlabs", alt: !!altId };
     } catch (e) {
       await fallBack("tts_error", { err: String((e as Error).message), status: (e as any).status ?? null, body: (e as any).body ?? null });
-      return google(text, g);
+      return google_(text, g);
     }
   }
   return { say, state };
