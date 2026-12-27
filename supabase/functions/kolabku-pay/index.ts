@@ -7,6 +7,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { claimEarlyBird } from "./eb.ts";
 import { form, reprice, TARGETS } from "./reprice.ts";
 import { USD_COUNTRIES, usdLineItem } from "./usd.ts";
+import { portalUrl } from "./portal.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -179,6 +180,12 @@ Deno.serve(async (req) => {
       else body.payment_intent_data = { metadata: { uid: user.id, plan, country: c } };
       const s = await stripe("checkout/sessions", body);
       return json({ ok: true, url: s.url });
+    }
+
+    if (b.action === "portal") {
+      // 27 Dec 2026: "Manage plan" button (pay.js). Stripe billing portal for card payers; none -> Google Play hint in the app.
+      const url = await portalUrl(stripe, user.id, SITE);
+      return json(url ? { ok: true, url } : { ok: false, none: true, error: "No card plan found on this account." });
     }
 
     if (b.action === "confirm") {
