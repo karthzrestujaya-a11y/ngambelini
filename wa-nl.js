@@ -52,8 +52,23 @@
       }
       return false;
     }
+    // 27 Dec 2026 (audit): never cover the app's bottom tab bar (#nloTabs), an open quiz or the account setup form.
+    function busyScreen() {
+      var de = document.documentElement;
+      if (de.classList.contains("nlo-qopen") || de.classList.contains("nlo-setup")) return true;
+      var qm = document.getElementById("quizModal");
+      if (qm && !qm.hidden) return true;
+      if (de.classList.contains("nlo-app")) return true; // app: no chat float (covered tabs and cards)
+      return !!(document.body && document.body.classList.contains("pmode"));
+    }
+    function liftAboveTabs() {
+      var t = document.getElementById("nloTabs");
+      var h = t && t.offsetParent !== null ? t.getBoundingClientRect().height : 0;
+      b.style.bottom = h ? (Math.round(h) + 12) + "px" : "";
+    }
     setInterval(function () {
-      var hide = authOpen();
+      liftAboveTabs();
+      var hide = authOpen() || busyScreen();
       b.style.display = hide ? "none" : "";
       var q = document.getElementById("waQR");
       if (hide && q) q.remove();
