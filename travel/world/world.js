@@ -1,4 +1,4 @@
-/* NBN Travel – 10-country place search (25 Dec 2026). Halal ON = halal food, mosques, prayer places + attractions/shopping/transport.
+/* NBN Travel – 11-country app, place search part (25 Dec 2026). Halal ON = halal food, mosques, prayer places + attractions/shopping/transport.
    Halal OFF = everything (all food, pubs, temples, churches, mosques ...). */
 (function () {
   var LANG = (function () { try { return ((localStorage.getItem("nbn_lang") || localStorage.getItem("nbnt_lang") || "ms").replace(/"/g, "")) === "en" ? "en" : "ms"; } catch (e) { return "ms"; } })();
@@ -105,7 +105,8 @@
   }
   function drawInfo() {
     var x = INFO[st.c], el = $("info");
-    var shops = (window.nbnShops && st.c !== "ALL") ? window.nbnShops.html(st.c, LANG) : "";
+    var shops = (window.nbnShops && st.c !== "ALL" && !window.NBN_BOOK) ? window.nbnShops.html(st.c, LANG) : "";
+    try { window.dispatchEvent(new CustomEvent("nbnworld", { detail: st.c })); } catch (e) {}
     if (!x) { el.innerHTML = shops; return; }
     var i = LANG === "en" ? 1 : 0;
     el.innerHTML = '<div class="info"><h2>' + esc(cname(st.c)) + " · " + esc(L("Info penting", "Key info")) + "</h2><dl>" +
@@ -118,6 +119,8 @@
       '<div class="src">' + esc(L("Sumber:", "Sources:")) + " " + x.src.map(function (u, n) { return '<a target="_blank" rel="noopener" href="' + esc(u) + '">' + (n + 1) + "</a>"; }).join(" · ") +
       " · " + esc(L("Semak semula sebelum terbang.", "Check again before you fly.")) + "</div></div>" + shops;
   }
+  window.nbnWorld = { c: st.c, set: function (c) { st.c = c; st.town = ""; st.n = 40; drawHalal(); drawCtry(); drawInfo(); load(st.c, drawAll); }, lang: function () { return LANG; } };
+  Object.defineProperty(window.nbnWorld, "c", { get: function () { return st.c; } });
   function drawAll() { drawHalal(); drawCtry(); drawInfo(); drawSelects(); drawList(); }
   $("hsw").onclick = function () { HAL = !HAL; try { localStorage.setItem("nbn-world-halal", HAL ? "1" : "0"); } catch (e) {} st.n = 40; drawAll(); };
   $("lang").onclick = function () { LANG = LANG === "en" ? "ms" : "en"; try { localStorage.setItem("nbn_lang", LANG); localStorage.setItem("nbnt_lang", JSON.stringify(LANG)); } catch (e) {} applyLang(); drawAll(); };

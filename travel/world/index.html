@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NBN Travel – Cari tempat di 10 negara</title>
+<title>NBN Travel – 11 negara</title>
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/icons/icon-192.png">
 <style>
@@ -41,22 +41,34 @@ h1{font-size:22px;margin:8px 0 4px}p.sub{margin:0 0 12px;color:#6b4f33;font-size
 .info .warn{color:#8B1A1A;font-weight:700}.info .src{font-size:12px;color:#6b4f33;margin-top:8px;overflow-wrap:anywhere}.info .src a{color:#8B1A1A}
 .info .acts a{font-size:13px}.info .src a{display:inline-block;min-width:44px;min-height:44px;line-height:44px;text-align:center}
 header>a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+main{padding-bottom:96px!important}
+.wtabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #eadcc4;padding:4px 4px calc(4px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto}
+.wtabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:#6b4f33;text-decoration:none;font-size:11.5px;border-radius:12px}
+.wtabs a span{font-size:20px;line-height:1}.wtabs a i{font-style:normal;font-weight:600}.wtabs a.on{color:#8B1A1A;background:#FBF1E4}
+.info-d{background:#fff;border:1.5px solid #eadcc4;border-radius:16px;margin:16px 0 8px}.info-d summary{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;cursor:pointer;list-style:none}
+.info-d summary::-webkit-details-marker{display:none}.info-d summary>span:first-child{font-size:24px}.info-d .info{border:0;margin:0;padding-top:0}
+.tab[hidden]{display:none}
 </style>
 </head>
 <body>
 <header>
   <a href="/travel/" aria-label="NBN Travel"><img src="/icons/icon-192.png" alt="NBN"></a>
-  <div><b>NBN Travel</b><small data-ms="10 negara · cari tempat" data-en="10 countries · find places">10 negara · cari tempat</small></div>
+  <div><b>NBN Travel</b><small data-ms="11 negara" data-en="11 countries">11 negara</small></div>
   <span class="sp"></span>
   <button id="lang" class="chip" aria-label="Language">EN</button>
 </header>
 <main>
-  <a class="back" href="/travel/" data-ms="‹ Kembali ke NBN Travel" data-en="‹ Back to NBN Travel">‹ Kembali ke NBN Travel</a>
-  <h1 data-ms="Cari tempat di 10 negara" data-en="Find places in 10 countries">Cari tempat di 10 negara</h1>
-  <p class="sub" data-ms="Makan, masjid, tarikan, beli-belah dan pengangkutan. Tekan Peta untuk buka di Google Maps." data-en="Food, mosques, attractions, shopping and transport. Tap Map to open in Google Maps.">Makan, masjid, tarikan, beli-belah dan pengangkutan. Tekan Peta untuk buka di Google Maps.</p>
+ <section class="tab" id="t-home">
+  <div id="pick"></div>
+  <details class="info-d" id="infoD"><summary><span aria-hidden="true">🛂</span><span class="nbk-t"><b id="infoT"></b><small data-ms="Masuk negara, halal, wang, keselamatan" data-en="Entry, halal, money, safety">Masuk negara, halal, wang, keselamatan</small></span></summary><div id="info"></div></details>
+  <div id="homeCards"></div>
+ </section>
+ <section class="tab" id="t-deals" hidden><div id="wdeals"></div></section>
+ <section class="tab" id="t-cashback" hidden><div id="shopsBox"></div></section>
+ <section class="tab" id="t-eat" hidden>
+  <h1 data-ms="Makan & tempat" data-en="Food & places">Makan & tempat</h1>
   <div class="halal" id="hbox"><div><span id="hlab">🟢 <b>Halal</b></span><small id="hsub"></small></div><button class="sw" id="hsw" role="switch" aria-checked="true" aria-label="Halal"></button></div>
   <div class="row" id="ctry"></div>
-  <div id="info"></div>
   <div class="f">
     <input id="q" type="search" autocomplete="off" aria-label="Search">
     <select id="town" aria-label="Town"></select>
@@ -64,10 +76,21 @@ header>a{display:inline-flex;align-items:center;justify-content:center;min-width
   </div>
   <div class="count" id="count"></div>
   <div id="list"></div>
-<p class="src" style="font-size:12px;color:#6b4f33">Data tempat: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:#8B1A1A">OpenStreetMap contributors</a> (ODbL) dan sumber yang disenaraikan.</p>
+  <p class="src" style="font-size:12px;color:#6b4f33">Data tempat: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:#8B1A1A">OpenStreetMap contributors</a> (ODbL) dan sumber yang disenaraikan.</p>
+ </section>
+ <section class="tab" id="t-me" hidden><h1 data-ms="Saya" data-en="Me">Saya</h1><div id="meBox"></div></section>
 </main>
+<nav class="wtabs" aria-label="Menu">
+ <a href="#home" data-t="home"><span aria-hidden="true">🏠</span><i data-ms="Utama" data-en="Home">Utama</i></a>
+ <a href="#deals" data-t="deals"><span aria-hidden="true">✈️</span><i data-ms="Tempah" data-en="Book">Tempah</i></a>
+ <a href="#cashback" data-t="cashback" class="centre"><span aria-hidden="true">💰</span><i data-ms="Ganjaran" data-en="Rewards">Ganjaran</i></a>
+ <a href="#eat" data-t="eat"><span aria-hidden="true">🍛</span><i data-ms="Makan" data-en="Eat">Makan</i></a>
+ <a href="#me" data-t="me"><span aria-hidden="true">👤</span><i data-ms="Saya" data-en="Me">Saya</i></a>
+</nav>
 <script src="/attrib.js?v=2612041230"></script>
 <script src="../shared/shops.js?v=2612272130"></script>
-<script src="world.js?v=2612272130"></script>
+<script src="world.js?v=2612272200"></script>
+<script src="../shared/book.js?v=2612272200"></script>
+<script src="world-tabs.js?v=2612272200"></script>
 </body>
 </html>

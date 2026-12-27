@@ -29,8 +29,8 @@
   var REC = ["Penang", "Sabah", "Bandung", "Ipoh", "Padang", "Sarawak"];
 
   function ctx() { return window.FX(); }
-  // 25 Dec 2026: 10-country place search (/travel/world/)
-  function WORLD() { var x = ctx(), L = x.L; return '<a class="ex-card ex-ctry" href="/travel/world/"><span style="display:flex;align-items:center;justify-content:center;height:122px;border-radius:12px;margin-bottom:8px;background:#8B1A1A;font-size:44px" aria-hidden="true">\ud83c\udf0f</span><b>' + esc(L("10 negara", "10 countries")) + "</b><small>" + esc(L("Cari tempat", "Find places")) + "</small></a>"; }
+  // 25 Dec 2026: 11-country place search (/travel/world/)
+  function WORLD() { var x = ctx(), L = x.L; return '<a class="ex-card ex-ctry" href="/travel/world/"><span style="display:flex;align-items:center;justify-content:center;height:122px;border-radius:12px;margin-bottom:8px;background:#8B1A1A;font-size:44px" aria-hidden="true">\ud83c\udf0f</span><b>' + esc(L("11 negara", "11 countries")) + "</b><small>" + esc(L("Cari tempat", "Find places")) + "</small></a>"; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var ALIAS = { "Sabah": "Kota Kinabalu", "Sarawak": "Kuching" };
   function townOf(name, x) {

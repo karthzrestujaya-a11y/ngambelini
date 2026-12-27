@@ -70,7 +70,8 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hdGo); else hdGo();
   }
 
-  function introSeen() { try { return localStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return true; } }
+  /* 27 Dec 2026 (Kaarti): the 3-step intro no longer blocks the app (median time on site ~0 s). It shows only with ?intro=1. */
+  function introSeen() { if (!/[?&]intro=1\b/.test(location.search)) return true; try { return localStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return true; } }
   function showIntro() {
     if (introSeen() || document.getElementById("nbnIntro")) return;
     var where = CC === "MY" ? "" : CC === "ID" ? " Indonesia" : " Thailand";
