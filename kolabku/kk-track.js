@@ -107,6 +107,49 @@
       var r = window.scrollY / h; if (r >= 0.5) once("s50"); if (r >= 0.9) once("s90");
     }, { passive: true });
   }
+  /* app funnel (27 Dec 2026, owner asked): app page open, sign-up done, first dub, payment.
+     Same anonymous kk1c rows; kinds: app_open, signup, dub, first_dub, pay_ok. No ids, emails or amounts are sent. */
+  if (page === "app") {
+    window.kkTrackClick("app_open");
+    var fl = function (k) { return ls.g("kk-ev-" + k) === "1"; };
+    var fs = function (k) { ls.s("kk-ev-" + k, "1"); };
+    var hadPaid = !!q.get("paid"), wasFree = null, payDone = false;
+    /* every finished dub: the app's track("kk_render") calls window.kkOnTrack */
+    window.kkOnTrack = function (ev) {
+      if (ev !== "kk_render") return;
+      window.kkTrackClick("dub");
+      if (!fl("firstdub")) { fs("firstdub"); window.kkTrackClick("first_dub"); }
+    };
+    /* sign-up done: the logged-in account (Supabase session in localStorage) was created in the last 15 minutes; once per account on this device */
+    var suCheck = function () {
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (!/^sb-.*-auth-token$/.test(k)) continue;
+          var o = JSON.parse(localStorage.getItem(k) || "null"), u = o && (o.user || (o.currentSession && o.currentSession.user));
+          if (!u || !u.id || !u.created_at) continue;
+          var key = "su-" + String(u.id).slice(0, 8);
+          if (fl(key)) return;
+          fs(key);
+          var age = Date.now() - new Date(u.created_at).getTime();
+          if (age >= 0 && age < 15 * 60e3) window.kkTrackClick("signup");
+          return;
+        }
+      } catch (e) {}
+    };
+    var tries = 0;
+    var tick = setInterval(function () {
+      tries++;
+      suCheck();
+      /* payment: plan turns from free to paid while the app is open, or a Stripe return (?paid=) lands on a paid account */
+      var me = window.kkME;
+      if (!payDone && me && typeof me.paid === "boolean") {
+        if (me.paid && (hadPaid || wasFree === true)) { payDone = true; window.kkTrackClick("pay_ok"); }
+        if (!me.paid) wasFree = true;
+      }
+      if (tries > 1800) clearInterval(tick); /* stop after about an hour */
+    }, 2000);
+  }
   /* grant finder: count taps on "Ask Susila.ai" (WhatsApp) and on official program links. Only the kind of link is sent. */
   if (page === "grants") {
     document.addEventListener("click", function (e) {

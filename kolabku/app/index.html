@@ -711,7 +711,7 @@ function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;bt
 var KKL=0,KKT=null;function kkLock(btn,on){if(on){if(btn.dataset.lk)return;btn.dataset.lk="1";KKL++;try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}else{if(!btn.dataset.lk)return;delete btn.dataset.lk;KKL=Math.max(0,KKL-1)}document.body.classList.toggle("kkLock",KKL>0);clearTimeout(KKT);if(KKL>0)KKT=setTimeout(function(){KKL=0;document.body.classList.remove("kkLock")},9e5)}
 function rtlAttr(){return S.country==="SA"?' dir="rtl"':""}
 function copyBox(text){return '<div class="copy"'+rtlAttr()+'>'+esc(text)+'<button type="button" onclick="navigator.clipboard.writeText(this.parentNode.firstChild.textContent).then(function(){})">Copy</button></div>'}
-function track(ev){try{sb.from("events").insert({ev:"visit",src:"kolabku",sid:sid(),detail:(ev+":"+S.country).slice(0,60)}).then(function(){},function(){})}catch(e){}}
+function track(ev){try{if(window.kkOnTrack)window.kkOnTrack(ev)}catch(e){}try{sb.from("events").insert({ev:"visit",src:"kolabku",sid:sid(),detail:(ev+":"+S.country).slice(0,60)}).then(function(){},function(){})}catch(e){}}
 function sid(){var k="kk-sid",v=localStorage.getItem(k);if(!v){v="kk"+Math.random().toString(36).slice(2,12);localStorage.setItem(k,v)}return v}
 
 var INAPP=/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Line\//i.test(navigator.userAgent||"");
@@ -804,7 +804,7 @@ var ME=null;
 try{var pq=new URLSearchParams(location.search).get("pilot");if(pq){localStorage.setItem("kk-pilot",pq.toUpperCase());history.replaceState(null,"",location.pathname)}}catch(e){}
 function redeemPilot(){var code=null;try{code=localStorage.getItem("kk-pilot")}catch(e){}if(!code)return;
   api("redeem",{code:code}).then(function(j){localStorage.removeItem("kk-pilot");if(j.added){toast("Pilot credits added: +"+j.added.video+" AI video, +"+j.added.photo+" photo edits");loadMe()}},function(e){if(e.code!=="retry")localStorage.removeItem("kk-pilot");toast(e.message)})}
-function loadMe(){api("me").then(function(j){ME=j;try{kkFreeUI()}catch(e){}kkIndiaUI();var c=j.credits,a=j.admin;
+function loadMe(){api("me").then(function(j){ME=j;window.kkME=j;try{kkFreeUI()}catch(e){}kkIndiaUI();var c=j.credits,a=j.admin;
   var t=a?'<span class="chip">Unlimited (admin)</span><a class="chip" href="/kolabku/admin/" style="text-decoration:none;background:#E0335F;color:#fff">📊 Dashboard</a><a class="chip" href="/kolabku/admin/ads/" style="text-decoration:none;background:#E0335F;color:#fff">📈 Ads</a>':'<span class="chip">Voice dubs: '+c.dub_credits+'</span><span class="chip">AI videos: '+c.video_credits+'</span><span class="chip">Photo edits: '+(c.photo_credits||0)+'</span>'+(c.lipsync_credits>0?'<span class="chip">Premium voice: '+c.lipsync_credits+'</span>':'');
   $("pCredits").innerHTML=t;$("eCredits").innerHTML=t;$("mCredits").innerHTML=t+'<p class="small mute" style="width:100%">Need more? WhatsApp us at <a href="https://wa.me/60164413310?text=KolabKu%20top%20up" target="_blank">016-441 3310</a>.</p>';
   $("dubLeft").innerHTML=a?"":"("+(+c.dub_credits)+" <span>left</span>)";premUI();
@@ -1652,7 +1652,7 @@ new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last)
 <script src="/kolabku/allsizes.js?v=3" defer></script>
 <script src="/kolabku/kkqc.js?v=1" defer></script>
 <script src="/attrib.js?v=2612041230"></script>
-<script src="/kolabku/kk-track.js?v=2612202040" defer></script>
+<script src="/kolabku/kk-track.js?v=2612271930" defer></script>
 <script>
 /* stage 5: mockup navigation. UI only: reuses openTab and existing buttons. */
 (function(){
