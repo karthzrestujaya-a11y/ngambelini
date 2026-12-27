@@ -105,7 +105,8 @@
   }
   function drawInfo() {
     var x = INFO[st.c], el = $("info");
-    if (!x) { el.innerHTML = ""; return; }
+    var shops = (window.nbnShops && st.c !== "ALL") ? window.nbnShops.html(st.c, LANG) : "";
+    if (!x) { el.innerHTML = shops; return; }
     var i = LANG === "en" ? 1 : 0;
     el.innerHTML = '<div class="info"><h2>' + esc(cname(st.c)) + " · " + esc(L("Info penting", "Key info")) + "</h2><dl>" +
       "<dt>🛂</dt><dd><b>" + esc(L("Masuk negara", "Entry")) + "</b>" + esc(x.entry[i]) + "</dd>" +
@@ -115,7 +116,7 @@
       '<div class="acts"><a target="_blank" rel="noopener" href="' + esc(x.link) + '">🔗 ' + esc(L("Laman rasmi / borang", "Official site / form")) + "</a>" +
       '<a class="ghost" target="_blank" rel="noopener" href="' + esc(x.adv) + '">Wisma Putra</a></div>' +
       '<div class="src">' + esc(L("Sumber:", "Sources:")) + " " + x.src.map(function (u, n) { return '<a target="_blank" rel="noopener" href="' + esc(u) + '">' + (n + 1) + "</a>"; }).join(" · ") +
-      " · " + esc(L("Semak semula sebelum terbang.", "Check again before you fly.")) + "</div></div>";
+      " · " + esc(L("Semak semula sebelum terbang.", "Check again before you fly.")) + "</div></div>" + shops;
   }
   function drawAll() { drawHalal(); drawCtry(); drawInfo(); drawSelects(); drawList(); }
   $("hsw").onclick = function () { HAL = !HAL; try { localStorage.setItem("nbn-world-halal", HAL ? "1" : "0"); } catch (e) {} st.n = 40; drawAll(); };
