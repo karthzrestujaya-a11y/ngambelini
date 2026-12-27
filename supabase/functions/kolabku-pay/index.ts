@@ -19,9 +19,9 @@ const KEY = () => Deno.env.get("STRIPE_SECRET_KEY") || "";
 const SITE = "https://ngambelini.com/kolabku/app/"; // app moved to /kolabku/app/ at go-live (landing is /kolabku/)
 // India (17 Dec 2026): the app stores Tamil Nadu as "ta-IN"; pay.js sends "IN". Both map to INR.
 const CURRENCY: Record<string, string> = { MY: "myr", ID: "idr", PH: "php", TH: "thb", VN: "vnd", BR: "brl", IN: "inr", "ta-IN": "inr" };
-const PLANS: Record<string, { product: string; mode: "subscription" | "payment"; add: { video_credits: number; dub_credits: number; photo_credits: number } }> = {
+const PLANS: Record<string, { product: string; mode: "subscription" | "payment"; add: { video_credits: number; dub_credits: number; photo_credits: number; lipsync_credits?: number } }> = {
   starter: { product: "KolabKu Starter", mode: "subscription", add: { video_credits: 2, dub_credits: 30, photo_credits: 5 } },
-  pro: { product: "KolabKu Pro", mode: "subscription", add: { video_credits: 5, dub_credits: 100, photo_credits: 15 } },
+  pro: { product: "KolabKu Pro", mode: "subscription", add: { video_credits: 5, dub_credits: 100, photo_credits: 15, lipsync_credits: 12 } }, // 27 Dec 2026: Pro gets 12 premium (ElevenLabs) dubs a month
   lite: { product: "KolabKu Lite", mode: "subscription", add: { video_credits: 0, dub_credits: 20, photo_credits: 0 } },
   extra: { product: "KolabKu Extra AI Video", mode: "payment", add: { video_credits: 1, dub_credits: 0, photo_credits: 0 } },
   // 20 Dec 2026: one grant document (RM5, Malaysia only). No credits; kolabku-docs counts kk_payments rows with plan "doc".
@@ -68,12 +68,13 @@ async function credit(ref: string, uid: string, plan: string, amount: number, cu
   const { error } = await sb.from("kk_payments").insert({ ref, user_id: uid, plan, amount, currency });
   if (error) return false; // already credited (unique ref)
   const add = PLANS[plan]?.add; if (!add) return false;
-  let { data } = await sb.from("kk_credits").select("video_credits, dub_credits, photo_credits").eq("user_id", uid).maybeSingle();
-  if (!data) { await sb.from("kk_credits").insert({ user_id: uid }); data = { video_credits: 1, dub_credits: 3, photo_credits: 0 }; }
+  let { data } = await sb.from("kk_credits").select("video_credits, dub_credits, photo_credits, lipsync_credits").eq("user_id", uid).maybeSingle();
+  if (!data) { await sb.from("kk_credits").insert({ user_id: uid }); data = { video_credits: 1, dub_credits: 3, photo_credits: 0, lipsync_credits: 0 }; }
   await sb.from("kk_credits").update({
     video_credits: data.video_credits + add.video_credits,
     dub_credits: data.dub_credits + add.dub_credits,
     photo_credits: data.photo_credits + add.photo_credits,
+    lipsync_credits: (data.lipsync_credits || 0) + (add.lipsync_credits || 0),
     updated_at: new Date().toISOString(),
   }).eq("user_id", uid);
   return true;
