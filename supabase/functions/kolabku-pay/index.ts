@@ -1,9 +1,11 @@
-// KolabKu payments (Stripe Checkout) — 7 Dec 2026.
+// KolabKu payments (Stripe Checkout) — 7 Dec 2026. Early bird added 8 Dec 2026 (see eb.ts + kkearly/migration.sql).
 // Plans: Starter / Pro (monthly), Extra AI Video (one-off). Prices live in Stripe (6 currencies).
 // Secret needed: STRIPE_SECRET_KEY (Supabase > Edge Functions > Secrets). No webhook secret is used:
 // every Stripe event is fetched back from Stripe with our key before anything is credited.
 // Deploy with "Verify JWT" OFF: Stripe's webhook has no Supabase token. User calls are checked in code.
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { claimEarlyBird } from "./eb.ts";
+import { form, reprice, TARGETS } from "./reprice.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -14,24 +16,19 @@ const json = (b: unknown, status = 200) =>
   new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
 const KEY = () => Deno.env.get("STRIPE_SECRET_KEY") || "";
-const SITE = "https://ngambelini.com/kolabku/";
-const CURRENCY: Record<string, string> = { MY: "myr", ID: "idr", PH: "php", TH: "thb", VN: "vnd", BR: "brl" };
+const SITE = "https://ngambelini.com/kolabku/app/"; // app moved to /kolabku/app/ at go-live (landing is /kolabku/)
+// India (17 Dec 2026): the app stores Tamil Nadu as "ta-IN"; pay.js sends "IN". Both map to INR.
+const CURRENCY: Record<string, string> = { MY: "myr", ID: "idr", PH: "php", TH: "thb", VN: "vnd", BR: "brl", IN: "inr", "ta-IN": "inr" };
 const PLANS: Record<string, { product: string; mode: "subscription" | "payment"; add: { video_credits: number; dub_credits: number; photo_credits: number } }> = {
   starter: { product: "KolabKu Starter", mode: "subscription", add: { video_credits: 2, dub_credits: 30, photo_credits: 5 } },
   pro: { product: "KolabKu Pro", mode: "subscription", add: { video_credits: 5, dub_credits: 100, photo_credits: 15 } },
   lite: { product: "KolabKu Lite", mode: "subscription", add: { video_credits: 0, dub_credits: 20, photo_credits: 0 } },
   extra: { product: "KolabKu Extra AI Video", mode: "payment", add: { video_credits: 1, dub_credits: 0, photo_credits: 0 } },
+  // 20 Dec 2026: one grant document (RM5, Malaysia only). No credits; kolabku-docs counts kk_payments rows with plan "doc".
+  doc: { product: "KolabKu Grant Document", mode: "payment", add: { video_credits: 0, dub_credits: 0, photo_credits: 0 } },
 };
+const DOC_PAGE = "https://ngambelini.com/kolabku/grants/docs.html";
 
-function form(o: Record<string, unknown>, pre = "", out: string[] = []): string[] {
-  for (const [k, v] of Object.entries(o)) {
-    if (v === undefined || v === null) continue;
-    const key = pre ? `${pre}[${k}]` : k;
-    if (typeof v === "object") form(v as Record<string, unknown>, key, out);
-    else out.push(encodeURIComponent(key) + "=" + encodeURIComponent(String(v)));
-  }
-  return out;
-}
 async function stripe(path: string, body?: Record<string, unknown>) {
   const r = await fetch("https://api.stripe.com/v1/" + path, {
     method: body ? "POST" : "GET",
@@ -60,8 +57,8 @@ async function priceFor(plan: string): Promise<string> {
 }
 
 const ADMINS = ["kaarti@rjd7.com", "karthz.restujaya@gmail.com", "kaarthigeyen.ramachandren85@gmail.com", "kaarthigeyen.ramachandren.85@gmail.com"];
-// Lite: RM9.95 / Rp32.000 / ₱131 / ฿77 / 59.000₫ / R$13,10 a month (amounts in Stripe's smallest unit)
-const LITE = { myr: 995, idr: 3200000, php: 13100, thb: 7700, vnd: 59000, brl: 1310 };
+// Lite: RM9.50 / Rp32.000 / ₱131 / ฿77 / 59.000₫ / R$13,10 / ₹77 a month (amounts in Stripe's smallest unit; go-live prices 8 Dec 2026, India added 17 Dec 2026)
+const LITE = { myr: 995, idr: 3200000, php: 13100, thb: 7700, vnd: 59000, brl: 1310, inr: 7700 };
 
 const admin = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
@@ -84,8 +81,16 @@ async function credit(ref: string, uid: string, plan: string, amount: number, cu
 
 async function fromSession(s: any) {
   const uid = s.client_reference_id || s.metadata?.uid, plan = s.metadata?.plan;
-  if (!uid || !plan || s.status !== "complete" || (s.payment_status !== "paid" && s.payment_status !== "no_payment_required")) return false;
-  return credit(s.id, uid, plan, s.amount_total || 0, s.currency || "");
+  if (!uid || !plan || s.status !== "complete" || (s.payment_status !== "paid" && s.payment_status !== "no_payment_required")) return { added: false, early: null as any };
+  const added = await credit(s.id, uid, plan, s.amount_total || 0, s.currency || "");
+  let early: any = null;
+  if (added && s.mode === "subscription") {
+    // price the customer actually subscribed at (kept for the 12-month price lock)
+    let priceId: string | null = null;
+    try { if (s.subscription) { const sub = await stripe("subscriptions/" + (typeof s.subscription === "string" ? s.subscription : s.subscription.id)); priceId = sub.items?.data?.[0]?.price?.id || null; } } catch (_) {}
+    early = await claimEarlyBird((fn, args) => admin().rpc(fn, args) as any, uid, s.id, plan, priceId, s.currency || "");
+  }
+  return { added, early };
 }
 
 Deno.serve(async (req) => {
@@ -129,23 +134,36 @@ Deno.serve(async (req) => {
       return json({ ok: true, product: prod.id, price: price.id });
     }
 
+    if (b.action === "reprice") {
+      // Admin only. {action:"reprice", dry:true} reports; without dry it creates the new prices and archives the old ones.
+      if (!ADMINS.includes(String(user.email || "").toLowerCase())) return json({ ok: false, error: "Admins only." }, 403);
+      const dry = b.dry === true;
+      const summary = await reprice(stripe, dry, TARGETS);
+      if (!dry) priceCache = null;
+      return json({ ok: summary.every((r) => !String(r.action).startsWith("error")), dry, summary });
+    }
+
     if (b.action === "checkout") {
       const plan = String(b.plan || ""); if (!PLANS[plan]) return json({ ok: false, error: "Unknown plan." }, 400);
       const c = String(b.country || "MY"); const currency = CURRENCY[c] || "myr";
+      if (plan === "doc" && c !== "MY") return json({ ok: false, error: "Grant documents are for Malaysia only." }, 400);
       const p = PLANS[plan];
       const realEmail = user.email && !/@wa\.ngambelini\.com$/.test(user.email) ? user.email : undefined;
       const body: Record<string, unknown> = {
         mode: p.mode,
-        "line_items": { 0: { price: await priceFor(plan), quantity: 1 } },
-        currency,
-        success_url: SITE + "?paid={CHECKOUT_SESSION_ID}",
-        cancel_url: SITE + "?pay=cancel",
+        "line_items": { 0: plan === "doc"
+          ? { price_data: { currency: "myr", unit_amount: 500, product_data: { name: "KolabKu grant document (1)" } }, quantity: 1 }
+          : { price: await priceFor(plan), quantity: 1 } },
+        currency: plan === "doc" ? "myr" : currency,
+        success_url: (plan === "doc" ? DOC_PAGE : SITE) + "?paid={CHECKOUT_SESSION_ID}",
+        cancel_url: (plan === "doc" ? DOC_PAGE : SITE) + "?pay=cancel",
         client_reference_id: user.id,
         metadata: { uid: user.id, plan, country: c },
         allow_promotion_codes: "true",
         locale: "auto",
         customer_email: realEmail,
       };
+      if (plan === "doc") delete body.allow_promotion_codes;
       if (p.mode === "subscription") body.subscription_data = { metadata: { uid: user.id, plan, country: c } };
       else body.payment_intent_data = { metadata: { uid: user.id, plan, country: c } };
       const s = await stripe("checkout/sessions", body);
@@ -156,8 +174,10 @@ Deno.serve(async (req) => {
       const id = String(b.session_id || ""); if (!/^cs_/.test(id)) return json({ ok: false, error: "Bad session." }, 400);
       const s = await stripe("checkout/sessions/" + id);
       if (s.client_reference_id !== user.id) return json({ ok: false, error: "Not your payment." }, 403);
-      const added = await fromSession(s);
-      return json({ ok: true, paid: s.payment_status === "paid" || s.payment_status === "no_payment_required", added });
+      const r = await fromSession(s);
+      // early_bird true also on a repeat confirm (claim is idempotent and returns "already")
+      const eb = r.early && r.early.claimed ? true : !!(await admin().from("kk_early_bird_claims").select("user_id").eq("user_id", user.id).maybeSingle()).data;
+      return json({ ok: true, paid: s.payment_status === "paid" || s.payment_status === "no_payment_required", added: r.added, early_bird: eb });
     }
 
     return json({ ok: false, error: "Unknown action." }, 400);
