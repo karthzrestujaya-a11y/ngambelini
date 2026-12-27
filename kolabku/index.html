@@ -89,6 +89,7 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 .top-try{min-height:58px;font-size:19px;margin:2px auto 12px;box-shadow:0 8px 20px rgba(224,51,95,.28)}
 
 /* 25 Dec 2026: phone taps at least 44px */.flags button,.login,.snd{min-height:44px}summary{min-height:44px}footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 4px}@media(max-width:380px){.flags{gap:3px}.flags button{min-width:44px}}
+/* 27 Dec 2026: 17 country buttons no longer push the page wider than the phone (page slid sideways); the row scrolls on its own */@media(max-width:699px){.flags{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.flags::-webkit-scrollbar{display:none}.flags button{flex:0 0 auto;min-width:44px;padding:0 6px}}
 /* 25 Dec 2026 redesign: one CTA above the fold, 3 steps, honest free offer */#topTry{display:none}.stp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin:10px 0 4px;font-size:14px;font-weight:600;color:var(--ink,#222)}.stp span{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.stp b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#E0335F;color:#fff;font-size:12px;margin-right:2px}.lang{min-height:44px}.flags button{min-width:44px}
 </style>
 </head>
