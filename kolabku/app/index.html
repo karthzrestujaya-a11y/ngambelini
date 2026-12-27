@@ -466,7 +466,7 @@ footer{font-size:13px!important;line-height:1.55!important}
     <div class="small mute cTitle">Target country</div>
     <div class="pills" id="cPills">
       <div class="pill" data-c="MY"><span class="cN">🇲🇾 Malaysia<span class="cSay" lang="und">“Weh, best gila!”</span></span></div><div class="pill" data-c="ID"><span class="cN">🇮🇩 Indonesia<span class="cSay" lang="und">“Guys, adem banget!”</span></span></div><div class="pill" data-c="PH"><span class="cN">🇵🇭 Philippines<span class="cSay" lang="und">“Grabe, ang ganda!”</span></span></div>
-      <div class="pill" data-c="TH"><span class="cN">🇹🇭 Thailand<span class="cSay" lang="und">“ดีมากเลยอ่ะ”</span></span></div><div class="pill" data-c="VN"><span class="cN">🇻🇳 Vietnam<span class="cSay" lang="und">“Đẹp xỉu luôn á!”</span></span></div><div class="pill" data-c="BR"><span class="cN">🇧🇷 Brazil<span class="cSay" lang="und">“Gente, que lindo!”</span></span></div><div class="pill hide" data-c="LK" id="lkPill" style="grid-column:1/-1">🇱🇰 Sri Lanka (Tamil)</div><div class="pill hide" data-c="ta-IN" id="tnPill" style="grid-column:1/-1"><span class="cN">🇮🇳 Tamil Nadu<span class="cSay" lang="und">“செம்ம சூப்பர்!”</span></span></div>
+      <div class="pill" data-c="TH"><span class="cN">🇹🇭 Thailand<span class="cSay" lang="und">“ดีมากเลยอ่ะ”</span></span></div><div class="pill" data-c="VN"><span class="cN">🇻🇳 Vietnam<span class="cSay" lang="und">“Đẹp xỉu luôn á!”</span></span></div><div class="pill" data-c="BR"><span class="cN">🇧🇷 Brazil<span class="cSay" lang="und">“Gente, que lindo!”</span></span></div><div class="pill" data-c="EN" id="enPill" style="grid-column:1/-1"><span class="cN">🌐 International (English)<span class="cSay" lang="und">“You need this!”</span></span></div><div class="pill hide" data-c="LK" id="lkPill" style="grid-column:1/-1">🇱🇰 Sri Lanka (Tamil)</div><div class="pill hide" data-c="ta-IN" id="tnPill" style="grid-column:1/-1"><span class="cN">🇮🇳 Tamil Nadu<span class="cSay" lang="und">“செம்ம சூப்பர்!”</span></span></div>
     </div>
   </div>
 
@@ -695,15 +695,17 @@ var sb=window.supabase.createClient(SB_URL,SB_KEY);
 // owner dashboard: after sign-in, go back to /kolabku/admin/ if the admin page sent us here (flag valid 30 min)
 (function(){function back(){try{var v=JSON.parse(localStorage.getItem("kk_after_login")||"null");if(!v)return;localStorage.removeItem("kk_after_login");if(/^\/kolabku\/admin\/(ads\/)?$/.test(v.p)&&Date.now()-v.t<18e5)location.replace(v.p)}catch(e){try{localStorage.removeItem("kk_after_login")}catch(_){}}}sb.auth.onAuthStateChange(function(ev,s){if(s&&ev==="SIGNED_IN")back()});sb.auth.getSession().then(function(r){if(r.data.session)back()})})();
 var $=function(id){return document.getElementById(id)};
-var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic",LK:"Sri Lankan Tamil","ta-IN":"Tamil Nadu Tamil"};
+var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic",EN:"International English",LK:"Sri Lankan Tamil","ta-IN":"Tamil Nadu Tamil"};
 var LK_USERS=["wa601151280203@wa.ngambelini.com","kaarthigeyen.ramachandren.85@gmail.com"];
 try{var _q=new URLSearchParams(location.search),_qc=(_q.get("c")||"").toUpperCase();if(_qc==="IN"||_qc==="TA-IN")_qc="ta-IN";
+/* 27 Dec 2026 (owner): the 11 extra landing-page countries use one International (English) version (stored as "EN"; prices in US$) */
+var _INTL=/^(SG|SA|AE|MX|CO|TR|EG|NG|TW|BD|LK|INTL|EN)$/;if(_INTL.test(_qc))_qc="EN";
 /* no ?c=: take the country from the ad campaign (kolabku_xx), then the phone's time zone, so ad visitors never fall back to Malaysia by mistake */
 if(!_qc&&!localStorage.getItem("kk-country")){var _cm=/kolabku_([a-z]{2})\b/.exec(_q.get("utm_campaign")||"");if(!_cm){try{_cm=/kolabku_([a-z]{2})\b/.exec((JSON.parse(localStorage.getItem("kk-touch")||"null")||{}).c||"")}catch(_e){}}
- _qc=_cm?_cm[1].toUpperCase():"";if(_qc==="IN")_qc="ta-IN";
- if(!_qc){var _z="";try{_z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(_e){}_qc=/Kolkata|Calcutta/.test(_z)?"ta-IN":/Colombo/.test(_z)?"LK":/Jakarta|Makassar|Jayapura|Pontianak/.test(_z)?"ID":/Manila/.test(_z)?"PH":/Bangkok/.test(_z)?"TH":/Ho_Chi_Minh|Saigon/.test(_z)?"VN":/^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem)/.test(_z)?"BR":""}}
-if(/^(MY|ID|PH|TH|VN|BR|LK|ta-IN)$/.test(_qc)){localStorage.setItem("kk-country",_qc);localStorage.removeItem("kk-lang")}}catch(e){}
-var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK|ta-IN)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
+ _qc=_cm?_cm[1].toUpperCase():"";if(_qc==="IN")_qc="ta-IN";if(_INTL.test(_qc))_qc="EN";
+ if(!_qc){var _z="";try{_z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(_e){}_qc=/Kolkata|Calcutta/.test(_z)?"ta-IN":/Singapore|Riyadh|Dubai|Mexico_City|Monterrey|Merida|Cancun|Tijuana|Bogota|Istanbul|Cairo|Lagos|Taipei|Dhaka|Colombo/.test(_z)?"EN":/Jakarta|Makassar|Jayapura|Pontianak/.test(_z)?"ID":/Manila/.test(_z)?"PH":/Bangkok/.test(_z)?"TH":/Ho_Chi_Minh|Saigon/.test(_z)?"VN":/^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem)/.test(_z)?"BR":""}}
+if(/^(MY|ID|PH|TH|VN|BR|LK|ta-IN|EN)$/.test(_qc)){localStorage.setItem("kk-country",_qc);localStorage.removeItem("kk-lang")}}catch(e){}
+var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK|ta-IN|EN)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},Math.min(9000,Math.max(3500,String(m).length*60)))}
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.innerHTML='<span class="spin"></span> '+(label||"Working…");btn.disabled=true;kkLock(btn,true)}else{btn.innerHTML=btn.dataset.l||btn.innerHTML;btn.disabled=false;kkLock(btn,false)}}
@@ -815,7 +817,7 @@ function placeCountry(t){var c=$("cCard");if(!c)return;if(t==="video"){if(c.pare
 placeCountry("video");
 function openTab(t){placeCountry(t);document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===t)});document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==t)});window.scrollTo(0,0)}
 document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){openTab(b.dataset.t)}});
-function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);kkTN(c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
+function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);kkTN(c);try{premUI()}catch(e){}document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
 /* Tamil Nadu: TikTok is not available in India, so videos are for Instagram / YouTube / Facebook Reels; no Premium voice (English/other-language voice only). */
 function kkTN(c){try{var tn=c==="ta-IN";document.body.classList.toggle("kkTN",tn);try{kkTT(tn)}catch(e){}var t=document.querySelector('#plat .pill[data-p="tt"]');if(t)t.classList.toggle("hide",tn);if(tn&&S.plat==="tt"){S.plat="ig";document.querySelectorAll("#plat .pill").forEach(function(x){x.classList.toggle("on",x.dataset.p==="ig")})}}catch(e){}}
 /* 25 Dec 2026: TikTok is not available in India. While Tamil Nadu (ta-IN) is on, remove TikTok from every text on screen
@@ -850,7 +852,7 @@ function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(fun
 pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;var g=S.voice==="male"?"m":"f";S.perG={0:g,1:g};S.dubBufs=null;kkStopRun();try{if(window.kkPerSync)kkPerSync()}catch(e){}});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
 S.bg="blur";document.querySelectorAll("#bgRow .bgSw").forEach(function(b){b.addEventListener("click",function(){S.bg=b.dataset.bg;document.querySelectorAll("#bgRow .bgSw").forEach(function(x){x.classList.toggle("on",x===b)});if(S.res&&!RUN)drawStill()})});
 $("oDub").onchange=function(){$("dubVoice").classList.toggle("hide",!this.checked);premUI()};
-function premOK(){if(!S.session)return false;if(!ME||!ME.credits)return true;if(ME.admin)return true;var n=ME.credits.lipsync_credits;return n===undefined||n===null||n>0}
+function premOK(){if(!S.session)return false;if(S.country==="EN")return false;/* International (English): no premium English voice picked yet */if(!ME||!ME.credits)return true;if(ME.admin)return true;var n=ME.credits.lipsync_credits;return n===undefined||n===null||n>0}
 function premUI(){var ok=premOK();if(!ok)$("oPrem").checked=false;$("premBox").classList.toggle("hide",!ok||!$("oDub").checked);var n=ME&&ME.credits&&ME.credits.lipsync_credits;$("premLeft").innerHTML=(ME&&!ME.admin&&typeof n==="number")?"("+n+" <span>left</span>)":""}
 
 /* ---------- upload helper ---------- */
@@ -1644,7 +1646,7 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;window.kkApi=api;}catch(e){}
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
 function last(){if(sec.lastElementChild!==end)sec.appendChild(end)}
 new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last).observe(sec,{childList:true});wa();last()})();</script>
-<script>window.KK_EARLY_BIRD=true</script><script>if(document.documentElement.classList.contains("kk-play")){var g=document.createElement("script");g.src="/kolabku/play-billing.js?v=1";document.body.appendChild(g)}else{var k=document.createElement("script");k.src="/kolabku/pay.js?v=4";document.body.appendChild(k)}</script>
+<script>window.KK_EARLY_BIRD=true</script><script>if(document.documentElement.classList.contains("kk-play")){var g=document.createElement("script");g.src="/kolabku/play-billing.js?v=2";document.body.appendChild(g)}else{var k=document.createElement("script");k.src="/kolabku/pay.js?v=5";document.body.appendChild(k)}</script>
 <script src="/kolabku/wm.js?v=5" defer></script>
 <script src="/kolabku/policy.js?v=1" defer></script>
 <script>window.KK_SRV={url:"https://66-42-61-124.sslip.io",mode:"test"}</script>

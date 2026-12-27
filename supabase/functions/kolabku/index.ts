@@ -6,6 +6,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { makeVoicer, isPremium, creditCol, REFUND_ON_FALLBACK, elRemaining, minCredits } from "./eleven.ts"; // premium voice (ElevenLabs) + Google fallback
 import { stats } from "./stats.ts"; // admin-only owner dashboard numbers
+import { normCountry } from "./countries.ts";
 import { parseLines, speakerGenders, useAlt, altGoogleVoice, multiVoice } from "./voices.ts"; // second voice for same-gender P2
 
 const G = "https://generativelanguage.googleapis.com";
@@ -69,8 +70,10 @@ function inRoute(b: any, u: any) {
   if (isIN(b.country) && !u.admin && !inOpen().includes(b.country)) throw new E(403, "lang_hidden", "This language is coming soon.");
 }
 
-type Country = InLang | "MY" | "ID" | "PH" | "TH" | "VN" | "BR" | "SA";
-const COUNTRIES: Country[] = [...IN_LANGS, "MY", "ID", "PH", "TH", "VN", "BR", "SA"];
+// 27 Dec 2026 (owner): "EN" = International (English) for the 11 extra landing-page countries
+// (SG, SA, AE, MX, CO, TR, EG, NG, TW, BD, LK). One English version: neutral international English text and voice.
+type Country = InLang | "MY" | "ID" | "PH" | "TH" | "VN" | "BR" | "SA" | "EN";
+const COUNTRIES: Country[] = [...IN_LANGS, "MY", "ID", "PH", "TH", "VN", "BR", "SA", "EN"];
 const SLANG: Record<Country, string> = { ...IN_SLANG,
   MY: "Malaysian KL street slang as young Malaysians really talk on TikTok (Bahasa Melayu pasar mixed with Manglish, e.g. 'weh', 'bro', 'gila', 'power', 'confirm', 'best gila', 'korang', 'tak payah', 'mesti', 'lah', 'kan', 'je', 'kot', 'tu', 'ni', 'kau', 'aku', 'apasal', 'camne', 'takde', 'nak', 'dah', 'pun'). Pronouns: use 'aku'/'kau' (or Manglish 'I'/'you') like real friends and couples talk; NEVER textbook or drama Malay: no 'awak', 'saya', 'anda', 'kamu', 'sayang' (unless the original speaker literally says a pet name), no 'adakah', 'tidak', 'apakah', 'bagaimana'. Short, cheeky, punchy. Never use Indonesian words like 'banget', 'gak', 'kok'.",
   ID: "Jakarta-style Indonesian TikTok slang (bahasa gaul, e.g. 'guys', 'banget', 'gak', 'beneran', 'kece', 'bestie', 'sih', 'dong', 'cuy'). Never use Malaysian words like 'gila best', 'korang', 'tak'.",
@@ -78,27 +81,30 @@ const SLANG: Record<Country, string> = { ...IN_SLANG,
   TH: "casual Bangkok TikTok Thai, written in Thai script like a friendly แม่ค้า/live seller (e.g. 'แม่', 'ปังมาก', 'ดีย์', 'ของมันต้องมี', 'คุ้มสุดๆ', 'ตำด่วน', 'จึ้ง', 'บอกเลย', 'ตะกร้า', ending with คะ/ค่ะ/นะคะ or ครับ). Natural spoken Thai, not formal or translated-sounding.",
   VN: "casual Vietnamese TikTok slang written with full Vietnamese diacritics (e.g. 'xịn xò', 'đỉnh chóp', 'chốt đơn', 'giỏ hàng', 'mấy bà', 'nha', 'luôn', 'quá trời', 'hết nước chấm', 'mê'). Natural southern/Saigon live-seller tone, not formal or translated-sounding.",
   BR: "casual Brazilian Portuguese TikTok slang (e.g. 'gente', 'muito top', 'perfeito demais', 'vocês precisam', 'achadinho', 'tô passada', 'corre', 'link na bio', 'carrinho laranja'). Brazilian, never European Portuguese.",
+  EN: "clear, friendly, neutral international English as used by online sellers and creators worldwide (simple everyday words a non-native speaker understands, e.g. 'guys', 'you need this', 'so good', 'honestly', 'trust me', 'link in bio'). No country-specific slang (no Singlish, no Pidgin, no American or British idioms), no hard words. Natural and spoken, not formal or translated-sounding.",
   SA: "everyday Saudi Gulf Arabic as spoken on Saudi TikTok/Snapchat (Najdi/Hijazi white dialect, written in Arabic script, e.g. 'يا جماعة', 'مرة حلو', 'والله', 'يجنن', 'الحين', 'لا يفوتكم', 'وش رأيكم', 'خطير', 'بصراحة', 'كذا', 'ترى'). Warm, polite, respectful tone. NOT formal Modern Standard Arabic, NOT Egyptian (no 'أوي', 'كده', 'عايز'), NOT Levantine (no 'كتير', 'هيك', 'شو'). Use Western digits if numbers are needed.",
 };
-const NAME: Record<Country, string> = { ...IN_NAME, MY: "Malaysia", ID: "Indonesia", PH: "Philippines", TH: "Thailand", VN: "Vietnam", BR: "Brazil", SA: "Saudi Arabia" };
-const VOICE: Record<Country, string> = { ...IN_VOICE_LANG, MY: "Malay", ID: "Indonesian", PH: "Filipino (Taglish)", TH: "Thai", VN: "Vietnamese", BR: "Brazilian Portuguese", SA: "Saudi Arabic" };
-const PEOPLE: Record<Country, string> = { ...IN_PEOPLE, MY: "Malaysian", ID: "Indonesian", PH: "Filipino", TH: "Thai", VN: "Vietnamese", BR: "Brazilian", SA: "Saudi" };
-const ACCENT: Record<Country, string> = { ...IN_ACCENT, MY: "Malaysian", ID: "Indonesian", PH: "Filipino", TH: "Thai", VN: "Vietnamese", BR: "Brazilian Portuguese", SA: "Saudi Arabic" };
+const NAME: Record<Country, string> = { ...IN_NAME, MY: "Malaysia", ID: "Indonesia", PH: "Philippines", TH: "Thailand", VN: "Vietnam", BR: "Brazil", SA: "Saudi Arabia", EN: "international English-speaking markets" };
+const VOICE: Record<Country, string> = { ...IN_VOICE_LANG, MY: "Malay", ID: "Indonesian", PH: "Filipino (Taglish)", TH: "Thai", VN: "Vietnamese", BR: "Brazilian Portuguese", SA: "Saudi Arabic", EN: "neutral international English" };
+const PEOPLE: Record<Country, string> = { ...IN_PEOPLE, MY: "Malaysian", ID: "Indonesian", PH: "Filipino", TH: "Thai", VN: "Vietnamese", BR: "Brazilian", SA: "Saudi", EN: "international" };
+const ACCENT: Record<Country, string> = { ...IN_ACCENT, MY: "Malaysian", ID: "Indonesian", PH: "Filipino", TH: "Thai", VN: "Vietnamese", BR: "Brazilian Portuguese", SA: "Saudi Arabic", EN: "neutral international English" };
 const BASKET: Record<Country, string> = { ...IN_BASKETS,
   MY: "the yellow basket (beg kuning)", ID: "the yellow basket (keranjang kuning)", PH: "the yellow basket (yellow basket / dilaw na basket)",
   TH: "the TikTok basket (ตะกร้า / ตะกร้าเหลือง)", VN: "the TikTok basket (giỏ hàng / giỏ vàng)", BR: "the TikTok Shop basket (carrinho laranja / cestinha)",
   SA: "the link in bio (الرابط في البايو) — TikTok Shop is not open in Saudi Arabia, so never mention a basket, cart or TikTok Shop",
+  EN: "the link in bio — TikTok Shop is not open in most of these countries, so never mention a basket, cart or TikTok Shop",
 };
-const COVER_DEF: Record<Country, string> = { ...IN_COVER, MY: "Wajib tengok!", ID: "Wajib nonton!", PH: "Panoorin mo 'to!", TH: "ต้องดู!", VN: "Phải xem nè!", BR: "Olha isso, gente!", SA: "لازم تشوفونه!" };
+const COVER_DEF: Record<Country, string> = { ...IN_COVER, MY: "Wajib tengok!", ID: "Wajib nonton!", PH: "Panoorin mo 'to!", TH: "ต้องดู!", VN: "Phải xem nè!", BR: "Olha isso, gente!", SA: "لازم تشوفونه!", EN: "Must see!" };
 const RULES_BASE = `TikTok Shop content rules (MY/ID/PH/TH/VN/BR). Flag and avoid: medical or health claims (cure, sembuh, obat, slim/lose kg, whitening promises; Thai รักษา/หายขาด/ผอมลง/ขาวใส; Vietnamese chữa khỏi/trị dứt điểm/giảm cân/trắng da; Portuguese cura/emagrece/clareia), guarantees (100%, dijamin, pasti, confirm berkesan, รับประกัน/เห็นผลแน่นอน, cam kết/đảm bảo 100%, garantido/resultado garantido), unproven superlatives (termurah, paling best, No.1, ถูกที่สุด/ดีที่สุด, rẻ nhất/tốt nhất, o mais barato/o melhor do mundo), contact details or moving buyers off TikTok (WhatsApp, LINE, Zalo, DM, phone, links), counterfeit words (ori/original for unbranded, replica, 1:1, KW, dupe, ก๊อป/เกรดมิเรอร์, hàng fake/rep 1:1, réplica/primeira linha, other brand names), halal claims without certification, before/after promises, fake urgency or fake prices.`;
 const RULES_SA = ` Saudi Arabia extra rules (SA): TikTok Shop is not open in Saudi, so the call to action is "link in bio" (الرابط في البايو) — never a basket/cart; still no phone numbers or WhatsApp. Flag and avoid in Arabic: medical/health claims (يعالج، علاج، شفاء، يشفي، ينحف، تنزيل الوزن، تبييض مضمون), guarantees (مضمون 100%، نتيجة مضمونة، أكيد يشتغل), counterfeit words (تقليد، كوبي، ماستر كوبي، درجة أولى، طبق الأصل, other brand names), halal claims without certification (حلال 100% unless certified). Cultural care: modest wording and imagery (no revealing clothing or suggestive language), no alcohol, pork, gambling/betting, dating or adult products, no mocking or casual use of religion, Quran verses or the Prophet, no politics or royal family, respectful language to women and elders.`;
 const RULES = RULES_BASE;
-const rulesFor = (c: Country) => isIN(c) ? RULES_BASE + RULES_IN : (c === "SA" ? RULES_BASE + RULES_SA : RULES_BASE);
+const RULES_EN = ` International English extra rules (EN): TikTok Shop is not open in most of these countries, so the call to action is "link in bio" — never a basket/cart/TikTok Shop; still no phone numbers or WhatsApp. Write in simple neutral English, no local slang.`;
+const rulesFor = (c: Country) => isIN(c) ? RULES_BASE + RULES_IN : (c === "SA" ? RULES_BASE + RULES_SA : c === "EN" ? RULES_BASE + RULES_EN : RULES_BASE);
 
 class E extends Error { constructor(public status: number, public code: string, msg: string) { super(msg); } }
 const db = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const key = () => { const k = Deno.env.get("GEMINI_API_KEY"); if (!k) throw new E(500, "config", "AI key missing"); return k; };
-const ctry = (v: unknown): Country => (COUNTRIES.includes(v as Country) ? v as Country : "MY");
+const ctry = (v: unknown): Country => normCountry(v, COUNTRIES) as Country;
 const s = (v: unknown, n: number) => (typeof v === "string" || typeof v === "number" ? String(v).trim().slice(0, n) : "");
 
 function cors(req: Request) {
@@ -282,8 +288,8 @@ ${s(b.title, 80) ? "Malaysian hook title: " + s(b.title, 80) : ""}
 ${s(b.hook, 200) ? "Suggested better opening hook (Malay): " + s(b.hook, 200) : ""}
 
 Write everything in ${SLANG[c]}
-- "subs": short punchy subtitle lines (max 7 words each${c === "TH" ? "; in Thai about 25 Thai characters max, put a space between phrases" : c === "SA" ? "; Arabic script, no tashkeel/diacritics, no English words" : ""}) with the same meaning, start/end in seconds that follow the original timing, and "g" ("m" or "f") = gender of the person who says it (copy it from the original line). Each line is also spoken as a voice dub, so it MUST be short enough to say at a normal pace inside its own start-end time: about 3 words per second${c === "TH" ? " (about 10 Thai characters per second)" : ""}; shorter is better, in time order, not overlapping, inside 0-${dur.toFixed(1)}. Only write lines where someone actually speaks in the original speech: never add extra lines over parts with no speech (laughs, music, reactions, the ending). Only if the whole video has no speech at all, write voiceover lines that sell the product, spread across the video.
-- "title": on-screen hook title (max 6 words). "cta": ${s(b.kind, 20) && s(b.kind, 20) !== "sell" ? `short follow/like line in ${NAME[c]} slang that fits this ${s(b.kind, 20)} video; never mention a basket, cart, product or buying` : isIN(c) ? IN_CTA : c === "SA" ? `short closing line telling viewers the link is in the bio (e.g. "الرابط في البايو"); TikTok Shop is not open in Saudi, so never mention a basket, cart or TikTok Shop; no phone numbers` : `short closing line telling buyers to tap ${BASKET[c]} on TikTok (no phone numbers, no outside links)`}. "caption": 1-2 emojis. "hashtags": 5 hashtags popular in ${NAME[c]}. "hook_better": a stronger first-3-seconds hook line.
+- "subs": short punchy subtitle lines (max 7 words each${c === "TH" ? "; in Thai about 25 Thai characters max, put a space between phrases" : c === "SA" ? "; Arabic script, no tashkeel/diacritics, no English words" : c === "EN" ? "; plain simple English" : ""}) with the same meaning, start/end in seconds that follow the original timing, and "g" ("m" or "f") = gender of the person who says it (copy it from the original line). Each line is also spoken as a voice dub, so it MUST be short enough to say at a normal pace inside its own start-end time: about 3 words per second${c === "TH" ? " (about 10 Thai characters per second)" : ""}; shorter is better, in time order, not overlapping, inside 0-${dur.toFixed(1)}. Only write lines where someone actually speaks in the original speech: never add extra lines over parts with no speech (laughs, music, reactions, the ending). Only if the whole video has no speech at all, write voiceover lines that sell the product, spread across the video.
+- "title": on-screen hook title (max 6 words). "cta": ${s(b.kind, 20) && s(b.kind, 20) !== "sell" ? `short follow/like line in ${NAME[c]} slang that fits this ${s(b.kind, 20)} video; never mention a basket, cart, product or buying` : isIN(c) ? IN_CTA : c === "EN" ? `short closing line telling viewers the link is in the bio (e.g. "Link in bio!"); never mention a basket, cart or TikTok Shop; no phone numbers` : c === "SA" ? `short closing line telling viewers the link is in the bio (e.g. "الرابط في البايو"); TikTok Shop is not open in Saudi, so never mention a basket, cart or TikTok Shop; no phone numbers` : `short closing line telling buyers to tap ${BASKET[c]} on TikTok (no phone numbers, no outside links)`}. "caption": 1-2 emojis. "hashtags": 5 hashtags popular in ${NAME[c]}. "hook_better": a stronger first-3-seconds hook line.
 It must sound like a real local creator, not a translation. All text must obey the content rules.
 Return ONLY JSON: {"subs":[{"start":0,"end":0,"g":"m","text":""}],"title":"","cta":"","caption":"","hashtags":[""],"hook_better":""}`;
   const r = await gen([{ text: prompt }], { system: `You are KolabKu, a native ${NAME[c]} TikTok Shop copywriter and live seller. ${rulesFor(c)}`, json: true, timeout: 90000 });
@@ -302,7 +308,7 @@ async function dub(sb: any, u: any, b: any) {
   if (!lines.length) throw new E(400, "bad_input", "Nothing to dub.");
   const vFor = (m: boolean) => isIN(c) ? IN_VOICES[c][m ? "m" : "f"] : m ? "Algenib" : (c === "PH" || c === "BR" ? "Aoede" : "Kore"); const voice = vFor(b.voice === "male");
   const { sameG } = speakerGenders(lines, b.voice); // P1 and P2 same gender -> P2 gets a second voice
-  const premium = isPremium(b) && !isIN(c), col = creditCol(premium); // Premium jobs spend lipsync_credits (1 per dub); standard jobs dub_credits
+  const premium = isPremium(b) && !isIN(c) && c !== "EN", col = creditCol(premium); // Premium jobs spend lipsync_credits (1 per dub); standard jobs dub_credits
   const googleTts = async (text: string, g: string, plain = false, p2 = false) => { // standard voice (Gemini TTS) — also the premium fallback
     const prompt = plain ? text : `Say casually in a steady ${ACCENT[c]} voice: ${text}`;
     const base = g ? vFor(g === "m") : voice, alt = p2 && !!g, voiceName = alt ? altGoogleVoice(g, base) : base;
@@ -379,6 +385,8 @@ async function photoVideo(sb: any, u: any, b: any) {
   const said = (line as any).text.replace(/["\n]/g, " ").trim().slice(0, 220);
   const scene = style === "product"
     ? `Cinematic product showcase of the exact product in the photo: slow camera push-in, soft studio light, the product rotates gently, clean modern background. A ${VOICE[c]} voiceover (natural ${NAME[c]} accent, excited) says: "${said}"`
+    : c === "EN"
+    ? `A friendly, attractive young online creator, filmed vertically on a phone in a bright modern home, holds and shows the exact product from the photo to the camera, then looks into the lens and says with natural lip movement in clear, neutral international English: "${said}"`
     : c === "SA"
     ? `A friendly young Saudi TikTok creator in modest traditional clothing (a woman in a black abaya and neat hijab, or a man in a white thobe), filmed vertically on a phone in a bright, elegant Saudi home with a majlis-style seating area, holds and shows the exact product from the photo to the camera, then looks into the lens and says with natural lip movement in a Saudi Arabic accent: "${said}"`
     : `A friendly, attractive young ${PEOPLE[c]} TikTok creator, filmed vertically on a phone in a bright home setting, holds and shows the exact product from the photo to the camera, then looks into the lens and says with natural lip movement in a ${NAME[c]} accent: "${said}"`;
@@ -443,7 +451,7 @@ Return ONLY JSON: {"replies":[{"comment":"","reply":"","type":"question|praise|c
     prompt = `Make a 7-day short-video posting plan across TikTok, Instagram Reels, Facebook Reels and YouTube Shorts (say which platform each post goes to first, and reuse good videos across platforms) for a ${s(b.niche, 120) || "TikTok Shop"} seller/affiliate in ${NAME[c]}, ${Math.min(3, Math.max(1, +b.per_day || 1))} post(s) per day, using best posting times for ${NAME[c]} audiences (local time). Mix formats (demo, review, trend, live teaser, FAQ, behind the scenes). ${lang}
 Return ONLY JSON: {"days":[{"day":"Mon","posts":[{"time":"HH:MM","platform":"TikTok|IG Reels|FB Reels|YT Shorts","format":"English","hook":"slang","idea":"English one line"}]}],"tips":["English"]}`;
   }
-  const r = await gen([{ text: prompt }], { system: `You are KolabKu, a TikTok Shop growth expert for Malaysia, Indonesia, the Philippines, Thailand, Vietnam${c === "SA" ? ", Brazil and Saudi Arabia (in Saudi, TikTok Shop is not open: send buyers to the link in bio)" : " and Brazil"}. ${rulesFor(c)}`, json: true, tools });
+  const r = await gen([{ text: prompt }], { system: `You are KolabKu, a TikTok Shop growth expert for Malaysia, Indonesia, the Philippines, Thailand, Vietnam${c === "SA" ? ", Brazil and Saudi Arabia (in Saudi, TikTok Shop is not open: send buyers to the link in bio)" : c === "EN" ? ", Brazil and international English-speaking markets (there, TikTok Shop is mostly not open: send buyers to the link in bio)" : " and Brazil"}. ${rulesFor(c)}`, json: true, tools });
   await log(sb, u.id, kind);
   return { ok: true, result: (r as any).json };
 }
