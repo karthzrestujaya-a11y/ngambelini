@@ -6,6 +6,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { claimEarlyBird } from "./eb.ts";
 import { form, reprice, TARGETS } from "./reprice.ts";
+import { USD_COUNTRIES, usdLineItem } from "./usd.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -18,7 +19,7 @@ const json = (b: unknown, status = 200) =>
 const KEY = () => Deno.env.get("STRIPE_SECRET_KEY") || "";
 const SITE = "https://ngambelini.com/kolabku/app/"; // app moved to /kolabku/app/ at go-live (landing is /kolabku/)
 // India (17 Dec 2026): the app stores Tamil Nadu as "ta-IN"; pay.js sends "IN". Both map to INR.
-const CURRENCY: Record<string, string> = { MY: "myr", ID: "idr", PH: "php", TH: "thb", VN: "vnd", BR: "brl", IN: "inr", "ta-IN": "inr" };
+const CURRENCY: Record<string, string> = { MY: "myr", ID: "idr", PH: "php", TH: "thb", VN: "vnd", BR: "brl", IN: "inr", "ta-IN": "inr", ...USD_COUNTRIES };
 const PLANS: Record<string, { product: string; mode: "subscription" | "payment"; add: { video_credits: number; dub_credits: number; photo_credits: number; lipsync_credits?: number } }> = {
   starter: { product: "KolabKu Starter", mode: "subscription", add: { video_credits: 2, dub_credits: 30, photo_credits: 5 } },
   pro: { product: "KolabKu Pro", mode: "subscription", add: { video_credits: 5, dub_credits: 100, photo_credits: 15, lipsync_credits: 12 } }, // 27 Dec 2026: Pro gets 12 premium (ElevenLabs) dubs a month
@@ -41,11 +42,13 @@ async function stripe(path: string, body?: Record<string, unknown>) {
 }
 
 let priceCache: Record<string, string> | null = null;
+let productCache: Record<string, string> = {}; // product name -> Stripe product id (for the USD price_data line)
 async function priceFor(plan: string): Promise<string> {
   if (!priceCache) {
-    priceCache = {};
+    priceCache = {}; productCache = {};
     const prods = await stripe("products?active=true&limit=100");
     for (const p of prods.data) {
+      productCache[p.name] = p.id;
       const prices = await stripe(`prices?product=${p.id}&active=true&limit=10`);
       const pr = prices.data.find((x: any) => x.currency === "myr") || prices.data[0];
       if (pr) priceCache[p.name] = pr.id;
@@ -53,6 +56,12 @@ async function priceFor(plan: string): Promise<string> {
   }
   const id = priceCache[PLANS[plan].product];
   if (!id) throw new Error("Price not found for " + plan);
+  return id;
+}
+async function productFor(plan: string): Promise<string> {
+  if (!priceCache) await priceFor(plan);
+  const id = productCache[PLANS[plan].product];
+  if (!id) throw new Error("Product not found for " + plan);
   return id;
 }
 
@@ -154,6 +163,7 @@ Deno.serve(async (req) => {
         mode: p.mode,
         "line_items": { 0: plan === "doc"
           ? { price_data: { currency: "myr", unit_amount: 500, product_data: { name: "KolabKu grant document (1)" } }, quantity: 1 }
+          : currency === "usd" ? usdLineItem(plan, await productFor(plan)) // 27 Dec 2026: International (English) countries pay in US dollars
           : { price: await priceFor(plan), quantity: 1 } },
         currency: plan === "doc" ? "myr" : currency,
         success_url: (plan === "doc" ? DOC_PAGE : SITE) + "?paid={CHECKOUT_SESSION_ID}",

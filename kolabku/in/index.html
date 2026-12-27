@@ -117,7 +117,7 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
   <h2>கேள்விகள்<span class="en">Questions</span></h2>
   <details><summary><div>Slang உண்மையா, book Tamil-ஆ?<span class="en">Is it real slang or textbook Tamil?</span></div></summary><p>Chennai பேச்சு Tamil, English கலந்து. Voice பண்றதுக்கு முன்னாடி எல்லா line-ஐயும் edit பண்ணலாம்.</p><p class="en">Spoken Chennai Tamil mixed with English. You can edit every line before the voice is made.</p></details>
   <details><summary><div>எப்படி login பண்றது?<span class="en">How do I log in?</span></div></summary><p>+91 WhatsApp number மூலம். ஒரு code-ஐ எங்களுக்கு WhatsApp-ல அனுப்புனா தானா login ஆகும்.</p><p class="en">With your +91 WhatsApp number: send us a code on WhatsApp and you're logged in automatically.</p></details>
-  <details><summary><div>Cancel பண்ணலாமா?<span class="en">Can I cancel?</span></div></summary><p>ஆமா, app-க்குள்ளயே எப்போ வேணும்னாலும்.</p><p class="en">Yes, anytime inside the app.</p></details>
+  <details><summary><div>Cancel பண்ணலாமா?<span class="en">Can I cancel?</span></div></summary><p>ஆமா, Google Play-ல எப்போ வேணும்னாலும்.</p><p class="en">Yes, anytime in Google Play.</p></details>
 </div></section>
 <section class="end"><div class="wrap"><a class="btn" href="/kolabku/app/?c=IN">Free-ஆ ஆரம்பிங்க → 1 photo video + 3 dub<small>Start free → 1 photo video + 3 dubs</small></a><p class="small">Card தேவையில்லை · No card needed</p></div></section>
 </main>
@@ -131,7 +131,7 @@ seg.addEventListener("click",function(e){var t=e.target.closest("button");if(t)p
 /* payment buttons: open the app only once India (₹) payments are live in pay.js */
 fetch("/kolabku/pay.js",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){if(t.indexOf("\u20b9")<0)return;
 document.querySelectorAll(".pay").forEach(function(a){a.classList.remove("soon");a.removeAttribute("aria-disabled");a.innerHTML="Subscribe<small>Pay in the app</small>"});
-var n=document.getElementById("payNote");if(n)n.textContent="App-க்குள்ள pay பண்ணுங்க. எப்போ வேணும்னாலும் cancel பண்ணலாம். · Pay inside the app. Cancel anytime."}).catch(function(){});
+var n=document.getElementById("payNote");if(n)n.textContent="App-க்குள்ள pay பண்ணுங்க. Google Play-ல எப்போ வேணும்னாலும் cancel பண்ணலாம். · Pay inside the app. Cancel anytime in Google Play."}).catch(function(){});
 document.querySelectorAll(".pay.soon").forEach(function(a){a.addEventListener("click",function(e){if(a.classList.contains("soon"))e.preventDefault()})});
 })();
 </script>
