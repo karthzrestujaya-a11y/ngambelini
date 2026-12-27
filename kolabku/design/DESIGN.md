@@ -45,7 +45,7 @@ The light theme is the only theme. Do not bring back the old dark UI.
 
 - **Plus Jakarta Sans** (weights 400, 500, 600, 700, 800) is used for all text.
 - **Geist Mono** (weights 500, 600) is used only for codes and counters: credits ("3"), times ("0:24"), scores ("58/100"), country tags ("MY"), promo codes ("LAUNCH50").
-- **Prices are NOT mono.** Write prices ("RM18.50") in Plus Jakarta Sans 800, pink, so they match the plan name next to them.
+- **Prices are NOT mono.** Write prices ("RM18.95") in Plus Jakarta Sans 800, pink, so they match the plan name next to them.
 
 Load both fonts from Google Fonts:
 

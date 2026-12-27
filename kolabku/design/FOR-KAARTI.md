@@ -9,7 +9,7 @@ Claude: when Kaarti opens this repo, tell them about any item below that is stil
 ### 1. "Betulkan sari kata" (edit subtitles before making the video): DONE
 - Built (Dec 2026) as option (b): in step 3 the user taps a subtitle line and fixes it. The subtitles, the .srt file and the AI voice all use the edited text. When the AI voice is on, the voice for that line is made again on the next "Make video", which uses the normal voice dub credit. An edited line is never shortened automatically.
 - Tested in Chrome on desktop and with phone emulation, Malaysia and Indonesia.
-- Left open: when both speakers are the same gender, speaker 2 sounds different only because the app shifts the pitch. A real second voice needs the server change in `BACKEND-dub-two-voices.md` (Kaarti's Supabase sign-in).
+- Real second voice: DONE (27 Dec 2026). The server change in `BACKEND-dub-two-voices.md` is live (kolabku function deployment 36, repo `supabase/functions/kolabku/`). When both speakers are the same gender, speaker 2 now gets a second Google voice and the app skips its pitch shift. ElevenLabs (premium) second voices are still empty until voices are picked.
 
 ### 2. "Terbaru" with more than one video
 - In the mockup: the Recent tab lists several past videos.
@@ -44,6 +44,19 @@ Claude: when Kaarti opens this repo, tell them about any item below that is stil
 - The app sends `api("photo_edit",{path,style,notes})` with the text from `#eNotes`.
 - Example from the owner (11 Dec 2026): style Lifestyle + "Tema stay hydrated" gave a plain lifestyle photo with nothing about water.
 - Needs: on the server, make `notes` the main instruction and the style only the background. The UI now asks users to name visible things ("water drops and ice, lemon slices, gym in the back"), which helps but does not fix it.
+
+## Prices (current, 27 Dec 2026)
+Stripe (RJD Hub) and Google Play use the same prices. One active Stripe price per product, 7 currencies.
+
+| Plan | MYR | IDR | PHP | THB | VND | BRL | INR |
+|---|---|---|---|---|---|---|---|
+| Lite (monthly) | 9.95 | 32,000 | 131 | 77 | 59,000 | 13.10 | 77 |
+| Starter (monthly) | 18.95 | 68,000 | 248 | 149 | 122,000 | 24.80 | 149 |
+| Pro (monthly) | 49.91 | 167,000 | 653 | 347 | 248,000 | 59.90 | 599 |
+| Extra AI Video (one-time) | 13.91 | 41,000 | 158 | 95 | 68,000 | 16.70 | 239 |
+
+- Live `kolabku-pay` (repo `supabase/functions/kolabku-pay/`: `index.ts`, `eb.ts`, `reprice.ts`) matches this table; `reprice` resets Stripe to these values.
+- Play prices are saved as draft in Play Console (not activated).
 
 ## Changed by the owner's request (for Kaarti to know, 10 Dec 2026)
 

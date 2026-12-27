@@ -1,7 +1,6 @@
-# Backend change waiting for approval: a real second voice for P2 (kolabku edge function, `dub` action)
+# Backend change (DONE, live 27 Dec 2026): a real second voice for P2 (kolabku edge function, `dub` action)
 
-Status: NOT deployed. The live `kolabku` function source is not in this repo; this was written against
-the last local copy (8 Dec 2026, `dub()` around line 246). Apply to the live source, then deploy only after the owner's OK.
+Status: DONE, live 27 Dec 2026 (kolabku function deployment 36, owner's OK). Live source is now in this repo under `supabase/functions/kolabku/` (`voices.ts` holds the second-voice logic, tests in `voices_test.ts`). The text below is the original plan.
 
 ## Why
 The app (branch `kolabku-e2e`) now sends, for every voice line:
