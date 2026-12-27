@@ -79,7 +79,9 @@ h1{margin:10px 0 6px;font-size:27px;line-height:1.18}
     [].forEach.call(document.querySelectorAll(".cty button"),function(b){b.setAttribute("aria-pressed",b.dataset.c===sel?"true":"false")});
   }
   [].forEach.call(document.querySelectorAll(".cty button"),function(b){b.onclick=function(){sel=b.dataset.c;draw()}});
-  function log(ev,d){try{fetch("https://okotkpoagvnrktpsftap.supabase.co/rest/v1/events",{method:"POST",keepalive:true,headers:{"apikey":"sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({sid:localStorage.getItem("nbn-sid")||"",ev:ev,src:window.nbnSrc?window.nbnSrc("direct"):"direct",detail:String(d||"").slice(0,120)})}).catch(function(){})}catch(e){}}
+  /* 27 Dec 2026: first-time visitors had no nbn-sid, so the visit was sent with an empty sid and rejected (401); make one like attrib.js does. */
+  function nbnSid(){var s="";try{s=localStorage.getItem("nbn-sid");if(!s){s=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("nbn-sid",s);}}catch(e){s="x"+Math.random().toString(36).slice(2,14);}return s;}
+  function log(ev,d){try{fetch("https://okotkpoagvnrktpsftap.supabase.co/rest/v1/events",{method:"POST",keepalive:true,headers:{"apikey":"sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({sid:nbnSid(),ev:ev,src:window.nbnSrc?window.nbnSrc("direct"):"direct",detail:String(d||"").slice(0,120)})}).catch(function(){})}catch(e){}}
   log("visit","cuti_landing");
   document.getElementById("goWa").addEventListener("click",function(){log("visit","cuti_wa_"+sel)});
   document.getElementById("goG").addEventListener("click",function(){log("visit","cuti_google_"+sel)});
