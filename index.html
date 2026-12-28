@@ -1495,7 +1495,7 @@ const isOrd = c => c.status==='confirmed' || (c.status==='waiting' && Number(c.c
 function renderTabung(rows){
   if(!$('tbTotal')) return;
   rows = rows || [];
-  const share = c => (c.commission_rm != null ? Number(c.commission_rm) : Number(c.price_rm||0)*0.04) * CUSTOMER_SHARE;
+  const share = c => (c.platform && c.platform !== 'shopee') ? 0 : (c.commission_rm != null ? Number(c.commission_rm) : Number(c.price_rm||0)*0.04) * CUSTOMER_SHARE; /* 28 Dec 2026 (Kaarti): cash back only for Shopee purchases */
   const real = rows.filter(c => (Number(c.price_rm)>0 || Number(c.commission_rm)>0) && ['waiting','confirmed','received','paid'].includes(c.status));
   const wait = real.filter(isOrd).reduce((a,c)=>a+share(c),0); /* 30 Oct: a tap alone ('waiting') is NOT cash back; only counts once the order is confirmed */
   const conf = real.filter(c=>c.status==='received').reduce((a,c)=>a+share(c),0);
@@ -1530,7 +1530,7 @@ function renderTabung(rows){
 function renderEarnDash(rows){
   const D=$('earnDash'); if(!D) return; if(!USER){ D.hidden=true; return; }
   const ms=LANG==='ms';
-  const share = c => (c.commission_rm != null ? Number(c.commission_rm) : Number(c.price_rm||0)*0.04) * CUSTOMER_SHARE;
+  const share = c => (c.platform && c.platform !== 'shopee') ? 0 : (c.commission_rm != null ? Number(c.commission_rm) : Number(c.price_rm||0)*0.04) * CUSTOMER_SHARE; /* 28 Dec 2026 (Kaarti): cash back only for Shopee purchases */
   const by = st => (rows||[]).filter(c=>c.status===st);
   const taps=(rows||[]).length, ord=(rows||[]).filter(isOrd), noOrder=taps-ord.length-by('received').length-by('paid').length;
   const rec=by('received'), pd=by('paid');
@@ -1552,7 +1552,7 @@ function renderEarnDash(rows){
 }
 async function loadMySavings(){
   if(!sb || !USER) return;
-  let { data, error } = await sb.from('clicks').select('saving_rm, price_rm, clicked_at, confirmed_at, status, commission_rm, paid_at, search_term').eq('user_id', USER.id);
+  let { data, error } = await sb.from('clicks').select('saving_rm, price_rm, clicked_at, confirmed_at, status, commission_rm, paid_at, search_term, platform').eq('user_id', USER.id);
   if(error){ ({ data } = await sb.from('clicks').select('saving_rm, price_rm, clicked_at, confirmed_at, status, search_term').eq('user_id', USER.id)); }
   if(!data) return;
   const m0 = new Date(); m0.setDate(1); m0.setHours(0,0,0,0);
@@ -1564,7 +1564,7 @@ async function loadMySavings(){
   state.allSaved = conf.reduce((a,c)=>a+Number(c.saving_rm||0),0);
   state.buys = conf.length;
   // Customer gets 40% of our commission (NBN keeps 60%). Use the real commission from the affiliate report once entered; until then estimate at 4% of price.
-  const share = c => (c.commission_rm != null ? Number(c.commission_rm) : Number(c.price_rm||0)*0.04) * CUSTOMER_SHARE;
+  const share = c => (c.platform && c.platform !== 'shopee') ? 0 : (c.commission_rm != null ? Number(c.commission_rm) : Number(c.price_rm||0)*0.04) * CUSTOMER_SHARE; /* 28 Dec 2026 (Kaarti): cash back only for Shopee purchases */
   state.ret = conf.filter(c=>c.status==='confirmed' || c.status==='received').reduce((a,c)=>a+share(c),0);
   state.paidOut = conf.filter(c=>c.status==='paid').reduce((a,c)=>a+share(c),0);
   try{ const { data: rf } = await sb.rpc('my_referrals'); window.__ref = rf || null; }catch(e){ window.__ref = null; }
