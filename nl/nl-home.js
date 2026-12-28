@@ -47,7 +47,7 @@
 
   function box(loggedIn) {
     var w = document.createElement("div"); w.className = "nlx"; w.id = "nlxBox";
-    announce();
+    /* 28 Dec 2026 (Kaarti): Balik Sekolah 2027 / Back to School banner removed from NestLearn.One. */
     if (loggedIn) return;
     w.innerHTML =
       '<div class="nlx-card" id="nlxCard"><p class="nlx-k">CUBA DULU · TRY FIRST</p>' +
