@@ -42,7 +42,10 @@
     busonline: "https://invl.me/clobdr2", expedia: "https://invl.me/clobdr7", kkday: "https://invl.me/clobdr9", pelago: "https://invl.me/clobdrc",
     airasia: "https://invl.me/clobdr1", airpaz: "https://invl.me/clobdrf", tiketcom: "https://invl.app/clob6ci", accorplus: "https://invl.me/clo63wz",
     travelinsurance: "https://checkdi.com/th/pass/thailand-pass?lg=en&affid=AG13286", carinsurance: "https://checkdi.com/th/car/foreign-car?lg=en&affid=AG13286",
-    bikeinsurance: "https://checkdi.com/th/motorbike/foreign-bike?lg=en&affid=AG13286"
+    bikeinsurance: "https://checkdi.com/th/motorbike/foreign-bike?lg=en&affid=AG13286",
+    // 28 Dec 2026 (Kaarti): TrainPal (trains) and Kiwi (flights) stay hidden until their affiliate links are approved.
+    // To switch one on: put its tracked link here AND in static.js CFG.partners (approved:true, url). Empty = no card anywhere.
+    trainpal: "", kiwi: ""
   };
   var LOGO = { traveloka: "png", tripcom: "png", klook: "png", easybook: "png", busonline: "png", airpaz: "png", expedia: "png", kkday: "svg", pelago: "svg", airasia: "svg", esim: "png" };
   var SHOPEE_AFF = "12111910001", SB = "https://okotkpoagvnrktpsftap.supabase.co/rest/v1/events", KEY = "sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
@@ -85,12 +88,13 @@
     var hotel = [it("tripcom", "Trip.com", "Hotel di " + c1, "Hotels in " + c1)];
     if (sea) hotel.push(it("traveloka", "Traveloka", "Hotel & homestay", "Hotels & homestays"));
     if (cc === "ID") hotel.push(it("tiketcom", "Tiket.com", "Hotel & kereta api", "Hotels & trains", "🚆"));
-    hotel.push(it("expedia", "Expedia", "Hotel & resort", "Hotels & resorts"), it("airasia", "AirAsia", "Tiket penerbangan", "Flights"), it("airpaz", "Airpaz", "Tiket penerbangan", "Flight tickets"), it("accorplus", "Accor Plus", "Keahlian hotel Accor", "Accor hotel membership", "🏨"));
+    hotel.push(it("expedia", "Expedia", "Hotel & resort", "Hotels & resorts"), it("airasia", "AirAsia", "Tiket penerbangan", "Flights"), it("airpaz", "Airpaz", "Tiket penerbangan", "Flight tickets"), it("kiwi", "Kiwi.com", "Tiket penerbangan murah", "Cheap flights", "✈️"), it("accorplus", "Accor Plus", "Keahlian hotel Accor", "Accor hotel membership", "🏨"));
     var tours = [it("klook", "Klook", "Tiket & tour di " + cn, "Tickets & tours in " + cn), it("kkday", "KKday", "Tarikan & tour", "Attractions & tours"), it("pelago", "Pelago", "Aktiviti", "Activities")];
     var go = [];
     if (cc === "MY" || cc === "SG" || cc === "TH") go.push(it("easybook", "EasyBook", cc === "MY" ? "Bas, feri & ETS" : "Bas dari / ke Malaysia", cc === "MY" ? "Bus, ferry & ETS" : "Buses from / to Malaysia"), it("busonline", "Bus Online Ticket", "Tiket bas ekspres", "Express bus tickets"));
     if (cc === "ID") go.push(it("tiketcom", "Tiket.com", "Kereta api (Whoosh)", "Trains (Whoosh)", "🚆"), it("easybook", "EasyBook", "Feri JB ↔ Batam", "Ferry JB ↔ Batam"));
     if (!go.length) go.push(it("klook", "Klook", "Pas pengangkutan & transfer", "Transport passes & transfers"));
+    go.push(it("trainpal", "TrainPal", "Tiket kereta api", "Train tickets", "🚆")); // hidden while PF.trainpal / CFG has no approved link
     var es = [(cc === "MY" || cc === "TH") ? it("esim", "Klook eSIM", "eSIM 5G Malaysia + Thailand", "5G eSIM Malaysia + Thailand") : it("klook", "Klook", "Cari eSIM " + cn, "Find an eSIM for " + cn)];
     if (cc === "TH") es.push(it("travelinsurance", "CheckDi", "Insurans perjalanan", "Travel insurance", "🛡️"), it("carinsurance", "CheckDi", "Insurans kereta di Thai", "Car insurance in Thailand", "🚗"), it("bikeinsurance", "CheckDi", "Insurans motosikal", "Motorbike insurance", "🏍️"));
     return [["hotel", L("Hotel & penerbangan", "Hotels & flights"), hotel], ["tour", L("Tour & tiket", "Tours & tickets"), tours],
