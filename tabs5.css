@@ -1,0 +1,43 @@
+/* NBN 5-tab layout (30 Dec 2026). Reuses the brand navy #14254B and yellow #FFE378. */
+html body .tabbar #tabSoon{display:none!important}
+html body .tabbar.tabs5{max-width:456px!important;display:flex!important;justify-content:space-between!important;padding:4px!important;height:auto!important;min-height:60px}
+html body .tabbar.tabs5 button{flex:1 1 0;min-width:0!important;min-height:52px;height:auto;padding:2px 0!important;font-size:11px!important;line-height:1.1;white-space:nowrap}
+html body .tabbar.tabs5 button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .tabbar.tabs5 button svg{padding:6px 12px!important}
+@media (max-width:360px){html body .tabbar.tabs5 button svg{padding:6px 8px!important}html body .tabbar.tabs5 button{font-size:10.5px!important}}
+
+.t5{color:#14254B;min-width:0}
+.t5 *{box-sizing:border-box}
+.t5-hd h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.3px}
+.t5-hd p{margin:4px 0 0;font-size:13.5px;color:#5B6478}
+.t5-halal{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #E3E6EE;border-radius:16px;padding:10px 12px 10px 14px}
+.t5-hl-t b{display:block;font-size:15px}.t5-hl-t small{font-size:12px;color:#5B6478}
+.t5-halal button{flex:none;width:60px;height:44px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.t5-halal button i{position:relative;display:block;width:52px;height:30px;border-radius:99px;background:#C9CED9;transition:background .2s}
+.t5-halal button i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.t5-halal.on button i{background:#1E8A4C}.t5-halal.on button i::after{transform:translateX(22px)}
+.t5-halal button:focus-visible{outline:3px solid #14254B;outline-offset:2px;border-radius:12px}
+.t5-pass{display:flex;gap:12px;align-items:flex-start;background:#FFF6D1;border:1.5px solid #F2CF4A;border-radius:16px;padding:12px 14px;color:#14254B}
+.t5-pass-ic{font-size:26px;line-height:1}
+.t5-pass b{display:block;font-size:14.5px}.t5-pass small{display:block;font-size:12.5px;color:#5B6478;margin-top:2px}
+.t5-pass-st{margin-top:6px;font-size:13px}.t5-pass-st b{display:inline;font-size:16px}
+.t5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t5-ct{display:flex;flex-direction:column;gap:2px;min-height:84px;background:#fff;border:1px solid #E3E6EE;border-radius:16px;padding:12px;text-decoration:none;color:#14254B}
+.t5-ct:hover{border-color:#F2CF4A}
+.t5-fl{font-size:24px;line-height:1.1}.t5-ct b{font-size:15px}.t5-ct small{font-size:12px;color:#5B6478}
+.t5-link{min-height:44px;border:1px solid #E3E6EE;background:#fff;border-radius:14px;font-weight:700;color:#14254B;font-size:14px;padding:0 14px;width:100%}
+.t5-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;max-width:100%}
+.t5-chips::-webkit-scrollbar{display:none}
+.t5-chips button{flex:none;min-height:44px;border:1px solid #E3E6EE;background:#fff;border-radius:99px;padding:0 14px;font-size:13.5px;font-weight:600;color:#14254B;white-space:nowrap}
+.t5-chips button.on{background:#FFE378;border-color:#F2CF4A;font-weight:800}
+.t5-q{width:100%;min-height:44px;border:1px solid #E3E6EE;border-radius:14px;padding:0 14px;font-size:15px;background:#fff;color:#14254B}
+.t5-cnt{margin:0;font-size:13px;color:#5B6478}
+.t5-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.t5-it{background:#fff;border:1px solid #E3E6EE;border-radius:16px;padding:12px 14px;min-width:0}
+.t5-it-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.t5-it-h b{font-size:15px;overflow-wrap:anywhere}
+.t5-tag{flex:none;font-size:11px;font-weight:800;color:#fff;background:#1E8A4C;border-radius:99px;padding:3px 8px}
+.t5-it small{display:block;font-size:12.5px;color:#5B6478;margin-top:2px}
+.t5-it p{margin:6px 0 0;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.t5-map{display:inline-flex;align-items:center;min-height:44px;min-width:64px;margin-top:2px;font-weight:700;color:#1E4A8A;text-decoration:none;font-size:14px}
+@media (min-width:700px){.t5-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

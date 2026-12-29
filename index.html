@@ -1124,13 +1124,29 @@ body.on-cats .tabbar{z-index:70!important}
 <section id="soon" class="view" hidden style="flex-direction:column;gap:12px"><div class="soon-hero"><small>Coming your way</small><b>More ways to save</b><span>Price alerts, shop comparisons and new reward partners are nearly here. Rezeki kita, kita kongsi.</span></div><a class="soon-card" href="/travel/my/" style="display:block;text-decoration:none;color:inherit;border:2px solid #C9A227"><div class="soon-row"><div class="soon-ic">🇲🇾</div><div><div class="soon-t">Travel Malaysia</div><div class="soon-d">Free guides: 62 places, kids&#39; spots, AI road trips</div></div><div class="soon-pill" style="background:#8B1E1E;color:#fff">NEW ›</div></div></a><a class="soon-card" href="/travel/" style="display:block;text-decoration:none;color:inherit;border:2px solid #C9A227"><div class="soon-row"><div class="soon-ic">🇹🇭</div><div><div class="soon-t">Travel Thailand</div><div class="soon-d">Halal food, border, hotels &amp; AI helper</div></div><div class="soon-pill" style="background:#8B1E1E;color:#fff">NEW ›</div></div></a><a class="soon-card" href="/travel/id/" style="display:block;text-decoration:none;color:inherit;border:2px solid #C9A227"><div class="soon-row"><div class="soon-ic">🇮🇩</div><div><div class="soon-t">Travel Indonesia</div><div class="soon-d">21 towns: Batam, Bali, Bandung &amp; more · AI helper</div></div><div class="soon-pill" style="background:#8B1E1E;color:#fff">NEW ›</div></div></a><div class="soon-card"><div class="soon-row"><div class="soon-ic">🏬</div><div><div class="soon-t">More shops</div><div class="soon-d">Buy from more shops, one app</div></div><div class="soon-pill" style="background:#1E4A8A;color:#fff">OPEN NOW ›</div></div><div class="soon-shops"><i>Sephora</i><i>Watsons</i><i>JD Sports</i><i>Xiaomi</i></div></div><div class="soon-card"><div class="soon-row"><div class="soon-ic">⚖️</div><div><div class="soon-t">Compare prices across shops</div><div class="soon-d">See the same item side by side</div></div><div class="soon-pill">SOON</div></div></div><div class="soon-card"><div class="soon-row"><div class="soon-ic">🔔</div><div><div class="soon-t">Price alerts</div><div class="soon-d">We alert you when the price changes</div></div><div class="soon-pill">SOON</div></div></div><div class="soon-card"><div class="soon-row"><div class="soon-ic">📸</div><div><div class="soon-t">Snap &amp; Earn</div><div class="soon-d">Share a shelf price, get rewarded</div></div><div class="soon-pill">SOON</div></div></div><div class="soon-card"><div class="soon-row"><div class="soon-ic">🛒</div><div><div class="soon-t">Auto-buy regular items</div><div class="soon-d">Never forget your monthly basics</div></div><div class="soon-pill">LATER</div></div></div></section>
   <!-- COMPARE -->
   <section id="compare" class="view" hidden style="flex-direction:column;gap:12px"></section>
+  <section id="book" class="view t5" hidden style="flex-direction:column;gap:14px">
+    <div class="t5-hd"><h2>Tempah percutian</h2><p>Panduan, hotel dan Pas Travel untuk 11 negara.</p></div>
+    <div class="t5-halal-slot"></div>
+    <div class="t5-pass" id="t5PassBook"></div>
+    <div class="t5-grid" id="t5Countries"></div>
+    <button type="button" class="t5-link" id="t5Cats">Semua kategori kedai ›</button>
+  </section>
+  <section id="makan" class="view t5" hidden style="flex-direction:column;gap:14px">
+    <div class="t5-hd"><h2>Makan</h2><p>Tempat makan di 11 negara. Suis Halal tapis senarai ini dan panduan travel.</p></div>
+    <div class="t5-halal-slot"></div>
+    <div class="t5-chips" id="t5MkCtry" role="tablist" aria-label="Negara"></div>
+    <input type="search" class="t5-q" id="t5MkQ" placeholder="Cari nama, bandar…" aria-label="Cari tempat makan">
+    <p class="t5-cnt" id="t5MkCnt" aria-live="polite"></p>
+    <div class="t5-list" id="t5MkList"></div>
+  </section>
 </div>
-<nav class="tabbar" aria-label="Main">
-  <button type="button" id="tabHome" class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tabHome">Home</span></button>
-  
-  <button type="button" id="tabSave"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4"/></svg><span data-t="tabSave">Wallet</span></button>
-  <button type="button" id="tabSoon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-t="tabCats">Categories</span></button>
-  <button type="button" id="tabMe"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="tabMe">Profile</span></button>
+<nav class="tabbar tabs5" aria-label="Main">
+  <button type="button" id="tabHome" class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Utama</span></button>
+  <button type="button" id="tabBook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>Tempah</span></button>
+  <button type="button" id="tabSave"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4"/></svg><span>Duit Balik</span></button>
+  <button type="button" id="tabMakan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg><span>Makan</span></button>
+  <button type="button" id="tabMe"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Saya</span></button>
+  <button type="button" id="tabSoon" hidden tabindex="-1" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-t="tabCats">Categories</span></button>
 </nav>
 <div class="toast" id="toast" hidden></div>
 <div class="pbox" id="pbox" hidden role="status" aria-live="polite"><div class="card">
@@ -1247,7 +1263,7 @@ function save(){ try{ localStorage.setItem('nbn-test', JSON.stringify(state)); }
 
 let LASTVIEW = 'home';
 function show(view){
-  for(const v of ['join','home','results','compare','wallet','me','admin','privacy','soon']){ const el=$(v); el.hidden = v!==view; if(v===view) el.style.display='flex'; }
+  for(const v of ['join','home','results','compare','wallet','me','admin','privacy','soon','book','makan']){ const el=$(v); el.hidden = v!==view; if(v===view) el.style.display='flex'; }
   document.body.classList.toggle('on-home', view==='home');
   const gb=$('guestBar'); if(gb){ gb.hidden = !(view==='home' && sb && !USER); if(!gb.hidden){ gb.style.display='flex'; $('guestTxt').textContent = GUEST_TXT[LANG] || GUEST_TXT.en; } }
   const PT = { wallet: () => t('yourSavings') + ($('savMonth').textContent ? ' ' + $('savMonth').textContent : ''), me: () => (LANG==='en'?'Profile':t('me')), soon: () => (LANG==='en'?'Explore':'Coming soon'), admin: () => 'Admin', results: () => t('tabHome') };
@@ -1719,7 +1735,7 @@ function browseTag(c){
   $('elsewhere').hidden = true;
   show('results');
 }
-function setTab(id){ ['tabHome','tabSave','tabSoon','tabMe'].forEach(t=>$(t).classList.toggle('on', t===id)); }
+function setTab(id){ ['tabHome','tabBook','tabSave','tabMakan','tabSoon','tabMe'].forEach(t=>$(t).classList.toggle('on', t===id)); }
 $('tabHome').onclick = () => { setTab('tabHome'); show('home'); };
 $('sfPhoto').onclick = () => { $('scanFail').hidden = true; $('photoBtn').click(); };
 $('sfType').onclick = () => { $('scanFail').hidden = true; $('q').focus(); };
@@ -2389,6 +2405,8 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
 <script src="/cbjar.js?v=2612251400"></script>
 <script src="/rewards.js?v=2612251400"></script>
 <script src="/offline.js"></script>
+<link rel="stylesheet" href="/tabs5.css?v=2612301">
+<script src="/tabs5.js?v=2612301"></script>
 <script>
 /* Categories tab (Figma 86:258): a grid of the same categories as the Home row. Tap = same as tapping that category on Home. */
 (function(){
