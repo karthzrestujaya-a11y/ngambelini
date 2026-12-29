@@ -1,7 +1,7 @@
 -- NBN: Shopee purchase of RM50 or more = 1 free Travel Pass (Kaarti, 30 Dec 2026).
 -- NOT RUN YET. Review, then run once in the Supabase SQL editor AFTER travel_pay.sql and pilot_stats.sql.
 -- Safe to run more than once.
--- Rule: when a Shopee click (clicks.platform is Shopee (any letter case), price_rm >= 50) becomes confirmed / received / paid,
+-- Rule: when a Shopee click (platform is Shopee (listing platform first, then clicks.platform, any letter case), price_rm >= 50) becomes confirmed / received / paid,
 -- the member earns ONE free pass for that order (one order = one pass, never twice, even if the status moves back and forth).
 -- A free pass is kept as a credit; the member uses it to add 7 days to travel_profiles.pass_until (same length as a paid pass).
 
@@ -27,7 +27,7 @@ create or replace function public.travel_free_pass_award()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if new.user_id is not null
-     and lower(coalesce(new.platform, 'shopee')) = 'shopee'
+     and lower(coalesce((select l.platform from listings l where l.id = new.listing_id), new.platform, 'shopee')) = 'shopee'
      and coalesce(new.price_rm, 0) >= 50
      and new.status in ('confirmed', 'received', 'paid') then
     insert into travel_free_passes(user_id, click_id, order_rm)
@@ -39,7 +39,7 @@ end $$;
 revoke all on function public.travel_free_pass_award() from public, anon, authenticated;
 
 drop trigger if exists clicks_free_pass on public.clicks;
-create trigger clicks_free_pass after insert or update of status, price_rm on public.clicks
+create trigger clicks_free_pass after insert or update of status, price_rm, platform, listing_id on public.clicks
   for each row execute function public.travel_free_pass_award();
 
 -- Back-fill orders that already qualify (runs once; duplicates are skipped).
@@ -47,7 +47,7 @@ insert into public.travel_free_passes(user_id, click_id, order_rm, earned_at)
 select c.user_id, c.id, c.price_rm, coalesce(c.confirmed_at, now())
   from public.clicks c
  where c.user_id is not null
-   and lower(coalesce(c.platform, 'shopee')) = 'shopee'
+   and lower(coalesce((select l.platform from listings l where l.id = c.listing_id), c.platform, 'shopee')) = 'shopee'
    and coalesce(c.price_rm, 0) >= 50
    and c.status in ('confirmed', 'received', 'paid')
 on conflict (click_id) do nothing;

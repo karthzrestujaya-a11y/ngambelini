@@ -28,21 +28,48 @@
   paintSw();
   function placeSw(view) { var slot = document.querySelector('#' + view + ' .t5-halal-slot'); if (slot && sw.parentNode !== slot) slot.appendChild(sw); }
 
-  /* ---------- free Travel Pass rule card ---------- */
-  var PASS = null;
+  /* ---------- free Travel Pass rule card + "Guna Pas" ---------- */
+  var PASS = null, PMSG = '', PBUSY = false;
+  function hasSb() { return typeof sb !== 'undefined' && sb && typeof sb.rpc === 'function'; }
+  function loggedIn() { return typeof USER !== 'undefined' && !!USER; }
   function passHtml() {
     var st = '';
     if (PASS) st = '<div class="t5-pass-st"><b>' + (PASS.available | 0) + '</b> pas percuma sedia digunakan' + (PASS.earned ? ' · ' + (PASS.earned | 0) + ' diperoleh' : '') + '</div>';
-    return '<div class="t5-pass-ic" aria-hidden="true">🎟️</div><div><b>Beli di Shopee RM50 ke atas = 1 Pas Travel percuma</b>' +
-      '<small>Pas diberi bila pesanan Shopee anda disahkan. Satu pesanan, satu pas.</small>' + st + '</div>';
+    return '<div class="t5-pass-ic" aria-hidden="true">🎟️</div><div class="t5-pass-b"><b>Beli di Shopee RM50 ke atas = 1 Pas Travel percuma</b>' +
+      '<small>Pas diberi bila pesanan Shopee anda disahkan. Satu pesanan, satu pas. Satu pas = 7 hari Pas Travel.</small>' + st +
+      '<button type="button" class="t5-use"' + (PBUSY ? ' disabled' : '') + '>' + (PBUSY ? 'Sebentar…' : 'Guna Pas') + '</button>' +
+      '<p class="t5-pass-msg" role="status" aria-live="polite">' + esc(PMSG) + '</p></div>';
   }
   function paintPass() {
-    ['t5PassBook', 't5PassWallet'].forEach(function (id) { var e = $(id); if (e) e.innerHTML = passHtml(); });
+    ['t5PassBook', 't5PassWallet'].forEach(function (id) {
+      var e = $(id); if (!e) return; e.innerHTML = passHtml();
+      var b = e.querySelector('.t5-use'); if (b) b.onclick = usePass;
+    });
+  }
+  function fnMissing(err) {
+    var m = String((err && (err.message || err.code)) || '');
+    return /PGRST202|42883|does not exist|Could not find the function|schema cache/i.test(m) || (err && err.status === 404);
+  }
+  var MS = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+  function fmtDate(d) { d = new Date(d); return isNaN(d) ? '' : d.getDate() + ' ' + MS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function usePass() {
+    if (PBUSY) return;
+    if (!hasSb()) { PMSG = 'Tak dapat sambung sekarang. Cuba lagi sebentar.'; paintPass(); return; }
+    if (!loggedIn()) { PMSG = 'Log masuk dulu untuk guna pas percuma (tab Saya).'; paintPass(); return; }
+    PBUSY = true; PMSG = ''; paintPass();
+    var done = function (msg) { PBUSY = false; PMSG = msg; paintPass(); };
+    try {
+      sb.rpc('use_free_pass').then(function (r) {
+        if (!r || r.error) { done(fnMissing(r && r.error) ? 'Pas percuma belum dibuka lagi. Akan datang tidak lama lagi.' : 'Tak berjaya. Cuba lagi sebentar.'); return; }
+        if (!r.data) { done('Tiada pas percuma lagi. Beli di Shopee RM50 ke atas melalui NBN untuk dapat satu.'); return; }
+        done('Pas Travel aktif sehingga ' + fmtDate(r.data) + '. Selamat bercuti!'); loadPass();
+      }, function () { done('Tak berjaya. Cuba lagi sebentar.'); });
+    } catch (e) { done('Tak berjaya. Cuba lagi sebentar.'); }
   }
   function loadPass() {
     try {
       /* sb / USER are globals from index.html; function exists only after the SQL file is run */
-      if (typeof sb === 'undefined' || !sb || typeof USER === 'undefined' || !USER) return;
+      if (!hasSb() || !loggedIn()) return;
       sb.rpc('my_free_passes').then(function (r) { if (r && !r.error && r.data) { PASS = Array.isArray(r.data) ? r.data[0] : r.data; paintPass(); } }, function () {});
     } catch (e) {}
   }
@@ -114,11 +141,22 @@
   }
 
   /* ---------- tab wiring ---------- */
+  /* The 5 tab screens get Malay headings that match the tab names. Other screens keep the user's language. */
+  var TITLE = { wallet: function () { return 'Duit Balik · ' + MS[new Date().getMonth()]; }, me: function () { return 'Saya'; }, soon: function () { return 'Semua kategori'; }, book: null, makan: null, home: null };
+  function fixTitle(view) {
+    var pt = $('pageTitle'); if (!pt || !(view in TITLE)) return;
+    var f = TITLE[view];
+    pt.textContent = f ? f() : ''; document.body.classList.toggle('has-title', !!f);
+  }
+  if (typeof window.show === 'function') {
+    var _show = window.show;
+    window.show = function (view) { var r = _show.apply(this, arguments); try { fixTitle(view); if (view === 'book' || view === 'makan') placeSw(view); } catch (e) {} return r; };
+  }
   function go(tab, view) {
     if (typeof setTab === 'function') setTab(tab);
     placeSw(view);
     if (typeof show === 'function') show(view);
-    var pt = $('pageTitle'); if (pt) { pt.textContent = ''; document.body.classList.remove('has-title'); }
+    fixTitle(view);
   }
   var tb = $('tabBook'); if (tb) tb.onclick = function () { go('tabBook', 'book'); loadPass(); };
   var tk = $('tabMakan'); if (tk) tk.onclick = function () { go('tabMakan', 'makan'); if (!MK.loaded || !MK.cache[MK.c]) loadMakan(); else drawMakan(); };

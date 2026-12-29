@@ -41,3 +41,8 @@ html body .tabbar.tabs5 button svg{padding:6px 12px!important}
 .t5-it p{margin:6px 0 0;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
 .t5-map{display:inline-flex;align-items:center;min-height:44px;min-width:64px;margin-top:2px;font-weight:700;color:#1E4A8A;text-decoration:none;font-size:14px}
 @media (min-width:700px){.t5-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.t5-pass-b{min-width:0;flex:1}
+.t5-use{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#14254B;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.t5-use[disabled]{opacity:.6;cursor:wait}
+.t5-pass-msg{margin:6px 0 0;font-size:13px;font-weight:600;color:#14254B}
+.t5-pass-msg:empty{display:none}

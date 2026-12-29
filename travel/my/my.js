@@ -4,6 +4,9 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = { get: (k, d) => { try { const v = localStorage.getItem("nbnm_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem("nbnm_" + k, JSON.stringify(v)); } catch (e) {} } };
+// One Halal switch shared with the NBN app (localStorage "nbn-halal", default on; 30 Dec 2026).
+const nbnHal = () => { try { let v = localStorage.getItem("nbn-halal"); if (v === null) v = localStorage.getItem("nbn-world-halal"); return v !== "0"; } catch (e) { return true; } };
+const nbnHalSet = (on) => { try { localStorage.setItem("nbn-halal", on ? "1" : "0"); localStorage.setItem("nbn-world-halal", on ? "1" : "0"); } catch (e) {} };
 const state = { lang: (() => { try { return (localStorage.getItem("nbn_lang") || "").replace(/"/g, "") || store.get("lang", "ms"); } catch (e) { return store.get("lang", "ms"); } })(), town: store.get("town", "Kuala Lumpur"), me: null, cfg: null, data: {}, plan: store.get("plan", null) };
 const L = (ms, en) => { if (state.lang === "en") return en; if (state.lang === "ms") return ms; const t = state.i18n && state.i18n[ms + "|" + en]; return (t && t[state.lang]) || en; };
 const LANG_CYCLE = ["ms", "en", "zh", "ta"]; const LANG_LABEL = { ms: "BM", en: "EN", zh: "中文", ta: "தமிழ்" };
@@ -211,7 +214,7 @@ function renderPlan(box) {
   if (p && p.id) fxAfterPlan(box.firstElementChild || box, p);
 }
 views.eat = async (el) => {
-  const sec = store.get("eatsec", "halal");
+  const HAL1 = nbnHal(); let sec = store.get("eatsec", "halal"); if (HAL1 && sec === "nonhalal") sec = "halal";
   const ps = (state.data.places || []).filter((p) => p.town === state.town);
   const isHalal = (p) => ["certified", "muslim-owned", "local"].includes(p.halal_status);
   const food = ps.filter((p) => p.food && (sec === "halal" ? isHalal(p) : !isHalal(p)));
@@ -220,7 +223,8 @@ views.eat = async (el) => {
   let ct = {}; try { if (window.NBN_SB && shops.length) { const r = await window.NBN_SB.rpc("travel_shop_contacts", { p_town: state.town }); (r.data || []).forEach((x) => ct[x.id] = x); } } catch (e) {}
   shops = shops.map((m) => ({ ...m, ...(ct[m.id] || {}) })).filter((m) => sec === "pray" ? false : sec === "halal" ? m.halal !== false : m.halal === false);
   el.innerHTML = `<h1>🍛 ${L("Makan & Solat", "Eat & Pray")}</h1>${townPicker()}
-    <div class="seg">${[["halal", "☪ Halal"], ["nonhalal", L("Bukan halal", "Non-halal")], ["pray", "🕌 " + L("Masjid", "Mosques")]].map(([k, v]) => `<button class="${k === sec ? "on" : ""}" data-sec="${k}">${v}</button>`).join("")}</div>
+    <div class="seg">${[["halal", "☪ Halal"], ["nonhalal", L("Bukan halal", "Non-halal")], ["pray", "🕌 " + L("Masjid", "Mosques")]].filter(([k]) => !(HAL1 && k === "nonhalal")).map(([k, v]) => `<button class="${k === sec ? "on" : ""}" data-sec="${k}">${v}</button>`).join("")}</div>
+    <div class="row" style="margin:4px 0"><button type="button" class="btn small ghost nbn-halsw" aria-pressed="${HAL1 ? "true" : "false"}" style="min-height:44px">☪ ${L("Halal sahaja", "Halal only")}: <b>${HAL1 ? L("HIDUP", "ON") : L("MATI", "OFF")}</b></button></div>
     ${sec === "pray" ? (pray.map(placeCard).join("") || `<p class="muted">${L("Cari 'masjid' di Google Maps.", "Search 'masjid' on Google Maps.")}</p>`) : `
     ${sec === "halal" ? `<div class="banner small">${L("Cari logo halal JAKIM. 'Milik Muslim' tidak sama dengan sijil halal.", "Look for the JAKIM halal logo. 'Muslim-run' isn't the same as certified.")}</div>` : `<div class="banner small">${L("Untuk pelancong bukan Muslim. Termasuk kedai yang status halalnya belum pasti (⚠).", "For non-Muslim travellers. Includes places whose halal status isn't confirmed (⚠).")}</div>`}
     ${shops.length ? `<h3>🏪 ${L("Kedai berdaftar", "Listed shops")}</h3>${shops.map(shopCard).join("")}` : ""}
@@ -228,6 +232,7 @@ views.eat = async (el) => {
     <div class="row"><a class="btn ghost" href="../merchant.html">🏪 ${L("Pemilik kedai? Daftar percuma", "Shop owner? List free")}</a></div>`;
   bindTown(el, views.eat);
   $$("[data-sec]", el).forEach((b) => b.onclick = () => { store.set("eatsec", b.dataset.sec); views.eat(el); });
+  { const hs = el.querySelector(".nbn-halsw"); if (hs) hs.onclick = () => { nbnHalSet(!nbnHal()); views.eat(el); }; }
 };
 function guideTabs(el, secs) { // Figma guide: one section at a time
   const key = store.get("gtab", secs[0][0]), on = secs.some((s) => s[0] === key) ? key : secs[0][0];
