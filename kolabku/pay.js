@@ -5,7 +5,7 @@
   var sb = window.supabase.createClient(SB_URL, SB_KEY);
   var PAY = SB_URL + "/functions/v1/kolabku-pay";
   var PRICES = {
-    MY: { lite: "RM9.95", starter: "RM18.95", pro: "RM49.91", extra: "RM13.91" },
+    MY: { lite: "RM9.95", starter: "RM18.95", pro: "RM39.20", extra: "RM13.91" },
     ID: { lite: "Rp32.000", starter: "Rp68.000", pro: "Rp167.000", extra: "Rp41.000" },
     PH: { lite: "₱131", starter: "₱248", pro: "₱653", extra: "₱158" },
     TH: { lite: "฿77", starter: "฿149", pro: "฿347", extra: "฿95" },

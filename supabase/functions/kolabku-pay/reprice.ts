@@ -9,7 +9,7 @@ export type Target = { product: string; recurring: boolean; nick: string; amount
 export const TARGETS: Target[] = [
   { product: "KolabKu Lite", recurring: true, nick: "Lite monthly 9.95", amounts: { myr: 995, idr: 3200000, php: 13100, thb: 7700, vnd: 59000, brl: 1310, inr: 7700 } },
   { product: "KolabKu Starter", recurring: true, nick: "Starter monthly 18.95", amounts: { myr: 1895, idr: 6800000, php: 24800, thb: 14900, vnd: 122000, brl: 2480, inr: 14900 } },
-  { product: "KolabKu Pro", recurring: true, nick: "Pro monthly 49.91", amounts: { myr: 4991, idr: 16700000, php: 65300, thb: 34700, vnd: 248000, brl: 5990, inr: 59900 } },
+  { product: "KolabKu Pro", recurring: true, nick: "Pro monthly 39.20", amounts: { myr: 3920, idr: 16700000, php: 65300, thb: 34700, vnd: 248000, brl: 5990, inr: 59900 } },
   { product: "KolabKu Extra AI Video", recurring: false, nick: "Extra AI Video 13.91", amounts: { myr: 1391, idr: 4100000, php: 15800, thb: 9500, vnd: 68000, brl: 1670, inr: 23900 } },
 ];
 // Stripe form encoding (moved here from index.ts so tests can check the exact request bodies)

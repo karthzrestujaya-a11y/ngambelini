@@ -28,7 +28,7 @@ window.KK_TA = {
  "Tap for sound": "ஒலிக்கத் தட்டவும்",
  "From": "தொடக்கம்",
  "a month =": "ஒரு மாதத்துக்கு =",
- "videos · First photo video + 3 dubs free": "வீடியோக்கள் · முதல் photo video + 3 dub இலவசம்",
+ "slang dubs · First photo video + 3 dubs free": "slang dub · முதல் photo video + 3 dub இலவசம்",
  "/month · start free": "/மாதம் · இலவசமாகத் தொடங்குங்கள்",
  "More tools": "மேலும் கருவிகள்",
  "Your short video,": "உங்கள் சிறு வீடியோ,",

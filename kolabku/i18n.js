@@ -42,7 +42,7 @@
     ["Tap for sound", "Tekan untuk bunyi", "Ketuk untuk suara", "I-tap para sa tunog", "แตะเพื่อเปิดเสียง", "Chạm để bật tiếng", "Toque para ouvir"],
     ["From", "Dari", "Mulai", "Mula", "เริ่ม", "Chỉ từ", "A partir de"],
     ["a month =", "sebulan =", "sebulan =", "kada buwan =", "ต่อเดือน =", "mỗi tháng =", "por mês ="],
-    ["videos · First photo video + 3 dubs free", "video · 1 video gambar + 3 dub pertama percuma", "video · 1 video foto + 3 dubbing pertama gratis", "na video · Libre ang unang photo video + 3 dub", "คลิป · วิดีโอจากรูปแรก + พากย์ 3 ครั้งฟรี", "video · Miễn phí video ảnh đầu tiên + 3 lượt lồng tiếng", "vídeos · 1º vídeo de foto + 3 dublagens grátis"],
+    ["slang dubs · First photo video + 3 dubs free", "dub slanga · 1 video gambar + 3 dub pertama percuma", "dubbing slang · 1 video foto + 3 dubbing pertama gratis", "na slang dub · Libre ang unang photo video + 3 dub", "ครั้งพากย์ · วิดีโอจากรูปแรก + พากย์ 3 ครั้งฟรี", "lượt lồng tiếng · Miễn phí video ảnh đầu tiên + 3 lượt lồng tiếng", "dublagens · 1º vídeo de foto + 3 dublagens grátis"],
     ["/month · start free", "/bulan · mula percuma", "/bulan · mulai gratis", "/buwan · simulan nang libre", "/เดือน · เริ่มใช้ฟรี", "/tháng · bắt đầu miễn phí", "/mês · comece grátis"],
     ["More tools", "Alat lain", "Fitur lain", "Iba pang tools", "เครื่องมืออื่นๆ", "Công cụ khác", "Mais ferramentas"],
     ["Your short video,", "Video pendek anda,", "Video pendekmu,", "Ang short video mo,", "วิดีโอสั้นของคุณ", "Video ngắn của bạn,", "Seu vídeo curto,"],
