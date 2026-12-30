@@ -98,6 +98,39 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 /* 30 Dec 2026: laptop: same components, wider column instead of one narrow strip */@media(min-width:1024px){main .wrap{max-width:880px}.flags{justify-content:center;width:100%}h1{font-size:44px}.pv2 .vid.pout{height:min(52vh,460px)}.pin{max-width:180px}.vid{height:min(56vh,480px)}.how .s{font-size:15px}.how .s i{width:56px;height:56px}.how .ar{line-height:56px}#price .wrap>*{max-width:680px;margin-left:auto;margin-right:auto}#faq{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}#faq h2{grid-column:1/-1}.panel li{font-size:16px}}
 /* 30 Dec 2026: phone: the 8 country buttons sit in 2 rows of 4, all visible, none cut off */@media(max-width:699px){.flags{flex-wrap:wrap;overflow-x:visible}.flags button{flex:1 0 calc(25% - 6px)}}
 /* 30 Dec 2026: touch: no 300ms delay / double-tap zoom on buttons */a,button,select,summary{touch-action:manipulation}
+
+/* 30 Dec 2026 (Kaarti: no long scrolling): shorter page, same look. Two examples share one spot (tabs on phone/tablet, side by side on laptop), prices come up right after the start button, bonus/payment notes fold away, plan features in 2 columns, FAQ 2 columns on wider screens */
+.dtab{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#F1ECE8;border-radius:14px;padding:4px;max-width:420px;margin:12px auto 0}
+.dtab button{border:0;background:transparent;border-radius:11px;min-height:44px;padding:6px 8px;cursor:pointer;font:700 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);line-height:1.2}
+.dtab button[aria-selected=true]{background:var(--card);box-shadow:0 2px 8px rgba(31,27,36,.10);color:var(--acc)}
+.dpan[hidden]{display:none}
+.dpan .dubH{display:none;font-size:17px;margin:12px 0 2px}.dpan .dubP{margin-top:10px}.dpans.one{grid-template-columns:1fr}.dpan .dubP{font-size:14px}
+.dpan .vid{height:min(34vh,300px);margin:8px auto 10px}
+.dpan .how{max-width:420px;margin:0 auto 6px}
+.pv2 .vid.pout{height:min(32vh,280px)}
+.pcap{margin:2px 0 8px;font-size:12px}
+@media(max-width:1023px){.stp{gap:4px 8px;font-size:12.5px;margin:8px 0 2px}.stp b{width:20px;height:20px;font-size:11px}}
+.dpan .how .s i{width:42px;height:42px}.dpan .how .ar{line-height:42px}
+footer{font-size:11.5px;line-height:1.4}
+.panel ul{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.panel li{font-size:14px;line-height:1.35}
+details.pmore{margin-top:8px}details.pmore summary{font-size:14px}details.pmore .eb{margin-top:8px}
+#price{padding-top:22px}
+footer{padding-bottom:16px}
+@media(min-width:768px){#faq{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}#faq h2{grid-column:1/-1}}
+@media(min-width:1024px){
+ .dtab{display:none}
+ .hero .wrap{max-width:1000px}
+ .hero h1{margin-bottom:6px}
+ .dpans{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+ .dpan[hidden]{display:block}
+ .dpan .dubH{display:block;margin-top:12px}
+ .pv2 .vid.pout{height:min(48vh,400px)}
+ .dpan .vid{height:min(44vh,360px)}
+ #price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:24px;align-items:start}
+ #price .wrap>*{grid-column:1;max-width:none;margin-left:0;margin-right:0}
+ #price .wrap>.panel{grid-column:2;grid-row:2/-1;margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -111,26 +144,28 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 <section class="hero"><div class="wrap">
   <a class="btn top-try" id="topTry" href="/kolabku/app/" data-t="tryNow">Start free → 1 photo video + 3 dubs</a>
   <h1><span data-t="h1a">Product photo → selling video.</span><span class="b" data-t="h1b">In local slang, ready to post.</span></h1>
+  <div class="dtab" id="dtab" role="tablist" aria-label="Examples"><button type="button" role="tab" id="dt0" aria-selected="true" aria-controls="dp0" data-t="mzp">Photo → video</button><button type="button" role="tab" id="dt1" aria-selected="false" aria-controls="dp1" tabindex="-1" data-t="dubT">Dub a video</button></div>
+  <div class="dpans">
+  <div class="dpan" id="dp0" role="tabpanel" aria-labelledby="dt0">
   <div class="pv2"><div class="pin"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5l-4.5-4.5-8 8"/></svg></i><b data-t="pIn">1 product photo</b><span data-t="pIn2">From your phone</span></div><span class="par" aria-hidden="true">›</span><div class="vid pout"><video id="pv2v" muted loop playsinline autoplay preload="metadata" poster="ex_straightener.jpg" src="ex_straightener.mp4"></video><span class="ptag" data-t="pOut">Selling video</span></div></div>
   <p class="stp" data-t="stp"><span><b>1</b> Upload a photo</span><span><b>2</b> Pick the language</span><span><b>3</b> Get your video</span></p>
   <p class="pcap" data-t="pCap">Real example: this video was made from 1 product photo.</p>
-  <a class="btn" href="/kolabku/app/" data-t="try">Start free → 1 photo video + 3 dubs</a>
-</div></section>
-<section class="sec dub2"><div class="wrap">
-  <h2 data-t="dubH">Have a video already?</h2><p class="dubP" data-t="dubP">Dub it in local slang for 8 countries. Same video, new voice.</p>
+  </div>
+  <div class="dpan dub2" id="dp1" role="tabpanel" aria-labelledby="dt1" hidden>
+  <h2 class="dubH" data-t="dubH">Have a video already?</h2><p class="dubP" data-t="dubP">Dub it in local slang for 8 countries. Same video, new voice.</p>
   <div class="vid"><video id="hv" muted loop playsinline autoplay preload="metadata"></video><button class="snd" id="hs" type="button" data-t="snd">Sound on</button></div>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2 data-t="hh">How it works</h2>
   <div class="how"><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></i><span data-t="s1">Upload</span></div><span class="ar" aria-hidden="true">›</span><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></i><span data-t="s2">Pick country</span></div><span class="ar" aria-hidden="true">›</span><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></i><span data-t="s3">Download</span></div></div>
+  </div>
+  </div>
+  <a class="btn" href="/kolabku/app/" data-t="try">Start free → 1 photo video + 3 dubs</a>
 </div></section>
 <section class="sec" id="price"><div class="wrap">
   <h2 id="ph">Prices</h2>
   <div class="seg" id="seg" role="tablist" aria-label="Plans"></div>
   <div class="panel" id="panel" role="tabpanel"></div>
   <p class="line" id="xl"></p>
-  <p class="eb" data-t="eb">Early-bird bonus: +10 dubs + 1 premium video for the first 100 payers, and your price stays the same for 12 months.</p>
-  <p class="line" data-t="pay">Pay inside the app with card, Apple Pay or Google Pay (Stripe). Cancel anytime.</p>
+  <details class="pmore"><summary data-t="pmore">Early-bird bonus · how to pay</summary><p class="eb" data-t="eb">Early-bird bonus: +10 dubs + 1 premium video for the first 100 payers, and your price stays the same for 12 months.</p>
+  <p class="line" data-t="pay">Pay inside the app with card, Apple Pay or Google Pay (Stripe). Cancel anytime.</p></details>
 </div></section>
 <section class="sec"><div class="wrap" id="faq"></div></section>
 <section class="end"><div class="wrap"><a class="btn" href="/kolabku/app/" data-t="try">Start free → 1 photo video + 3 dubs</a><p class="small" data-t="c1">No card needed</p></div></section>
@@ -204,6 +239,7 @@ T.zh={"dubP": "換上新的在地配音。同一支影片，新的語言。", "d
 T.bn={"dubP": "নতুন স্থানীয় ভয়েস দিন। একই ভিডিও, নতুন ভাষা।", "dubH": "ভিডিও আগে থেকেই আছে?", "pCap": "আসল উদাহরণ: এই ভিডিও ১টি পণ্যের ছবি থেকে বানানো।", "pOut": "বিক্রির ভিডিও", "pIn2": "আপনার ফোন থেকে", "pIn": "১টি পণ্যের ছবি", "mzp": "ছবি → ভিডিও", "ex1": "আগে দেখুন", "ex2": "শব্দসহ চালাতে ট্যাপ করুন।", "login": "লগ ইন", "h1a": "পণ্যের ছবি → বিক্রির ভিডিও।", "h1b": "আপনার ভাষায়, যেকোনো জায়গায় শেয়ার করার জন্য তৈরি।", "lead": "একটি পণ্যের ছবি আপলোড করুন। KolabKu স্থানীয় ভয়েসসহ ছোট বিক্রির ভিডিও বানিয়ে দেয়, সব সাইজে: WhatsApp, Instagram, Facebook, YouTube Shorts বা আপনার দোকানের জন্য।", "try": "বিনামূল্যে শুরু করুন → ছবি থেকে ১টি ভিডিও + ৩টি ডাবিং", "see": "কীভাবে কাজ করে দেখুন", "c1": "কার্ড লাগবে না", "c2": "কী চান ভয়েস নোটে বলুন", "c3": "সব সাইজ ফ্রি", "sound": "শব্দের জন্য ট্যাপ করুন", "pl": "মাসে <b class=\"pp\">XXXX</b> = <b class=\"pp\">XX</b>টি ভিডিও<br><span style=\"font-size:15px;font-weight:600\">ছবি থেকে ১টি ভিডিও + ৩টি ডাবিং ফ্রি</span>", "sh": "স্বাগতম", "vg": "ভিডিও এখানে", "ss": "আমাদের প্রথম KolabKu পার্টনার। তাদের ভিডিও শিগগিরই আসছে।", "hh": "কীভাবে কাজ করে", "eb": "আর্লি-বার্ড বোনাস: প্রথম ১০০ জন গ্রাহকের জন্য +১০ ডাবিং + ১টি প্রিমিয়াম ভিডিও, আর দাম ১২ মাস একই থাকবে।", "stp": "<span><b>1</b> ছবি আপলোড</span><span><b>2</b> ভাষা বাছুন</span><span><b>3</b> ভিডিও নিন</span>", "free": "<b>বিনামূল্যে শুরু:</b> AI চেক, সাবটাইটেল, এডিট করা কপি, স্ক্রিপ্ট আর প্ল্যানার। নতুন অ্যাকাউন্ট পায় ১টি AI ছবি ভিডিও আর ৩টি ডাবিং। সব সাইজ আর \"সব ডাউনলোড\" প্রতিটি প্ল্যানে ফ্রি।", "pay": "অ্যাপের ভেতরে কার্ড, Apple Pay বা Google Pay-তে পেমেন্ট করুন (Stripe)। যেকোনো সময় বাতিল করুন।", "fh": "প্রশ্ন", "eh": "আপনার পরের বিক্রির ভিডিও, কয়েক মিনিটেই তৈরি।", "ai": "AI ভুল করতে পারে। পোস্ট করার আগে প্রতিটি ভিডিও দেখে নিন, আর প্ল্যাটফর্ম চাইলে AI দিয়ে তৈরি লিখে দিন।", "pv": "ফল ভালো করতে আমরা শুধু স্ক্রিপ্টের লেখা রাখি। আপনার ভিডিও আর ছবি ডাউনলোডের পর বা ৫ ঘণ্টার মধ্যে মুছে ফেলা হয়।", "s1": "আপলোড", "s2": "ভাষা বাছুন", "s3": "ডাউনলোড", "x": "১টি বাড়তি AI ভিডিও", "xd": "একবারের পেমেন্ট, প্ল্যান লাগবে না", "snd": "শব্দ চালু", "off": "শব্দ বন্ধ", "tryNow": "বিনামূল্যে শুরু করুন → ছবি থেকে ১টি ভিডিও + ৩টি ডাবিং"};UI.bn=["দাম: ", "/মাস", "সবচেয়ে লাভজনক", "ফ্রি শুরু করুন", "প্রশ্ন", "শব্দের জন্য ট্যাপ করুন"];PL.bn=[["Lite", ["মাসে ২০টি ভয়েস ডাবিং", "সব সাইজ + সব ডাউনলোড"]], ["Starter", ["মাসে ৩০টি ভয়েস ডাবিং", "২টি AI ছবি ভিডিও", "৫টি ছবি এডিট", "সব সাইজ + সব ডাউনলোড"]], ["Pro", ["মাসে ১০০টি ভয়েস ডাবিং", "৫টি AI ছবি ভিডিও", "১৫টি ছবি এডিট", "সব সাইজ + সব ডাউনলোড", "ElevenLabs প্রিমিয়াম ভয়েস"]]];FQ.bn=[["ভাষা কি সত্যিই স্থানীয়?", "হ্যাঁ, মানুষ রোজ যেভাবে কথা বলে। ভয়েস বানানোর আগে প্রতিটি লাইন এডিট করা যায়।"], ["ভয়েস কি ভিডিওর সময়ের সাথে মেলে?", "প্রতিটি লাইন বক্তার কথার সাথে শুরু আর শেষ হয়। লম্বা লাইন ছোট করে দেওয়া হয়।"], ["প্রতিটি দেশের জন্য আবার শুট করতে হবে?", "না। একবার শুট করলেই হবে।"], ["বাতিল করা যাবে?", "হ্যাঁ, যেকোনো সময় অ্যাপের ভেতর থেকে।"]];
 T.ta={"dubP": "புது local குரல் கொடுங்க. அதே video, புது மொழி.", "dubH": "ஏற்கனவே video இருக்கா?", "pCap": "உண்மை உதாரணம்: இந்த video 1 product photo-ல இருந்து செஞ்சது.", "pOut": "விற்பனை video", "pIn2": "உங்க phone-ல இருந்து", "pIn": "1 product photo", "mzp": "Photo → video", "ex1": "முதல்ல பாருங்க", "ex2": "சத்தத்தோட play பண்ண தட்டுங்க.", "login": "உள்நுழை", "h1a": "Product photo → விற்பனை video.", "h1b": "உங்க மொழியில, எங்க வேணாலும் share பண்ண ரெடி.", "lead": "ஒரு product photo upload பண்ணுங்க. KolabKu local குரலோட சின்ன விற்பனை video செஞ்சு தரும், எல்லா size-லயும்: WhatsApp, Instagram, Facebook, YouTube Shorts, இல்ல உங்க கடைக்கு.", "try": "இலவசமா ஆரம்பிங்க → 1 photo video + 3 dub", "see": "எப்படி வேலை செய்யுதுன்னு பாருங்க", "c1": "Card வேண்டாம்", "c2": "என்ன வேணும்னு voice note-ல சொல்லுங்க", "c3": "எல்லா size-உம் இலவசம்", "sound": "சத்தத்துக்கு தட்டுங்க", "pl": "மாதம் <b class=\"pp\">XXXX</b> = <b class=\"pp\">XX</b> video<br><span style=\"font-size:15px;font-weight:600\">1 photo video + 3 dub இலவசம்</span>", "sh": "வணக்கம்", "vg": "Video இங்கே", "ss": "எங்க முதல் KolabKu partner. அவங்க video சீக்கிரம் வரும்.", "hh": "எப்படி வேலை செய்யுது", "eb": "Early-bird bonus: முதல் 100 பேருக்கு +10 dub + 1 premium video, விலை 12 மாதம் மாறாது.", "stp": "<span><b>1</b> Photo upload</span><span><b>2</b> மொழி தேர்வு</span><span><b>3</b> Video வாங்குங்க</span>", "free": "<b>இலவசமா ஆரம்பிங்க:</b> AI check, captions, edit பண்ண copy, script, planner. புது account-க்கு 1 AI photo video, 3 dub. எல்லா size-உம் \"அனைத்தையும் பதிவிறக்கு\"-உம் எல்லா plan-லயும் இலவசம்.", "pay": "App-க்குள்ள card, Apple Pay அல்லது Google Pay-ல கட்டுங்க (Stripe). எப்போது வேண்டுமானாலும் cancel பண்ணலாம்.", "fh": "கேள்விகள்", "eh": "உங்க அடுத்த விற்பனை video, சில நிமிஷத்துல ரெடி.", "ai": "AI தப்பு பண்ணலாம். Post பண்றதுக்கு முன் ஒவ்வொரு video-வையும் பாருங்க, platform கேட்டா AI-ல செஞ்சதுன்னு குறிப்பிடுங்க.", "pv": "Result நல்லா வர script text மட்டும் வச்சுக்கிறோம். உங்க video, photo download பண்ணதும் இல்ல 5 மணி நேரத்துக்குள்ள அழிஞ்சிடும்.", "s1": "Upload", "s2": "மொழி தேர்வு", "s3": "பதிவிறக்கு", "x": "கூடுதல் 1 AI video", "xd": "ஒரு தடவை கட்டணம், plan வேண்டாம்", "snd": "சத்தம் on", "off": "சத்தம் off", "tryNow": "இலவசமா ஆரம்பிங்க → 1 photo video + 3 dub"};UI.ta=["விலை: ", "/மாதம்", "சிறந்த மதிப்பு", "இலவசமா ஆரம்பிங்க", "கேள்விகள்", "சத்தத்துக்கு தட்டுங்க"];PL.ta=[["Lite", ["மாதம் 20 voice dub", "எல்லா size + அனைத்தையும் பதிவிறக்கு"]], ["Starter", ["மாதம் 30 voice dub", "2 AI photo video", "5 photo edit", "எல்லா size + அனைத்தையும் பதிவிறக்கு"]], ["Pro", ["மாதம் 100 voice dub", "5 AI photo video", "15 photo edit", "எல்லா size + அனைத்தையும் பதிவிறக்கு", "ElevenLabs premium குரல்"]]];FQ.ta=[["மொழி உண்மையிலேயே local-ஆ இருக்குமா?", "ஆமா, மக்கள் தினமும் பேசுற மாதிரி. குரல் செய்யும் முன் ஒவ்வொரு வரியையும் மாத்தலாம்."], ["குரல் video நேரத்துக்கு சரியா வருமா?", "ஒவ்வொரு வரியும் பேசுறவரோட சேர்ந்து ஆரம்பிச்சு முடியும். நீளமான வரி சுருக்கப்படும்."], ["ஒவ்வொரு நாட்டுக்கும் திரும்ப shoot பண்ணணுமா?", "இல்ல. ஒரு தடவை போதும்."], ["Cancel பண்ணலாமா?", "ஆமா, எப்போது வேண்டுமானாலும் app-க்குள்ள."]];
 /* blind-check fixes: local country names, footer, title, per-country text, SG/NG FAQ */
+/* 30 Dec 2026: shorter page strings (tab "Dub a video", fold "bonus · how to pay") */const S4={"ms": {"dubT": "Alih suara video", "pmore": "Bonus awal · cara bayar"}, "id": {"dubT": "Dubbing video", "pmore": "Bonus early bird · cara bayar"}, "tl": {"dubT": "I-dub ang video", "pmore": "Early-bird bonus · paano magbayad"}, "th": {"dubT": "พากย์คลิป", "pmore": "โบนัสคนแรก · วิธีชำระเงิน"}, "vi": {"dubT": "Lồng tiếng video", "pmore": "Ưu đãi sớm · cách thanh toán"}, "pt": {"dubT": "Dublar vídeo", "pmore": "Bônus early bird · como pagar"}, "es": {"dubT": "Doblar video", "pmore": "Bono de lanzamiento · cómo pagar"}, "ar": {"dubT": "دبلجة فيديو", "pmore": "مكافأة أوائل المشتركين · طريقة الدفع"}, "tr": {"dubT": "Video seslendir", "pmore": "Erken kayıt bonusu · nasıl ödenir"}, "zh": {"dubT": "影片配音", "pmore": "早鳥優惠 · 付款方式"}, "bn": {"dubT": "ভিডিও ডাব", "pmore": "আর্লি-বার্ড বোনাস · কীভাবে পেমেন্ট"}, "ta": {"dubT": "Video dub பண்ணுங்க", "pmore": "Early-bird bonus · எப்படி pay பண்றது"}};for(const k in S4)if(T[k])Object.assign(T[k],S4[k]);
 const CN={SA:"السعودية",AE:"الإمارات",EG:"مصر",MX:"México",CO:"Colombia",TR:"Türkiye",TW:"台灣",BD:"বাংলাদেশ",LK:"இலங்கை"};
 const CO2={EG:{pIn2:"من موبايلك"}};
 const FT={en:["Privacy","Terms"],ar:["الخصوصية","الشروط"],es:["Privacidad","Términos"],tr:["Gizlilik","Şartlar"],zh:["隱私權","條款"],bn:["গোপনীয়তা","শর্তাবলি"],ta:["தனியுரிமை","விதிமுறைகள்"]};
@@ -254,6 +290,18 @@ $("lang").addEventListener("change",e=>{L=e.target.value;lsSet("kkl",L);render()
 function appLang(){const m={tl:"fil"},l=m[L]||L;return /^(en|ms|id|fil|th|vi|pt|ta)$/.test(l)?l:"en"}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="/kolabku/app/"]');if(a)lsSet("kk-lang",appLang())},true);
 $("hs").addEventListener("click",()=>{const v=$("hv");v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}sndLbl()});
+
+/* 30 Dec 2026: example tabs (photo video | dub video) */
+{const tb=[$("dt0"),$("dt1")],pn=[$("dp0"),$("dp1")],wide=matchMedia("(min-width:1024px)");
+ const pv=$("pv2v"),dv=$("hv");
+ function go(i,f){tb.forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1;pn[j].hidden=j!==i});
+  if(!wide.matches){const on=i?dv:pv,off=i?pv:dv;try{off&&off.pause()}catch(e){};if(on&&on.src){const p=on.play();if(p&&p.catch)p.catch(()=>{})}}
+  if(f)tb[i].focus()}
+ tb.forEach((b,i)=>b.addEventListener("click",()=>go(i)));
+ $("dtab").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();go(tb[1].getAttribute("aria-selected")==="true"?0:1,true)});
+ const sync=()=>{$("dtab").style.display=NEWC.has(K)?"none":"";document.querySelector(".dpans").classList.toggle("one",NEWC.has(K));if(NEWC.has(K))go(0);if(!wide.matches&&pn[1].hidden){try{dv.pause()}catch(e){}}};
+ const r0=render;render=function(){r0();sync()};sync();
+ wide.addEventListener&&wide.addEventListener("change",()=>{if(wide.matches){try{pv.play()}catch(e){};}});}
 render();
 }
 </script>

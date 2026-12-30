@@ -89,6 +89,17 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 
 /* 25 Dec 2026: phone taps at least 44px */.login,.snd{min-height:44px}summary{min-height:44px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 #topTry{display:none}
+
+/* 30 Dec 2026 (Kaarti: no long scrolling): shorter page, same look. How it works row sits under the video (no separate section), prices come right after, plan features in 2 columns, FAQ 2 columns on wider screens */
+.hero .vid{height:min(34vh,300px)}
+.hero .how{max-width:420px;margin:2px auto 12px}.hero .how .s i{width:42px;height:42px;margin-bottom:4px}.hero .how .ar{line-height:42px}
+.panel ul{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.panel li{font-size:14px;line-height:1.35}
+#price{padding-top:18px}
+@media(min-width:768px){#faq{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}#faq h2{grid-column:1/-1}}
+@media(min-width:1024px){.hero .vid{height:min(46vh,400px)}
+ #price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:24px;align-items:start}
+ #price .wrap>*{grid-column:1;max-width:none;margin-left:0;margin-right:0}
+ #price .wrap>.panel{grid-column:2;grid-row:2/-1;margin-top:0}}
 </style>
 </head>
 <body>
@@ -102,11 +113,8 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
   <a class="btn top-try" id="topTry" href="/kolabku/app/?c=IN">Free-ஆ ஆரம்பிங்க → 1 photo video + 3 dub<small>Start free → 1 photo video + 3 dubs</small></a>
   <h1>உங்க Reel, Chennai Tamil-ல பேசும்.<span class="en">Your Reel, talking Chennai Tamil.</span></h1>
   <div class="vid"><video id="hv" src="ad.mp4?v=2" poster="ad.jpg?v=2" muted loop playsinline autoplay preload="metadata"></video><button class="snd" id="hs" type="button">Sound on</button></div>
+  <div class="how" aria-label="How it works · எப்படி வேலை செய்யும்"><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></i>Upload<span class="en">Reel or photo</span></div><span class="ar" aria-hidden="true">›</span><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></i>Tamil Nadu<span class="en">Chennai slang</span></div><span class="ar" aria-hidden="true">›</span><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></i>Download<span class="en">Reels · Shorts</span></div></div>
   <a class="btn" href="/kolabku/app/?c=IN">Free-ஆ ஆரம்பிங்க → 1 photo video + 3 dub<small>Start free → 1 photo video + 3 dubs</small></a>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>எப்படி வேலை செய்யும்?<span class="en">How it works</span></h2>
-  <div class="how"><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></i>Upload<span class="en">Reel or photo</span></div><span class="ar" aria-hidden="true">›</span><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></i>Tamil Nadu<span class="en">Chennai slang</span></div><span class="ar" aria-hidden="true">›</span><div class="s"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></i>Download<span class="en">Reels · Shorts</span></div></div>
 </div></section>
 <section class="sec" id="price"><div class="wrap">
   <h2>விலை – India<span class="en">Prices in India (₹)</span></h2>
@@ -115,7 +123,7 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
   <p class="line">1 extra AI video: <b class="p">₹239</b> · ஒரு தடவை, plan தேவையில்லை · one-off, no plan needed</p>
   <p class="line" id="payNote">இப்போ free-ஆ try பண்ணலாம் · You can try free now.</p>
 </div></section>
-<section class="sec"><div class="wrap">
+<section class="sec"><div class="wrap" id="faq">
   <h2>கேள்விகள்<span class="en">Questions</span></h2>
   <details><summary><div>Slang உண்மையா, book Tamil-ஆ?<span class="en">Is it real slang or textbook Tamil?</span></div></summary><p>Chennai பேச்சு Tamil, English கலந்து. Voice பண்றதுக்கு முன்னாடி எல்லா line-ஐயும் edit பண்ணலாம்.</p><p class="en">Spoken Chennai Tamil mixed with English. You can edit every line before the voice is made.</p></details>
   <details><summary><div>எப்படி login பண்றது?<span class="en">How do I log in?</span></div></summary><p>+91 WhatsApp number மூலம். ஒரு code-ஐ எங்களுக்கு WhatsApp-ல அனுப்புனா தானா login ஆகும்.</p><p class="en">With your +91 WhatsApp number: send us a code on WhatsApp and you're logged in automatically.</p></details>
