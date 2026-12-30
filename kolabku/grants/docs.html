@@ -2,6 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
+<script src="/playapp.js"></script><!-- 30 Dec 2026: Google Play app check (no web payment inside the Play app) -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Dokumen geran · KolabKu</title>
@@ -202,7 +203,7 @@ var T={
   qOwner:"Nama anda (pemilik)",qBiz:"Nama perniagaan",qForm:"Jenis perniagaan",fIc:"IC sahaja (tiada SSM)",fSsm:"SSM (milikan tunggal / perkongsian)",fSdn:"Sdn Bhd",qSsmNo:"No. pendaftaran SSM",opt:"(jika ada)",qSells:"Apa yang anda jual?",qSince:"Berniaga sejak bila?",qWhere:"Di mana anda menjual? (cth. Shopee, TikTok Shop, gerai, rumah)",qArea:"Kawasan / negeri",qSales:"Purata jualan sebulan (RM)",qCosts:"Purata kos sebulan (RM)",qStaff:"Bilangan pekerja (selain anda)",qAmount:"Jumlah yang diperlukan (RM)",qUse:"Untuk apa wang ini?",phUse:"cth. Mesin jahit RM2,000, stok kain RM1,500, iklan RM500",qProg:"Program / agensi",phProg:"cth. TEKUN SPOT",qContact:"Telefon / e-mel untuk dokumen",qPrem:"Premis",phPrem:"cth. gerai sewa, kedai, rumah",qCust:"Siapa pelanggan anda?",phCust:"cth. pekerja kilang, keluarga sekitar taman",qExp:"Pengalaman anda (berapa tahun, apa yang anda tahu buat)",phExp:"cth. 8 tahun memasak di kedai makan sebelum buka sendiri",qComp:"Pesaing di kawasan anda",phComp:"cth. 2 gerai sarapan lain berdekatan",qMktg:"Bagaimana anda promosi?",phMktg:"cth. WhatsApp status, TikTok, pelanggan tetap",qSupp:"Pembekal utama",qAssets:"Peralatan / aset sedia ada",phAssets:"cth. 1 dapur gas, 2 meja",qPlan:"Bagaimana dana ini akan bantu perniagaan anda?",phPlan:"cth. boleh masak lebih banyak, buka 2 jam lebih awal",qInst:"Anggaran ansuran sebulan (RM, jika pinjaman)",
   make:"Sediakan dokumen",makeFree:"Sediakan (percuma)",pay:"Bayar RM5 & sediakan",working:"Sedang disediakan… (±20 saat)",check:"Semak semua butiran sebelum anda hantar. Anda bertanggungjawab atas isi dokumen.",
   mine:"Dokumen anda",open:"Buka",edit:"Anda boleh tekan mana-mana teks untuk membetulkannya. Kemudian tekan Cetak / Simpan PDF.",print:"Cetak / Simpan PDF",back:"‹ Kembali",
-  need:"Sila isi nama, nama perniagaan dan apa yang anda jual.",paid:"✅ Bayaran diterima. Anda boleh sediakan 1 dokumen.",cancel:"Bayaran dibatalkan. Tiada caj.",payWait:"Membuka bayaran selamat…",err:"Maaf, tidak berjaya. Cuba lagi.",noPay:"Dokumen berbayar belum tersedia dalam aplikasi Play Store. Buka ngambelini.com/kolabku/grants/docs.html dalam pelayar.",
+  need:"Sila isi nama, nama perniagaan dan apa yang anda jual.",paid:"✅ Bayaran diterima. Anda boleh sediakan 1 dokumen.",cancel:"Bayaran dibatalkan. Tiada caj.",payWait:"Membuka bayaran selamat…",err:"Maaf, tidak berjaya. Cuba lagi.",noPay:"Dokumen berbayar tiada dalam aplikasi Play Store.",
   foot:"Disediakan oleh pemilik perniagaan. Sila semak semua butiran sebelum dihantar."},
  en:{h1:"Documents for your grant application",sub:"Answer a few questions. We prepare a document you can print or save as PDF.",login:"Please log in to KolabKu first, then open this page again.",loginB:"Log in to KolabKu",
   k_profile:"Company profile",d_profile:"One page about your business",k_plan:"Business plan / project proposal",d_plan:"With capital breakdown. For AIM, TEKUN, BSN",k_sales:"Sales & cash-flow summary",d_sales:"From your own sales and cost figures",k_letter:"Cover letter",d_letter:"Short letter to the agency",
@@ -214,7 +215,7 @@ var T={
   qOwner:"Your name (owner)",qBiz:"Business name",qForm:"Type of business",fIc:"IC only (no SSM)",fSsm:"SSM (sole proprietor / partnership)",fSdn:"Sdn Bhd",qSsmNo:"SSM registration no.",opt:"(if any)",qSells:"What do you sell?",qSince:"In business since when?",qWhere:"Where do you sell? (e.g. Shopee, TikTok Shop, stall, from home)",qArea:"Area / state",qSales:"Average sales per month (RM)",qCosts:"Average costs per month (RM)",qStaff:"Number of staff (besides you)",qAmount:"Amount needed (RM)",qUse:"What is the money for?",phUse:"e.g. Sewing machine RM2,000, fabric stock RM1,500, ads RM500",qProg:"Programme / agency",phProg:"e.g. TEKUN SPOT",qContact:"Phone / email for the document",qPrem:"Premises",phPrem:"e.g. rented stall, shop, home",qCust:"Who are your customers?",phCust:"e.g. factory workers, families nearby",qExp:"Your experience (how many years, what you know)",phExp:"e.g. 8 years cooking at a restaurant before starting my own",qComp:"Competitors in your area",phComp:"e.g. 2 other breakfast stalls nearby",qMktg:"How do you promote?",phMktg:"e.g. WhatsApp status, TikTok, regular customers",qSupp:"Main suppliers",qAssets:"Existing equipment / assets",phAssets:"e.g. 1 gas stove, 2 tables",qPlan:"How will this money help your business?",phPlan:"e.g. cook more, open 2 hours earlier",qInst:"Estimated monthly instalment (RM, if a loan)",
   make:"Prepare document",makeFree:"Prepare (free)",pay:"Pay RM5 & prepare",working:"Preparing… (about 20 seconds)",check:"Check every detail before you submit. You are responsible for what the document says.",
   mine:"Your documents",open:"Open",edit:"You can tap any text to correct it. Then press Print / Save PDF.",print:"Print / Save PDF",back:"‹ Back",
-  need:"Please fill in your name, business name and what you sell.",paid:"✅ Payment received. You can prepare 1 document.",cancel:"Payment cancelled. No charge was made.",payWait:"Opening secure payment…",err:"Sorry, that didn't work. Please try again.",noPay:"Paid documents are not available in the Play Store app yet. Open ngambelini.com/kolabku/grants/docs.html in your browser.",
+  need:"Please fill in your name, business name and what you sell.",paid:"✅ Payment received. You can prepare 1 document.",cancel:"Payment cancelled. No charge was made.",payWait:"Opening secure payment…",err:"Sorry, that didn't work. Please try again.",noPay:"Paid documents are not available in the Play Store app.",
   foot:"Prepared by the business owner. Please check all details before submitting."}};
 function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
@@ -239,10 +240,13 @@ function render(){
  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
  document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
- $("kinds").innerHTML=KINDS.map(function(k){var fr=k==="profile"&&ST.freeProfile;
-  return '<button type="button" class="kind" data-k="'+k+'" aria-pressed="'+(k===kind)+'"><b>'+esc(t("k_"+k))+'</b><span>'+esc(t("d_"+k))+'</span><i class="'+(fr?"":"pay")+'">'+esc(fr?t("free"):(ST.paidLeft?t("paidLeft").replace("{n}",ST.paidLeft):t("rm5")))+'</i></button>'}).join("");
+ /* 30 Dec 2026 (Kaarti): Play app = no paid documents, no price, no pay button (Play Billing rule). Web unchanged. */
+ if(PLAY&&!ST.paidLeft&&kind!=="profile")kind="profile";
+ $("kinds").innerHTML=KINDS.filter(function(k){return !PLAY||ST.paidLeft||k==="profile"}).map(function(k){var fr=k==="profile"&&ST.freeProfile;
+  var tag=PLAY?(fr?t("free"):(ST.paidLeft?t("paidLeft").replace("{n}",ST.paidLeft):"")):(fr?t("free"):(ST.paidLeft?t("paidLeft").replace("{n}",ST.paidLeft):t("rm5")));
+  return '<button type="button" class="kind" data-k="'+k+'" aria-pressed="'+(k===kind)+'"><b>'+esc(t("k_"+k))+'</b><span>'+esc(t("d_"+k))+'</span>'+(tag?'<i class="'+(fr?"":"pay")+'">'+esc(tag)+'</i>':'')+'</button>'}).join("");
  $("money").classList.toggle("hide",kind==="profile");$("more").classList.toggle("hide",kind!=="plan");$("docbox").classList.toggle("hide",kind!=="plan");docsDraw();
- var fr=kind==="profile"&&ST.freeProfile;$("go").textContent=fr?t("makeFree"):(ST.paidLeft?t("make"):t("pay"));
+ var fr=kind==="profile"&&ST.freeProfile,np=PLAY&&!fr&&!ST.paidLeft;$("go").textContent=fr?t("makeFree"):(ST.paidLeft?t("make"):(np?t("noPay"):t("pay")));$("go").disabled=np;
  $("mine").classList.toggle("hide",!ST.docs.length);
  $("list").innerHTML=ST.docs.map(function(d,i){return '<div class="it"><span>'+esc(d.title||t("k_"+d.kind))+'<br><small style="color:var(--mute)">'+esc(new Date(d.created_at).toLocaleDateString(lang==="en"?"en-GB":"ms-MY"))+'</small></span><button type="button" data-open="'+i+'">'+esc(t("open"))+'</button></div>'}).join("");
 }

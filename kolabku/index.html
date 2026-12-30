@@ -15,6 +15,8 @@ if(go){location.replace("/kolabku/app/"+location.search+h);return}
 /* 25 Dec 2026: visitors in India (phone time zone) see the India page, which has no TikTok. Skipped if they picked a country before or the link has ?c= */
 try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(!q.has("c")&&!localStorage.getItem("kkc")&&/^Asia\/(Kolkata|Calcutta)$/.test(tz)){location.replace("/kolabku/in/"+location.search+h)}}catch(e){}})();</script>
 <meta charset="utf-8">
+<script src="/playapp.js"></script><!-- 30 Dec 2026: Google Play app check (no web payment inside the Play app) -->
+<style>/* Play app: no web prices / web payment (prices and payment are in the app through Google Play) */html.play-app #price{display:none!important}</style>
 <script>/* 30 Dec 2026: Play app opened on this landing page: remember it for the app page (Google Play wording) */try{if(/[?&]source=android/.test(location.search)||/^android-app:\/\/com\.restujaaya\.kolabku/.test(document.referrer)||"getDigitalGoodsService" in window)sessionStorage.setItem("kk-play","1")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KolabKu — your product video in local slang, 8 countries</title>
