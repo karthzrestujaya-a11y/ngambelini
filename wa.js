@@ -59,6 +59,14 @@
     var dock = function () {
       try {
         if (!b.offsetWidth) { document.documentElement.style.setProperty("--wa-pad", "0px"); return; }   /* hidden on this page */
+        /* 30 Dec 2026: laptop (>=1024px) on the 5-tab app: the tab bar is a left sidebar (desk.css); Susila.ai sits at its foot. */
+        var side = innerWidth >= 1024 && document.querySelector("nav.tabbar.tabs5");
+        if (side) {
+          ["left", "right", "width", "max-width", "transform", "margin"].forEach(function (k) { side.style.removeProperty(k); });
+          b.style.left = ""; b.style.right = ""; b.style.top = ""; b.style.bottom = "";
+          document.documentElement.style.setProperty("--wa-pad", "0px");
+          return;
+        }
         var n = navOf(), S = 52, G = 10;
         b.style.left = "auto"; b.style.right = "auto"; b.style.top = "auto";
         if (n) {
