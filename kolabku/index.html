@@ -15,8 +15,9 @@ if(go){location.replace("/kolabku/app/"+location.search+h);return}
 /* 25 Dec 2026: visitors in India (phone time zone) see the India page, which has no TikTok. Skipped if they picked a country before or the link has ?c= */
 try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(!q.has("c")&&!localStorage.getItem("kkc")&&/^Asia\/(Kolkata|Calcutta)$/.test(tz)){location.replace("/kolabku/in/"+location.search+h)}}catch(e){}})();</script>
 <meta charset="utf-8">
+<script>/* 30 Dec 2026: Play app opened on this landing page: remember it for the app page (Google Play wording) */try{if(/[?&]source=android/.test(location.search)||/^android-app:\/\/com\.restujaaya\.kolabku/.test(document.referrer)||"getDigitalGoodsService" in window)sessionStorage.setItem("kk-play","1")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KolabKu — your product video in local slang, 7 countries</title>
+<title>KolabKu — your product video in local slang, 10 countries</title>
 <link rel="icon" type="image/png" sizes="64x64" href="/kolabku/favicon-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/kolabku/icon-192.png"><link rel="apple-touch-icon" href="/kolabku/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>

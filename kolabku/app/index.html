@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* Play Store app: no buy buttons (Google Play billing rule) */(function(){try{var p=/[?&]source=android/.test(location.search)||/^android-app:\/\/com\.restujaaya\.kolabku/.test(document.referrer);if(p)sessionStorage.setItem("kk-play","1");if(sessionStorage.getItem("kk-play")==="1")document.documentElement.classList.add("kk-play")}catch(e){}})();</script>
+<script>/* Play Store app: no buy buttons (Google Play billing rule) */(function(){try{var p=/[?&]source=android/.test(location.search)||/^android-app:\/\/com\.restujaaya\.kolabku/.test(document.referrer)||"getDigitalGoodsService" in window;if(p)sessionStorage.setItem("kk-play","1");if(sessionStorage.getItem("kk-play")==="1")document.documentElement.classList.add("kk-play")}catch(e){}})();</script>
 <style>html.kk-play #kkPlans,html.kk-play .price1,html.kk-play a.kkAbout,html.kk-play #mCredits p,html.kk-play .kkAccEnd .kkNeed,html.kk-play a[href*="KolabKu%20top%20up"],html.kk-play p:has(>a[href*="try.elevenlabs.io"]),html.kk-play .hTools a[href="/kolabku/grants/"]{display:none!important}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam, Brazil &amp; India</title>
@@ -331,6 +331,9 @@ body.kkLock:after{content:"";position:fixed;inset:0;z-index:70;background:transp
 #kkHelp{touch-action:none;-webkit-user-select:none;user-select:none;transition:left .18s,top .18s}
 #kkHelp.drag{transition:none;box-shadow:0 10px 26px rgba(31,27,36,.24);transform:scale(1.06)}
 #kkHelp.moved{right:auto!important;bottom:auto!important}
+/* 30 Dec 2026: help button sits in the top bar (next to the language chip) so it never covers content */
+header.top #kkHelp.kkHelpTop{position:static;width:40px;height:40px;flex:none;box-shadow:none;transform:none!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transition:none;touch-action:manipulation}
+header.top #kkHelp.kkHelpTop svg{width:21px;height:21px}
 /* result screen (10 Dec): video first, caption card, sticky action bar */
 #rOut .rsHd{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 8px}#rOut .rsHd b{font-size:20px;font-weight:700}
 #rOut .rsSeg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
@@ -1778,6 +1781,11 @@ function up(){if(!down)return;down=false;b.classList.remove("drag");if(mv)snap()
 b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);
 b.addEventListener("click",function(e){if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true);
 addEventListener("resize",function(){if(b.classList.contains("moved")){var r=b.getBoundingClientRect();put(r.left<innerWidth/2?8:innerWidth-r.width-8,r.top)}})})();</script>
+<script>/* 30 Dec 2026: put the help button in the top bar, left of the language chip (no floating bubble over content) */
+(function(){var b=document.getElementById("kkHelp");if(!b)return;var n=0;
+function place(){var h=document.querySelector("header.top");if(!h)return false;var l=document.getElementById("kkLang");var g=l&&h.contains(l)?l.parentNode:null;
+if(b.parentNode===(g||h))return true;b.classList.add("kkHelpTop");if(g)g.insertBefore(b,l);else h.appendChild(b);return !!g}
+if(!place()){var t=setInterval(function(){if(place()||++n>40)clearInterval(t)},250)}})();</script>
 <script>
 /* stage 8: phone back (swipe / back button) goes to the previous app screen. UI only: records screen changes in history, restores them with existing buttons. */
 (function(){
