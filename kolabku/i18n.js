@@ -462,12 +462,12 @@
   }
 
   // ad links can carry the country: ?c=TH
-  (function () { try { var q = new URLSearchParams(location.search).get("c"); q = q && q.toUpperCase(); if (q === "TN") { localStorage.setItem("kk-lang", "ta"); } else if (LANG_OF[q]) { localStorage.setItem("kk-country", q); localStorage.removeItem("kk-lang"); } } catch (e) {} })();
+  (function () { try { var q = new URLSearchParams(location.search).get("c"); q = q && q.toUpperCase(); if (q === "TN") { localStorage.setItem("kk-lang", "ta"); } else if (LANG_OF[q]) { localStorage.setItem("kk-country", q); localStorage.removeItem("kk-cauto"); localStorage.removeItem("kk-lang"); } } catch (e) {} })();
   function country() { var c = localStorage.getItem("kk-country"); return LANG_OF[c] ? c : null; }
   function pickLang() {
     var s = localStorage.getItem("kk-lang"); if (s && (s === "en" || IDX[s])) return s;
     try { var hm = localStorage.getItem("kk-mylang"); if (hm && IDX[hm] && document.getElementById("cv")) return hm; } catch (e) {}
-    var c = country(); if (c) return LANG_OF[c];
+    var c = country(); if (c && localStorage.getItem("kk-cauto") !== "1") return LANG_OF[c]; /* 30 Dec 2026: time-zone guess does not pick the language; default EN */
     var n = (navigator.language || "en").toLowerCase();
     if (/^(ms|zsm)/.test(n)) return "ms"; if (/^(id|in)\b/.test(n)) return "id"; if (/^(fil|tl)/.test(n)) return "fil";
     if (/^th/.test(n)) return "th"; if (/^vi/.test(n)) return "vi"; if (/^pt/.test(n)) return "pt"; if (/^ta/.test(n)) return "ta"; return "en";
