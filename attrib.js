@@ -24,9 +24,21 @@
   if (cur && /^ai_/.test(cur.src) && !ai) { ai = cur; wr("nbn-ai", ai); }
 
 
+  /* 30 Dec 2026 (Kaarti): no Meta Pixel / Google tag inside the Google Play apps (NBN com.ngambelini.app, KolabKu com.restujaaya.kolabku).
+     Play app = opened by the app (referrer android-app://), launch URL ?source=android, Digital Goods API present, or the
+     per-tab flag set earlier in this app session (sessionStorage only: localStorage is shared with the normal Chrome browser). */
+  var inPlay = false;
+  try {
+    inPlay = /^android-app:\/\//.test(document.referrer || "") || /[?&]source=android\b/.test(location.search) ||
+      ("getDigitalGoodsService" in window) || sessionStorage.getItem("nbn-play") === "1" || sessionStorage.getItem("kk-play") === "1" ||
+      sessionStorage.getItem("nbn-noads") === "1" || document.documentElement.classList.contains("kk-play") || document.documentElement.classList.contains("nbn-play") || window.NBN_PLAY === true;
+    if (inPlay) sessionStorage.setItem("nbn-noads", "1");
+  } catch (e) {}
+  window.nbnNoAds = inPlay;
+
   /* Meta Pixel (RJD Digital portfolio): page views + sign-ups from our ads. No name/email sent. */
   var PIXEL_ID = "1807059207264851";
-  try {
+  if (!inPlay) try {
     if (!window.fbq) {
       var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       if (!window._fbq) window._fbq = n;
@@ -39,7 +51,7 @@
   } catch (e) {}
 
   /* Google tag (Google Ads 814-514-4803, kaarti@rjd7.com): page views for Performance Max. */
-  try {
+  if (!inPlay) try {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     if (!document.querySelector('script[src*="GTM-N3DL9LH4"]')) {
