@@ -4,3 +4,8 @@ android/local.properties
 android/.gradle/
 android/app/build/
 android/build/
+android-travel/keystore.properties
+android-travel/local.properties
+android-travel/.gradle/
+android-travel/app/build/
+android-travel/build/

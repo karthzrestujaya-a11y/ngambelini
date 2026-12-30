@@ -79,7 +79,9 @@ async function settle(db: ReturnType<typeof admin>, orderId: string) {
 
 // ---- Google Play purchase check (server side; the app's word is never trusted) ----
 const PLAY_SKU: Record<string, "pass" | "photo_pack"> = { nbn_trip_pass_week: "pass", nbn_photo_pack_10: "photo_pack" };
-const PLAY_PKG = () => Deno.env.get("PLAY_PACKAGE") || "com.ngambelini.app";
+// PLAY_PACKAGE may list several apps, comma-separated (30 Dec 2026: NBN com.ngambelini.app + NBN Travel com.ngambelini.travel).
+// A purchase token belongs to one app, so each listed app is tried in turn.
+const PLAY_PKGS = () => (Deno.env.get("PLAY_PACKAGE") || "com.ngambelini.app,com.ngambelini.travel").split(",").map((x) => x.trim()).filter(Boolean);
 const b64u = (b: ArrayBuffer | Uint8Array | string) => {
   const bytes = typeof b === "string" ? new TextEncoder().encode(b) : new Uint8Array(b as ArrayBuffer);
   let s = ""; bytes.forEach((x) => (s += String.fromCharCode(x)));
@@ -106,10 +108,13 @@ async function playToken() {
 }
 async function playCheck(productId: string, token: string) {
   const at = await playToken();
-  const base = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PLAY_PKG()}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
-  const r = await fetch(base, { headers: { Authorization: "Bearer " + at } });
-  if (!r.ok) return null;
-  const p = await r.json();
+  let base = "", p: any = null;
+  for (const pkg of PLAY_PKGS()) {
+    base = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${pkg}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
+    const r = await fetch(base, { headers: { Authorization: "Bearer " + at } });
+    if (r.ok) { p = await r.json(); break; }
+  }
+  if (!p) return null;
   if (Number(p.purchaseState) !== 0) return null; // 0 = purchased (1 cancelled, 2 pending)
   if (Number(p.acknowledgementState) === 0) {
     await fetch(base + ":acknowledge", { method: "POST", headers: { Authorization: "Bearer " + at, "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
