@@ -87,6 +87,8 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 
 /* 25 Dec 2026: phone taps at least 44px */.login,.snd{min-height:44px}summary{min-height:44px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 #topTry{display:none}
+/* 30 Dec 2026: tablet + laptop: lower parts (How it works, Prices, Questions) fill the wider column; phone (below 768) unchanged */@media(min-width:768px){main .wrap{max-width:752px}.how{gap:10px;align-items:stretch}.how .s{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px 12px}.how .ar{align-self:center;line-height:1}.btn,.lang,.login,.seg button{touch-action:manipulation}}@media(min-width:1024px){main .wrap{max-width:880px}h1{font-size:44px}.vid{height:min(56vh,480px)}.how .s{font-size:15px;padding:18px 10px 16px}.how .s i{width:56px;height:56px}#price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:24px;align-items:start}#price .wrap>*{grid-column:1;max-width:none;margin-left:0;margin-right:0}#price .wrap>.panel{grid-column:2;grid-row:2/-1;margin-top:0}#faq{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}#faq h2{grid-column:1/-1}}
+/* 30 Dec 2026: tablet/laptop: Tamil start button fits on one line */@media(min-width:768px){.btn{max-width:480px}}
 </style>
 </head>
 <body>
@@ -113,7 +115,7 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
   <p class="line">1 extra AI video: <b class="p">₹239</b> · ஒரு தடவை, plan தேவையில்லை · one-off, no plan needed</p>
   <p class="line" id="payNote">இப்போ free-ஆ try பண்ணலாம் · You can try free now.</p>
 </div></section>
-<section class="sec"><div class="wrap">
+<section class="sec"><div class="wrap" id="faq">
   <h2>கேள்விகள்<span class="en">Questions</span></h2>
   <details><summary><div>Slang உண்மையா, book Tamil-ஆ?<span class="en">Is it real slang or textbook Tamil?</span></div></summary><p>Chennai பேச்சு Tamil, English கலந்து. Voice பண்றதுக்கு முன்னாடி எல்லா line-ஐயும் edit பண்ணலாம்.</p><p class="en">Spoken Chennai Tamil mixed with English. You can edit every line before the voice is made.</p></details>
   <details><summary><div>எப்படி login பண்றது?<span class="en">How do I log in?</span></div></summary><p>+91 WhatsApp number மூலம். ஒரு code-ஐ எங்களுக்கு WhatsApp-ல அனுப்புனா தானா login ஆகும்.</p><p class="en">With your +91 WhatsApp number: send us a code on WhatsApp and you're logged in automatically.</p></details>
