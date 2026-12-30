@@ -17,7 +17,7 @@ try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(!q.has("c")&&
 <meta charset="utf-8">
 <script>/* 30 Dec 2026: Play app opened on this landing page: remember it for the app page (Google Play wording) */try{if(/[?&]source=android/.test(location.search)||/^android-app:\/\/com\.restujaaya\.kolabku/.test(document.referrer)||"getDigitalGoodsService" in window)sessionStorage.setItem("kk-play","1")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KolabKu — your product video in local slang, 10 countries</title>
+<title>KolabKu — your product video in local slang, 8 countries</title>
 <link rel="icon" type="image/png" sizes="64x64" href="/kolabku/favicon-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/kolabku/icon-192.png"><link rel="apple-touch-icon" href="/kolabku/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +94,7 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
 /* 25 Dec 2026 redesign: one CTA above the fold, 3 steps, honest free offer */#topTry{display:none}.stp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin:10px 0 4px;font-size:14px;font-weight:600;color:var(--ink,#222)}.stp span{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.stp b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#E0335F;color:#fff;font-size:12px;margin-right:2px}.lang{min-height:44px}.flags button{min-width:44px}
 /* 30 Dec 2026: tablet/laptop: 18 country buttons wrap inside their own row (page was 910px wide at 768/820) */@media(min-width:700px){.flags{flex-wrap:wrap;justify-content:center;max-width:100%}.flags button{flex:0 0 auto;min-width:44px;padding:0 6px}}
 /* 30 Dec 2026: laptop: same components, wider column instead of one narrow strip */@media(min-width:1024px){main .wrap{max-width:880px}.flags{justify-content:center;width:100%}h1{font-size:44px}.pv2 .vid.pout{height:min(52vh,460px)}.pin{max-width:180px}.vid{height:min(56vh,480px)}.how .s{font-size:15px}.how .s i{width:56px;height:56px}.how .ar{line-height:56px}#price .wrap>*{max-width:680px;margin-left:auto;margin-right:auto}#faq{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}#faq h2{grid-column:1/-1}.panel li{font-size:16px}}
+/* 30 Dec 2026: phone: the 8 country buttons sit in 2 rows of 4, all visible, none cut off */@media(max-width:699px){.flags{flex-wrap:wrap;overflow-x:visible}.flags button{flex:1 0 calc(25% - 6px)}}
 /* 30 Dec 2026: touch: no 300ms delay / double-tap zoom on buttons */a,button,select,summary{touch-action:manipulation}
 </style>
 </head>
@@ -114,7 +115,7 @@ footer a{display:inline-block;padding:6px 2px;text-decoration:underline}
   <a class="btn" href="/kolabku/app/" data-t="try">Start free → 1 photo video + 3 dubs</a>
 </div></section>
 <section class="sec dub2"><div class="wrap">
-  <h2 data-t="dubH">Have a video already?</h2><p class="dubP" data-t="dubP">Dub it in local slang for 7 countries. Same video, new voice.</p>
+  <h2 data-t="dubH">Have a video already?</h2><p class="dubP" data-t="dubP">Dub it in local slang for 8 countries. Same video, new voice.</p>
   <div class="vid"><video id="hv" muted loop playsinline autoplay preload="metadata"></video><button class="snd" id="hs" type="button" data-t="snd">Sound on</button></div>
 </div></section>
 <section class="sec"><div class="wrap">
@@ -155,7 +156,8 @@ const C=[
  {c:"LK",n:"Sri Lanka",p:["Rs 770", "Rs 1,490", "Rs 3,990"],x:"Rs 1,090"},
  {c:"IN",n:"India",p:["₹77","₹149","₹599"],x:"₹239"}];
 /* 30 Dec 2026: ONE place for the country numbers on this page. Every "{N}" (slang-dub countries) and "{T}" (title) in the texts below reads from here. Kaarti to decide the numbers; values kept as they were. The static <title> and the HTML dub line keep the same numbers for readers without JavaScript; JS overwrites them from here. */
-const KK_COUNTRIES={slang:7,title:10};
+const KK_COUNTRIES={slang:8,title:8}; /* Kaarti 30 Dec 2026: 8 = MY, ID, PH, TH, VN, BR, LK, IN (dub works). Add a country to KK_SHOW and raise this only when it is ready. */
+const KK_SHOW=["MY","ID","PH","TH","VN","BR","LK","IN"];
 const kkN=v=>typeof v==="string"?v.replace(/\{N\}/g,KK_COUNTRIES.slang).replace(/\{T\}/g,KK_COUNTRIES.title):v;
 const T={
 ms:{dubP:"Alih suara dalam slanga tempatan untuk {N} negara. Video sama, suara baru.",dubH:"Dah ada video?",pCap:"Contoh betul: video ni dibuat daripada 1 gambar produk.",pOut:"Video jualan",pIn2:"Dari telefon korang",pIn:"1 gambar produk",mzp:"Gambar → video",ex1:"Tengok dulu",ex2:"Video sama, {N} negara. Tekan untuk main dengan bunyi.",login:"Log masuk",h1a:"Gambar produk → video jualan.",h1b:"Dalam slanga tempatan, terus boleh post.",lead:"Upload TikTok atau Reel korang. KolabKu tulis semula dalam slanga jalanan betul, suarakan dalam loghat tempatan, ikut masa korang bercakap, dan bagi semua saiz: TikTok, Reels, Shorts.",try:"Mula percuma → 1 video gambar + 3 dub",see:"Tengok {N} negara",c1:"Tak perlu kad",c2:"Voice note apa korang nak",c3:"Semua saiz percuma",sound:"Tekan untuk bunyi",pl:"<b class=\"pp\">XXXX</b> sebulan = <b class=\"pp\">XX</b> video<br><span style=\"font-size:15px;font-weight:600\">1 video gambar + 3 dub percuma</span>",sh:"Selamat datang",vg:"Video di sini",ss:"Rakan KolabKu pertama kami. Video mereka dalam {N} bahasa akan datang tak lama lagi.",hh:"Macam mana nak guna",eb:"Bonus awal: +10 alih suara + 1 video premium untuk 100 pembayar pertama, dan harga kekal 12 bulan.",stp:"<span><b>1</b> Upload gambar</span><span><b>2</b> Pilih bahasa</span><span><b>3</b> Dapat video</span>",free:"<b>Mula percuma:</b> semakan AI, sari kata, salinan disunting, skrip dan perancang. Akaun baru dapat 3 dub slanga dan 1 video gambar AI. Semua saiz (TikTok, Reels, Shorts) dan \"Muat turun semua\" percuma untuk semua pelan.",pay:"Bayar dalam app dengan kad, Apple Pay atau Google Pay (Stripe). Boleh cancel bila-bila masa.",fh:"Soalan",eh:"Video korang yang seterusnya boleh jual di {N} negara.",ai:"AI boleh silap. Semak setiap video sebelum post. Labelkan video AI sebagai AI-generated di TikTok.",pv:"Kami simpan teks skrip sahaja untuk tambah baik hasil. Video dan gambar anda dipadam selepas dimuat turun, atau dalam masa 5 jam."},
@@ -235,7 +237,7 @@ function render(){
   document.documentElement.lang=L==="tl"?"fil":L==="pt"?"pt-BR":L==="zh"?"zh-TW":L;document.documentElement.dir=L==="ar"?"rtl":"ltr";{const d=document.querySelector(".dub2");if(d)d.style.display=NEWC.has(K)?"none":""}
   document.querySelectorAll("[data-t]").forEach(e=>{const v=tr(e.dataset.t);e.innerHTML=kkN(v!=null?v:e.dataset.en)});
   $("lang").value=L;const U=UI[L]||UI.en,k=C.find(x=>x.c===K);
-  $("flags").innerHTML=C.map(x=>`<button type="button" aria-pressed="${x.c===K}" data-c="${x.c}" title="${x.n}">${x.c}</button>`).join("");
+  $("flags").innerHTML=C.filter(x=>KK_SHOW.includes(x.c)||x.c===K).map(x=>`<button type="button" aria-pressed="${x.c===K}" data-c="${x.c}" title="${x.n}">${x.c}</button>`).join("");
   if(one)$("flags").style.display="none";
   $("ph").innerHTML=esc(U[0]+((CN[K]&&CL[K]===L)?CN[K]:k.n))+' <span class="ctag">'+k.c+"</span>";
   plan();
