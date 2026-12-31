@@ -8,7 +8,7 @@ export DEBIAN_FRONTEND=noninteractive
 HOST="${KK_HOST:?set KK_HOST, e.g. 66-42-61-124.sslip.io}"
 BRANCH="${KK_BRANCH:-server-render}"   # raw clip -> short video: run with KK_BRANCH=server-render-rawcut-31dec
 apt-get update -y
-apt-get install -y ffmpeg curl git ufw python3-flask python3-pip debian-keyring debian-archive-keyring apt-transport-https gpg fonts-noto-core fonts-noto-color-emoji fonts-liberation python3-numpy python3-pil libraqm0
+apt-get install -y ffmpeg curl git ufw python3-flask python3-pip debian-keyring debian-archive-keyring apt-transport-https gpg fonts-noto-core fonts-noto-color-emoji fonts-liberation python3-numpy python3-pil python3-fonttools libraqm0
 pip3 install --break-system-packages playwright
 pip3 install --break-system-packages --ignore-installed faster-whisper || echo WHISPER_PIP_FAILED
 if ! command -v google-chrome >/dev/null; then
@@ -22,7 +22,7 @@ if ! command -v caddy >/dev/null; then
 fi
 mkdir -p /opt/kolabku /var/lib/kolabku-convert
 rm -rf /tmp/ngam && git clone --depth 1 -b "$BRANCH" https://github.com/karthzrestujaya-a11y/ngambelini /tmp/ngam
-cp /tmp/ngam/kolabku-server/server.py /tmp/ngam/kolabku-server/render_worker.py /tmp/ngam/kolabku-server/rawcut.py /tmp/ngam/kolabku-server/rawmusic.py /opt/kolabku/
+cp /tmp/ngam/kolabku-server/check_captions.py /tmp/ngam/kolabku-server/server.py /tmp/ngam/kolabku-server/render_worker.py /tmp/ngam/kolabku-server/rawcut.py /tmp/ngam/kolabku-server/rawmusic.py /opt/kolabku/
 mkdir -p /opt/kolabku/fonts && cp /tmp/ngam/kolabku-server/fonts/* /opt/kolabku/fonts/
 [ -f /opt/kolabku/env ] || cat > /opt/kolabku/env <<ENV
 KK_TOKEN=$(head -c 24 /dev/urandom | base64 | tr -d '/+=')

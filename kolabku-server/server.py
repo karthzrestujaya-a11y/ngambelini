@@ -75,7 +75,7 @@ def cors(resp):
 
 @app.get("/health")
 def health():
-    return jsonify(ok=True, ffmpeg=shutil.which("ffmpeg") is not None)
+    return jsonify(ok=True, ffmpeg=shutil.which("ffmpeg") is not None, captions=getattr(rawcut, "CAPTIONS", "drawtext"))
 
 def convert(src, dst, w, h):
     vf = (f"scale={w}:{h}:force_original_aspect_ratio=decrease,"

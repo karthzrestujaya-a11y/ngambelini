@@ -358,27 +358,81 @@ def wrap(text, size, maxw=640):
         size -= 3
 
 
+CAPTIONS = "raqm-png-1"  # shown on /health so we can see which caption engine is live
+
+
+def _rgba(color, alpha=1.0):
+    from PIL import ImageColor
+    c = color
+    if "@" in c:
+        c, a_ = c.split("@"); alpha = float(a_)
+    if c.startswith("0x"):
+        c = "#" + c[2:]
+    r, g, b_ = ImageColor.getrgb(c)[:3]
+    return (r, g, b_, int(255 * alpha))
+
+
+def text_png(path, line, size, color="white", border=5, shadow=True, align="center"):
+    """Draw one caption line to a transparent PNG with Pillow + libraqm (HarfBuzz shaping), so every
+    script (Tamil vowel signs, Thai tone marks, Vietnamese accents) is shaped correctly. ffmpeg's own
+    drawtext on Ubuntu has no shaping and breaks Tamil. Returns the PNG's width and height."""
+    from PIL import Image, ImageDraw, ImageFont, features
+    if not features.check("raqm"):
+        raise RuntimeError("Pillow has no raqm (libraqm0): complex scripts would break")
+    runs = script_runs(line)
+    fonts = [(ImageFont.truetype(f, size, layout_engine=ImageFont.Layout.RAQM), t) for f, t in runs]
+    ws = [fo.getlength(t) for fo, t in fonts]
+    pad = border + 6
+    w_img = int(sum(ws)) + 2 * pad if align != "center" else W
+    h_img = int(size * 1.55) + 2 * pad
+    img = Image.new("RGBA", (w_img, h_img), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    base = pad + int(size * 1.05)
+    x0 = (W - sum(ws)) / 2 if align == "center" else pad
+    if shadow:
+        sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh); x = x0
+        for (fo, t), wd in zip(fonts, ws):
+            ds.text((x, base + 3), t, font=fo, fill=(0, 0, 0, 128), anchor="ls",
+                    stroke_width=border, stroke_fill=(0, 0, 0, 128)); x += wd
+        img = Image.alpha_composite(img, sh); d = ImageDraw.Draw(img)
+    x = x0
+    for (fo, t), wd in zip(fonts, ws):
+        d.text((x, base), t, font=fo, fill=_rgba(color), anchor="ls",
+               stroke_width=border, stroke_fill=(0, 0, 0, 217)); x += wd
+    img.save(path)
+    return w_img, h_img, base
+
+
 def text_filters(folder, idx, lines, size, y0, color="white", border=5, key="c", enable=None):
+    """Captions as overlay items ("OVL", png, x, y, enable) that graph() turns into ffmpeg overlays."""
     out = []
-    en = f":enable='between(t,{enable[0]:.3f},{enable[1]:.3f})'" if enable else ""
     for j, ln in enumerate(lines):
-        runs = script_runs(ln)
-        base = y0 + j * int(size * 1.18) + int(size * 0.92)   # common baseline for every run of this line
-        if len(runs) == 1:
-            pos = [("(w-text_w)/2", runs[0])]
-        else:
-            ws = [text_w(t, size, f) for f, t in runs]
-            x = (W - sum(ws)) / 2
-            pos = []
-            for (f, t), wd in zip(runs, ws):
-                pos.append((f"{x:.1f}", (f, t))); x += wd
-        for r, (xs, (fnt, txt)) in enumerate(pos):
-            tf = os.path.join(folder, f"{key}{idx}_{j}_{r}.txt")
-            open(tf, "w", encoding="utf8").write(txt)
-            out.append(f"drawtext=fontfile='{esc_path(fnt)}':textfile='{esc_path(tf)}':expansion=none:"
-                       f"fontsize={size}:fontcolor={color}:borderw={border}:bordercolor=black@0.85:"
-                       f"shadowx=0:shadowy=3:shadowcolor=black@0.5:x={xs}:y={base}-ascent{en}")
+        png = os.path.join(folder, f"{key}{idx}_{j}.png")
+        _, _, base = text_png(png, ln, size, color, border)
+        y = y0 + j * int(size * 1.18) + int(size * 0.92) - base
+        out.append(("OVL", png, "0", str(y), enable))
     return out
+
+
+def graph(items, src="[0:v]", dst="[v]", tag="g"):
+    """Turn a list of filter strings and OVL items into one -filter_complex chain from src to dst."""
+    parts, cur, chain, n = [], src, [], 0
+    def flush(label):
+        nonlocal cur, chain
+        parts.append(f"{cur}{','.join(chain) or 'null'}{label}"); cur = label; chain = []
+    for it in items:
+        if isinstance(it, tuple):
+            _, png, x, y, en = it
+            n += 1
+            mid = f"[{tag}m{n}]"; flush(mid)
+            parts.append(f"movie='{esc_path(png)}'[{tag}o{n}]")
+            e = f":enable='between(t,{en[0]:.3f},{en[1]:.3f})'" if en else ""
+            nxt = f"[{tag}v{n}]"
+            parts.append(f"{cur}[{tag}o{n}]overlay=x={x}:y={y}:eof_action=repeat:format=auto{e}{nxt}"); cur = nxt
+        else:
+            chain.append(it)
+    flush(dst)
+    return ";".join(parts)
 
 
 def speed_label(sp):
@@ -394,9 +448,9 @@ def seg_filters(folder, i, seg, meta, portrait, captions=True):
     f = [f"setpts=(PTS-STARTPTS)/{seg['speed']}", f"fps={FPS}", base, "setsar=1"]
     wm = (meta.get("watermark") or meta.get("brand") or "").strip()[:24]
     if wm:
-        tf = os.path.join(folder, f"wm{i}.txt"); open(tf, "w", encoding="utf8").write(wm)
-        f.append(f"drawtext=fontfile='{esc_path(FONT)}':textfile='{esc_path(tf)}':expansion=none:fontsize=30:"
-                 f"fontcolor=white@0.75:borderw=2:bordercolor=black@0.35:x=26:y=30")
+        png = os.path.join(folder, f"wm{i}.png")
+        _, _, base = text_png(png, wm, 30, "white@0.75", 2, shadow=False, align="left")
+        f.append(("OVL", png, "18", str(30 + 27 - base), None))
     if seg["speed"] > 1:
         tf = os.path.join(folder, f"sp{i}.txt"); open(tf, "w").write(speed_label(seg["speed"]))
         f.append(f"drawtext=fontfile='{esc_path(FONT)}':textfile='{esc_path(tf)}':expansion=none:fontsize=30:"
@@ -414,7 +468,7 @@ def seg_filters(folder, i, seg, meta, portrait, captions=True):
                 f += text_filters(folder, i, pl[:1], ps, H - 236, YELLOW, 3, "p")
             if info:
                 f += text_filters(folder, i, [info], 32, H - 152, "white", 2, "i")
-    return ",".join(f)
+    return f
 
 
 # ---------------------------------------------------------------- render
@@ -440,11 +494,11 @@ def render_base(src, plan, meta, total, work):
         vf = seg_filters(work, i, s, meta, portrait, captions=False)
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{s['src_start']:.3f}", "-t", f"{s['src_len'] + 0.05:.3f}", "-i", src]
         if keep_sound and s["speed"] == 1:
-            cmd += ["-filter_complex", f"[0:v]{vf}[v];[0:a]aresample=44100,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono[a]", "-map", "[v]", "-map", "[a]"]
+            cmd += ["-filter_complex", f"{graph(vf, tag=f's{i}')};[0:a]aresample=44100,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono[a]", "-map", "[v]", "-map", "[a]"]
         elif keep_sound:  # sped-up parts: quiet (fast speech sounds silly)
-            cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-map", "1:a"]
+            cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-filter_complex", graph(vf, tag=f"s{i}"), "-map", "[v]", "-map", "1:a"]
         else:
-            cmd += ["-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]"]
+            cmd += ["-filter_complex", graph(vf, tag=f"s{i}"), "-map", "[v]"]
         cmd += ["-t", f"{s['out_len']:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                 "-pix_fmt", "yuv420p", "-profile:v", "main"]
         cmd += (["-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "1"] if keep_sound else ["-an"])
@@ -484,16 +538,16 @@ def finish_pass(base, segs, texts, music, keep_sound, out, work, key="c"):
     for i, (s, txt) in enumerate(zip(segs, texts)):
         lines, size = wrap(txt, 58)
         f += text_filters(work, i, lines, size, 170, key=f"{key}x", enable=(s["t0"], s["t1"] - 0.001))
-    vf = ",".join(f) or "null"
+    vf = graph(f, tag=key)
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", base]
     if music not in ("original", "none") and music:
         wv = rawmusic.make(music, total + 1, os.path.join(work, f"m_{key}.wav"))
-        cmd += ["-i", wv, "-filter_complex", f"[0:v]{vf}[v];[1:a]afade=t=out:st={max(0, total - 1.2):.2f}:d=1.2[a]", "-map", "[v]", "-map", "[a]",
+        cmd += ["-i", wv, "-filter_complex", f"{vf};[1:a]afade=t=out:st={max(0, total - 1.2):.2f}:d=1.2[a]", "-map", "[v]", "-map", "[a]",
                 "-c:a", "aac", "-b:a", "160k", "-ac", "1"]
     elif keep_sound:
-        cmd += ["-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-map", "0:a", "-c:a", "aac", "-b:a", "128k"]
+        cmd += ["-filter_complex", vf, "-map", "[v]", "-map", "0:a", "-c:a", "aac", "-b:a", "128k"]
     else:
-        cmd += ["-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-an"]
+        cmd += ["-filter_complex", vf, "-map", "[v]", "-an"]
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "main",
             "-t", f"{total:.3f}", "-movflags", "+faststart", out]
     run(cmd)
