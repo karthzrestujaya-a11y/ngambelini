@@ -54,16 +54,16 @@ function askLogin(after, why) {
   });
 }
 function showPassOffer(reason) {
-  const c = state.cfg.pass; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
+  const c = state.cfg.pass;
   const why = { days: L("Plan lebih 3 hari perlukan Pas Trip.", "Plans longer than 3 days need the Trip Pass."), plans: L("Plan percuma anda sudah digunakan.", "Your free plan is used.") }[reason] || "";
   modal(`<h2>${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
-    <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b></p><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
+    <div class="card frame"><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
     <ul><li>${L("Plan AI sehingga 7 hari", "AI plans up to 7 days")}</li><li>${L("Lebih banyak soalan & imbasan AI", "More AI questions & scans")}</li></ul>
-    <button class="btn" id="buyPass">${L("Beli Pas", "Buy Pass")}</button></div>
-    <p class="small muted">${L("Pautan tempahan hotel, tiket & eSIM sentiasa percuma.", "Hotel, ticket & eSIM booking links are always free.")}</p>`, (m) => { $("#buyPass", m).onclick = checkout;
-    if (window.NBN_PLAY && window.NBN_PLAYBILL) window.NBN_PLAYBILL.prices().then((pr) => { const v = pr[window.NBN_PLAYBILL.sku.pass], b = m.querySelector(".card.frame p b"); if (v && b) b.textContent = v; }).catch(() => {}); });
+    <a class="btn" data-freepass href="/?shop=1" style="min-height:44px">🛒 ${L("Dapatkan Pas Trip percuma: beli RM50+ di Shopee melalui NBN", "Get your free Trip Pass: buy RM50+ on Shopee through NBN")}</a></div>
+    <p class="small muted">${L("Pautan tempahan hotel, tiket & eSIM sentiasa percuma.", "Hotel, ticket & eSIM booking links are always free.")}</p>`);
 }
 async function checkout() {
+  location.href = "/?shop=1"; return; /* 30 Dec 2026 (Kaarti): the Trip Pass is not sold; it is given free with RM50+ Shopee buys through NBN */
   if (!state.me) return askLogin();
   if (window.NBN_PLAY) return window.NBN_PLAYBILL ? window.NBN_PLAYBILL.buy("pass") : null; /* Play app: Google Play Billing, same price */
   try { const r = await api("/api/checkout", { product: "pass", country: "ID" }); if (r.url) { location.href = r.url; return; } toast(L("Ralat bayaran.", "Payment error.")); } catch (e) { handleErr(e); }

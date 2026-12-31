@@ -49,7 +49,7 @@
     var signup = '<button class="ct-btn ct-signup" data-ctsign>' + esc(L("Daftar PERCUMA dulu ➜", "Sign up FREE first ➜")) + "</button>" +
       '<p class="ct-fine ct-perks">' + esc(L("✔ 1 plan trip AI percuma  ✔ Simpan plan anda  ✔ Dapat berita peraduan", "✔ 1 free AI trip plan  ✔ Save your plan  ✔ Get contest updates")) + "</p>";
     if (!ctx.me) action = signup;
-    else if (!me || !me.paid) action = '<button class="ct-btn" id="ctPass">' + esc(L("Beli Pas Trip (RM5.92) untuk sertai", "Get the Trip Pass (RM5.92) to join")) + "</button>" +
+    else if (!me || !me.paid) action = '<a class="ct-btn" id="ctPass" data-freepass href="/?shop=1">🛒 ' + esc(L("Pas percuma: beli RM50+ di Shopee", "Free pass: buy RM50+ on Shopee")) + "</a>" +
       '<p class="ct-fine">' + esc(L("Pas Trip 7 hari: plan AI sehingga 7 hari, imbas menu, terjemah, mod konvoi + layak masuk peraduan.", "7-day Trip Pass: AI plans up to 7 days, menu scan, translate, convoy mode + contest entry.")) + "</p>";
     else if (me.entries >= 5) action = '<p class="ct-ok">' + esc(L("✅ Anda sudah hantar 5 penyertaan. Semoga berjaya!", "✅ You've sent 5 entries. Good luck!")) + "</p>";
     else action = '<form id="ctForm" class="ct-form"><label>' + esc(L("Pautan post anda (Facebook / Instagram / TikTok)", "Your post link (Facebook / Instagram / TikTok)")) + '</label>' +
@@ -73,7 +73,7 @@
         '<p class="ct-fine">' + esc(L("Jika tidak capai 1,200: trip Hat Yai untuk 2 orang (Tempat 1) + 5 baucar perjalanan RM500 (Tempat 2–6).", "If 1,200 is not reached: a Hat Yai trip for 2 (1st place) + 5 × RM500 travel vouchers (places 2–6).")) + "</p></section>" +
 
       '<section class="ct-card"><h2>' + esc(L("📸 Cara sertai", "📸 How to join")) + '</h2><ol class="ct-steps">' +
-        "<li>" + esc(L("Beli Pas Trip NBN (RM5.92, 7 hari).", "Get the NBN Trip Pass (RM5.92, 7 days).")) + "</li>" +
+        "<li>" + esc(L("Dapatkan Pas Trip percuma: beli RM50+ di Shopee melalui NBN.", "Get a free Trip Pass: buy RM50+ on Shopee via NBN.")) + "</li>" +
         "<li>" + esc(L("Plan trip dengan NBN Travel, pergi & ambil foto terbaik.", "Plan your trip with NBN Travel, go & take your best photo.")) + "</li>" +
         "<li>" + esc(L("Post di Facebook, Instagram atau TikTok (awam), tag @ngambelini & " + TAG + ".", "Post it on Facebook, Instagram or TikTok (public), tag @ngambelini & " + TAG + ".")) + "</li>" +
         "<li>" + esc(L("Hantar pautan post di bawah.", "Submit the post link below.")) + "</li></ol>" + action + "</section>" +
@@ -88,7 +88,7 @@
     var b;
     el.querySelectorAll("[data-ctsign]").forEach(function (x) { x.onclick = function () { log("contest_signup", ""); ctx.askLogin(function () { ctx.route(); }); }; });
     if (ctx.me && (!me || !me.paid)) { var a = document.createElement("a"); a.className = "ct-free"; a.href = "#home"; a.textContent = L("Belum sedia? Plan trip percuma dulu ›", "Not ready? Plan a free trip first ›"); var pb = el.querySelector("#ctPass"); if (pb && pb.parentNode) pb.parentNode.insertBefore(a, pb.nextSibling); }
-    if ((b = el.querySelector("#ctPass"))) b.onclick = function () { log("contest_pass", ""); if (typeof window.checkout === "function") window.checkout("pass"); else ctx.showPassOffer("plans"); };
+    if ((b = el.querySelector("#ctPass"))) b.onclick = function () { log("contest_pass", ""); };
     var f = el.querySelector("#ctForm");
     if (f) f.onsubmit = async function (e) {
       e.preventDefault();
@@ -96,7 +96,7 @@
       if (!/^https:\/\/(www\.|m\.|vm\.|vt\.)?(facebook\.com|fb\.watch|instagram\.com|tiktok\.com)\//i.test(url)) return ctx.toast(L("Sila tampal pautan post Facebook, Instagram atau TikTok.", "Please paste a Facebook, Instagram or TikTok post link."));
       f.querySelector("button").disabled = true;
       var r = await window.NBN_SB.from("contest_entries").insert({ post_url: url, town: (f.town.value || "").trim().slice(0, 80) || null, caption: (f.cap.value || "").trim().slice(0, 300) || null });
-      if (r.error) { f.querySelector("button").disabled = false; return ctx.toast(/duplicate|unique/i.test(r.error.message) ? L("Pautan ini sudah dihantar.", "This link was already submitted.") : L("Tidak dapat hantar. Pastikan Pas Trip anda aktif.", "Couldn't submit. Make sure your Trip Pass is paid.")); }
+      if (r.error) { f.querySelector("button").disabled = false; return ctx.toast(/duplicate|unique/i.test(r.error.message) ? L("Pautan ini sudah dihantar.", "This link was already submitted.") : L("Tidak dapat hantar. Pastikan Pas Trip anda aktif.", "Couldn't submit. Make sure your Trip Pass is active.")); }
       log("contest_entry", url.slice(0, 80)); ctx.toast(L("Penyertaan diterima! 🎉", "Entry received! 🎉")); view(el, ctx);
     };
     el.querySelector("#ctShare").onclick = function () {
@@ -125,7 +125,7 @@
     ".ct-count{margin:0;font-size:14px;color:#0A2A66}" +
     ".ct-steps{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.6}" +
     ".ct-herocta{margin-top:14px}.ct-herocta .ct-btn{background:#22C55E;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}.ct-herocta .ct-perks{color:#fff;opacity:.95}.ct-signup{background:#22C55E;color:#fff}.ct-free{display:block;text-align:center;margin-top:10px;font-weight:700;color:#0A2A66}" +
-    ".ct-btn{display:block;width:100%;margin-top:10px;padding:14px;border:0;border-radius:14px;background:#FFC21A;color:#0A2A66;font-size:16px;font-weight:800;cursor:pointer}" +
+    ".ct-btn{display:block;box-sizing:border-box;text-align:center;text-decoration:none;width:100%;margin-top:10px;padding:14px;border:0;border-radius:14px;background:#FFC21A;color:#0A2A66;font-size:16px;font-weight:800;cursor:pointer}" +
     ".ct-form label{display:block;font-size:13px;font-weight:700;color:#0A2A66;margin-top:8px}.ct-form input,.ct-form textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cfd6e4;border-radius:10px;font-size:15px;margin-top:4px}" +
     ".ct-fine{font-size:12px;color:#6b7590;margin:6px 0 0}.ct-ok{font-weight:700;color:#16a34a}" +
     ".ct-terms{font-size:13px;line-height:1.5;padding-left:18px;color:#33405e}.ct-terms li{margin:6px 0}" +

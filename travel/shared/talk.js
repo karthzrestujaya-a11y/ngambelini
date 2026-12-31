@@ -143,7 +143,7 @@
         if (ctx.showPassOffer) return ctx.showPassOffer(rs); if (ctx.passOffer) return ctx.passOffer(rs); }
       if (ctx.handleErr) return ctx.handleErr(e);
       var m = { ai_busy: L("AI sibuk sekarang. Cuba lagi sebentar.", "AI is busy right now. Try again shortly."), image_too_big: L("Gambar terlalu besar.", "Image too big."),
-        pass_required: L("Terjemahan percuma sudah habis. Dapatkan Pas Trip untuk lebih.", "Free translations are used. Get the Trip Pass for more.") };
+        pass_required: L("Terjemahan percuma sudah habis. Dapatkan Pas Trip percuma: beli RM50+ di Shopee melalui NBN.", "Free translations are used. Get your free Trip Pass: buy RM50+ on Shopee through NBN.") };
       ctx.toast((e && m[e.message]) || L("Ralat. Cuba lagi.", "Error. Try again."));
     }
     function trapsHtml(list) {

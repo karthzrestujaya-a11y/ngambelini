@@ -100,27 +100,26 @@ function askLogin(after, why) {
   });
 }
 function showPassOffer(reason) {
-  const c = state.cfg.pass; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
+  const c = state.cfg.pass;
   const why = { days: L("Plan lebih 3 hari perlukan Pas Trip.", "Plans longer than 3 days need the Trip Pass."), plans: L("Plan percuma anda sudah digunakan. Trip baharu perlukan Pas Trip.", "Your free plan is used. A new trip needs the Trip Pass."),
     scans: L("3 imbasan percuma sudah habis.", "Your 3 free scans are used."), translations: L("Terjemahan percuma sudah habis.", "Free translations are used."), photo_posts: L("2 foto percuma sudah habis.", "Your 2 free photos are used."), convoy: L("Mod konvoi & chat kumpulan dalam Pas Trip.", "Convoy mode & group chat are in the Trip Pass.") }[reason] || "";
   modal(`<h2>${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
-    <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b> ${c.launch_promo_active ? `<s class="muted" style="font-size:16px">RM${c.normal_price.toFixed(2)}</s> <span class="badge b-cert">${L("Promo pelancaran", "Launch promo")}</span>` : ""}</p>
-    <p class="muted">${L("Sah 7 hari", "Valid 7 days")}</p>
+    <div class="card frame"><p class="muted" style="margin-top:0">${L("Sah 7 hari", "Valid 7 days")}</p>
     <ul><li>${L("Plan AI untuk trip sehingga 7 hari", "AI plans for trips up to 7 days")}</li><li>${L("100 imbasan menu / harga", "100 menu / price scans")}</li><li>${L("Penterjemah suara tanpa had", "Unlimited voice translator")}</li><li>${L("Foto post tanpa had", "Unlimited photo posts")}</li><li>${L("Chat kumpulan & mod konvoi", "Group chat & convoy mode")}</li></ul>
-    <button class="btn" id="buyPass">${L("Beli Pas", "Buy Pass")}</button></div>
+    <a class="btn" data-freepass href="/?shop=1" style="min-height:44px">🛒 ${L("Dapatkan Pas Trip percuma: beli RM50+ di Shopee melalui NBN", "Get your free Trip Pass: buy RM50+ on Shopee through NBN")}</a></div>
     <div class="card"><b>${L("Pek foto", "Photo pack")}: ${state.cfg.photo_pack.photos} ${L("foto", "photos")} RM${state.cfg.photo_pack.price.toFixed(2)}</b><br><button class="btn small ghost" id="buyPhotos" style="margin-top:6px">${L("Beli pek foto", "Buy photo pack")}</button></div>
     <p class="small muted">${L("Tempahan hotel, tour & eSIM sentiasa percuma untuk semua.", "Hotel, tour & eSIM booking links are always free for everyone.")}</p>`, (m) => {
-    $("#buyPass", m).onclick = () => checkout("pass"); $("#buyPhotos", m).onclick = () => checkout("photo_pack");
+    $("#buyPhotos", m).onclick = () => checkout("photo_pack");
     if (window.NBN_PLAY && window.NBN_PLAYBILL) { /* Play app: prices + payment come from Google Play (same MYR price) */
       window.NBN_PLAYBILL.prices().then((pr) => { try {
-        const pp = pr[window.NBN_PLAYBILL.sku.pass], ph = pr[window.NBN_PLAYBILL.sku.photo_pack];
-        const big = m.querySelector(".card.frame p b"); if (pp && big) big.textContent = pp;
+        const ph = pr[window.NBN_PLAYBILL.sku.photo_pack];
         const pk = $("#buyPhotos", m) && $("#buyPhotos", m).parentNode.querySelector("b"); if (ph && pk) pk.textContent = pk.textContent.replace(/RM[0-9.]+/, ph);
       } catch (e) {} });
     }
   });
 }
 async function checkout(product) {
+  if (product !== "photo_pack") { location.href = "/?shop=1"; return; } /* 30 Dec 2026 (Kaarti): the Trip Pass is not sold; it is given free with RM50+ Shopee buys through NBN */
   if (!state.me) return askLogin(() => checkout(product));
   if (window.NBN_PLAY) return window.NBN_PLAYBILL ? window.NBN_PLAYBILL.buy(product) : null;
   try {
@@ -710,7 +709,7 @@ views.legal = async (el) => {
     <p>${L("Anda boleh minta akses, pembetulan atau pemadaman data di hello@ngambelini.com.", "You may request access, correction or deletion at hello@ngambelini.com.")}</p>
     <p><a href="/privacy.html">${L("Notis privasi penuh", "Full privacy notice")}</a> · <a href="/delete-account.html">${L("Padam akaun", "Delete account")}</a></p>
     <h3>${L("Penafian", "Disclaimer")}</h3><p>${L("Peraturan sempadan, denda dan status halal boleh berubah. Maklumat dalam app ini panduan sahaja — sentiasa semak dengan pihak berkuasa rasmi dan sijil halal di kedai. Kami tidak bertanggungjawab atas saman, kerugian atau keputusan berdasarkan maklumat ini. AI boleh silap.", "Border rules, fines and halal status can change. This app is a guide only — always check with official authorities and the shop's halal certificate. We're not liable for fines, losses or decisions based on this information. AI can make mistakes.")}</p>
-    <h3>${L("Pas Trip & bayaran balik", "Trip Pass & refunds")}</h3><p>${L("Pas sah 7 hari dari pembelian. Bayaran balik penuh jika diminta dalam 24 jam dan belum digunakan untuk ciri AI. Hubungi hello@ngambelini.com.", "The pass is valid 7 days from purchase. Full refund if requested within 24 hours and no AI features were used. Contact hello@ngambelini.com.")}</p>
+    <h3>${L("Pas Trip", "Trip Pass")}</h3><p>${L("Pas Trip tidak dijual lagi. Ia diberi percuma bila anda beli RM50+ di Shopee melalui NBN, dan sah 7 hari dari tarikh diberi. Pas yang dibeli sebelum 30 Dis 2026: bayaran balik ikut syarat semasa pembelian. Hubungi hello@ngambelini.com.", "The Trip Pass is no longer sold. It is given free when you buy RM50+ on Shopee through NBN, and is valid 7 days from the day it is given. Passes bought before 30 Dec 2026: refunds follow the terms at the time of purchase. Contact hello@ngambelini.com.")}</p>
     <h3>${L("Tempahan hotel, tiket & eSIM", "Hotel, ticket & eSIM bookings")}</h3><p>${L("NBN tidak menjual hotel, tiket atau eSIM. Bila anda tekan butang Deals, anda dibawa ke laman rakan kongsi (cth. Klook, Traveloka, EasyBook) dan membayar terus kepada mereka. Kontrak, harga, pembatalan dan bayaran balik adalah antara anda dan rakan kongsi itu — hubungi khidmat pelanggan mereka untuk sebarang masalah tempahan.", "NBN does not sell hotels, tickets or eSIMs. Deals buttons take you to the partner's site (e.g. Klook, Traveloka, EasyBook) and you pay them directly. The contract, price, cancellation and refund are between you and that partner — contact their customer service for any booking problem.")}</p>
     <h3>${L("Insurans", "Insurance")}</h3><p>${L("NBN bukan syarikat insurans dan tidak memberi nasihat insurans. Butang insurans membawa anda ke CheckDi untuk sebut harga. Polisi dikeluarkan oleh syarikat insurans melalui CheckDi; perlindungan, pengecualian dan tuntutan ikut terma polisi. Tuntutan dibuat terus dengan CheckDi / syarikat insurans. Baca polisi sebelum membeli.", "NBN is not an insurer and does not give insurance advice. Insurance buttons take you to CheckDi for a quote. Policies are issued by the insurer through CheckDi; cover, exclusions and claims follow the policy terms. Claims are made directly with CheckDi / the insurer. Read the policy before you buy.")}</p>
     <h3>${L("Pembantu AI", "AI helper")}</h3><p>${L("Pelan perjalanan, imbasan menu (semakan halal) dan penterjemah dijana oleh AI dan boleh silap. Semak sijil halal sebenar di kedai dan sahkan maklumat penting sendiri. Had percuma: 1 pelan (≤3 hari), 3 imbasan, 10 terjemahan; lebih dengan Pas Trip.", "Trip plans, menu scan (halal check) and translations are AI-generated and can be wrong. Check the shop's real halal certificate and confirm important details yourself. Free limits: 1 plan (≤3 days), 3 scans, 10 translations; more with a Trip Pass.")}</p>
@@ -785,7 +784,7 @@ views.help = async (el) => {
   const faq = [
     [L("Tempahan hotel/tiket/eSIM bermasalah?", "Problem with a hotel/ticket/eSIM booking?"), L("Tempahan dibuat di laman rakan kongsi (Klook, Traveloka, EasyBook). Hubungi khidmat pelanggan mereka dalam app/laman mereka — hanya mereka boleh ubah atau pulangkan wang.", "Bookings are made on the partner's site (Klook, Traveloka, EasyBook). Contact their customer service in their app/site — only they can change or refund it.")],
     [L("Tuntutan insurans?", "Insurance claim?"), L("Polisi dari syarikat insurans melalui CheckDi. Buat tuntutan terus dengan CheckDi / syarikat insurans. NBN bukan syarikat insurans.", "Policies come from the insurer via CheckDi. Claim directly with CheckDi / the insurer. NBN is not an insurer.")],
-    [L("Bayaran balik Pas Trip?", "Trip Pass refund?"), L("Penuh jika diminta dalam 24 jam dan belum guna ciri AI. Emel hello@ngambelini.com dengan emel pembayaran anda.", "Full refund if asked within 24 hours and no AI feature used. Email hello@ngambelini.com with your payment email.")],
+    [L("Macam mana dapat Pas Trip?", "How do I get the Trip Pass?"), L("Pas Trip tidak dijual. Dapatkan Pas Trip percuma: beli RM50+ di Shopee melalui NBN.", "The Trip Pass is not sold. Get your free Trip Pass: buy RM50+ on Shopee through NBN.")],
     [L("Kecemasan di Thailand?", "Emergency in Thailand?"), L("Polis Pelancong 1155 · Ambulans 1669 · lihat tab Selamat.", "Tourist Police 1155 · Ambulance 1669 · see the Safe tab.")],
     [L("Hubungi kedai di Thailand?", "Contact a shop in Thailand?"), L("Tekan 📞 atau 💬 LINE pada kad kedai. Kebanyakan kedai Thai guna LINE, bukan WhatsApp. Guna Penterjemah kami jika perlu.", "Tap 📞 or 💬 LINE on the shop card. Most Thai shops use LINE, not WhatsApp. Use our Translator if needed.")],
   ];

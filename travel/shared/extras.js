@@ -108,16 +108,13 @@
   }
   async function payBox(ctx, box) {
     var cfg = await getCfg(ctx); var pp = cfg.photo_pack || { price: 3.94, photos: 10 };
-    var pass = cfg.pass || { launch_promo_active: true, launch_price: 5.92 }; var pr = pass.launch_promo_active ? pass.launch_price : pass.normal_price;
     box.innerHTML = '<div class="card frame"><b>' + T(ctx, "Foto percuma sudah habis.", "Free photos used up.") + '</b><p class="small">' +
       T(ctx, "Pilih satu:", "Pick one:") + '</p><div class="row"><button class="btn gold" id="xBuyPhotos">🖼 ' + T(ctx, "Pek", "Pack") + " " + pp.photos + " " + T(ctx, "foto", "photos") + " RM" + Number(pp.price).toFixed(2) +
-      '</button><button class="btn ghost" id="xBuyPass">🎫 ' + T(ctx, "Pas Trip 7 hari", "7-day Trip Pass") + " RM" + Number(pr).toFixed(2) + "</button></div></div>";
+      '</button><a class="btn ghost" data-freepass href="/?shop=1" style="min-height:44px">🛒 ' + T(ctx, "Dapatkan Pas Trip percuma: beli RM50+ di Shopee melalui NBN", "Get your free Trip Pass: buy RM50+ on Shopee through NBN") + "</a></div></div>";
     $("#xBuyPhotos", box).onclick = function () { checkout(ctx, "photo_pack"); };
-    $("#xBuyPass", box).onclick = function () { checkout(ctx, "pass"); };
     if (window.NBN_PLAY && window.NBN_PLAYBILL) window.NBN_PLAYBILL.prices().then(function (p) { try {
-      var a = p[window.NBN_PLAYBILL.sku.photo_pack], b = p[window.NBN_PLAYBILL.sku.pass];
+      var a = p[window.NBN_PLAYBILL.sku.photo_pack];
       if (a) $("#xBuyPhotos", box).textContent = $("#xBuyPhotos", box).textContent.replace(/RM[0-9.]+/, a);
-      if (b) $("#xBuyPass", box).textContent = $("#xBuyPass", box).textContent.replace(/RM[0-9.]+/, b);
     } catch (e) {} });
   }
   async function viewShare(el, ctx) {

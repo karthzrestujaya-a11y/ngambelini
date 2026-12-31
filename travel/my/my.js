@@ -73,16 +73,16 @@ function askLogin(after, why) {
   });
 }
 function showPassOffer(reason) {
-  const c = (state.cfg && state.cfg.pass) || { launch_promo_active: true, launch_price: 5.92, name_ms: "Pas Trip 7 Hari", name_en: "7-Day Trip Pass" }; const price = c.launch_promo_active ? c.launch_price : c.normal_price;
+  const c = (state.cfg && state.cfg.pass) || { launch_promo_active: true, launch_price: 5.92, name_ms: "Pas Trip 7 Hari", name_en: "7-Day Trip Pass" };
   const why = { plans: L("Plan AI percuma anda sudah digunakan.", "Your free AI plan is used."), help: L("Soalan AI percuma hari ini sudah habis.", "Today's free AI questions are used up.") }[reason] || "";
   modal(`<h2>${esc(L(c.name_ms, c.name_en))}</h2><p>${esc(why)}</p>
-    <div class="card frame"><p style="font-size:28px;margin:0"><b>RM${price.toFixed(2)}</b></p><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
+    <div class="card frame"><p class="muted">${L("Sah 7 hari · Malaysia, Thailand & Indonesia", "Valid 7 days · Malaysia, Thailand & Indonesia")}</p>
     <ul><li>${L("Plan AI road trip tanpa had (guna adil)", "Unlimited AI road-trip plans (fair use)")}</li><li>${L("Plan sehingga 14 hari", "Plans up to 14 days")}</li><li>${L("Lebih banyak soalan AI", "More AI questions")}</li></ul>
-    <button class="btn" id="buyPass">${window.NBN_PLAY ? L("Beli dengan Google Play", "Buy with Google Play") : L("Bayar dengan DuitNow QR / FPX", "Pay with DuitNow QR / FPX")}</button></div>
-    <p class="small muted">${L("Panduan, tempat anak-anak, makanan & hotel sentiasa percuma.", "Guides, kids' spots, food & hotels are always free.")}</p>`, (m) => { $("#buyPass", m).onclick = checkout;
-    if (window.NBN_PLAY && window.NBN_PLAYBILL) window.NBN_PLAYBILL.prices().then((pr) => { const v = pr[window.NBN_PLAYBILL.sku.pass], b = m.querySelector(".card.frame p b"); if (v && b) b.textContent = v; }).catch(() => {}); });
+    <a class="btn" data-freepass href="/?shop=1" style="min-height:44px">🛒 ${L("Dapatkan Pas Trip percuma: beli RM50+ di Shopee melalui NBN", "Get your free Trip Pass: buy RM50+ on Shopee through NBN")}</a></div>
+    <p class="small muted">${L("Panduan, tempat anak-anak, makanan & hotel sentiasa percuma.", "Guides, kids' spots, food & hotels are always free.")}</p>`);
 }
 async function checkout() {
+  location.href = "/?shop=1"; return; /* 30 Dec 2026 (Kaarti): the Trip Pass is not sold; it is given free with RM50+ Shopee buys through NBN */
   if (!state.me) return askLogin();
   if (window.NBN_PLAY) return window.NBN_PLAYBILL ? window.NBN_PLAYBILL.buy("pass") : null; /* Play app: Google Play Billing, same price */
   try { const r = await api("/api/checkout", { product: "pass", country: "MY" }); if (r.url) { location.href = r.url; return; } toast(L("Ralat bayaran.", "Payment error.")); } catch (e) { handleErr(e); }
@@ -125,7 +125,7 @@ views.home = async (el) => {
   const kidsN = places.filter((p) => p.kids).length;
   el.innerHTML = `<section class="hero"><div style="position:absolute;right:14px;top:10px;font-size:64px" aria-hidden="true">🏝️</div><div class="th">Cuti-cuti Malaysia</div><h1>${L("Jom cuti sekolah!", "School holidays, let's go!")}</h1>
     <p style="max-width:70%">${L("Plan trip dalam Malaysia dengan AI — percuma. Tempat untuk anak-anak, makan halal, hotel & road trip.", "Plan trips inside Malaysia with AI — free. Kids' spots, halal food, hotels & road trips.")}</p></section>
-    <div class="banner">🆓 ${L("Panduan PERCUMA + 1 plan AI percuma. Nak lebih? Pas Trip RM5.92 / 7 hari (3 negara).", "FREE guides + 1 free AI plan. Want more? Trip Pass RM5.92 / 7 days (3 countries).")}</div>
+    <div class="banner">🆓 ${L("Panduan PERCUMA + 1 plan AI percuma. Nak lebih? Pas Trip percuma bila beli RM50+ di Shopee melalui NBN.", "FREE guides + 1 free AI plan. Want more? Free Trip Pass when you buy RM50+ on Shopee through NBN.")}</div>
     <div class="banner">🌧 ${L("Monsun pantai timur (Nov–Mac): banyak resort pulau & feri Redang/Perhentian/Tioman tutup — semak dulu.", "East-coast monsoon (Nov–Mar): many island resorts & ferries (Redang/Perhentian/Tioman) close — check first.")}</div>
     <div class="banner">🚗 ${L("Hari pertama cuti sekolah = jalan sesak. Gerak awal pagi, isi minyak penuh, guna Waze.", "First day of the school holidays = jams. Leave early, fill up, use Waze.")}</div>
     <div class="grid6">
@@ -181,7 +181,7 @@ function planForm(box) {
     <label>${L("Kenderaan", "Transport")}</label><select id="pm"><option value="car">🚗 ${L("Kereta sendiri", "Own car")}</option><option value="public">🚆 ${L("ETS / bas", "ETS / bus")}</option><option value="flight">✈ ${L("Kapal terbang", "Flight")}</option></select>
     <label>${L("Nak buat apa?", "What do you want?")}</label><input id="pw" placeholder="${L("Cth: taman tema, pantai, makan best. (Tulis 'bukan halal OK' jika tiada masalah)", "E.g. theme parks, beach, good food. (Write 'non-halal OK' if fine)")}">
     ${window.NBN_FX && NBN_FX.myhotel ? NBN_FX.myhotel.formHtml(FX()) : ""}
-    <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button>${!state.me && window.NBN_CONV ? NBN_CONV.freeHint() : ""}<p class="small muted">${L("1 plan percuma (≤3 hari). Lebih: Pas Trip RM5.92 / 7 hari.", "1 free plan (≤3 days). More: Trip Pass RM5.92 / 7 days.")}</p>`;
+    <button class="btn" id="pgo">✨ ${L("Buat plan", "Make plan")}</button>${!state.me && window.NBN_CONV ? NBN_CONV.freeHint() : ""}<p class="small muted">${L("1 plan percuma (≤3 hari). Lebih: Pas Trip percuma bila beli RM50+ di Shopee melalui NBN.", "1 free plan (≤3 days). More: free Trip Pass when you buy RM50+ on Shopee through NBN.")}</p>`;
   const read = () => $$("[data-ri]", box).map((s) => s.value);
   $$("[data-ri]", box).forEach((s) => s.onchange = () => store.set("route", read()));
   $$("[data-del]", box).forEach((b) => b.onclick = () => { const r = read(); r.splice(+b.dataset.del, 1); store.set("route", r); planForm(box); });
