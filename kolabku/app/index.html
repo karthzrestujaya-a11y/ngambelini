@@ -705,7 +705,7 @@ try{var _tz=false,_q=new URLSearchParams(location.search),_qc=(_q.get("c")||"").
 /* no ?c=: take the country from the ad campaign (kolabku_xx), then the phone's time zone, so ad visitors never fall back to Malaysia by mistake */
 if(!_qc&&!localStorage.getItem("kk-country")){var _cm=/kolabku_([a-z]{2})\b/.exec(_q.get("utm_campaign")||"");if(!_cm){try{_cm=/kolabku_([a-z]{2})\b/.exec((JSON.parse(localStorage.getItem("kk-touch")||"null")||{}).c||"")}catch(_e){}}
  _qc=_cm?_cm[1].toUpperCase():"";if(_qc==="IN")_qc="ta-IN";
- if(!_qc){var _z="";try{_z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(_e){}_qc=/Kolkata|Calcutta/.test(_z)?"ta-IN":/Colombo/.test(_z)?"LK":/Jakarta|Makassar|Jayapura|Pontianak/.test(_z)?"ID":/Manila/.test(_z)?"PH":/Bangkok/.test(_z)?"TH":/Ho_Chi_Minh|Saigon/.test(_z)?"VN":/^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem)/.test(_z)?"BR":"";_tz=!!_qc}}
+ if(!_qc){var _z="";try{_z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(_e){}_qc=/Kolkata|Calcutta/.test(_z)?"ta-IN":/Jakarta|Makassar|Jayapura|Pontianak/.test(_z)?"ID":/Manila/.test(_z)?"PH":/Bangkok/.test(_z)?"TH":/Ho_Chi_Minh|Saigon/.test(_z)?"VN":/^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem)/.test(_z)?"BR":"";_tz=!!_qc}}
 /* 30 Dec 2026: a country guessed only from the time zone sets the audience, not the menu language (laptop in KL with an English landing page opened the app in BM); ?c= and ad campaigns still set both */if(/^(MY|ID|PH|TH|VN|BR|LK|ta-IN)$/.test(_qc)){localStorage.setItem("kk-country",_qc);if(_tz){localStorage.setItem("kk-cauto","1")}else{localStorage.removeItem("kk-cauto");localStorage.removeItem("kk-lang")}}}catch(e){}
 var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK|ta-IN)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -1656,7 +1656,7 @@ new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last)
 <script src="/kolabku/allsizes.js?v=3" defer></script>
 <script src="/kolabku/kkqc.js?v=1" defer></script>
 <script src="/attrib.js?v=2612302330"></script>
-<script src="/kolabku/kk-track.js?v=2612271930" defer></script>
+<script src="/kolabku/kk-track.js?v=2612310900" defer></script>
 <script>
 /* stage 5: mockup navigation. UI only: reuses openTab and existing buttons. */
 (function(){
@@ -2204,6 +2204,7 @@ new MutationObserver(function(){clearTimeout(run.t);run.t=setTimeout(run,30)}).o
 .kkHelpTop{width:44px!important;height:44px!important}.kkMi{width:44px;height:44px}#kkPlans [data-plan],button.btn[data-plan]{min-height:44px!important}
 a,button,select,summary,label{touch-action:manipulation}
 @media(min-width:1024px){.wrap,header.top,#kkSheet .shBox{max-width:820px}}
+/* 31 Dec 2026 (Kaarti): login card ("Start free") stays a normal-width card in the middle on tablet/laptop; phone unchanged */@media(min-width:768px){#startBox{max-width:460px;margin-left:auto;margin-right:auto}}
 @media(min-width:1280px){.wrap,header.top,#kkSheet .shBox{max-width:900px}}
 </style>
 </body>

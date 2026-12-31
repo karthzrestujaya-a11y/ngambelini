@@ -6,10 +6,12 @@
    10 Dec 2026 (owner asked): everyone else, returning users too, sees this landing page; "Log in" / "Try" open the app.
    ?c=MY etc. (country pages) now opens this landing in that country instead of the app. */
 (function(){var q=new URLSearchParams(location.search),h=location.hash||"",app=["pilot","paid","pay","code","error","error_description","token_hash","type"];
-var cc=(q.get("c")||"").toUpperCase(),isC=/^(MY|ID|PH|TH|VN|BR|SG|SA|AE|MX|CO|TR|EG|NG|TW|BD|LK)$/.test(cc);
+var cc=(q.get("c")||"").toUpperCase(),isC=/^(MY|ID|PH|TH|VN|BR|SG|SA|AE|MX|CO|TR|EG|NG|TW|BD)$/.test(cc);
+/* 31 Dec 2026 (Kaarti): Sri Lanka taken out of KolabKu (files kept); old ?c=LK links open the normal landing */if(cc==="LK"){q.delete("c");var r0=q.toString();location.replace("/kolabku/"+(r0?"?"+r0:"")+h);return}
+try{if(localStorage.getItem("kkc")==="LK"){localStorage.removeItem("kkc");localStorage.removeItem("kkonly")}}catch(e){}
 if(cc==="IN"){q.delete("c");var r=q.toString();location.replace("/kolabku/in/"+(r?"?"+r:"")+h);return}
 var go=app.some(function(k){return q.has(k)})||(q.has("c")&&!isC)||/access_token|refresh_token|error=/.test(h);
-if(isC&&!go){try{localStorage.setItem("kkc",cc);localStorage.setItem("kk-country",cc);localStorage.setItem("kkonly",cc);localStorage.setItem("kkl",{MY:"ms",ID:"id",PH:"tl",TH:"th",VN:"vi",BR:"pt",SG:"en",SA:"ar",AE:"ar",MX:"es",CO:"es",TR:"tr",EG:"ar",NG:"en",TW:"zh",BD:"bn",LK:"ta"}[cc])}catch(e){}}
+if(isC&&!go){try{localStorage.setItem("kkc",cc);localStorage.setItem("kk-country",cc);localStorage.setItem("kkonly",cc);localStorage.setItem("kkl",{MY:"ms",ID:"id",PH:"tl",TH:"th",VN:"vi",BR:"pt",SG:"en",SA:"ar",AE:"ar",MX:"es",CO:"es",TR:"tr",EG:"ar",NG:"en",TW:"zh",BD:"bn"}[cc])}catch(e){}}
 if(!q.has("c")){try{localStorage.removeItem("kkonly")}catch(e){}}
 if(go){location.replace("/kolabku/app/"+location.search+h);return}
 /* 25 Dec 2026: visitors in India (phone time zone) see the India page, which has no TikTok. Skipped if they picked a country before or the link has ?c= */
@@ -194,8 +196,8 @@ const C=[
  {c:"LK",n:"Sri Lanka",p:["Rs 770", "Rs 1,490", "Rs 3,990"],x:"Rs 1,090"},
  {c:"IN",n:"India",p:["₹77","₹149","₹599"],x:"₹239"}];
 /* 30 Dec 2026: ONE place for the country numbers on this page. Every "{N}" (slang-dub countries) and "{T}" (title) in the texts below reads from here. Kaarti to decide the numbers; values kept as they were. The static <title> and the HTML dub line keep the same numbers for readers without JavaScript; JS overwrites them from here. */
-const KK_COUNTRIES={slang:8,title:8}; /* Kaarti 30 Dec 2026: 8 = MY, ID, PH, TH, VN, BR, LK, IN (dub works). Add a country to KK_SHOW and raise this only when it is ready. */
-const KK_SHOW=["MY","ID","PH","TH","VN","BR","LK","IN"];
+const KK_COUNTRIES={slang:8,title:8}; /* Kaarti 31 Dec 2026: 8 = MY, ID, PH, TH, VN, BR, IN, TR (Sri Lanka removed; Turkey shows the photo example only until its dub sample video is made). Add a country to KK_SHOW and raise this only when it is ready. */
+const KK_SHOW=["MY","ID","PH","TH","VN","BR","IN","TR"];
 const kkN=v=>typeof v==="string"?v.replace(/\{N\}/g,KK_COUNTRIES.slang).replace(/\{T\}/g,KK_COUNTRIES.title):v;
 const T={
 ms:{dubP:"Alih suara dalam slanga tempatan untuk {N} negara. Video sama, suara baru.",dubH:"Dah ada video?",pCap:"Contoh betul: video ni dibuat daripada 1 gambar produk.",pOut:"Video jualan",pIn2:"Dari telefon korang",pIn:"1 gambar produk",mzp:"Gambar → video",ex1:"Tengok dulu",ex2:"Video sama, {N} negara. Tekan untuk main dengan bunyi.",login:"Log masuk",h1a:"Gambar produk → video jualan.",h1b:"Dalam slanga tempatan, terus boleh post.",lead:"Upload TikTok atau Reel korang. KolabKu tulis semula dalam slanga jalanan betul, suarakan dalam loghat tempatan, ikut masa korang bercakap, dan bagi semua saiz: TikTok, Reels, Shorts.",try:"Mula percuma → 1 video gambar + 3 dub",see:"Tengok {N} negara",c1:"Tak perlu kad",c2:"Voice note apa korang nak",c3:"Semua saiz percuma",sound:"Tekan untuk bunyi",pl:"<b class=\"pp\">XXXX</b> sebulan = <b class=\"pp\">XX</b> video<br><span style=\"font-size:15px;font-weight:600\">1 video gambar + 3 dub percuma</span>",sh:"Selamat datang",vg:"Video di sini",ss:"Rakan KolabKu pertama kami. Video mereka dalam {N} bahasa akan datang tak lama lagi.",hh:"Macam mana nak guna",eb:"Bonus awal: +10 alih suara + 1 video premium untuk 100 pembayar pertama, dan harga kekal 12 bulan.",stp:"<span><b>1</b> Upload gambar</span><span><b>2</b> Pilih bahasa</span><span><b>3</b> Dapat video</span>",free:"<b>Mula percuma:</b> semakan AI, sari kata, salinan disunting, skrip dan perancang. Akaun baru dapat 3 dub slanga dan 1 video gambar AI. Semua saiz (TikTok, Reels, Shorts) dan \"Muat turun semua\" percuma untuk semua pelan.",pay:"Bayar dalam app dengan kad, Apple Pay atau Google Pay (Stripe). Boleh cancel bila-bila masa.",fh:"Soalan",eh:"Video korang yang seterusnya boleh jual di {N} negara.",ai:"AI boleh silap. Semak setiap video sebelum post. Labelkan video AI sebagai AI-generated di TikTok.",pv:"Kami simpan teks skrip sahaja untuk tambah baik hasil. Video dan gambar anda dipadam selepas dimuat turun, atau dalam masa 5 jam."},
@@ -252,10 +254,15 @@ function newBits(){const n=NEWC.has(K);const fa=document.querySelectorAll("foote
  document.title=n?(TT[L]||TT.en):TITLE0;}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-const CL={MY:"ms",ID:"id",PH:"tl",TH:"th",VN:"vi",BR:"pt",SG:"en",SA:"ar",AE:"ar",MX:"es",CO:"es",TR:"tr",EG:"ar",NG:"en",TW:"zh",BD:"bn",LK:"ta"},LC={ms:"MY",id:"ID",tl:"PH",th:"TH",vi:"VN",pt:"BR",ar:"SA",es:"MX",tr:"TR",zh:"TW",bn:"BD",ta:"LK"};
+const CL={MY:"ms",ID:"id",PH:"tl",TH:"th",VN:"vi",BR:"pt",SG:"en",SA:"ar",AE:"ar",MX:"es",CO:"es",TR:"tr",EG:"ar",NG:"en",TW:"zh",BD:"bn",LK:"ta"},LC={ms:"MY",id:"ID",tl:"PH",th:"TH",vi:"VN",pt:"BR",ar:"SA",es:"MX",tr:"TR",zh:"TW",bn:"BD"};
+/* 31 Dec 2026 (Kaarti): country from the phone time zone (a VPN does not change it). ?c= or a saved choice wins; then time zone; then phone language; then MY */
+function tzC(){let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+ return /^Asia\/(Kuala_Lumpur|Kuching)$/.test(z)?"MY":/^Asia\/(Jakarta|Pontianak|Makassar|Jayapura)$/.test(z)?"ID":/^Asia\/Manila$/.test(z)?"PH":/^Asia\/Bangkok$/.test(z)?"TH":/^Asia\/(Ho_Chi_Minh|Saigon)$/.test(z)?"VN":/^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem|Noronha|Eirunepe)$/.test(z)?"BR":/^Asia\/(Kolkata|Calcutta)$/.test(z)?"IN":/^(Europe\/Istanbul|Asia\/Istanbul|Turkey)$/.test(z)?"TR":""}
 const NL=(navigator.language||"en").toLowerCase(),NB=NL.slice(0,2);
 const BL={ms:"ms",id:"id",fil:"tl",tl:"tl",th:"th",vi:"vi",pt:"pt",es:"es",ar:"ar",tr:"tr",zh:"zh",bn:"bn",ta:"ta"}[NB]||(NL.startsWith("fil")?"tl":null);
-let L=lsGet("kkl")||BL||"en",K=lsGet("kkc")||LC[L]||"MY";if(K==="IN")K="MY";
+const KS=lsGet("kkc"),KZ=(KS&&KS!=="LK")?"":tzC();
+/* language: saved choice, then phone language; a non-English phone in a detected country gets that country's language */
+let L=lsGet("kkl")||BL||(KZ&&KZ!=="IN"&&NB!=="en"?CL[KZ]:"en"),K=(KS&&KS!=="LK"?KS:"")||KZ||LC[L]||"MY";if(K==="IN"||K==="LK")K="MY";
 let P=1;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
 const tr=k=>(CO2[K]&&CL[K]===L&&CO2[K][k]!=null)?CO2[K][k]:L==="en"?(NEWC.has(K)?(ENN[k]??null):null):(T[L]||{})[k];
@@ -276,7 +283,7 @@ function render(){
   document.documentElement.lang=L==="tl"?"fil":L==="pt"?"pt-BR":L==="zh"?"zh-TW":L;document.documentElement.dir=L==="ar"?"rtl":"ltr";{const d=document.querySelector(".dub2");if(d)d.style.display=NEWC.has(K)?"none":""}
   document.querySelectorAll("[data-t]").forEach(e=>{const v=tr(e.dataset.t);e.innerHTML=kkN(v!=null?v:e.dataset.en)});
   $("lang").value=L;const U=UI[L]||UI.en,k=C.find(x=>x.c===K);
-  $("flags").innerHTML=C.filter(x=>KK_SHOW.includes(x.c)||x.c===K).map(x=>`<button type="button" aria-pressed="${x.c===K}" data-c="${x.c}" title="${x.n}">${x.c}</button>`).join("");
+  $("flags").innerHTML=KK_SHOW.concat(KK_SHOW.includes(K)?[]:[K]).map(c=>C.find(x=>x.c===c)).filter(Boolean).map(x=>`<button type="button" aria-pressed="${x.c===K}" data-c="${x.c}" title="${x.n}">${x.c}</button>`).join("");
   if(one)$("flags").style.display="none";
   $("ph").innerHTML=esc(U[0]+((CN[K]&&CL[K]===L)?CN[K]:k.n))+' <span class="ctag">'+k.c+"</span>";
   plan();
@@ -308,6 +315,6 @@ render();
 </script>
 <script>(function(){var b=document.getElementById("topTry");if(b&&location.search)b.href="/kolabku/app/"+location.search})();</script>
 <script src="/attrib.js?v=2612302330"></script>
-<script src="/kolabku/kk-track.js?v=2612202040" defer></script>
+<script src="/kolabku/kk-track.js?v=2612310900" defer></script>
 </body>
 </html>

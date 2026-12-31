@@ -9,7 +9,7 @@
   "use strict";
   var EP = "https://okotkpoagvnrktpsftap.supabase.co/rest/v1/events";
   var KEY = "sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
-  var CCS = /^(MY|ID|PH|TH|VN|BR|IN)$/;
+  var CCS = /^(MY|ID|PH|TH|VN|BR|IN|TR)$/; /* 31 Dec 2026: + Türkiye */
   var ls = { g: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
              s: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var q; try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return null; } }; }
@@ -36,6 +36,7 @@
     if (/Ho_Chi_Minh|Saigon/.test(z)) return "VN";
     if (/^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem|Noronha|Eirunepe)/.test(z)) return "BR";
     if (/Kolkata|Calcutta/.test(z)) return "IN";
+    if (/^(Europe\/Istanbul|Asia\/Istanbul|Turkey)$/.test(z)) return "TR";
     return "";
   }
 
