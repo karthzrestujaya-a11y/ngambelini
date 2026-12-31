@@ -2,12 +2,14 @@
 """KolabKu convert server. Converts one uploaded video into 4 sizes.
 Rules: token on every call except /health; files deleted after 5 hours."""
 import os, re, sys, json, time, uuid, shutil, threading, subprocess, hmac, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rawcut   # "Raw clip -> short video" (ffmpeg only)
 from flask import Flask, request, jsonify, send_from_directory, abort, make_response, send_file
 
 TOKEN = os.environ.get("KK_TOKEN", "")
 DATA = os.environ.get("KK_DATA", "/var/lib/kolabku-convert")
 KEEP_SECONDS = 5 * 3600
-MAX_MB = 200
+MAX_MB = 600   # raw phone clips for /rawcut can be big (1080p/4K)
 SIZES = {  # name: (width, height)
     "tall": (1080, 1920),    # TikTok / Reels / Shorts
     "feed": (1080, 1350),    # Instagram feed 4:5
@@ -52,7 +54,7 @@ def user_id():
 def guard():
     if request.path == "/health" or request.method == "OPTIONS":
         return None
-    if request.path.startswith("/render") or request.path in ("/mux", "/speech", "/convert"):
+    if request.path.startswith("/render") or request.path.startswith("/rawcut") or request.path in ("/mux", "/speech", "/convert"):
         uid = user_id()
         if not uid:
             abort(401)
@@ -261,6 +263,122 @@ def speech():
         print("speech failed", repr(e)[:300], file=sys.stderr, flush=True)
         return jsonify(ok=False, error="speech failed"), 500
 
+
+# ---------------- Raw clip -> short video (15 s + 30 s) ----------------
+RAW_MAX_SECS = 6 * 60
+
+def _raw(job):
+    j = _mine(job)
+    if j.get("kind") != "rawcut":
+        abort(404)
+    return j
+
+def run_raw_analyse(job):
+    folder = os.path.join(DATA, job); J = JOBS[job]
+    with SLOTS:
+        J["status"] = "analysing"
+        try:
+            info = rawcut.probe(os.path.join(folder, "raw.mp4"))
+            if info["duration"] > RAW_MAX_SECS or info["duration"] < 8 or not info["w"]:
+                J["status"] = "error"; J["error"] = "too_long" if info["duration"] > RAW_MAX_SECS else "too_short"; return
+            a = rawcut.analyse(os.path.join(folder, "raw.mp4"), folder)
+            J["analysis"] = {k: a[k] for k in ("duration", "w", "h", "audio", "tiles", "plan")}
+            J["status"] = "ready"
+        except Exception:
+            J["status"] = "error"; J["error"] = "analyse failed"
+
+def run_raw_render(job, plan, meta, lengths):
+    folder = os.path.join(DATA, job); J = JOBS[job]
+    with SLOTS:
+        J["status"] = "rendering"; J["files"] = {}
+        try:
+            for n in lengths:
+                out = os.path.join(folder, f"r{n}.mp4")
+                J["timeline"] = J.get("timeline") or {}
+                J["timeline"][str(n)] = rawcut.render(rawcut.work_src(folder, os.path.join(folder, "raw.mp4")), plan, meta, n, out, folder)
+                J["files"][str(n)] = f"/rawcut/{job}/file/{n}"
+            J["status"] = "done"
+        except Exception:
+            J["status"] = "error"; J["error"] = "render failed"
+
+@app.post("/rawcut")
+def raw_start():
+    f = request.files.get("clip")
+    if not f:
+        return jsonify(error="send 'clip'"), 400
+    for j in JOBS.values():
+        if j["uid"] == request.uid and j["status"] in ("queued", "analysing", "rendering"):
+            return jsonify(error="busy", message="You already have a video being made."), 429
+    if sum(1 for j in JOBS.values() if j["status"] in ("queued", "analysing", "rendering")) >= 6:
+        return jsonify(error="busy", message="Server is busy. Please try again in a minute."), 429
+    job = uuid.uuid4().hex[:16]
+    folder = os.path.join(DATA, job); os.makedirs(folder)
+    f.save(os.path.join(folder, "raw.mp4"))
+    JOBS[job] = {"uid": request.uid, "kind": "rawcut", "status": "queued", "t": time.time()}
+    threading.Thread(target=run_raw_analyse, args=(job,), daemon=True).start()
+    return jsonify(id=job)
+
+@app.get("/rawcut/<job>/status")
+def raw_status(job):
+    j = _raw(job)
+    return jsonify(status=j["status"], error=j.get("error"), analysis=j.get("analysis"), files=j.get("files"), timeline=j.get("timeline"))
+
+@app.get("/rawcut/<job>/sheet")
+def raw_sheet(job):
+    _raw(job)
+    p = os.path.join(DATA, job, "sheet.jpg")
+    if not os.path.isfile(p):
+        abort(404)
+    return send_file(p, mimetype="image/jpeg")
+
+@app.get("/rawcut/<job>/thumb")
+def raw_thumb(job):
+    j = _raw(job)
+    try:
+        t = max(0.0, min(float(request.args.get("t", "0")), (j.get("analysis") or {}).get("duration", 0)))
+    except ValueError:
+        abort(400)
+    p = os.path.join(DATA, job, "th%d.jpg" % int(t * 10))
+    if not os.path.isfile(p):
+        rawcut.thumb(rawcut.work_src(os.path.join(DATA, job), os.path.join(DATA, job, "raw.mp4")), t, p)
+    return send_file(p, mimetype="image/jpeg")
+
+@app.post("/rawcut/<job>/render")
+def raw_render(job):
+    j = _raw(job)
+    if j["status"] in ("queued", "analysing", "rendering"):
+        return jsonify(error="busy", message="Please wait, still working."), 429
+    if not j.get("analysis"):
+        return jsonify(error="not_ready"), 409
+    b = request.get_json(silent=True) or {}
+    plan, meta = b.get("plan"), b.get("meta") or {}
+    if not isinstance(plan, dict) or not isinstance(meta, dict):
+        return jsonify(error="send 'plan' and 'meta'"), 400
+    meta = {k: str(meta.get(k) or "")[:40] for k in ("product", "brand", "company", "phone", "watermark", "music")}
+    if meta["music"] not in ("beat", "original", "none"):
+        meta["music"] = "beat"
+    lengths = [n for n in (b.get("lengths") or [15, 30]) if n in (15, 30)] or [15, 30]
+    for n in ("r15.mp4", "r30.mp4"):
+        try: os.remove(os.path.join(DATA, job, n))
+        except OSError: pass
+    j["status"] = "queued"; j["timeline"] = {}
+    threading.Thread(target=run_raw_render, args=(job, plan, meta, lengths), daemon=True).start()
+    return jsonify(ok=True)
+
+@app.get("/rawcut/<job>/file/<int:n>")
+def raw_file(job, n):
+    j = _raw(job)
+    p = os.path.join(DATA, job, f"r{n}.mp4")
+    if n not in (15, 30) or not os.path.isfile(p) or j["status"] not in ("done",):
+        abort(404)
+    return send_file(p, mimetype="video/mp4", as_attachment=request.args.get("dl") == "1", download_name=f"kolabku-{n}s.mp4")
+
+@app.delete("/rawcut/<job>")
+def raw_delete(job):
+    _raw(job)
+    shutil.rmtree(os.path.join(DATA, job), ignore_errors=True)
+    JOBS.pop(job, None)
+    return jsonify(deleted=True)
 
 def cleaner():
     while True:

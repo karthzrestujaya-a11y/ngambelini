@@ -6,7 +6,7 @@ trap 'echo INSTALL_FAILED at line $LINENO' ERR
 echo INSTALL_START
 export DEBIAN_FRONTEND=noninteractive
 HOST="${KK_HOST:?set KK_HOST, e.g. 66-42-61-124.sslip.io}"
-BRANCH="${KK_BRANCH:-server-render}"
+BRANCH="${KK_BRANCH:-server-render}"   # raw clip -> short video: run with KK_BRANCH=server-render-rawcut-31dec
 apt-get update -y
 apt-get install -y ffmpeg curl git ufw python3-flask python3-pip debian-keyring debian-archive-keyring apt-transport-https gpg fonts-noto-core fonts-noto-color-emoji fonts-liberation
 pip3 install --break-system-packages playwright
@@ -22,7 +22,8 @@ if ! command -v caddy >/dev/null; then
 fi
 mkdir -p /opt/kolabku /var/lib/kolabku-convert
 rm -rf /tmp/ngam && git clone --depth 1 -b "$BRANCH" https://github.com/karthzrestujaya-a11y/ngambelini /tmp/ngam
-cp /tmp/ngam/kolabku-server/server.py /tmp/ngam/kolabku-server/render_worker.py /opt/kolabku/
+cp /tmp/ngam/kolabku-server/server.py /tmp/ngam/kolabku-server/render_worker.py /tmp/ngam/kolabku-server/rawcut.py /opt/kolabku/
+mkdir -p /opt/kolabku/fonts && cp /tmp/ngam/kolabku-server/fonts/* /opt/kolabku/fonts/
 [ -f /opt/kolabku/env ] || cat > /opt/kolabku/env <<ENV
 KK_TOKEN=$(head -c 24 /dev/urandom | base64 | tr -d '/+=')
 KK_SB_URL=https://okotkpoagvnrktpsftap.supabase.co
@@ -47,7 +48,7 @@ UNIT
 cat > /etc/caddy/Caddyfile <<CADDY
 $HOST {
   request_body {
-    max_size 120MB
+    max_size 600MB
   }
   reverse_proxy 127.0.0.1:8080
 }
