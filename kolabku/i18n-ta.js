@@ -465,5 +465,10 @@ window.KK_TA = {
  "Each country's own": "ஒவ்வொரு நாட்டுக்கும்",
  "No music (original sound)": "Music இல்ல (original sound)",
  "Pick at least one country.": "குறைஞ்சது ஒரு நாட்டை தேர்வு செய்யுங்க.",
- "Make my videos · free": "என் வீடியோக்களை செய் · free"
+ "Make my videos · free": "என் வீடியோக்களை செய் · free",
+ "Before": "முன்",
+ "After": "பின்",
+ "1 phone video → ready videos for 8 countries, with slang captions": "1 phone வீடியோ → 8 நாடுகளுக்கு ready வீடியோக்கள், slang caption-உடன்",
+ "Your real video, not an AI fake. Ready for TikTok, Shopee and Lazada.": "உங்க நிஜ வீடியோ, AI fake இல்ல. Instagram, YouTube, Shopee-க்கு ready.",
+ "From RM14.90 for 50 videos": "50 வீடியோக்களுக்கு RM14.90 முதல்"
 };
