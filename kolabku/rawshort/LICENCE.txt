@@ -1,0 +1,7 @@
+Sample clips for the KolabKu home screen (31 Dec 2026).
+Source: Mixkit (mixkit.co), clips marked "Stock Video Free License" (commercial use allowed, no attribution required):
+  50530, 50532, 50533, 50534, 50535 (blender series)  -> kitchen_raw / kitchen_15s
+  52278 (woman in white dress), 101453 + 101456 (model in green top) -> fashion_raw / fashion_15s
+Clips were cut, cropped to 9:16 and edited by KolabKu (captions, speed, music made in code) - not redistributed as-is.
+Brand "Kedai Anda" and phone 012-345 6789 are placeholders.
+No tudung/hijab clip under the free licence was found (Mixkit's hijab clips are "Restricted", not for commercial use); Pexels/Pixabay are blocked from this server.

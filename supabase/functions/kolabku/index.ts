@@ -16,8 +16,8 @@ const VIDEO_MODEL = "gemini-omni-1.2-flash";
 const BUCKET = "kolabku";
 const ADMINS = ["kaarti@rjd7.com", "karthz.restujaya@gmail.com", "kaarthigeyen.ramachandren85@gmail.com", "kaarthigeyen.ramachandren.85@gmail.com", "wa60124703310@wa.ngambelini.com", "wa60164413310@wa.ngambelini.com"];
 const TESTERS = ["syafiqah.restujaya@gmail.com"];
-const DAILY: Record<string, number> = { analyse: 6, text: 40, cover: 6, localise: 30 };
-const PAID_DAILY: Record<string, number> = { analyse: 50 }; // paid plans: AI check up to 50 a day (Kaarti, 8 Dec 2026)
+const DAILY: Record<string, number> = { analyse: 6, text: 40, cover: 6, localise: 30, rawcut: 10 };
+const PAID_DAILY: Record<string, number> = { analyse: 50, rawcut: 50 }; // paid plans: AI check up to 50 a day (Kaarti, 8 Dec 2026)
 const ORIGINS = ["https://ngambelini.com", "https://www.ngambelini.com", "https://hub.rjd7.com", "https://rjd-hub.web.app"];
 
 
@@ -527,6 +527,60 @@ async function downloaded(sb: any, u: any, b: any) {
   return { ok: true, deleted: n };
 }
 
+// Raw clip -> short video (31 Dec 2026, branch kolabku-raw-to-short-31dec): the render server makes a contact
+// sheet of the seller's raw phone clip (tiles labelled with their second). One Gemini call looks at the sheet
+// and returns the edit plan: a hook moment, 3-6 work steps (sped up later) and the finished shot, each with a
+// short slang caption. No credits are spent; it counts against a daily limit like the AI check.
+const RAW_CC = ["MY", "ID", "PH", "TH", "VN", "BR", "TA", "TR"] as const;
+type RawCC = typeof RAW_CC[number];
+const RAW_SLANG: Record<RawCC, string> = {
+  MY: SLANG.MY, ID: SLANG.ID, PH: SLANG.PH, TH: SLANG.TH, VN: SLANG.VN, BR: SLANG.BR,
+  TA: IN_SLANG["ta-IN"] + " Never mention TikTok, TikTok Shop or a basket (TikTok is banned in India).",
+  TR: "casual Turkish (Istanbul) social-media slang written in Turkish with correct Turkish letters (ç, ğ, ı, İ, ö, ş, ü), e.g. 'kanka', 'efsane', 'bayıldım', 'çok kolay', 'kaçırmayın', 'harika'. Never Azerbaijani.",
+};
+const RAW_NAME: Record<RawCC, string> = { MY: "Malaysia", ID: "Indonesia", PH: "Philippines", TH: "Thailand", VN: "Vietnam", BR: "Brazil", TA: "Tamil Nadu (India)", TR: "Turkey" };
+async function rawcutPlan(sb: any, u: any, b: any) {
+  const img = s(b.sheet, 1_400_000).replace(/^data:image\/jpeg;base64,/, "");
+  if (img.length < 1000) throw new E(400, "bad_input", "Upload the video first.");
+  const dur = Math.max(8, Math.min(360, +b.duration || 0));
+  const tiles = (Array.isArray(b.tiles) ? b.tiles : []).slice(0, 48).map((t: any) => Math.round(+t || 0));
+  let ccs = (Array.isArray(b.countries) ? b.countries : [b.country]).filter((c: any) => RAW_CC.includes(c)) as RawCC[];
+  if (!ccs.length) ccs = ["MY"];
+  const main = ccs[0];
+  await gate(sb, u, "rawcut");
+  const product = s(b.product, 60), brand = s(b.brand, 40), notes = s(b.notes, 200);
+  const langs = ccs.map((c) => `- "${c}" (${RAW_NAME[c]}): ${RAW_SLANG[c]}`).join("\n");
+  const prompt = `This picture is a contact sheet of a raw phone video (${dur.toFixed(1)} s long). Each tile is one frame; the white label in its top-left corner is the second in the video where the frame comes from (tiles at: ${tiles.join(", ")} s).
+The seller wants a short vertical selling video (15 s and/or 30 s) cut from it. The product: "${product || "the product shown"}"${brand ? `, brand "${brand}"` : ""}.${notes ? ` Seller's note: ${notes}.` : ""}
+Pick the parts:
+- "hook": 2-4 s that grab attention as the opening shot (best: a person talking to the camera or showing the result; else the most interesting moment).
+- "steps": 3 to 6 stretches of the work, in time order, not overlapping, that together show how it is done. They will be sped up (x2-x16), so they can be long. "keep" 0-100 = how much this step matters if the video has to be very short (main action of the product highest).
+- "finish": 2-5 s of the finished result, best a close-up.
+Then write the on-screen captions for EACH of these countries, in that country's own language and slang, sounding like a real local creator (not a translation):
+${langs}
+Per country: "hook" = a hook question a buyer would ask (max 8 words, may name the product); "steps" = one fun step caption per step, same order and count as "steps" (max 5 words each, like "Masuk body... klik!", "Ketat sikit je"); "finish" = a short happy ending line (like "SIAP! Senang gila bro"). Keep product names and model numbers as they are.
+Use the tile labels for the times; start/end are seconds inside 0-${dur.toFixed(1)}. No prices, no phone numbers, no health claims, no other brands' names, never mention TikTok for India.
+Return ONLY JSON: {"what":"one short English sentence about the video","hook":{"start":0,"end":0},"steps":[{"start":0,"end":0,"keep":0}],"finish":{"start":0,"end":0},"tr":{"${main}":{"hook":"","steps":[""],"finish":""}}}`;
+  const r = await gen([{ inlineData: { mimeType: "image/jpeg", data: img } }, { text: prompt }], { system: `You are KolabKu, a TikTok Shop and Reels video editor and native copywriter for sellers in Southeast Asia, Brazil, India and Turkey. ${RULES_BASE}`, json: true, timeout: 75000 });
+  const j: any = (r as any).json || {};
+  const rg = (x: any) => ({ start: Math.max(0, Math.min(dur, +x?.start || 0)), end: Math.max(0, Math.min(dur, +x?.end || 0)) });
+  const raw = (Array.isArray(j.steps) ? j.steps : []).slice(0, 6).map((x: any, i: number) => ({ ...rg(x), keep: Math.max(0, Math.min(100, Math.round(+x?.keep || 50))), i }));
+  const keepIdx = raw.filter((x: any) => x.end - x.start >= 1).sort((a: any, b2: any) => a.start - b2.start);
+  const tr: any = {};
+  for (const c of ccs) {
+    const t = j.tr?.[c] || {};
+    const st = Array.isArray(t.steps) ? t.steps : [];
+    tr[c] = { hook: s(t.hook, 60), finish: s(t.finish, 40), steps: keepIdx.map((x: any) => s(st[x.i], 40)) };
+    if (c === "TA") for (const k of ["hook", "finish"]) if (/tiktok/i.test(tr[c][k])) tr[c][k] = "";
+  }
+  const m = tr[main];
+  const steps = keepIdx.map((x: any, k: number) => ({ start: x.start, end: x.end, keep: x.keep, text: m.steps[k] || "" }));
+  const plan = { hook: { ...rg(j.hook), text: m.hook }, steps, finish: { ...rg(j.finish), text: m.finish }, tr, what: s(j.what, 160), source: "ai" };
+  if (!steps.length || !m.hook || plan.hook.end <= plan.hook.start || plan.finish.end <= plan.finish.start) throw new E(502, "ai_busy", "The AI is busy right now. Please try again in a minute.");
+  await log(sb, u.id, "rawcut", { dur, countries: ccs, model: r.model });
+  return { ok: true, model: r.model, plan };
+}
+
 Deno.serve(async (req) => {
   const h = cors(req);
   const json = (b: unknown, st = 200) => new Response(JSON.stringify(b), { status: st, headers: { ...h, "Content-Type": "application/json" } });
@@ -557,6 +611,7 @@ Deno.serve(async (req) => {
         return json({ ok: true, path: p, token: data.token, url: data.signedUrl });
       }
       case "analyse": return json(await analyse(sb, u, b));
+      case "rawcut_plan": return json(await rawcutPlan(sb, u, b));
       case "dub": return json(await dub(sb, u, b));
       case "localise": return json(await localise(sb, u, b));
       case "photo_video": return json(await photoVideo(sb, u, b));
