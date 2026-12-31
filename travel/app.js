@@ -5,6 +5,9 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = { get: (k, d) => { try { const v = localStorage.getItem("nbnt_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set: (k, v) => { try { localStorage.setItem("nbnt_" + k, JSON.stringify(v)); } catch (e) {} } };
+// One Halal switch shared with the NBN app (localStorage "nbn-halal", default on; 30 Dec 2026).
+const nbnHal = () => { try { let v = localStorage.getItem("nbn-halal"); if (v === null) v = localStorage.getItem("nbn-world-halal"); return v !== "0"; } catch (e) { return true; } };
+const nbnHalSet = (on) => { try { localStorage.setItem("nbn-halal", on ? "1" : "0"); localStorage.setItem("nbn-world-halal", on ? "1" : "0"); } catch (e) {} };
 
 const state = { lang: (() => { try { return (localStorage.getItem("nbn_lang") || "").replace(/"/g, "") || store.get("lang", "ms"); } catch (e) { return store.get("lang", "ms"); } })(), town: store.get("town", "Hat Yai"), me: null, cfg: null, data: {}, plan: null, queue: {} };
 const L = (ms, en) => { if (state.lang === "en") return en; if (state.lang === "ms") return ms; const t = state.i18n && state.i18n[ms + "|" + en]; return (t && t[state.lang]) || en; };
@@ -309,7 +312,7 @@ function renderSplit(box) {
 
 const CUISINES = () => [["all", L("Semua", "All")], ["malay", L("Melayu", "Malay")], ["siam", L("Siam / Thai", "Thai")], ["chinese", L("Cina", "Chinese")], ["indian", L("India", "Indian")], ["western", L("Barat / Arab", "Western / Arab")]];
 views.eat = async (el) => {
-  const sec = store.get("eatsec", "halal"); const cu = store.get("eatcu", "all");
+  const HAL1 = nbnHal(); let sec = store.get("eatsec", "halal"); if (HAL1 && sec === "nonhalal") sec = "halal"; const cu = store.get("eatcu", "all");
   const moreCats = ["money_changer", "mall", "attraction", "spa"]; let more = store.get("eatmore", "money_changer"); if (!moreCats.includes(more)) more = "money_changer";
   const t = (state.data.towns || []).find((x) => x.name === state.town);
   const [comm, merch] = await Promise.all([api("/api/places/community?town=" + encodeURIComponent(state.town)).catch(() => []), api("/api/merchant/listings?town=" + encodeURIComponent(state.town)).catch(() => [])]);
@@ -329,7 +332,8 @@ views.eat = async (el) => {
   const ex = extra.filter((p) => inSec(p) && cuOk(p)).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   const isFriday = [4, 5].includes(new Date().getDay()); const pt = t && t.lat ? prayerTimes(new Date(), t.lat, t.lng, 7) : null;
   el.innerHTML = `<h1>🍜 ${L("Makan & Surau", "Eat & Pray")}</h1>${townPicker()}${advisoryNote(state.town)}
-    <div class="seg">${[["halal", "☪ Halal"], ["nonhalal", L("Bukan halal", "Non-halal")], ["pray", "🕌 " + L("Surau & Masjid", "Surau & Mosque")], ["more", L("Lain-lain", "More")]].map(([k, v]) => `<button class="${k === sec ? "on" : ""}" data-sec="${k}">${v}</button>`).join("")}</div>
+    <div class="seg">${[["halal", "☪ Halal"], ["nonhalal", L("Bukan halal", "Non-halal")], ["pray", "🕌 " + L("Surau & Masjid", "Surau & Mosque")], ["more", L("Lain-lain", "More")]].filter(([k]) => !(HAL1 && k === "nonhalal")).map(([k, v]) => `<button class="${k === sec ? "on" : ""}" data-sec="${k}">${v}</button>`).join("")}</div>
+    <div class="row" style="margin:4px 0"><button type="button" class="btn small ghost nbn-halsw" aria-pressed="${HAL1 ? "true" : "false"}" style="min-height:44px">☪ ${L("Halal sahaja", "Halal only")}: <b>${HAL1 ? L("HIDUP", "ON") : L("MATI", "OFF")}</b></button></div>
     ${["halal", "nonhalal"].includes(sec) ? `<div class="row" style="margin:6px 0"><label for="cuSel" style="margin:0">🍽 ${L("Masakan", "Cuisine")}</label><select id="cuSel" class="compact">${CUISINES().map(([k, v]) => `<option value="${k}" ${k === cu ? "selected" : ""}>${v}</option>`).join("")}</select></div>` : ""}
     ${sec === "more" ? `<div class="pills">${moreCats.map((c) => `<button class="pill ${c === more ? "on" : ""}" data-more="${c}">${catName(c)}</button>`).join("")}</div>` : ""}
     ${sec === "halal" ? `<div class="card small"><b>${L("Lencana", "Badges")}:</b> ${halalBadge("certified")} ${L("ada bukti sijil", "certificate proof")} · ${halalBadge("muslim-owned")} · ${halalBadge("listed")} · ${halalBadge("unknown")}</div>
@@ -344,6 +348,7 @@ views.eat = async (el) => {
       <p class="small muted">${L("Pastikan kedai halal sebelum order.", "Make sure the shop is halal before ordering.")}</p></div>` : ""}`;
   bindTownPicker(el, () => views.eat(el));
   $$("[data-sec]", el).forEach((b) => b.onclick = () => { store.set("eatsec", b.dataset.sec); views.eat(el); });
+  { const hs = el.querySelector(".nbn-halsw"); if (hs) hs.onclick = () => { nbnHalSet(!nbnHal()); views.eat(el); }; }
   if ($("#cuSel", el)) $("#cuSel", el).onchange = (e) => { store.set("eatcu", e.target.value); views.eat(el); };
   $$("[data-more]", el).forEach((b) => b.onclick = () => { store.set("eatmore", b.dataset.more); views.eat(el); });
   $("#addHere", el).onclick = () => addPlaceForm(sec);
@@ -731,7 +736,7 @@ function genericCard(o) {
   const title = o.name || o.name_en ? pickText(o, "name") : o.title_en || o.title_ms ? pickText(o, "title") : o.item_en ? pickText(o, "item") : o.issue_en ? pickText(o, "issue") : o.topic || (o.from && o.to ? `${o.from} → ${o.to}${o.mode ? " (" + o.mode + ")" : ""}` : "") || (o.code && o.name ? o.code : o.code) || o.route || o.region || o.operator || "";
   const skip = new Set(["approx_thb_night_low", "approx_thb_night_high", "approx_rm_night_low", "approx_rm_night_high", "type", "topic", "en", "ms", "from", "to", "id", "name", "name_en", "name_ms", "title_en", "title_ms", "item_en", "item_ms", "issue_en", "issue_ms", "source_url", "source_urls", "uncertain", "google_maps_search_query", "agoda_search_query"]);
   const pairs = new Set(); const rows = [];
-  if (o.approx_thb_night_low) rows.push([L("harga semalam", "price per night"), `฿${o.approx_thb_night_low}${o.approx_thb_night_high ? "–" + o.approx_thb_night_high : "+"} (RM${o.approx_rm_night_low || Math.round(o.approx_thb_night_low / 8.27)}${o.approx_rm_night_high ? "–" + o.approx_rm_night_high : "+"})`]); const body = o.en || o.ms ? L(o.ms ?? o.en, o.en ?? o.ms) : "";
+  if (o.approx_thb_night_low) rows.push([L("harga semalam", "price per night"), `฿${o.approx_thb_night_low}${o.approx_thb_night_high ? "–" + o.approx_thb_night_high : "+"}`]); const body = o.en || o.ms ? L(o.ms ?? o.en, o.en ?? o.ms) : "";
   for (const [k, v] of Object.entries(o)) {
     if (skip.has(k) || v == null || v === "" || (k === "town" && v === state.town)) continue;
     const m = k.match(/^(.*)_(en|ms)$/); if (m) { if (pairs.has(m[1])) continue; pairs.add(m[1]); rows.push([m[1], pickText(o, m[1])]); continue; }

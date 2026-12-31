@@ -1,0 +1,147 @@
+/* NBN tablet + laptop layout (30 Dec 2026). Phone (<768px) is untouched: every rule below sits in a min-width:768px query.
+   Tablet 768-1023: wider column, 2-3 column grids, bottom tab bar kept.
+   Laptop >=1024: the bottom tab bar becomes a left sidebar (logo, 5 tabs, Susila.ai); content uses the full width.
+   Keeps the existing look: same glass tab bar, yellow active pill, navy text, same cards; only the arrangement changes per device.
+   Touch: all tap targets stay >=44px, nothing depends on hover (hover only tints). */
+
+/* ---------------- tablet + laptop (shared) ---------------- */
+@media (min-width:768px){
+  html body #topCb .cat-card,html body #topCb>div{min-width:0}
+  html body .t5-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body #catsPage .cp-in{max-width:680px}
+  html body #catsPage .cp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* ---------------- tablet only ---------------- */
+@media (min-width:768px) and (max-width:1023.98px){
+  html body .app{max-width:720px!important}
+  html body .view:not(#home):not([hidden]){max-width:720px!important}
+  html body nav.tabbar.tabs5{max-width:560px!important}
+  /* home: top rewards as 2 columns, category buttons 4 per row, shops 6 per row */
+  html body #topCb{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
+  html body #topCb>div:first-child{grid-column:1/-1}
+  html body #topCb + div [style*="grid"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  html body #home #v2Chips{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible!important}
+  html body #home #v2Chips button{width:auto!important;min-width:0!important}
+}
+
+/* ---------------- laptop ---------------- */
+@media (min-width:1024px){
+  html body{padding:0 0 32px 248px!important}
+  html body .app{max-width:1160px!important;width:auto!important;margin:0 auto!important;padding:20px 32px 0!important;box-sizing:border-box}
+  html body .view:not(#home):not([hidden]){max-width:1100px!important;width:100%!important}
+  html body .hero{border-radius:26px!important;padding:24px 32px 72px!important}
+  html body .hero .v2title{font-size:38px!important;max-width:none!important}
+  html body .langtop{right:44px!important}
+
+  /* sidebar */
+  html body nav.tabbar.tabs5{position:fixed!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;
+    width:232px!important;max-width:none!important;height:100vh!important;min-height:0!important;margin:0!important;transform:none!important;
+    flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:6px;
+    padding:104px 14px 120px!important;border:0!important;border-radius:0!important;
+    background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-right:1px solid #E3E6EE!important;box-shadow:0 5px 14px rgba(20,37,73,.07)!important;z-index:80!important}
+  html body nav.tabbar.tabs5::before{content:"Ngam Beli Ni";position:absolute;left:18px;top:28px;height:44px;padding-left:56px;
+    display:flex;flex-direction:column;justify-content:center;font:700 18px/1.1 "Bricolage Grotesque",Inter,system-ui,sans-serif;color:#14254B;
+    background:url(/icons/icon-192.png) left center/44px 44px no-repeat}
+  html body nav.tabbar.tabs5::after{content:"Paste · Shop · Earn";position:absolute;left:74px;top:68px;font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#6f6a3a;text-transform:uppercase}
+  html body nav.tabbar.tabs5 button{flex:none!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:12px;
+    width:100%!important;min-height:50px!important;height:50px!important;padding:0 12px!important;border-radius:14px!important;
+    font-size:15px!important;font-weight:500!important;color:#14254B!important;text-align:left!important;background:transparent!important}
+  html body nav.tabbar.tabs5 button svg{padding:0!important;width:22px!important;height:22px!important;background:transparent!important;color:inherit!important;border-radius:0!important}
+  html body nav.tabbar.tabs5 button span{max-width:none}
+  html body nav.tabbar.tabs5 button:hover{background:#FFF6D1!important}
+  html body nav.tabbar.tabs5 button.on{background:#FFE378!important;color:#14254B!important;font-weight:800!important}
+  html body nav.tabbar.tabs5 button.on svg{background:transparent!important}
+  html body nav.tabbar.tabs5 button:focus-visible{outline:3px solid #14254B;outline-offset:2px}
+
+  /* Susila.ai: bottom of the sidebar, with its name */
+  html body #waSusila{left:14px!important;right:auto!important;bottom:20px!important;top:auto!important;width:204px;box-sizing:border-box;
+    border-radius:16px!important;padding:8px 12px 8px 8px!important;min-height:56px;gap:10px;background:#25D366!important;z-index:90!important}
+  html body #waSusila .av{width:38px!important;height:38px!important}
+  html body #waSusila .t{display:block!important;font-size:14px;font-weight:700;white-space:normal!important;line-height:1.2}
+  html body #waSusila .t2{display:none!important}
+  html body #waQR{left:248px!important;right:auto!important;bottom:20px!important}
+
+  /* full-screen pages and sheets start right of the sidebar */
+  html body #catsPage{left:232px!important;padding:40px 32px 60px!important}
+  html body #catsPage .cp-in{max-width:960px}
+  html body #catsPage .cp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body #nbnGate{left:232px!important}
+
+  /* ---- Utama: two columns on top, wide grids below ---- */
+  html body #home:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:24px;row-gap:16px;align-items:start;margin-top:-56px!important}
+  html body #home .hc1{display:contents!important}
+  html body #home>*,html body #home .hc1>*{grid-column:1/-1!important;min-width:0}
+  html body #home .hc1>.v2steplabel{grid-column:1!important;grid-row:1!important}
+  html body #home .hc1>#searchForm{grid-column:1!important;grid-row:1!important;align-self:start}
+  html body #home .hc1>#miniSave{grid-column:2!important;grid-row:1/span 4!important;margin:0!important}
+  html body #home .hc1>.v2sechead{grid-column:1!important;grid-row:2!important;margin-top:8px!important}
+  html body #home .hc1>.steps4{grid-column:1!important;grid-row:3!important}
+  html body #home .hc1>#catNav{grid-column:1!important;grid-row:4!important}
+  html body #home .hc1>#dayangGuide{grid-row:5!important}
+  html body #home .hc1>.v2chipslab{grid-row:6!important}
+  html body #home .hc1>#v2Chips{grid-row:7!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible!important}
+  html body #home .hc1>#v2Chips button{width:auto!important;min-width:0!important}
+  html body #home .hc1>#topCb{grid-row:8!important;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px!important}
+  html body #home .hc1>#topCb>div:first-child{grid-column:1/-1!important}
+  html body #home .hc1>#topCb + div{grid-row:9!important}
+  html body #home .hc1>#topCb + div [style*="grid"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  html body #home .hc1>#guestBar{grid-row:10!important}
+  html body #home .hc1>#scanner{grid-row:11!important}
+  html body #home .hc1>#scanFail{grid-row:12!important}
+  html body #home .hc2{grid-column:1/-1!important;grid-row:13!important}
+
+  /* ---- Tempah / Makan ---- */
+  html body .t5-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body .t5-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html body .t5-hd h2{font-size:28px}
+  html body #book.t5:not([hidden]),html body #makan.t5:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px;align-items:start}
+  html body #book.t5>*,html body #makan.t5>*{grid-column:1/-1;min-width:0}
+  html body #book.t5>.t5-halal-slot{grid-column:1}
+  html body #book.t5>.t5-pass{grid-column:2;grid-row:2/span 1}
+  html body #makan.t5>.t5-halal-slot{grid-column:1}
+  html body #makan.t5>.t5-q{grid-column:2;grid-row:2;align-self:center}
+
+  /* ---- Duit Balik: rewards cards in two columns ---- */
+  html body #rwBox{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px!important;align-items:start}
+  html body #rwBox>*{min-width:0;margin:0!important}
+  html body #rwBox>.rw-hero{grid-column:1;grid-row:1/span 2}
+  html body #rwBox>.rw-sus{grid-column:2;grid-row:1}
+  html body #rwBox>.rw-cta{grid-column:2;grid-row:2}
+  html body #rwBox>.rw-card{grid-column:1;grid-row:3}
+  html body #rwBox>.rw-sts{grid-column:2;grid-row:3}
+  html body #rwBox>.rw-fr{grid-column:1/-1;grid-row:4}
+
+  /* ---- Saya: settings groups in two columns (heading stays with its group) ---- */
+  html body #me:not([hidden]){display:block!important;columns:2 360px;column-gap:24px}
+  html body #me>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin-top:0!important;margin-bottom:14px!important}
+  html body #me>.p-gh{break-after:avoid;-webkit-column-break-after:avoid;margin-bottom:6px!important}
+  html body #me>h1,html body #me>.p-login,html body #me>#meWelcome{column-span:all;-webkit-column-span:all}
+
+  /* ---- Log masuk: one comfortable centred column ---- */
+  html body .app #join:not([hidden]){max-width:560px!important;margin-inline:auto!important}
+}
+
+/* touch: tablet + laptop tap targets >=44px (phone unchanged) */
+@media (min-width:768px){
+  html body #shopSwitch{min-height:44px!important;height:44px!important;display:inline-flex!important;align-items:center}
+  html body #home #q{min-height:44px!important}
+  html body #guestLogin,html body #privBack,html body .view>.back{min-height:44px!important;min-width:44px!important}
+  html body #langs button{min-height:44px!important}
+  html body #catNav button.it,html body #moreShopsPage button,html body #storesPage button,html body #gSkip{min-height:44px!important}
+  html body #waQR button{min-width:44px!important;min-height:44px!important;top:0!important;right:0!important}
+  html body #me>a.link{display:inline-flex!important;align-items:center;min-height:44px}
+}
+
+/* full-screen pages opened from Utama (category list, More shops, All stores) */
+@media (min-width:768px){
+  html body #catPage>div:first-child{max-width:none!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;align-items:stretch}
+  html body #catPage>div:first-child>*{min-width:0}
+  html body #catPage>div:first-child>:first-child,html body #catPage>div:first-child>p{grid-column:1/-1}
+  html body #catBack{width:44px!important;height:44px!important}
+}
+@media (min-width:1024px){
+  html body #catPage,html body #moreShopsPage,html body #storesPage{left:232px!important;padding:28px 40px 48px!important}
+  html body #catPage>div:first-child{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+  html body #moreShopsPage>div:first-child,html body #storesPage>div:first-child{max-width:900px!important}
+}
