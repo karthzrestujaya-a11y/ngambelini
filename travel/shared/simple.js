@@ -282,7 +282,10 @@
     ".cbx-note{margin:6px 0 0;font-size:12.5px;color:#55607a;line-height:1.4}" +
     // phones: small, tidy pages so each tab fits on one screen
     "@media (max-width:600px){" +
-    ".pg-scr>.nbn-start{height:100%;min-height:0;padding:6px 2px 0}.pg-scr>.nbn-start .st-b{min-height:0}" +
+    /* 31 Dec 2026: short phones (iPhone 13 Safari = 664px tall): cards never shrink below their icon + title + subtitle
+       (min-height:0 let them collapse and overlap); if the start screen is taller than the phone screen, it scrolls a little
+       inside itself. Side margins let the card shadows show as before. */
+    ".pg-scr>.nbn-start{height:calc(100% + 56px);min-height:0;padding:6px 14px 60px;margin:0 -12px -56px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.pg-scr>.nbn-start .st-b{min-height:auto;flex-shrink:0}" +
     "#view .bks{grid-template-columns:1fr 1fr!important;gap:8px}" +
     "#view a.bk{min-height:0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;border-radius:14px;text-align:center}" +
     "#view a.bk>svg:last-child{display:none}#view .bk-l{width:100%;height:28px}#view .bk-l img{max-width:88px;max-height:24px}" +
