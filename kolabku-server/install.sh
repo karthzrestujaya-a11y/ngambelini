@@ -47,7 +47,7 @@ UNIT
 cat > /etc/caddy/Caddyfile <<CADDY
 $HOST {
   request_body {
-    max_size 120MB
+    max_size 600MB
   }
   reverse_proxy 127.0.0.1:8080
 }

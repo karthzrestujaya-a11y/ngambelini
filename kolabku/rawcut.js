@@ -74,6 +74,7 @@
 
   $("rcGo").onclick = async function () {
     if (!st.file) { toast("Choose a video first."); return; }
+    if (st.file.size > 590 * 1024 * 1024) { toast("Video file is too big. Record in 1080p or send a shorter clip."); return; }
     if (!$("rcProd").value.trim()) { toast("Type the product name."); $("rcProd").focus(); return; }
     if (!srv()) { toast("Video server is not ready. Please try again later."); return; }
     show("rcWork"); status("Sending your video…", 5);

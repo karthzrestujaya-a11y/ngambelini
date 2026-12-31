@@ -9,7 +9,7 @@ from flask import Flask, request, jsonify, send_from_directory, abort, make_resp
 TOKEN = os.environ.get("KK_TOKEN", "")
 DATA = os.environ.get("KK_DATA", "/var/lib/kolabku-convert")
 KEEP_SECONDS = 5 * 3600
-MAX_MB = 200
+MAX_MB = 600   # raw phone clips for /rawcut can be big (1080p/4K)
 SIZES = {  # name: (width, height)
     "tall": (1080, 1920),    # TikTok / Reels / Shorts
     "feed": (1080, 1350),    # Instagram feed 4:5
