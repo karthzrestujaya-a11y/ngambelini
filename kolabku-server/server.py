@@ -287,16 +287,20 @@ def run_raw_analyse(job):
         except Exception:
             J["status"] = "error"; J["error"] = "analyse failed"
 
-def run_raw_render(job, plan, meta, lengths):
+RAW_COUNTRIES = ("MY", "ID", "PH", "TH", "VN", "BR", "TA", "TR")
+RAW_MUSIC = ("fast", "chill", "festive", "funny", "local", "original", "beat", "none")
+
+def run_raw_render(job, plan, meta, lengths, countries):
     folder = os.path.join(DATA, job); J = JOBS[job]
     with SLOTS:
-        J["status"] = "rendering"; J["files"] = {}
+        J["status"] = "rendering"; J["files"] = {}; J["timeline"] = {}
         try:
+            src = rawcut.work_src(folder, os.path.join(folder, "raw.mp4"))
             for n in lengths:
-                out = os.path.join(folder, f"r{n}.mp4")
-                J["timeline"] = J.get("timeline") or {}
-                J["timeline"][str(n)] = rawcut.render(rawcut.work_src(folder, os.path.join(folder, "raw.mp4")), plan, meta, n, out, folder)
-                J["files"][str(n)] = f"/rawcut/{job}/file/{n}"
+                jobs = [(cc, os.path.join(folder, f"r{n}_{cc}.mp4")) for cc in countries]
+                J["timeline"][str(n)] = rawcut.render_multi(src, plan, meta, n, jobs, folder)
+                for cc in countries:
+                    J["files"].setdefault(cc, {})[str(n)] = f"/rawcut/{job}/file/{n}/{cc}"
             J["status"] = "done"
         except Exception:
             J["status"] = "error"; J["error"] = "render failed"
@@ -354,24 +358,26 @@ def raw_render(job):
     plan, meta = b.get("plan"), b.get("meta") or {}
     if not isinstance(plan, dict) or not isinstance(meta, dict):
         return jsonify(error="send 'plan' and 'meta'"), 400
+    countries = [c for c in RAW_COUNTRIES if c in (b.get("countries") or meta.get("countries") or ["MY"])] or ["MY"]
     meta = {k: str(meta.get(k) or "")[:40] for k in ("product", "brand", "company", "phone", "watermark", "music")}
-    if meta["music"] not in ("beat", "original", "none"):
-        meta["music"] = "beat"
-    lengths = [n for n in (b.get("lengths") or [15, 30]) if n in (15, 30)] or [15, 30]
-    for n in ("r15.mp4", "r30.mp4"):
-        try: os.remove(os.path.join(DATA, job, n))
-        except OSError: pass
-    j["status"] = "queued"; j["timeline"] = {}
-    threading.Thread(target=run_raw_render, args=(job, plan, meta, lengths), daemon=True).start()
-    return jsonify(ok=True)
+    if meta["music"] not in RAW_MUSIC:
+        meta["music"] = "fast"
+    lengths = [n for n in (b.get("lengths") or [15]) if n in (15, 30)] or [15]
+    for f in os.listdir(os.path.join(DATA, job)):
+        if re.fullmatch(r"r\d+(_[A-Z]{2})?\.mp4", f):
+            try: os.remove(os.path.join(DATA, job, f))
+            except OSError: pass
+    j["status"] = "queued"; j["timeline"] = {}; j["files"] = {}
+    threading.Thread(target=run_raw_render, args=(job, plan, meta, lengths, countries), daemon=True).start()
+    return jsonify(ok=True, countries=countries, lengths=lengths)
 
-@app.get("/rawcut/<job>/file/<int:n>")
-def raw_file(job, n):
+@app.get("/rawcut/<job>/file/<int:n>/<cc>")
+def raw_file(job, n, cc):
     j = _raw(job)
-    p = os.path.join(DATA, job, f"r{n}.mp4")
-    if n not in (15, 30) or not os.path.isfile(p) or j["status"] not in ("done",):
+    p = os.path.join(DATA, job, f"r{n}_{cc}.mp4")
+    if n not in (15, 30) or cc not in RAW_COUNTRIES or not os.path.isfile(p) or j["status"] != "done":
         abort(404)
-    return send_file(p, mimetype="video/mp4", as_attachment=request.args.get("dl") == "1", download_name=f"kolabku-{n}s.mp4")
+    return send_file(p, mimetype="video/mp4", as_attachment=request.args.get("dl") == "1", download_name=f"kolabku-{cc}-{n}s.mp4")
 
 @app.delete("/rawcut/<job>")
 def raw_delete(job):
