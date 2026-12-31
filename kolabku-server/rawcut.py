@@ -18,7 +18,9 @@ meta: {"product":"", "brand":"", "phone":"", "company":"", "watermark":"", "musi
 usage (test): rawcut.py analyse SRC FOLDER
               rawcut.py render SRC PLAN.json META.json SECONDS OUT.mp4
 """
-import os, sys, json, math, struct, random, subprocess, textwrap, wave, array
+import os, sys, json, math, subprocess, textwrap
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rawmusic   # background music made in code
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.environ.get("KK_FONT") or os.path.join(HERE, "fonts", "Anton-Regular.ttf")
@@ -145,6 +147,18 @@ FALLBACK = {
 }
 
 
+FALLBACK_TR = {  # simple ready captions per country when the AI is not reachable
+    "MY": FALLBACK,
+    "ID": {"hook": "Kalian kira ini susah?", "steps": ["Pertama, liat nih...", "Terus gini", "Gampang kok", "Dikit lagi...", "Rapihin dikit", "Langkah terakhir!"], "finish": "BERES! Gampang banget"},
+    "PH": {"hook": "Akala mo mahirap 'to?", "steps": ["Una, panoorin mo...", "Tapos ganito", "Madali lang pala", "Konti na lang...", "Ayusin nang konti", "Huling step!"], "finish": "TAPOS! Ang dali, grabe"},
+    "TH": {"hook": "คิดว่ายากไหม?", "steps": ["อันดับแรก ดูนี่...", "ต่อด้วยแบบนี้", "ง่ายนิดเดียว", "อีกนิดเดียว...", "เก็บงานนิดหน่อย", "ขั้นตอนสุดท้าย!"], "finish": "เสร็จแล้ว! ง่ายสุดๆ"},
+    "VN": {"hook": "Bạn nghĩ cái này khó hả?", "steps": ["Đầu tiên, xem nè...", "Rồi làm vầy", "Dễ lắm luôn", "Sắp xong rồi...", "Chỉnh lại xíu", "Bước cuối!"], "finish": "XONG! Dễ quá trời"},
+    "BR": {"hook": "Acha que isso é difícil?", "steps": ["Primeiro, olha isso...", "Depois assim", "É fácil, viu", "Falta pouco...", "Só um ajuste", "Último passo!"], "finish": "PRONTO! Fácil demais"},
+    "TA": {"hook": "இது கஷ்டம்னு நினைக்கிறீங்களா?", "steps": ["முதல்ல இதை பாருங்க...", "அப்புறம் இப்படி", "ரொம்ப ஈஸி தான்", "கொஞ்சம் தான் பாக்கி...", "கொஞ்சம் சரி பண்ணுங்க", "கடைசி step!"], "finish": "முடிஞ்சது! ரொம்ப ஈஸி"},
+    "TR": {"hook": "Bunun zor olduğunu mu sanıyorsun?", "steps": ["Önce şuna bak...", "Sonra böyle", "Aslında çok kolay", "Az kaldı...", "Biraz toparla", "Son adım!"], "finish": "BİTTİ! Çok kolay kanka"},
+}
+
+
 def fallback_plan(info):
     """Used when the AI is not reachable: cut the middle where the picture changes most."""
     dur, mot = info["duration"], info["motion"]
@@ -168,7 +182,8 @@ def fallback_plan(info):
         s0, s1 = edges[i], edges[i + 1]
         busy = sum(mot[int(s0):int(s1) + 1]) / max(1, int(s1) - int(s0) + 1)
         steps.append({"start": round(s0, 2), "end": round(s1, 2), "text": FALLBACK["steps"][i], "keep": int(min(100, 40 + busy * 600)), "on": True})
-    return {"hook": hook, "steps": steps, "finish": finish, "source": "fallback"}
+    tr = {cc: {"hook": t["hook"], "steps": t["steps"][:len(steps)], "finish": t["finish"]} for cc, t in FALLBACK_TR.items()}
+    return {"hook": hook, "steps": steps, "finish": finish, "tr": tr, "source": "fallback"}
 
 
 # ---------------------------------------------------------------- plan -> timeline
@@ -181,7 +196,7 @@ def clean_plan(plan, dur):
         return {"start": round(s0, 2), "end": round(s1, 2), "text": str(x.get("text") or "").strip()[:txt_max],
                 "keep": int(x.get("keep", 50) or 50), "on": x.get("on", True) is not False}
     p = {"hook": rng(plan.get("hook") or {}), "finish": rng(plan.get("finish") or {}),
-         "steps": [rng(s) for s in (plan.get("steps") or [])[:8]]}
+         "steps": [dict(rng(st), i=k) for k, st in enumerate((plan.get("steps") or [])[:8])]}
     p["steps"] = sorted([s for s in p["steps"] if s["on"] and s["end"] - s["start"] >= 0.8], key=lambda s: s["start"])
     if p["hook"]["end"] - p["hook"]["start"] < 0.8:
         p["hook"]["end"] = min(dur, p["hook"]["start"] + 3)
@@ -229,7 +244,7 @@ def timeline(plan, dur, total):
             # long dull stretch even at max speed: keep the middle part
             src_start = s["start"] + max(0.0, (raw - src_len) / 2) if raw > alloc * sp else s["start"]
             segs.append({"kind": "step", "src_start": round(src_start, 3), "src_len": src_len, "speed": sp,
-                         "out_len": src_len / sp, "text": s["text"], "s_end": s["end"], "s_start": s["start"]})
+                         "out_len": src_len / sp, "text": s["text"], "i": s["i"], "s_end": s["end"], "s_start": s["start"]})
     segs.append({"kind": "finish", "src_start": p["finish"]["start"], "src_len": fin_len, "speed": 1, "out_len": fin_len, "text": p["finish"]["text"]})
     # make the parts add up to exactly `total`
     diff = total - sum(x["out_len"] for x in segs)
@@ -268,27 +283,101 @@ def esc_path(p):
     return p.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
 
 
+FONTS = {"latin": FONT, "tamil": os.path.join(HERE, "fonts", "NotoSansTamil-CondensedBlack.ttf"),
+         "thai": os.path.join(HERE, "fonts", "Kanit-Bold.ttf")}
+
+
+def font_for(text):
+    """Anton covers Latin incl. Vietnamese, Turkish, Portuguese. Tamil and Thai need their own fonts."""
+    for ch in text or "":
+        o = ord(ch)
+        if 0x0B80 <= o <= 0x0BFF:
+            return FONTS["tamil"]
+        if 0x0E00 <= o <= 0x0E7F:
+            return FONTS["thai"]
+    return FONTS["latin"]
+
+
+_PIL = {}
+def text_w(text, size, font):
+    try:
+        from PIL import ImageFont
+        k = (font, size)
+        if k not in _PIL:
+            _PIL[k] = ImageFont.truetype(font, size)
+        return _PIL[k].getlength(text)
+    except Exception:  # no Pillow: Anton ~0.44 em per char, Thai/Tamil wider
+        return len(text) * size * (0.44 if font == FONTS["latin"] else 0.62)
+
+
+def script_runs(text):
+    """Split a line into runs that each use one font (Latin/Anton, Tamil, Thai). Spaces, digits and
+    punctuation stay with the run before them. Each run is shaped on its own, so a Tamil word after a
+    Latin word still gets its vowel signs and ligatures right (HarfBuzz guesses one script per run)."""
+    def kind(ch):
+        o = ord(ch)
+        if 0x0B80 <= o <= 0x0BFF: return "tamil"
+        if 0x0E00 <= o <= 0x0E7F: return "thai"
+        if ch.isalpha(): return "latin"
+        return None
+    runs = []
+    for ch in text:
+        k = kind(ch)
+        if runs and (k is None or k == runs[-1][0]):
+            runs[-1][1] += ch
+        elif not runs and k is None:
+            runs.append([None, ch])
+        elif runs and runs[-1][0] is None:
+            runs[-1][0] = k; runs[-1][1] += ch
+        else:
+            runs.append([k, ch])
+    return [(FONTS.get(k or "latin"), t) for k, t in runs]
+
+
+def measure(text, size):
+    return sum(text_w(t, size, f) for f, t in script_runs(text))
+
+
 def wrap(text, size, maxw=640):
-    """Wrap to lines that fit `maxw` px (Anton is narrow: ~0.42 em per character)."""
+    """Break into at most 2 lines that fit `maxw` px; shrink the font if needed (any script)."""
     if not text:
         return [], size
-    while size > 34:
-        per = max(6, int(maxw / (size * 0.44)))
-        lines = textwrap.wrap(text, per, break_long_words=True)
-        if len(lines) <= 2:
-            return lines, size
-        size -= 4
-    return textwrap.wrap(text, max(6, int(maxw / (size * 0.44))))[:3], size
+    words = text.split()
+    while True:
+        lines, cur = [], ""
+        for w_ in words:
+            t = (cur + " " + w_).strip()
+            if cur and measure(t, size) > maxw:
+                lines.append(cur); cur = w_
+            else:
+                cur = t
+        if cur:
+            lines.append(cur)
+        if (len(lines) <= 2 and all(measure(l, size) <= maxw for l in lines)) or size <= 30:
+            return lines[:3], size
+        size -= 3
 
 
-def text_filters(folder, idx, lines, size, y0, color="white", border=5, key="c"):
+def text_filters(folder, idx, lines, size, y0, color="white", border=5, key="c", enable=None):
     out = []
+    en = f":enable='between(t,{enable[0]:.3f},{enable[1]:.3f})'" if enable else ""
     for j, ln in enumerate(lines):
-        tf = os.path.join(folder, f"{key}{idx}_{j}.txt")
-        open(tf, "w", encoding="utf8").write(ln)
-        out.append(f"drawtext=fontfile='{esc_path(FONT)}':textfile='{esc_path(tf)}':expansion=none:"
-                   f"fontsize={size}:fontcolor={color}:borderw={border}:bordercolor=black@0.85:"
-                   f"shadowx=0:shadowy=3:shadowcolor=black@0.5:x=(w-text_w)/2:y={y0 + j * int(size * 1.18)}")
+        runs = script_runs(ln)
+        base = y0 + j * int(size * 1.18) + int(size * 0.92)   # common baseline for every run of this line
+        if len(runs) == 1:
+            pos = [("(w-text_w)/2", runs[0])]
+        else:
+            ws = [text_w(t, size, f) for f, t in runs]
+            x = (W - sum(ws)) / 2
+            pos = []
+            for (f, t), wd in zip(runs, ws):
+                pos.append((f"{x:.1f}", (f, t))); x += wd
+        for r, (xs, (fnt, txt)) in enumerate(pos):
+            tf = os.path.join(folder, f"{key}{idx}_{j}_{r}.txt")
+            open(tf, "w", encoding="utf8").write(txt)
+            out.append(f"drawtext=fontfile='{esc_path(fnt)}':textfile='{esc_path(tf)}':expansion=none:"
+                       f"fontsize={size}:fontcolor={color}:borderw={border}:bordercolor=black@0.85:"
+                       f"shadowx=0:shadowy=3:shadowcolor=black@0.5:x={xs}:y={base}-ascent{en}")
     return out
 
 
@@ -296,7 +385,7 @@ def speed_label(sp):
     return ("x%d speed" % sp) if float(sp).is_integer() else ("x%s speed" % sp)
 
 
-def seg_filters(folder, i, seg, meta, portrait):
+def seg_filters(folder, i, seg, meta, portrait, captions=True):
     if portrait:
         base = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
     else:  # landscape phone video: fit in the middle on a blurred copy
@@ -312,8 +401,9 @@ def seg_filters(folder, i, seg, meta, portrait):
         tf = os.path.join(folder, f"sp{i}.txt"); open(tf, "w").write(speed_label(seg["speed"]))
         f.append(f"drawtext=fontfile='{esc_path(FONT)}':textfile='{esc_path(tf)}':expansion=none:fontsize=30:"
                  f"fontcolor={YELLOW}:borderw=3:bordercolor=black@0.8:x=w-text_w-26:y=30")
-    lines, size = wrap(seg["text"], 58)
-    f += text_filters(folder, i, lines, size, 170)
+    if captions:
+        lines, size = wrap(seg["text"], 58)
+        f += text_filters(folder, i, lines, size, 170)
     if seg["kind"] == "finish":
         prod = (meta.get("product") or "").strip().upper()[:34]
         info = "  |  ".join(x for x in [(meta.get("company") or meta.get("brand") or "").strip()[:30], (meta.get("phone") or "").strip()[:20]] if x)
@@ -327,68 +417,27 @@ def seg_filters(folder, i, seg, meta, portrait):
     return ",".join(f)
 
 
-# ---------------------------------------------------------------- music (made here, royalty-free)
-def beat(seconds, path, bpm=133, seed=7):
-    """A simple upbeat loop: kick, offbeat hat, plucked chords. Mono 44.1 kHz WAV."""
-    sr = 44100
-    beat_s = 60.0 / bpm
-    bar = int(sr * beat_s * 4)
-    rnd = random.Random(seed)
-    noise = [rnd.uniform(-1, 1) for _ in range(int(sr * 0.05))]
-    chords = [(220.0, 277.18, 329.63), (196.0, 246.94, 293.66), (174.61, 220.0, 261.63), (196.0, 246.94, 329.63)]
-    bars = []
-    for ci, ch in enumerate(chords):
-        buf = array.array("f", [0.0]) * bar
-        for b in range(4):
-            o = int(b * beat_s * sr)
-            for k in range(int(sr * 0.22)):  # kick
-                t = k / sr
-                buf[o + k] += 0.9 * math.sin(2 * math.pi * (50 + 70 * math.exp(-t * 30)) * t) * math.exp(-t * 14)
-            ho = o + int(beat_s * sr / 2)
-            for k in range(len(noise)):  # hat on the offbeat
-                if ho + k < bar:
-                    buf[ho + k] += 0.18 * noise[k] * math.exp(-k / sr * 70)
-            for half in (0, 1):  # chord plucks, 8th notes
-                po = o + int(half * beat_s * sr / 2)
-                for k in range(int(sr * 0.2)):
-                    if po + k >= bar - int(sr * 0.06):  # short gap at the end of each bar
-                        break
-                    t = k / sr; env = math.exp(-t * 9)
-                    s = sum(math.sin(2 * math.pi * fq * t) + 0.45 * math.sin(4 * math.pi * fq * t)
-                            + 0.25 * math.sin(6 * math.pi * fq * t) + 0.12 * math.sin(8 * math.pi * fq * t) for fq in ch)
-                    buf[po + k] += 0.1 * env * s
-            for k in range(int(beat_s * sr * 0.9)):  # bass on every beat (root, an octave down)
-                t = k / sr
-                buf[o + k] += 0.22 * math.sin(math.pi * ch[0] * t) * math.exp(-t * 4)
-        bars.append(buf)
-    total = int(seconds * sr)
-    out = array.array("h")
-    i = 0
-    while len(out) < total:
-        for v in bars[i % 4]:
-            out.append(int(max(-1.0, min(1.0, v * 0.75)) * 32000))
-        i += 1
-    del out[total:]
-    with wave.open(path, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(out.tobytes())
-    return path
-
-
 # ---------------------------------------------------------------- render
-def render(src, plan, meta, total, out, folder=None):
-    folder = os.path.abspath(folder or os.path.dirname(os.path.abspath(out)))
-    work = os.path.join(folder, f"w{int(total)}")
-    os.makedirs(work, exist_ok=True)
+def music_for(meta, country=None):
+    """'beat' (old name) -> fast; 'local' -> the country's own flavour; 'original'/'none' -> no music."""
+    m = (meta.get("music") or "fast")
+    if m == "beat":
+        m = "fast"
+    if m == "local":
+        m = rawmusic.LOCAL.get(country or "MY", "fast")
+    return m
+
+
+def render_base(src, plan, meta, total, work):
+    """Cut, speed up, watermark, speed labels and end card: everything that is the same in every country."""
     info = probe(src)
     portrait = info["h"] >= info["w"]
     segs = timeline(plan, info["duration"], float(total))
-    total = round(sum(x["out_len"] for x in segs), 3)  # can be shorter than asked when the raw clip is short
-    music = (meta.get("music") or "beat")
-    keep_sound = music == "original" and info["audio"]
+    keep_sound = meta.get("music") == "original" and info["audio"]
     files = []
     for i, s in enumerate(segs):
         sf = os.path.join(work, f"s{i}.mp4")
-        vf = seg_filters(work, i, s, meta, portrait)
+        vf = seg_filters(work, i, s, meta, portrait, captions=False)
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{s['src_start']:.3f}", "-t", f"{s['src_len'] + 0.05:.3f}", "-i", src]
         if keep_sound and s["speed"] == 1:
             cmd += ["-filter_complex", f"[0:v]{vf}[v];[0:a]aresample=44100,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono[a]", "-map", "[v]", "-map", "[a]"]
@@ -396,30 +445,87 @@ def render(src, plan, meta, total, out, folder=None):
             cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-map", "1:a"]
         else:
             cmd += ["-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]"]
-        cmd += ["-t", f"{s['out_len']:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        cmd += ["-t", f"{s['out_len']:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                 "-pix_fmt", "yuv420p", "-profile:v", "main"]
         cmd += (["-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "1"] if keep_sound else ["-an"])
-        cmd += [sf]
-        run(cmd)
+        run(cmd + [sf])
         files.append(sf)
     lst = os.path.join(work, "list.txt")
     open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
-    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst]
-    if music == "beat":
-        bw = beat(total + 1, os.path.join(work, "beat.wav"))
-        cmd += ["-i", bw, "-map", "0:v", "-map", "1:a", "-af", f"afade=t=out:st={total - 1.2}:d=1.2", "-c:v", "copy",
+    base = os.path.join(work, "base.mp4")
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+    t = 0.0
+    for s in segs:
+        s["t0"] = round(t, 3); t += s["out_len"]; s["t1"] = round(t, 3)
+    return base, segs, keep_sound
+
+
+def texts_for(plan, segs, country=None):
+    """Caption for each part in one country's language (plan['tr'][country]), else the main captions."""
+    tr = ((plan.get("tr") or {}).get(country) or {}) if country else {}
+    out = []
+    steps_tr = tr.get("steps") or []
+    for s in segs:
+        if s["kind"] == "step":
+            k = s.get("i", -1)
+            t = steps_tr[k] if 0 <= k < len(steps_tr) and steps_tr[k] else s["text"]
+            t = t.get("text", "") if isinstance(t, dict) else t
+        else:
+            t = tr.get(s["kind"]) or s["text"]
+            t = t.get("text", "") if isinstance(t, dict) else t
+        out.append(str(t or "").strip()[:60])
+    return out
+
+
+def finish_pass(base, segs, texts, music, keep_sound, out, work, key="c"):
+    """Burn one language's captions over the shared base and add that country's music."""
+    total = segs[-1]["t1"]
+    f = []
+    for i, (s, txt) in enumerate(zip(segs, texts)):
+        lines, size = wrap(txt, 58)
+        f += text_filters(work, i, lines, size, 170, key=f"{key}x", enable=(s["t0"], s["t1"] - 0.001))
+    vf = ",".join(f) or "null"
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", base]
+    if music not in ("original", "none") and music:
+        wv = rawmusic.make(music, total + 1, os.path.join(work, f"m_{key}.wav"))
+        cmd += ["-i", wv, "-filter_complex", f"[0:v]{vf}[v];[1:a]afade=t=out:st={max(0, total - 1.2):.2f}:d=1.2[a]", "-map", "[v]", "-map", "[a]",
                 "-c:a", "aac", "-b:a", "160k", "-ac", "1"]
     elif keep_sound:
-        cmd += ["-map", "0:v", "-map", "0:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k"]
+        cmd += ["-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-map", "0:a", "-c:a", "aac", "-b:a", "128k"]
     else:
-        cmd += ["-map", "0:v", "-c:v", "copy", "-an"]
-    cmd += ["-t", f"{total:.3f}", "-movflags", "+faststart", out]
+        cmd += ["-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-an"]
+    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "main",
+            "-t", f"{total:.3f}", "-movflags", "+faststart", out]
     run(cmd)
+
+
+def _clean(work):
     for f in os.listdir(work):
         try: os.remove(os.path.join(work, f))
         except OSError: pass
-    os.rmdir(work)
+    try: os.rmdir(work)
+    except OSError: pass
+
+
+def render_multi(src, plan, meta, total, jobs, folder):
+    """jobs: [(country or None, out_path)]. One cut for all; captions + music per country."""
+    folder = os.path.abspath(folder)
+    work = os.path.join(folder, f"w{int(total)}")
+    os.makedirs(work, exist_ok=True)
+    try:
+        base, segs, keep_sound = render_base(src, plan, meta, total, work)
+        for n, (cc, out) in enumerate(jobs):
+            finish_pass(base, segs, texts_for(plan, segs, cc), music_for(meta, cc), keep_sound, out, work, key=f"k{n}")
+    finally:
+        _clean(work)
+    for s in segs:
+        s.pop("t0", None); s.pop("t1", None)
     return segs
+
+
+def render(src, plan, meta, total, out, folder=None):
+    return render_multi(src, plan, meta, total, [((meta.get("countries") or [None])[0], out)],
+                        folder or os.path.dirname(os.path.abspath(out)))
 
 
 def thumb(src, t, path):

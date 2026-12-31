@@ -302,7 +302,19 @@
     ["e.g. Restu Jaaya", "cth. Restu Jaaya", "mis. Restu Jaaya", "hal. Restu Jaaya", "เช่น Restu Jaaya", "vd. Restu Jaaya", "ex.: Restu Jaaya"],
     ["Download", "Muat turun", "Unduh", "I-download", "ดาวน์โหลด", "Tải xuống", "Baixar"],
     ["Your clip is short, so the long video is shorter than 30 s.", "Klip anda pendek, jadi video panjang kurang daripada 30 s.", "Klip kamu pendek, jadi video panjangnya kurang dari 30 d.", "Maikli ang clip mo, kaya mas maikli sa 30 s ang mahabang video.", "คลิปของคุณสั้น วิดีโอยาวจึงสั้นกว่า 30 วิ", "Clip của bạn ngắn nên video dài sẽ dưới 30 giây.", "Seu clipe é curto, então o vídeo longo fica com menos de 30 s."],
-    ["Video file is too big. Record in 1080p or send a shorter clip.", "Fail video terlalu besar. Rakam dalam 1080p atau hantar klip lebih pendek.", "File video terlalu besar. Rekam di 1080p atau kirim klip yang lebih pendek.", "Masyadong malaki ang video. I-record sa 1080p o magpadala ng mas maikling clip.", "ไฟล์วิดีโอใหญ่เกินไป ถ่ายแบบ 1080p หรือส่งคลิปที่สั้นกว่านี้", "File video quá lớn. Quay ở 1080p hoặc gửi clip ngắn hơn.", "Arquivo de vídeo grande demais. Grave em 1080p ou envie um clipe mais curto."]
+    ["Video file is too big. Record in 1080p or send a shorter clip.", "Fail video terlalu besar. Rakam dalam 1080p atau hantar klip lebih pendek.", "File video terlalu besar. Rekam di 1080p atau kirim klip yang lebih pendek.", "Masyadong malaki ang video. I-record sa 1080p o magpadala ng mas maikling clip.", "ไฟล์วิดีโอใหญ่เกินไป ถ่ายแบบ 1080p หรือส่งคลิปที่สั้นกว่านี้", "File video quá lớn. Quay ở 1080p hoặc gửi clip ngắn hơn.", "Arquivo de vídeo grande demais. Grave em 1080p ou envie um clipe mais curto."],
+    ["Sell in these countries", "Jual di negara ini", "Jual di negara ini", "Ibenta sa mga bansang ito", "ขายในประเทศเหล่านี้", "Bán ở các nước này", "Vender nestes países"],
+    ["Length", "Panjang", "Durasi", "Haba", "ความยาว", "Độ dài", "Duração"],
+    ["Both", "Kedua-dua", "Keduanya", "Pareho", "ทั้งสอง", "Cả hai", "Os dois"],
+    ["Music", "Muzik", "Musik", "Music", "เพลง", "Nhạc", "Música"],
+    ["Fast beat", "Rentak laju", "Beat cepat", "Mabilis na beat", "จังหวะเร็ว", "Nhịp nhanh", "Batida rápida"],
+    ["Chill", "Santai", "Santai", "Chill", "ชิลๆ", "Thư giãn", "Tranquila"],
+    ["Festive", "Perayaan", "Meriah", "Pang-pista", "เทศกาล", "Lễ hội", "Festiva"],
+    ["Funny", "Lucu", "Lucu", "Nakakatawa", "ตลก", "Vui nhộn", "Engraçada"],
+    ["Each country's own", "Ikut negara", "Sesuai negara", "Ayon sa bansa", "ตามแต่ละประเทศ", "Theo từng nước", "De cada país"],
+    ["No music (original sound)", "Tiada muzik (bunyi asal)", "Tanpa musik (suara asli)", "Walang music (orihinal na tunog)", "ไม่มีเพลง (เสียงต้นฉบับ)", "Không nhạc (âm thanh gốc)", "Sem música (som original)"],
+    ["Pick at least one country.", "Pilih sekurang-kurangnya satu negara.", "Pilih minimal satu negara.", "Pumili ng kahit isang bansa.", "เลือกอย่างน้อยหนึ่งประเทศ", "Chọn ít nhất một nước.", "Escolha pelo menos um país."],
+    ["Make my videos · free", "Buat video saya · percuma", "Buat video saya · gratis", "Gawin ang mga video ko · libre", "ทำวิดีโอ · ฟรี", "Làm video · miễn phí", "Fazer meus vídeos · grátis"]
   ];
   T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 países"]);
   T.push(["Upload your video", "Muat naik video anda", "Unggah videomu", "I-upload ang video mo", "อัปโหลดวิดีโอของคุณ", "Tải video của bạn lên", "Envie seu vídeo"]);

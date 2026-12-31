@@ -454,5 +454,16 @@ window.KK_TA = {
  "e.g. Restu Jaaya": "உதா. Restu Jaaya",
  "Download": "Download",
  "Your clip is short, so the long video is shorter than 30 s.": "உங்க clip சின்னது, அதனால நீளமான வீடியோ 30 s-க்கு குறைவா இருக்கும்.",
- "Video file is too big. Record in 1080p or send a shorter clip.": "வீடியோ file ரொம்ப பெருசு. 1080p-ல record பண்ணுங்க அல்லது சின்ன clip அனுப்புங்க."
+ "Video file is too big. Record in 1080p or send a shorter clip.": "வீடியோ file ரொம்ப பெருசு. 1080p-ல record பண்ணுங்க அல்லது சின்ன clip அனுப்புங்க.",
+ "Sell in these countries": "இந்த நாடுகளில் விற்க",
+ "Both": "இரண்டும்",
+ "Music": "Music",
+ "Fast beat": "Fast beat",
+ "Chill": "Chill",
+ "Festive": "பண்டிகை",
+ "Funny": "காமெடி",
+ "Each country's own": "ஒவ்வொரு நாட்டுக்கும்",
+ "No music (original sound)": "Music இல்ல (original sound)",
+ "Pick at least one country.": "குறைஞ்சது ஒரு நாட்டை தேர்வு செய்யுங்க.",
+ "Make my videos · free": "என் வீடியோக்களை செய் · free"
 };
