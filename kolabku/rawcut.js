@@ -173,7 +173,7 @@
       st.out = {};
       for (var c of st.cc) for (var n of st.lens) {
         var b = await (await call("/rawcut/" + st.job + "/file/" + n + "/" + c)).blob();
-        (st.out[c] = st.out[c] || {})[n] = blobUrl(b);
+        (st.out[c] = st.out[c] || {})[n] = blobUrl(b); (st.blob = st.blob || {})[c + n] = b;
       }
       var tl = js.timeline || {};
       st.len = {}; st.lens.forEach(function (n) { st.len[n] = Math.round((tl[String(n)] || []).reduce(function (x, s) { return x + (+s.out_len || 0); }, 0)) || n; });
@@ -186,7 +186,20 @@
   };
   function showOut(c) {
     st.lens.forEach(function (n) { var u = (st.out[c] || {})[n]; if (!u) return; $("rcV" + n).src = u; $("rcD" + n).href = u;
-      $("rcD" + n).setAttribute("download", "kolabku-" + c + "-" + st.len[n] + "s.mp4"); $("rcL" + n).textContent = CCN[c] + " · " + st.len[n] + " s"; });
+      $("rcD" + n).setAttribute("download", "kolabku-" + c + "-" + st.len[n] + "s.mp4"); $("rcL" + n).textContent = CCN[c] + " · " + st.len[n] + " s";
+      shareBtn(n, c); });
+  }
+  /* 1 Jan 2027: iPhone saves a downloaded blob to Files, not Photos. Where the browser can share files
+     (iPhone Safari, Android Chrome), add "Save / share" like the app's other tools, so "Save Video" puts it in Photos. */
+  function shareBtn(n, c) {
+    var b = (st.blob || {})[c + n], box = $("rcC" + n); if (!b || !box) return;
+    var f = new File([b], "kolabku-" + c + "-" + st.len[n] + "s.mp4", { type: "video/mp4" }), can = false;
+    try { can = !!(navigator.canShare && navigator.canShare({ files: [f] })); } catch (e) {}
+    var x = $("rcS" + n);
+    if (!can) { if (x) x.remove(); return; }
+    if (!x) { x = document.createElement("button"); x.type = "button"; x.className = "btn alt"; x.id = "rcS" + n; x.style.cssText = "margin-top:0;padding:12px 8px;font-size:14px;min-height:44px"; box.appendChild(x); }
+    x.textContent = T("Save / share");
+    x.onclick = function () { navigator.share({ files: [f] }).catch(function (e) { if (e && e.name !== "AbortError") toast("Use the Download button instead."); }); };
   }
   $("rcBackEdit").onclick = function () { show("rcEdit"); };
   $("rcAgain").onclick = function () {
