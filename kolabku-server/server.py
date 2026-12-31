@@ -219,7 +219,7 @@ def run_raw_render(job, plan, meta, lengths):
             for n in lengths:
                 out = os.path.join(folder, f"r{n}.mp4")
                 J["timeline"] = J.get("timeline") or {}
-                J["timeline"][str(n)] = rawcut.render(os.path.join(folder, "raw.mp4"), plan, meta, n, out, folder)
+                J["timeline"][str(n)] = rawcut.render(rawcut.work_src(folder, os.path.join(folder, "raw.mp4")), plan, meta, n, out, folder)
                 J["files"][str(n)] = f"/rawcut/{job}/file/{n}"
             J["status"] = "done"
         except Exception:
@@ -264,7 +264,7 @@ def raw_thumb(job):
         abort(400)
     p = os.path.join(DATA, job, "th%d.jpg" % int(t * 10))
     if not os.path.isfile(p):
-        rawcut.thumb(os.path.join(DATA, job, "raw.mp4"), t, p)
+        rawcut.thumb(rawcut.work_src(os.path.join(DATA, job), os.path.join(DATA, job, "raw.mp4")), t, p)
     return send_file(p, mimetype="image/jpeg")
 
 @app.post("/rawcut/<job>/render")

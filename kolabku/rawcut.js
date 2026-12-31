@@ -14,21 +14,22 @@
   var css = document.createElement("style");
   css.textContent =
     "#app[data-on=rawcut] #cCard{display:none}" +
+    "#rcGo,#rcMake{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 6px 18px rgba(224,51,95,.28)}" +
     "#rcCard .rcH{font-size:18px;font-weight:700;margin:4px 0 2px}" +
-    "#rcRows{display:flex;flex-direction:column;gap:10px;margin-top:12px}" +
-    ".rcRow{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;background:var(--card2,#fff);border:1px solid var(--line,#ECE6E1);border-radius:14px;padding:10px}" +
+    "#rcRows{display:flex;flex-direction:column;gap:8px;margin-top:10px}" +
+    ".rcRow{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:start;background:var(--card2,#fff);border:1px solid var(--line,#ECE6E1);border-radius:14px;padding:8px 10px}" +
     ".rcRow.off{opacity:.55}" +
-    ".rcRow .rcTh{width:64px;height:114px;border-radius:10px;background:#EFEAE5 center/cover no-repeat}" +
+    ".rcRow .rcTh{width:46px;height:82px;border-radius:10px;background:#EFEAE5 center/cover no-repeat}" +
     ".rcRow .rcTop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}" +
     ".rcRow .rcK{font-weight:700;font-size:14px}" +
     ".rcRow .rcT{font-size:12px;color:var(--mute,#6E6875)}" +
     ".rcRow .rcSp{display:inline-block;font-size:12px;font-weight:700;color:#8A6400;background:#FFF7E0;border:1px solid #F3DFA2;border-radius:999px;padding:1px 8px;margin-left:6px}" +
-    ".rcRow textarea{width:100%;box-sizing:border-box;margin-top:6px;min-height:52px;resize:vertical;font:600 16px/1.3 inherit}" +
-    ".rcRow label.rcUse{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:var(--ink,#1F1B24);min-height:44px;cursor:pointer}" +
+    ".rcRow textarea{width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;padding:10px 12px;resize:none;font:600 16px/1.3 inherit}" +
+    ".rcRow label.rcUse{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:var(--ink,#1F1B24);min-height:36px;cursor:pointer}" +
     ".rcRow label.rcUse input{width:20px;height:20px;accent-color:#E0335F;margin:0}" +
     ".rcVids{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}" +
     ".rcV{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center}" +
-    ".rcV video{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px;object-fit:cover}" +
+    ".rcV video{width:100%;aspect-ratio:9/16;max-height:58vh;background:#000;border-radius:14px;object-fit:contain}" +
     ".rcV .btn{margin-top:2px;padding:12px 8px;font-size:14px}" +
     "";
   document.head.appendChild(css);
@@ -105,7 +106,9 @@
     d.innerHTML = '<div class="rcTh"></div><div><div class="rcTop"><div><span class="rcK">' + esc(lab) + '</span> <span class="rcT mono">' + mmss(seg.start) + "–" + mmss(seg.end) + "</span>" +
       (kind === "step" && len > 6 ? '<span class="rcSp">' + esc(T("sped up")) + "</span>" : "") + "</div>" +
       (kind === "step" ? '<label class="rcUse"><input type="checkbox" checked> <span>' + esc(T("Use")) + "</span></label>" : "") +
-      '</div><textarea maxlength="' + (kind === "hook" ? 60 : 40) + '" rows="2" aria-label="' + esc(lab) + '">' + esc(seg.text) + "</textarea></div>";
+      '</div><textarea maxlength="' + (kind === "hook" ? 60 : 40) + '" rows="1" aria-label="' + esc(lab) + '">' + esc(seg.text) + "</textarea></div>";
+    var ta = d.querySelector("textarea"), fit = function () { ta.style.height = "auto"; ta.style.height = Math.max(44, ta.scrollHeight) + "px"; };
+    ta.addEventListener("input", fit); setTimeout(fit, 0);
     var cb = d.querySelector("input[type=checkbox]"); if (cb) cb.onchange = function () { d.classList.toggle("off", !cb.checked); };
     call("/rawcut/" + st.job + "/thumb?t=" + (seg.start + Math.min(1, len / 2)).toFixed(1)).then(function (r) { return r.blob(); })
       .then(function (b) { d.querySelector(".rcTh").style.backgroundImage = "url(" + blobUrl(b) + ")"; }).catch(function () {});
@@ -141,6 +144,9 @@
         var b = await (await call("/rawcut/" + st.job + "/file/" + n)).blob();
         var u = blobUrl(b); $("rcV" + n).src = u; $("rcD" + n).href = u;
       }
+      var tl = (await (await call("/rawcut/" + st.job + "/status")).json()).timeline || {};
+      [15, 30].forEach(function (n) { var a = tl[String(n)] || [], d = Math.round(a.reduce(function (x, s) { return x + (+s.out_len || 0); }, 0)) || n; $("rcL" + n).textContent = d + " s"; $("rcD" + n).setAttribute("download", "kolabku-" + d + "s.mp4"); });
+      $("rcShort").classList.toggle("hide", !(tl["30"] && Math.round(tl["30"].reduce(function (x, s) { return x + (+s.out_len || 0); }, 0)) < 29));
       st.plan = plan; show("rcDone");
     } catch (e) { show("rcEdit"); toast((e && e.message) || "Something went wrong. Please try again."); }
   };

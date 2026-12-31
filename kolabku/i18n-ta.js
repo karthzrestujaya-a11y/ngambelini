@@ -451,5 +451,7 @@ window.KK_TA = {
  "e.g. RJD7 Connector Tool": "உதா. RJD7 Connector Tool",
  "e.g. 012-345 6789": "உதா. 98765 43210",
  "e.g. RJD7": "உதா. RJD7",
- "e.g. Restu Jaaya": "உதா. Restu Jaaya"
+ "e.g. Restu Jaaya": "உதா. Restu Jaaya",
+ "Download": "Download",
+ "Your clip is short, so the long video is shorter than 30 s.": "உங்க clip சின்னது, அதனால நீளமான வீடியோ 30 s-க்கு குறைவா இருக்கும்."
 };

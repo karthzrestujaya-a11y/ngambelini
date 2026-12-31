@@ -106,7 +106,28 @@ def sheet(src, dur, path, tiles=36, cols=6):
     return times
 
 
+def prepare(src, folder):
+    """Big phone files (4K/1080p, HEVC) are slow to cut many times. Make one small working copy
+    (short side 720 px, 30 fps) once; everything after uses it. Small clips are used as they are."""
+    info = probe(src)
+    if max(info["w"], info["h"]) <= 1400:
+        return src
+    out = os.path.join(folder, "work.mp4")
+    vf = "scale=720:-2" if info["w"] <= info["h"] else "scale=-2:720"
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", f"{vf},fps=30", "-c:v", "libx264", "-preset", "ultrafast",
+           "-crf", "18", "-g", "30", "-pix_fmt", "yuv420p"]
+    cmd += (["-c:a", "aac", "-b:a", "128k"] if info["audio"] else ["-an"]) + [out]
+    run(cmd, 1800)
+    return out
+
+
+def work_src(folder, raw):
+    w = os.path.join(folder, "work.mp4")
+    return w if os.path.isfile(w) else raw
+
+
 def analyse(src, folder):
+    src = prepare(src, folder)
     info = probe(src)
     dur = info["duration"]
     info["motion"] = motion(src, dur)
@@ -219,12 +240,15 @@ def timeline(plan, dur, total):
         avail_src = (x["s_end"] - x["src_start"]) - x["src_len"]
         grow = min(diff, max(0.0, avail_src) / x["speed"])
         x["src_len"] += grow * x["speed"]; x["out_len"] += grow; diff -= grow
-    if diff > 0.02:  # then the finish shot (start it earlier)
+    if diff > 0.02:  # then the finish shot (only inside its own range, never repeating other footage)
         f = segs[-1]
-        grow = min(diff, max(0.0, f["src_start"] - 0.0))
-        f["src_start"] -= grow; f["src_len"] += grow; f["out_len"] += grow; diff -= grow
-    if diff > 0.02:  # then the hook
-        segs[0]["src_len"] += diff; segs[0]["out_len"] += diff; diff = 0
+        grow = min(diff, max(0.0, fin_avail - f["src_len"]))
+        f["src_len"] += grow; f["out_len"] += grow; diff -= grow
+    if diff > 0.02:  # then the hook (inside its own range)
+        h = segs[0]
+        grow = min(diff, max(0.0, (p["hook"]["end"] - p["hook"]["start"]) - h["src_len"]))
+        h["src_len"] += grow; h["out_len"] += grow; diff -= grow
+    # still short: the raw clip is too short for this length -> the video is simply shorter (no repeats)
     while diff < -0.02:  # too long: shorten the longest step, else the finish
         tgt = max(st, key=lambda x: x["out_len"]) if st else segs[-1]
         cut = min(-diff, tgt["out_len"] - 1.5)
@@ -352,12 +376,13 @@ def beat(seconds, path, bpm=133, seed=7):
 
 # ---------------------------------------------------------------- render
 def render(src, plan, meta, total, out, folder=None):
-    folder = folder or os.path.dirname(os.path.abspath(out))
+    folder = os.path.abspath(folder or os.path.dirname(os.path.abspath(out)))
     work = os.path.join(folder, f"w{int(total)}")
     os.makedirs(work, exist_ok=True)
     info = probe(src)
     portrait = info["h"] >= info["w"]
     segs = timeline(plan, info["duration"], float(total))
+    total = round(sum(x["out_len"] for x in segs), 3)  # can be shorter than asked when the raw clip is short
     music = (meta.get("music") or "beat")
     keep_sound = music == "original" and info["audio"]
     files = []

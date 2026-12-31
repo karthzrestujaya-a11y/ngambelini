@@ -299,7 +299,9 @@
     ["e.g. RJD7 Connector Tool", "cth. Alat Penyambung RJD7", "mis. Alat Konektor RJD7", "hal. RJD7 Connector Tool", "เช่น RJD7 Connector Tool", "vd. Dụng cụ đầu nối RJD7", "ex.: Ferramenta de conector RJD7"],
     ["e.g. 012-345 6789", "cth. 012-345 6789", "mis. 0812-3456-789", "hal. 0917 123 4567", "เช่น 081-234-5678", "vd. 0912 345 678", "ex.: (11) 91234-5678"],
     ["e.g. RJD7", "cth. RJD7", "mis. RJD7", "hal. RJD7", "เช่น RJD7", "vd. RJD7", "ex.: RJD7"],
-    ["e.g. Restu Jaaya", "cth. Restu Jaaya", "mis. Restu Jaaya", "hal. Restu Jaaya", "เช่น Restu Jaaya", "vd. Restu Jaaya", "ex.: Restu Jaaya"]
+    ["e.g. Restu Jaaya", "cth. Restu Jaaya", "mis. Restu Jaaya", "hal. Restu Jaaya", "เช่น Restu Jaaya", "vd. Restu Jaaya", "ex.: Restu Jaaya"],
+    ["Download", "Muat turun", "Unduh", "I-download", "ดาวน์โหลด", "Tải xuống", "Baixar"],
+    ["Your clip is short, so the long video is shorter than 30 s.", "Klip anda pendek, jadi video panjang kurang daripada 30 s.", "Klip kamu pendek, jadi video panjangnya kurang dari 30 d.", "Maikli ang clip mo, kaya mas maikli sa 30 s ang mahabang video.", "คลิปของคุณสั้น วิดีโอยาวจึงสั้นกว่า 30 วิ", "Clip của bạn ngắn nên video dài sẽ dưới 30 giây.", "Seu clipe é curto, então o vídeo longo fica com menos de 30 s."]
   ];
   T.push(["🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 countries","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 negara","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 bansa","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 ประเทศ","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 quốc gia","🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 países"]);
   T.push(["Upload your video", "Muat naik video anda", "Unggah videomu", "I-upload ang video mo", "อัปโหลดวิดีโอของคุณ", "Tải video của bạn lên", "Envie seu vídeo"]);
