@@ -21,7 +21,8 @@ if ! command -v caddy >/dev/null; then
 fi
 mkdir -p /opt/kolabku /var/lib/kolabku-convert
 rm -rf /tmp/ngam && git clone --depth 1 -b "$BRANCH" https://github.com/karthzrestujaya-a11y/ngambelini /tmp/ngam
-cp /tmp/ngam/kolabku-server/server.py /tmp/ngam/kolabku-server/render_worker.py /opt/kolabku/
+cp /tmp/ngam/kolabku-server/server.py /tmp/ngam/kolabku-server/render_worker.py /tmp/ngam/kolabku-server/rawcut.py /opt/kolabku/
+mkdir -p /opt/kolabku/fonts && cp /tmp/ngam/kolabku-server/fonts/* /opt/kolabku/fonts/
 [ -f /opt/kolabku/env ] || cat > /opt/kolabku/env <<ENV
 KK_TOKEN=$(head -c 24 /dev/urandom | base64 | tr -d '/+=')
 KK_SB_URL=https://okotkpoagvnrktpsftap.supabase.co
