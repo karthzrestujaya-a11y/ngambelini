@@ -1,0 +1,51 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KolabKu - suara sendiri (test)</title>
+<meta name="theme-color" content="#FAF7F4"><link rel="icon" type="image/png" href="/kolabku/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&family=Noto+Sans+Thai:wght@600;800&family=Noto+Sans+Arabic:wght@600;800&family=Noto+Sans+Tamil:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F4;--card:#FFFFFF;--card2:#FBF8F6;--line:#ECE6E1;--ink:#1F1B24;--mute:#6E6875;--pink:#E0335F;--accSoft:#FDEBEF;--cyan:#E0335F;--yel:#E8A317;--ok:#14866D;--bad:#D64545;--r:16px;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans","Noto Sans Thai","Noto Sans Arabic",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--cyan)}button,input,textarea,select{font:inherit;color:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+h1{font-size:30px;line-height:1.12;margin:6px 0 10px;letter-spacing:-.6px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--pink),var(--yel));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px 16px;font-weight:800;cursor:pointer;background:var(--pink);color:#fff;text-decoration:none;margin-top:10px}
+.btn.alt{background:var(--card2);border:1px solid var(--line);color:var(--ink)}.btn.cy{background:var(--cyan);color:#06201d}.btn.wa{background:#25d366;color:#062b14}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.pills{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pill{flex:1;min-width:0;white-space:nowrap;font-size:14px;text-align:center;padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer;font-weight:600}
+.pill.on{border-color:var(--pink);background:rgba(255,61,110,.14)}
+.pill:not([data-c]){white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:flex;align-items:center;justify-content:center}#cPills .pill[data-c=SA]{grid-column:1/-1}
+.card.flash{animation:fl 1.2s ease 2}@keyframes fl{50%{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,61,110,.35)}}
+@keyframes vB{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1);opacity:1}}
+@keyframes vS{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.hide{display:none!important}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px}@keyframes s{to{transform:rotate(360deg)}}
+html,body{font-size:16px}
+h1{font-size:28px;letter-spacing:-.5px}h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--pink)}
+h2{font-size:21px;letter-spacing:-.3px}
+.card{border-radius:16px;box-shadow:0 1px 2px rgba(31,27,36,.04)}
+.btn{min-height:54px;border-radius:16px;font-weight:700;font-size:16px}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--card)}
+label.btn{font-size:16px;font-weight:700;color:var(--ink)}label.btn:not(.alt){color:#fff}
+.pill{background:var(--card)}.pill.on{border-color:var(--pink);background:var(--accSoft);color:var(--pink)}
+.sTop{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:592px;margin:0 auto;padding:12px 16px}.sTop img{height:34px;width:auto}.sTest{background:#FFF7E0;color:#5A4200;border-radius:10px;padding:3px 9px;font-size:13px;font-weight:700}
+.sLang{display:flex;gap:6px}.sLang button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 9px;font-size:13px;font-weight:600;cursor:pointer}.sLang .on{border-color:var(--pink);color:var(--pink);background:var(--accSoft)}
+main{padding:0 16px 24px}main .card{margin-top:4px}.btn{margin-top:10px}
+@media(min-width:900px){main{padding-top:20px}}
+</style></head><body>
+<div class="sTop"><span style="display:flex;align-items:center;gap:8px"><img src="/kolabku/logo-head.png" alt="KolabKu"><span class="sTest">TEST</span></span><span class="sLang"><button data-l="ms">BM</button><button data-l="en">EN</button><button data-l="ta">தமிழ்</button></span></div>
+<main><div id="ov"></div></main>
+<script src="/vendor/supabase.js"></script><script src="/kolabku/ownvoice.js?v=1"></script>
+<script>
+var U="https://okotkpoagvnrktpsftap.supabase.co",K="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ",sb=window.supabase.createClient(U,K);
+async function call(a,b){var s=(await sb.auth.getSession()).data.session;if(!s){var e=new Error("login");e.code="login";throw e}
+ var r=await fetch(U+"/functions/v1/kolabku-voice",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:K},body:JSON.stringify(Object.assign({action:a},b))}),j=await r.json().catch(function(){return{}});
+ if(!r.ok||j.error){var x=new Error(j.message||r.status);x.code=j.error;throw x}return j}
+var l="ms";try{l=localStorage.getItem("kk-voice-lang")||l}catch(e){}
+var o=KKOwnVoice.mount(document.getElementById("ov"),{call:call,lang:l}),B=[].slice.call(document.querySelectorAll(".sLang button"));
+function mark(){B.forEach(function(b){b.className=b.dataset.l===l?"on":""});document.documentElement.lang=l}
+B.forEach(function(b){b.onclick=function(){if(document.querySelector(".ovStop"))return;l=b.dataset.l;try{localStorage.setItem("kk-voice-lang",l)}catch(e){}mark();o.setLang(l)}});mark();
+</script></body></html>
