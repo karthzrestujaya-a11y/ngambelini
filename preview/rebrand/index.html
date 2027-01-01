@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>NBN new home (test copy)</title><link rel="icon" href="logo-b.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Test copy of the new NBN first screen (1 Jan 2027). Links open the live pages. Not linked from the live site. */
+:root{--yel:#FFC91F;--navy:#14254B;--teal:#0A7C7C;--sea:#18BDB4;--cream:#FFF6DC;--line:#E6DFC8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#FFFDF6;color:var(--navy);font:500 15px/1.4 Figtree,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+h1,h2,b.d{font-family:"Baloo Thambi 2",Figtree,sans-serif;font-weight:800;line-height:1.04;margin:0;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:12px}
+.page{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.hero{position:relative;background:linear-gradient(180deg,#FFC91F 0,#FFD955 48%,#FFEBA3 100%);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0;overflow:hidden;flex:none}
+.top{display:flex;align-items:center;gap:10px;position:relative;z-index:5}
+.top img{width:44px;height:44px;display:block;border-radius:12px;box-shadow:0 4px 12px #14254b33}
+.top b.d{font-size:20px;flex:1}
+.top button,.top .in{min-height:44px;border-radius:99px;border:0;padding:0 14px;font-weight:700;font-size:14px;display:flex;align-items:center;cursor:pointer}
+.top button{background:#ffffff8c}.top .in{background:var(--navy);color:#fff}
+.deskTabs{display:none}
+h1{font-size:clamp(27px,8vw,34px);margin:14px 0 0;position:relative;z-index:5;text-wrap:balance}
+.fan{position:relative;height:clamp(188px,30dvh,270px);margin-top:10px}
+.fan a{position:absolute;left:50%;bottom:-34px;width:clamp(104px,15.4dvh,138px);aspect-ratio:.74;margin-left:calc(clamp(104px,15.4dvh,138px)/-2);border-radius:16px;border:4px solid #fff;overflow:hidden;background:#cde;transform-origin:50% 128%;transform:rotate(calc(var(--i)*19deg)) translateY(calc(var(--u)*-1px));box-shadow:0 8px 18px #14254b40;animation:open .9s cubic-bezier(.2,1.25,.35,1) both;animation-delay:.15s}
+.fan img{width:100%;height:100%;object-fit:cover;display:block}
+.fan span{position:absolute;left:0;right:0;top:0;padding:5px 4px 14px;font-weight:700;font-size:13px;color:#fff;text-align:center;background:linear-gradient(#14254bd9,#14254b00)}
+@keyframes open{from{transform:rotate(0) translateY(110px);opacity:0}}
+.bag{position:absolute;left:50%;bottom:-62px;width:178px;margin-left:-89px;z-index:3;filter:drop-shadow(0 -2px 10px #14254b2e);pointer-events:none}
+.sea{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:54px;z-index:4;display:block;pointer-events:none}
+.body{padding:0 16px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:6;flex:1}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-30px}
+.door{border-radius:22px;padding:13px 14px 12px;color:#fff;min-height:128px;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 8px 20px #14254b38;transition:transform .15s}
+.door:active{transform:scale(.97)}
+.door.t{background:var(--teal)}.door.s{background:var(--navy)}
+.door b.d{font-size:27px}.door small{font-size:14px;line-height:1.3;font-weight:500;margin-top:3px;max-width:100%}
+.door i{margin-top:auto;align-self:flex-start;background:var(--yel);color:var(--navy);font-style:normal;font-weight:700;border-radius:99px;padding:6px 13px;font-size:14px}
+.door svg{position:absolute;right:10px;bottom:9px;width:44px;height:44px;opacity:.95}
+.paste{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:5px 5px 5px 14px}
+.paste input{flex:1;border:0;background:none;outline:none;font-size:16px;min-height:44px;text-overflow:ellipsis}.paste:focus-within{border-color:var(--navy)}
+.paste button{min-height:44px;border:0;border-radius:14px;background:var(--yel);font-weight:700;padding:0 16px;cursor:pointer}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;text-align:center;font-weight:600;font-size:13px;line-height:1.15;min-height:76px}
+.quick span{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#FFF0B8}.quick a:nth-child(2) span{background:#D5F3F0}.quick a:nth-child(3) span{background:#FFE0D2}.quick a:nth-child(4) span{background:#DFE7FA}
+.quick svg,.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask{display:flex;align-items:center;gap:10px;background:#EAF7EE;border-radius:18px;padding:7px 14px 7px 8px;font-weight:600;font-size:14px;min-height:52px}.ask img{width:38px;height:38px;border-radius:50%}.ask em{margin-left:auto;font-style:normal;font-weight:700;color:#0B6B3F;white-space:nowrap}
+.go{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+.tabs a{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:600}
+.tabs a>span{padding:4px 15px;border-radius:99px;display:grid}.tabs .on{font-weight:700}.tabs .on>span{background:var(--yel)}
+@media(max-width:374px){.door b.d{font-size:24px}.door small{font-size:13px}.door svg{width:34px;height:34px}.top b.d{font-size:17px}.top button,.top .in{padding:0 11px}}
+@media(max-height:760px) and (max-width:767px){h1{font-size:26px;margin-top:8px}.fan{height:168px;margin-top:4px}.bag{width:150px;margin-left:-75px;bottom:-56px}.fan a{width:98px;margin-left:-49px;bottom:-40px}.door{min-height:116px}.quick span{width:42px;height:42px}.quick a{min-height:66px}.ask{display:none}}
+/* tablet */
+@media(min-width:768px){
+ .hero{padding-inline:36px}.body{padding-inline:36px;gap:18px}.page{padding-bottom:92px}
+ h1{font-size:50px;max-width:14em;margin-top:22px}.top img{width:54px;height:54px}.top b.d{font-size:25px}
+ .fan{height:350px}.fan a{width:186px;margin-left:-93px;bottom:-30px;border-width:5px;border-radius:22px}.fan span{font-size:16px;padding-top:8px}
+ .bag{width:250px;margin-left:-125px;bottom:-84px}.sea{height:80px}
+ .doors{gap:18px;margin-top:-44px}.door{min-height:176px;padding:20px 22px;border-radius:28px}.door b.d{font-size:40px}.door small{font-size:17px;max-width:17em}.door i{font-size:16px;padding:9px 18px}.door svg{width:72px;height:72px;right:18px;bottom:16px}
+ .quick a{font-size:15px;flex-direction:row;text-align:left;justify-content:flex-start;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:10px 12px;gap:10px}
+ .go{display:block}.go h2{font-size:25px;margin-bottom:10px}.go div{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+ .go a{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1.15;display:block}.go img{width:100%;height:100%;object-fit:cover;display:block}.go a span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-weight:700;font-size:17px;background:linear-gradient(#14254b00,#14254be0)}
+ .tabs{padding-inline:12vw}.tabs a{font-size:14px}
+}
+/* laptop: words and doors on the left, the open bag on the right, menu on top, no bottom bar */
+@media(min-width:1024px){
+ .page{padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:100vh;grid-template-rows:auto 1fr}
+ .tabs{display:none}.deskTabs{display:flex;gap:4px;margin-right:auto;margin-left:22px}.deskTabs a{min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:99px;font-weight:700;font-size:16px}.deskTabs .on{background:#fff}
+ .top b.d{flex:none}
+ .hero{padding:18px max(4vw,calc(50vw - 620px)) 0;height:452px}
+ h1{font-size:62px;width:46%;margin-top:42px}
+ .fan{position:absolute;right:max(4vw,calc(50vw - 620px));bottom:0;width:48%;height:370px;margin:0}
+ .fan a{width:192px;margin-left:-96px;bottom:-20px}.bag{width:262px;margin-left:-131px;bottom:-76px}
+ .body{padding:0 max(4vw,calc(50vw - 620px)) 26px;display:grid;grid-template-columns:repeat(12,1fr);gap:18px;align-content:start}
+ .doors{grid-column:1/-1;grid-template-columns:1fr 1fr;margin-top:-118px;width:50%;gap:16px}.door{min-height:186px;padding:18px 20px}.door b.d{font-size:36px}.door small{font-size:16px}.door svg{width:60px;height:60px}
+ .paste{grid-column:1/8;height:58px;font-size:17px}.ask{grid-column:8/-1}
+ .quick{grid-column:1/-1;order:3;gap:16px}.go{grid-column:1/-1;order:4}.go h2{display:none}.go a{aspect-ratio:2.5}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="page">
+<header class="hero">
+ <div class="top"><img src="logo-b.svg" alt="NBN" id="lg"><b class="d">Ngam Beli Ni</b>
+  <nav class="deskTabs" aria-label="Menu" id="dt"></nav>
+  <button type="button" id="lang" aria-label="Bahasa / Language">EN</button><a class="in" href="https://ngambelini.com/" data-t="login">Log masuk</a></div>
+ <h1 data-t="h1">Jalan-jalan dan beli-belah, semua dalam NBN</h1>
+ <div class="fan" id="fan"></div>
+ <svg class="sea" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18c40-20 70-20 110 0s70 20 110 0 70-20 110 0 50 14 70 4V54H0Z" fill="#18BDB4"/><path d="M0 36c40-16 70-16 110 0s70 16 110 0 70-16 110 0 50 10 70 3V54H0Z" fill="#FFFDF6"/></svg>
+</header>
+<main class="body">
+ <div class="doors">
+  <a class="door t" href="https://ngambelini.com/travel/"><b class="d">Travel</b><small data-t="t1">11 negara, makan halal, plan trip</small><i data-t="t2">Jom jalan</i><svg viewBox="0 0 24 24" fill="#FFC91F" aria-hidden="true"><path d="M21.6 2.6c-1-.9-2.8-.5-3.9.6L14.200 6.700 5 4.300 3.300 6l7.300 4.200-3.500 3.600-2.700-.4L3 14.800l3.600 1.900L8.500 20.300l1.400-1.400-.4-2.700 3.600-3.500L17.300 20l1.700-1.700-2.400-9.200 3.500-3.500c1.100-1.100 1.500-2.900.6-3.900Z" transform="translate(.5 1)"/></svg></a>
+  <a class="door s" href="https://ngambelini.com/?shop=1"><b class="d">Shopping</b><small data-t="s1">Beli di Shopee, dapat ganjaran</small><i data-t="s2">Jom beli</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#FFF6DC" stroke-width="2" stroke-linecap="round"/><path d="M4.600 8.500h14.800L18.500 20a1.500 1.500 0 0 1-1.500 1.400H7A1.500 1.500 0 0 1 5.500 20Z" fill="#FFC91F"/></svg></a>
+ </div>
+ <form class="paste" action="https://ngambelini.com/" method="get"><input name="paste" type="search" aria-label="Link Shopee" data-p="ph" placeholder="Tampal link Shopee" required><button data-t="go">Semak</button></form>
+ <nav class="quick" aria-label="Pintasan" id="qk"></nav>
+ <section class="go"><h2 data-t="h2">Nak ke mana?</h2><div id="go"></div></section>
+ <a class="ask" href="https://wa.me/60164413310?text=Hi%20Susila.ai%2C%20I%27d%20like%20to%20know%20more%20about%20NBN"><img src="img/susila.webp" alt=""><span data-t="ask">Ada soalan? Tanya Susila.ai</span><em data-t="chat">Chat</em></a>
+</main></div>
+<nav class="tabs" aria-label="Menu utama" id="tb"></nav>
+<script>
+{
+const L='https://ngambelini.com/',T=L+'travel/';
+const MS={login:'Log masuk',h1:'Jalan-jalan dan beli-belah, semua dalam NBN',t1:'11 negara, makan halal, plan trip',t2:'Jom jalan',s1:'Beli di Shopee, dapat ganjaran',s2:'Jom beli',ph:'Tampal link Shopee',go:'Semak',h2:'Nak ke mana?',ask:'Ada soalan? Tanya Susila.ai',chat:'Chat',
+ q:['Makan halal','Jam sempadan','Plan trip AI','Ganjaran saya'],tab:['Utama','Tempah','Duit Balik','Makan','Saya']};
+const EN={login:'Log in',h1:'Travel and shopping, all in one NBN',t1:'11 countries, halal food, trip plans',t2:'Let\'s go',s1:'Buy on Shopee, earn rewards',s2:'Let\'s shop',ph:'Paste a Shopee link',go:'Check',h2:'Where to next?',ask:'Any question? Ask Susila.ai',chat:'Chat',
+ q:['Halal food','Border queue','AI trip plan','My rewards'],tab:['Home','Book','Cash back','Eat','Me']};
+const I={home:'<path d="M3 10.5 12 3l9 7.500V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',plane:'<path d="M17.800 19.200 16 11l3.500-3.500C21 6 21.500 4 21 3c-1-.5-3 0-4.500 1.500L13 8 4.800 6.200c-.5-.1-.9.1-1.100.5l-.3.5c-.2.5-.1 1 .3 1.300L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.500 5.300c.3.4.8.5 1.300.3l.5-.2c.4-.3.6-.7.5-1.200z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.500 9.500h-4a1.700 1.700 0 0 0 0 3.400h3a1.700 1.700 0 0 1 0 3.400h-4"/>',eat:'<path d="M3 2v7c0 1.100.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.100.9 2 2 2h3zm0 0v7"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',car:'<path d="M4 16v-4l2-5.500A2 2 0 0 1 8 5h8a2 2 0 0 1 2 1.500L20 12v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 12h16M7 17v2M17 17v2M7.500 14.500h.01M16.500 14.500h.01"/>',map:'<path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'};
+const sv=k=>`<span><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg></span>`,$=i=>document.getElementById(i);
+const bag='<svg class="bag" viewBox="90 50 332 400" aria-hidden="true"><defs><clipPath id="c"><path d="M122 170H390a24 24 0 0 1 24 26L398 412a36 36 0 0 1-36 33H150a36 36 0 0 1-36-33L98 196a24 24 0 0 1 24-26Z"/></clipPath></defs><path d="M184 176V134a72 72 0 0 1 144 0v42" fill="none" stroke="#14254B" stroke-width="24" stroke-linecap="round"/><g clip-path="url(#c)"><rect x="90" y="160" width="340" height="300" fill="#14254B"/></g><path d="M143 300V214L197 300V214M223 214H256a21.500 21.500 0 0 1 0 43H223M256 257a21.500 21.500 0 0 1 0 43H223V214M315 300V214L369 300V214" fill="none" stroke="#fff" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('fan').innerHTML=[['penang','Pulau Pinang',T+'my/',-2,0],['jakarta','Jakarta',T+'id/',2,0],['bangkok','Bangkok',T,-1,10],['sabah','Sabah',T+'my/',1,10],['kl','Kuala Lumpur',T+'my/',0,18]].map(c=>`<a href="${c[2]}" style="--i:${c[3]};--u:${c[4]}"><img src="img/${c[0]}.webp" alt=""><span>${c[1]}</span></a>`).join('')+bag;
+$('go').innerHTML=[['kl','Malaysia',T+'my/'],['bangkok','Thailand',T],['bandung','Indonesia',T+'id/'],['sarawak','+8',T+'world/']].map(c=>`<a href="${c[2]}"><img src="img/${c[0]}.webp" alt=""><span${c[1]=='+8'?' id="more"':''}>${c[1]}</span></a>`).join('');
+const set=l=>{const D=l=='en'?EN:MS;document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=D[e.dataset.t]);document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=D[e.dataset.p]);
+ $('qk').innerHTML=[['eat',T+'#eat'],['car',T+'#queue'],['map',T+'#plan'],['coin',L+'?tab=wallet']].map((a,i)=>`<a href="${a[1]}">${sv(a[0])}${D.q[i]}</a>`).join('');
+ const m=[['home','#'],['plane',L+'?tab=tempah'],['coin',L+'?tab=wallet'],['eat',L+'?tab=makan'],['me',L]];
+ $('tb').innerHTML=m.map((a,i)=>`<a href="${a[1]}"${i?'':' class="on" aria-current="page"'}>${sv(a[0])}${D.tab[i]}</a>`).join('');
+ $('dt').innerHTML=m.map((a,i)=>`<a href="${a[1]}"${i?'':' class="on" aria-current="page"'}>${D.tab[i]}</a>`).join('');
+ $('more').textContent=l=='en'?'8 more countries':'8 negara lagi';$('lang').textContent=l=='en'?'BM':'EN'};
+$('lang').onclick=()=>set(document.documentElement.lang=='en'?'ms':'en');
+set(/lang=en/.test(location.search)?'en':'ms');
+const k=(location.search.match(/logo=([abc])/)||[])[1];if(k)$('lg').src='logo-'+k+'.svg';
+}
+</script></body></html>
