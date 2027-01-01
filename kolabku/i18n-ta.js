@@ -476,6 +476,16 @@ window.KK_TA = {
  "You have used all 50 clips for this month.": "இந்த மாதத்துக்கான 50 clip-உம் முடிஞ்சது.",
  "Your free cover is used. The plan has more.": "உங்க இலவச cover முடிஞ்சது. திட்டத்துல இன்னும் இருக்கு.",
  "You have used all your covers for this month.": "இந்த மாதத்துக்கான cover எல்லாம் முடிஞ்சது.",
+ "Searched on": "தேடிய நாள்",
+ "Videos to copy": "இந்த மாதிரி வீடியோ எடுங்க",
+ "Products moving": "இப்போ நல்லா விக்கிற பொருள்",
+ "Sounds": "பாடல்கள்",
+ "Hashtags": "ஹேஷ்டேக்",
+ "Try this": "இதை முயற்சி பண்ணுங்க",
+ "Pin this": "இதை pin பண்ணுங்க",
+ "AI searched the web for these. Check a song or trend in the app before you film.": "AI இதை web-ல தேடிச்சு. வீடியோ எடுக்கும் முன் பாட்டு, trend-ஐ app-ல பாருங்க.",
+ "e.g. Mini blender, RM39, 3 colours, ships in 2 days": "எ.கா. மினி blender, ₹899, 3 நிறம், 2 நாள்ல டெலிவரி",
+ "Type the real price and details. The replies use only what you type here.": "உண்மையான விலை, விவரம் டைப் பண்ணுங்க. இங்க டைப் பண்ணதை மட்டும்தான் பதில்ல போடும்.",
  "Free video left:": "மீதி இலவச வீடியோ:",
  "Clips left this month:": "இந்த மாதம் மீதி clip:"
 };
