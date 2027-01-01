@@ -1,60 +1,75 @@
-/* KolabKu plans & Stripe checkout (7 Dec 2026). Loaded after the main page script.
-   Early bird (8 Dec): set window.KK_EARLY_BIRD = true before this script to show the bonus line. No counter shown (Kaarti's rule). */
+/* KolabKu plan & Stripe checkout. Loaded after the main page script.
+   1 Jan 2027 (Kaarti): one plan, RM14.90 for 50 clips a month, first video free; Lite, Starter, Pro, LAUNCH50 and early bird are gone. */
 (function () {
   var SB_URL = "https://okotkpoagvnrktpsftap.supabase.co", SB_KEY = "sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
   var sb = window.supabase.createClient(SB_URL, SB_KEY);
   var PAY = SB_URL + "/functions/v1/kolabku-pay";
-  var PRICES = {
-    MY: { lite: "RM9.95", starter: "RM18.95", pro: "RM39.20", extra: "RM13.91" },
-    ID: { lite: "Rp32.000", starter: "Rp68.000", pro: "Rp167.000", extra: "Rp41.000" },
-    PH: { lite: "₱131", starter: "₱248", pro: "₱653", extra: "₱158" },
-    TH: { lite: "฿77", starter: "฿149", pro: "฿347", extra: "฿95" },
-    VN: { lite: "59.000₫", starter: "122.000₫", pro: "248.000₫", extra: "68.000₫" },
-    BR: { lite: "R$13,10", starter: "R$24,80", pro: "R$59,90", extra: "R$16,70" },
-    IN: { lite: "₹77", starter: "₹149", pro: "₹599", extra: "₹239" } // India (Tamil Nadu), 17 Dec 2026
-  };
+  // 1 Jan 2027 (Kaarti): one plan, 50 clips a month. Only Malaysia has a price so far; a country without one shows "coming soon".
+  // To open a country: put its price in PLAN here and in CLIPS50 (functions/kolabku-pay). Each country shows its own currency only.
+  var PLAN = { MY: "RM14.90" };
+  var EXTRA = { MY: "RM13.91", ID: "Rp41.000", PH: "₱158", TH: "฿95", VN: "68.000₫", BR: "R$16,70", IN: "₹239" };
   var L = {
-    en: { l: "Lite", ld: "20 slang voice dubs a month · no AI video", t: "⭐ Plans", m: "/month", s: "Starter", p: "Pro", x: "1 extra AI video", sd: "30 voice dubs · 2 AI videos · 5 photo edits a month", pd: "100 voice dubs · 5 AI videos · 15 photo edits a month", xd: "One-off, no plan needed", b: "Choose", promo: "🎉 Launch offer: 50% off your first Starter month with code LAUNCH50 (until 31 Jan 2027).", note: "Pay by card, Apple Pay or Google Pay. Cancel any time.", wait: "Opening secure payment…", ok: "✅ Payment received. Credits added!", cancel: "Payment cancelled. No charge was made.", eb: "🎁 Early-bird bonus: +10 dubs + 1 premium video for the first 100 payers, and your price stays the same for 12 months.", ebok: "🎁 You are an early bird! +10 dubs and 1 premium video added. Your price is locked for 12 months." },
-    ms: { l: "Lite", ld: "20 alih suara slanga sebulan · tiada video AI", t: "⭐ Pelan", m: "/bulan", s: "Starter", p: "Pro", x: "1 video AI tambahan", sd: "30 alih suara · 2 video AI · 5 sunting gambar sebulan", pd: "100 alih suara · 5 video AI · 15 sunting gambar sebulan", xd: "Sekali bayar, tak perlu pelan", b: "Pilih", promo: "🎉 Tawaran pelancaran: diskaun 50% bulan pertama Starter dengan kod LAUNCH50 (sehingga 31 Jan 2027).", note: "Bayar dengan kad, Apple Pay atau Google Pay. Boleh batal bila-bila masa.", wait: "Membuka bayaran selamat…", ok: "✅ Bayaran diterima. Kredit ditambah!", cancel: "Bayaran dibatalkan. Tiada caj.", eb: "🎁 Bonus awal: +10 alih suara + 1 video premium untuk 100 pembayar pertama, dan harga kekal 12 bulan.", ebok: "🎁 Korang early bird! +10 alih suara dan 1 video premium ditambah. Harga dikunci 12 bulan." },
-    id: { l: "Lite", ld: "20 dubbing suara slang per bulan · tanpa video AI", t: "⭐ Paket", m: "/bulan", s: "Starter", p: "Pro", x: "1 video AI tambahan", sd: "30 dubbing suara · 2 video AI · 5 edit foto per bulan", pd: "100 dubbing suara · 5 video AI · 15 edit foto per bulan", xd: "Sekali bayar, tanpa paket", b: "Pilih", promo: "🎉 Promo peluncuran: diskon 50% bulan pertama Starter dengan kode LAUNCH50 (sampai 31 Jan 2027).", note: "Bayar pakai kartu, Apple Pay atau Google Pay. Bisa berhenti kapan saja.", wait: "Membuka pembayaran aman…", ok: "✅ Pembayaran diterima. Kredit ditambahkan!", cancel: "Pembayaran dibatalkan. Tidak ada tagihan.", eb: "🎁 Bonus early bird: +10 dubbing + 1 video premium untuk 100 pembayar pertama, dan harga tetap 12 bulan.", ebok: "🎁 Kamu early bird! +10 dubbing dan 1 video premium ditambahkan. Harga dikunci 12 bulan." },
-    fil: { l: "Lite", ld: "20 slang voice dub kada buwan · walang AI video", t: "⭐ Plans", m: "/buwan", s: "Starter", p: "Pro", x: "1 extra AI video", sd: "30 voice dub · 2 AI video · 5 photo edit kada buwan", pd: "100 voice dub · 5 AI video · 15 photo edit kada buwan", xd: "Isang bayad lang, walang plan", b: "Piliin", promo: "🎉 Launch offer: 50% off sa unang buwan ng Starter gamit ang code LAUNCH50 (hanggang 31 Ene 2027).", note: "Magbayad gamit ang card, Apple Pay o Google Pay. Puwedeng mag-cancel anumang oras.", wait: "Binubuksan ang secure na bayad…", ok: "✅ Natanggap ang bayad. Nadagdag na ang credits!", cancel: "Na-cancel ang bayad. Walang nasingil.", eb: "🎁 Early-bird bonus: +10 dub + 1 premium video para sa unang 100 magbabayad, at hindi magbabago ang presyo mo sa loob ng 12 buwan.", ebok: "🎁 Early bird ka! +10 dub at 1 premium video ang nadagdag. Naka-lock ang presyo mo sa loob ng 12 buwan." },
-    th: { l: "Lite", ld: "พากย์เสียงภาษาถิ่น 20 ครั้งต่อเดือน · ไม่มีวิดีโอ AI", t: "⭐ แพ็กเกจ", m: "/เดือน", s: "Starter", p: "Pro", x: "วิดีโอ AI เพิ่ม 1 คลิป", sd: "พากย์เสียง 30 ครั้ง · วิดีโอ AI 2 คลิป · แต่งรูป 5 รูป ต่อเดือน", pd: "พากย์เสียง 100 ครั้ง · วิดีโอ AI 5 คลิป · แต่งรูป 15 รูป ต่อเดือน", xd: "จ่ายครั้งเดียว ไม่ต้องสมัครแพ็กเกจ", b: "เลือก", promo: "🎉 โปรเปิดตัว: ลด 50% เดือนแรกของ Starter ด้วยโค้ด LAUNCH50 (ถึง 31 ม.ค. 2027)", note: "จ่ายด้วยบัตร, Apple Pay หรือ Google Pay ยกเลิกได้ทุกเมื่อ", wait: "กำลังเปิดหน้าชำระเงินที่ปลอดภัย…", ok: "✅ ได้รับเงินแล้ว เพิ่มเครดิตให้แล้ว!", cancel: "ยกเลิกการชำระเงินแล้ว ไม่มีการเรียกเก็บเงิน", eb: "🎁 โบนัสคนแรก: พากย์เพิ่ม 10 ครั้ง + วิดีโอพรีเมียม 1 คลิป สำหรับผู้ชำระ 100 คนแรก และราคาคงที่ 12 เดือน", ebok: "🎁 คุณคือ Early bird! เพิ่มพากย์ 10 ครั้งและวิดีโอพรีเมียม 1 คลิปแล้ว ล็อกราคา 12 เดือน" },
-    vi: { l: "Lite", ld: "20 lần lồng tiếng địa phương mỗi tháng · không có video AI", t: "⭐ Gói", m: "/tháng", s: "Starter", p: "Pro", x: "Thêm 1 video AI", sd: "30 lần lồng tiếng · 2 video AI · 5 lần chỉnh ảnh mỗi tháng", pd: "100 lần lồng tiếng · 5 video AI · 15 lần chỉnh ảnh mỗi tháng", xd: "Trả một lần, không cần gói", b: "Chọn", promo: "🎉 Ưu đãi ra mắt: giảm 50% tháng đầu gói Starter với mã LAUNCH50 (đến 31/01/2027).", note: "Thanh toán bằng thẻ, Apple Pay hoặc Google Pay. Huỷ bất cứ lúc nào.", wait: "Đang mở trang thanh toán an toàn…", ok: "✅ Đã nhận thanh toán. Đã cộng lượt!", cancel: "Đã huỷ thanh toán. Không bị trừ tiền.", eb: "🎁 Ưu đãi sớm: +10 lượt lồng tiếng + 1 video cao cấp cho 100 người trả tiền đầu tiên, giữ nguyên giá 12 tháng.", ebok: "🎁 Bạn là early bird! Đã cộng 10 lượt lồng tiếng và 1 video cao cấp. Giá được giữ 12 tháng." },
-    pt: { l: "Lite", ld: "20 dublagens com gíria por mês · sem vídeo de IA", t: "⭐ Planos", m: "/mês", s: "Starter", p: "Pro", x: "1 vídeo de IA extra", sd: "30 dublagens · 2 vídeos de IA · 5 edições de foto por mês", pd: "100 dublagens · 5 vídeos de IA · 15 edições de foto por mês", xd: "Pagamento único, sem plano", b: "Escolher", promo: "🎉 Oferta de lançamento: 50% off no primeiro mês do Starter com o código LAUNCH50 (até 31/01/2027).", note: "Pague com cartão, Apple Pay ou Google Pay. Cancele quando quiser.", wait: "Abrindo pagamento seguro…", ok: "✅ Pagamento recebido. Créditos adicionados!", cancel: "Pagamento cancelado. Nada foi cobrado.", eb: "🎁 Bônus early bird: +10 dublagens + 1 vídeo premium para os 100 primeiros pagantes, e seu preço fica igual por 12 meses.", ebok: "🎁 Você é early bird! +10 dublagens e 1 vídeo premium adicionados. Seu preço fica travado por 12 meses." },
-    ta: { l: "Lite", ld: "மாதம் 20 பேச்சு வழக்கு குரல் டப் · AI வீடியோ இல்லை", t: "⭐ திட்டங்கள்", m: "/மாதம்", s: "Starter", p: "Pro", x: "கூடுதல் 1 AI வீடியோ", sd: "மாதம் 30 குரல் டப் · 2 AI வீடியோ · 5 புகைப்பட எடிட்", pd: "மாதம் 100 குரல் டப் · 5 AI வீடியோ · 15 புகைப்பட எடிட்", xd: "ஒரு முறை கட்டணம், திட்டம் தேவையில்லை", b: "தேர்வு செய்", promo: "🎉 அறிமுக சலுகை: LAUNCH50 குறியீட்டுடன் Starter முதல் மாதம் 50% தள்ளுபடி (31 ஜன 2027 வரை).", note: "கார்டு, Apple Pay அல்லது Google Pay மூலம் பணம் செலுத்துங்கள். எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்.", wait: "பாதுகாப்பான கட்டணப் பக்கம் திறக்கப்படுகிறது…", ok: "✅ பணம் பெறப்பட்டது. கிரெடிட்கள் சேர்க்கப்பட்டன!", cancel: "கட்டணம் ரத்து செய்யப்பட்டது. எந்தத் தொகையும் வசூலிக்கப்படவில்லை.", eb: "🎁 முன்னோடி போனஸ்: முதல் 100 பேருக்கு +10 டப் + 1 பிரீமியம் வீடியோ, உங்கள் விலை 12 மாதங்களுக்கு மாறாது.", ebok: "🎁 நீங்கள் முன்னோடி! +10 டப் மற்றும் 1 பிரீமியம் வீடியோ சேர்க்கப்பட்டன. உங்கள் விலை 12 மாதங்களுக்கு நிலையானது." }
+    en: {"t": "Plan", "n": "50 clips a month", "m": "/month", "d": "Each clip becomes ready 15 s and 30 s videos with slang captions and music, for up to 8 countries.", "soon": "The monthly price for your country is coming soon. Your first video is free now.", "x": "1 extra AI photo video", "xd": "One-off, no plan needed", "b": "Choose", "note": "Pay by card, Apple Pay or Google Pay. Cancel any time here.", "wait": "Opening secure payment…", "ok": "Payment received. Your 50 clips are ready.", "okx": "Payment received. Your AI video is added.", "cancel": "Payment cancelled. No charge was made.", "on": "Your plan is on", "left": "{n} of {of} clips left this month", "free1": "Your first video is free. Use your own clip.", "free0": "Your free video is used.", "stop": "Cancel plan", "sure": "Cancel your plan? You can use it until the end of the month you paid for.", "stopped": "Your plan stops on {d}. You will not be charged again.", "err": "Could not do that just now. Please try again.", "login": "Please log in first."},
+    ms: {"t": "Pelan", "n": "50 klip sebulan", "m": "/bulan", "d": "Setiap klip jadi video 15 s dan 30 s siap guna, dengan kapsyen slanga dan muzik, sehingga 8 negara.", "soon": "Harga bulanan untuk negara anda akan datang. Video pertama anda percuma sekarang.", "x": "1 video gambar AI tambahan", "xd": "Sekali bayar, tak perlu pelan", "b": "Pilih", "note": "Bayar dengan kad, Apple Pay atau Google Pay. Boleh batal bila-bila masa di sini.", "wait": "Membuka bayaran selamat…", "ok": "Bayaran diterima. 50 klip anda sedia.", "okx": "Bayaran diterima. Video AI anda ditambah.", "cancel": "Bayaran dibatalkan. Tiada caj.", "on": "Pelan anda aktif", "left": "Baki {n} daripada {of} klip bulan ini", "free1": "Video pertama anda percuma. Guna klip anda sendiri.", "free0": "Video percuma anda sudah digunakan.", "stop": "Batal pelan", "sure": "Batal pelan anda? Anda boleh guna sampai hujung bulan yang sudah dibayar.", "stopped": "Pelan anda tamat pada {d}. Tiada caj lagi.", "err": "Tak berjaya sekarang. Sila cuba lagi.", "login": "Sila log masuk dahulu."},
+    id: {"t": "Paket", "n": "50 klip per bulan", "m": "/bulan", "d": "Setiap klip jadi video 15 d dan 30 d siap pakai, dengan caption gaul dan musik, sampai 8 negara.", "soon": "Harga bulanan untuk negaramu segera hadir. Video pertamamu gratis sekarang.", "x": "1 video foto AI tambahan", "xd": "Sekali bayar, tanpa paket", "b": "Pilih", "note": "Bayar pakai kartu, Apple Pay atau Google Pay. Bisa berhenti kapan saja di sini.", "wait": "Membuka pembayaran aman…", "ok": "Pembayaran diterima. 50 klipmu siap.", "okx": "Pembayaran diterima. Video AI ditambahkan.", "cancel": "Pembayaran dibatalkan. Tidak ada tagihan.", "on": "Paketmu aktif", "left": "Sisa {n} dari {of} klip bulan ini", "free1": "Video pertamamu gratis. Pakai klipmu sendiri.", "free0": "Video gratismu sudah dipakai.", "stop": "Berhenti paket", "sure": "Berhenti dari paket ini? Masih bisa dipakai sampai akhir bulan yang sudah dibayar.", "stopped": "Paketmu berhenti pada {d}. Tidak ada tagihan lagi.", "err": "Belum berhasil. Coba lagi.", "login": "Silakan login dulu."},
+    fil: {"t": "Plan", "n": "50 clip kada buwan", "m": "/buwan", "d": "Bawat clip ay nagiging handang 15 s at 30 s na video, may slang na caption at music, hanggang 8 bansa.", "soon": "Malapit na ang buwanang presyo para sa bansa mo. Libre ngayon ang unang video mo.", "x": "1 extra AI photo video", "xd": "Isang bayad lang, walang plan", "b": "Piliin", "note": "Magbayad gamit ang card, Apple Pay o Google Pay. Puwedeng mag-cancel dito anumang oras.", "wait": "Binubuksan ang secure na bayad…", "ok": "Natanggap ang bayad. Handa na ang 50 clip mo.", "okx": "Natanggap ang bayad. Nadagdag ang AI video mo.", "cancel": "Na-cancel ang bayad. Walang nasingil.", "on": "Naka-on ang plan mo", "left": "{n} sa {of} clip ang natitira ngayong buwan", "free1": "Libre ang unang video mo. Gamitin ang sarili mong clip.", "free0": "Nagamit mo na ang libreng video.", "stop": "I-cancel ang plan", "sure": "I-cancel ang plan mo? Magagamit mo pa ito hanggang matapos ang buwang binayaran mo.", "stopped": "Titigil ang plan mo sa {d}. Wala nang sisingilin.", "err": "Hindi nagawa ngayon. Subukan ulit.", "login": "Mag-log in muna."},
+    th: {"t": "แพ็กเกจ", "n": "50 คลิปต่อเดือน", "m": "/เดือน", "d": "แต่ละคลิปกลายเป็นวิดีโอ 15 วิ และ 30 วิ พร้อมแคปชันภาษาบ้านๆ และเพลง ได้สูงสุด 8 ประเทศ", "soon": "ราคารายเดือนสำหรับประเทศของคุณกำลังจะมา ตอนนี้วิดีโอแรกฟรี", "x": "วิดีโอ AI จากรูปเพิ่ม 1 คลิป", "xd": "จ่ายครั้งเดียว ไม่ต้องมีแพ็กเกจ", "b": "เลือก", "note": "จ่ายด้วยบัตร Apple Pay หรือ Google Pay ยกเลิกได้ที่นี่ทุกเมื่อ", "wait": "กำลังเปิดหน้าชำระเงินที่ปลอดภัย…", "ok": "ได้รับเงินแล้ว 50 คลิปพร้อมใช้", "okx": "ได้รับเงินแล้ว เพิ่มวิดีโอ AI ให้แล้ว", "cancel": "ยกเลิกการชำระเงินแล้ว ไม่มีการเรียกเก็บเงิน", "on": "แพ็กเกจของคุณเปิดอยู่", "left": "เดือนนี้เหลือ {n} จาก {of} คลิป", "free1": "วิดีโอแรกฟรี ใช้คลิปของคุณเอง", "free0": "ใช้วิดีโอฟรีไปแล้ว", "stop": "ยกเลิกแพ็กเกจ", "sure": "ยกเลิกแพ็กเกจไหม? ยังใช้ได้จนจบเดือนที่จ่ายแล้ว", "stopped": "แพ็กเกจจะหยุดวันที่ {d} ไม่มีการเรียกเก็บเงินอีก", "err": "ตอนนี้ทำไม่ได้ ลองอีกครั้ง", "login": "เข้าสู่ระบบก่อน"},
+    vi: {"t": "Gói", "n": "50 clip mỗi tháng", "m": "/tháng", "d": "Mỗi clip thành video 15 giây và 30 giây dùng ngay, có phụ đề tiếng lóng và nhạc, tối đa 8 nước.", "soon": "Giá theo tháng cho nước bạn sắp có. Video đầu tiên của bạn đang miễn phí.", "x": "Thêm 1 video AI từ ảnh", "xd": "Trả một lần, không cần gói", "b": "Chọn", "note": "Trả bằng thẻ, Apple Pay hoặc Google Pay. Huỷ tại đây bất cứ lúc nào.", "wait": "Đang mở trang thanh toán an toàn…", "ok": "Đã nhận thanh toán. 50 clip của bạn đã sẵn sàng.", "okx": "Đã nhận thanh toán. Đã thêm video AI.", "cancel": "Đã huỷ thanh toán. Không bị trừ tiền.", "on": "Gói của bạn đang bật", "left": "Tháng này còn {n} trong {of} clip", "free1": "Video đầu tiên miễn phí. Dùng clip của chính bạn.", "free0": "Bạn đã dùng video miễn phí.", "stop": "Huỷ gói", "sure": "Huỷ gói? Bạn vẫn dùng được đến hết tháng đã trả.", "stopped": "Gói của bạn dừng vào {d}. Không bị trừ tiền nữa.", "err": "Chưa làm được lúc này. Hãy thử lại.", "login": "Hãy đăng nhập trước."},
+    pt: {"t": "Plano", "n": "50 clipes por mês", "m": "/mês", "d": "Cada clipe vira vídeos prontos de 15 s e 30 s, com legenda em gíria e música, para até 8 países.", "soon": "O preço mensal para o seu país chega em breve. Seu primeiro vídeo é grátis agora.", "x": "1 vídeo de foto com IA extra", "xd": "Pagamento único, sem plano", "b": "Escolher", "note": "Pague com cartão, Apple Pay ou Google Pay. Cancele aqui quando quiser.", "wait": "Abrindo pagamento seguro…", "ok": "Pagamento recebido. Seus 50 clipes estão prontos.", "okx": "Pagamento recebido. Seu vídeo de IA foi adicionado.", "cancel": "Pagamento cancelado. Nada foi cobrado.", "on": "Seu plano está ativo", "left": "Restam {n} de {of} clipes neste mês", "free1": "Seu primeiro vídeo é grátis. Use seu próprio clipe.", "free0": "Seu vídeo grátis já foi usado.", "stop": "Cancelar plano", "sure": "Cancelar o plano? Você pode usar até o fim do mês já pago.", "stopped": "Seu plano termina em {d}. Não haverá nova cobrança.", "err": "Não deu certo agora. Tente de novo.", "login": "Entre na sua conta primeiro."},
+    ta: {"t": "திட்டம்", "n": "மாதம் 50 clip", "m": "/மாதம்", "d": "ஒவ்வொரு clip-உம் slang caption, music-உடன் 15 s, 30 s வீடியோ ஆகும். 8 நாடுகள் வரை.", "soon": "உங்க நாட்டுக்கான மாத விலை சீக்கிரம் வரும். முதல் வீடியோ இப்போ இலவசம்.", "x": "கூடுதல் 1 AI photo வீடியோ", "xd": "ஒரு முறை கட்டணம், திட்டம் தேவையில்லை", "b": "தேர்வு செய்", "note": "Card, Apple Pay அல்லது Google Pay. எப்போ வேணும்னாலும் இங்கேயே cancel பண்ணலாம்.", "wait": "பாதுகாப்பான payment page திறக்குது…", "ok": "பணம் வந்தாச்சு. உங்க 50 clip ready.", "okx": "பணம் வந்தாச்சு. AI வீடியோ சேர்த்தாச்சு.", "cancel": "Payment cancel ஆச்சு. பணம் எடுக்கல.", "on": "உங்க திட்டம் active", "left": "இந்த மாதம் {of}-ல {n} clip மீதி", "free1": "முதல் வீடியோ இலவசம். உங்க சொந்த clip-ஐ use பண்ணுங்க.", "free0": "உங்க இலவச வீடியோ முடிஞ்சது.", "stop": "திட்டத்தை cancel பண்ணு", "sure": "திட்டத்தை cancel பண்ணவா? கட்டின மாதம் முடியும் வரை use பண்ணலாம்.", "stopped": "உங்க திட்டம் {d} அன்று நிற்கும். இனி பணம் எடுக்கப்படாது.", "err": "இப்போ முடியல. மறுபடி try பண்ணுங்க.", "login": "முதல்ல login பண்ணுங்க."}
   };
   function lang() { var l = (document.documentElement.lang || "en").slice(0, 3); return L[l] ? l : (L[l.slice(0, 2)] ? l.slice(0, 2) : "en"); }
-  // The app stores Tamil Nadu as "ta-IN": that is India, so price and charge in INR (server also accepts "ta-IN").
-  function ctry() { var c = localStorage.getItem("kk-country"); if (c === "ta-IN") c = "IN"; return PRICES[c] ? c : "MY"; }
+  function ctry() { return window.kkCtry ? window.kkCtry() : "MY"; } // set in the app page
   function note(msg) { try { if (window.kkToast) return window.kkToast(msg); } catch (e) {} alert(msg); }
 
+  async function ask(body) {
+    var s = (await sb.auth.getSession()).data.session; if (!s) throw new Error(L[lang()].login);
+    var r = await fetch(PAY, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + s.access_token, apikey: SB_KEY }, body: JSON.stringify(body) });
+    return r.json();
+  }
   async function go(plan) {
+    var t = L[lang()]; note(t.wait);
+    try { var j = await ask({ action: "checkout", plan: plan, country: ctry() }); if (j.url) location.href = j.url; else note(j.error || t.err); }
+    catch (e) { note(e.message || t.err); }
+  }
+  var mine = null; // the live subscription from Stripe: {active, cancelled, until}
+  async function loadMine() {
+    try { mine = await ask({ action: "my_plan" }); if (mine.active) { render(); if (window.kkLoadMe) window.kkLoadMe(); } } catch (e) {}
+  }
+  function day(iso) { try { return new Date(iso).toLocaleDateString(document.documentElement.lang || "en", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return String(iso || "").slice(0, 10); } }
+  async function stop(b) {
     var t = L[lang()];
-    var s = (await sb.auth.getSession()).data.session; if (!s) { note("Please log in first."); return; }
-    note(t.wait);
-    try {
-      var r = await fetch(PAY, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + s.access_token, apikey: SB_KEY }, body: JSON.stringify({ action: "checkout", plan: plan, country: ctry() }) });
-      var j = await r.json(); if (j.url) location.href = j.url; else note(j.error || "Payment error");
-    } catch (e) { note("Payment error: " + e.message); }
+    if (!b.getAttribute("data-sure")) { b.setAttribute("data-sure", "1"); document.getElementById("kkStopQ").textContent = t.sure; b.classList.remove("alt"); return; } // second tap cancels
+    b.disabled = true;
+    try { var j = await ask({ action: "cancel" }); if (j.active && j.cancelled) { mine = j; render(); note(t.stopped.replace("{d}", day(j.until))); return; } note(j.error || t.err); } catch (e) { note(t.err); }
+    b.disabled = false;
   }
 
   function render() {
     var box = document.getElementById("kkPlans"); if (!box) return;
-    var t = L[lang()], p = PRICES[ctry()];
+    var t = L[lang()], c = ctry(), me = window.kkME || {}, q = me.clips, on = !!(q && q.plan) || !!(mine && mine.active), price = PLAN[c];
     function row(k, name, price, per, desc) {
       return '<div style="border:1px solid #3a3547;border-radius:14px;padding:12px;margin-top:10px;display:flex;align-items:center;gap:10px">'
-        + '<div style="flex:1"><b>' + name + '</b> <span style="color:#ff3d6e;font-weight:800">' + price + '</span><span class="small mute">' + per + '</span><div class="small mute">' + desc + '</div></div>'
-        + '<button type="button" class="btn" data-plan="' + k + '" style="width:auto;margin:0;padding:10px 16px">' + t.b + '</button></div>';
+        + '<div style="flex:1"><b>' + name + '</b> ' + (price ? '<span style="color:#ff3d6e;font-weight:800">' + price + '</span><span class="small mute">' + per + '</span>' : '') + '<div class="small mute">' + desc + '</div></div>'
+        + (k && price ? '<button type="button" class="btn" data-plan="' + k + '" style="width:auto;margin:0;padding:10px 16px">' + t.b + '</button>' : '') + '</div>';
     }
-    box.innerHTML = '<h2>' + t.t + '</h2><p class="small" style="color:#f5c542">' + t.promo + '</p>' + (window.KK_EARLY_BIRD ? '<p class="small" style="color:#7ee0a1">' + t.eb + '</p>' : '')
-      + row("lite", t.l, p.lite, t.m, t.ld) + row("starter", t.s, p.starter, t.m, t.sd) + row("pro", t.p, p.pro, t.m, t.pd) + row("extra", t.x, p.extra, "", t.xd)
-      + '<p class="small mute" style="margin-top:10px">' + t.note + '</p>';
+    var left = q ? (q.plan ? t.left.replace("{n}", q.left).replace("{of}", q.of) : q.left > 0 ? t.free1 : t.free0) : "";
+    var h = '<h2>' + t.t + '</h2>' + (left ? '<p class="small" id="kkLeft"><b>' + left + '</b></p>' : '');
+    if (on) {
+      h += row("", t.on, "", "", t.n + ". " + t.d);
+      if (mine && mine.active) h += mine.cancelled ? '<p class="small mute">' + t.stopped.replace("{d}", day(mine.until)) + '</p>' : '<p class="small" id="kkStopQ"></p><button type="button" class="btn alt" id="kkStop">' + t.stop + '</button>';
+    } else h += price ? row("clips50", t.n, price, t.m, t.d) : row("", t.n, "", "", t.d + " " + t.soon);
+    if (EXTRA[c]) h += row("extra", t.x, EXTRA[c], "", t.xd);
+    if (price || EXTRA[c]) h += '<p class="small mute" style="margin-top:10px">' + t.note + '</p>';
+    box.innerHTML = h;
     box.querySelectorAll("[data-plan]").forEach(function (b) { b.onclick = function () { go(b.getAttribute("data-plan")); }; });
+    var s = document.getElementById("kkStop"); if (s) s.onclick = function () { stop(s); };
   }
+  window.kkPlansRender = render;
 
   function mount() {
     var acc = document.getElementById("mCredits"); if (!acc || document.getElementById("kkPlans")) return;
-    var card = document.createElement("div"); card.className = "card"; card.id = "kkPlans";
+    var card = document.createElement("div"); card.className = "card"; card.id = "kkPlans"; card.style.scrollMarginTop = "84px";
     var accountCard = acc.closest(".card"); accountCard.parentNode.insertBefore(card, accountCard);
     render();
     // re-render when language or country changes
@@ -77,13 +92,13 @@
       var s = (await sb.auth.getSession()).data.session; if (s) {
         try {
           var r = await fetch(PAY, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + s.access_token, apikey: SB_KEY }, body: JSON.stringify({ action: "confirm", session_id: id }) });
-          var j = await r.json(); if (j.paid) { note(j.early_bird ? L[lang()].ebok : L[lang()].ok); try { if (window.kkLoadMe) window.kkLoadMe(); } catch (e) {} history.replaceState(null, "", location.pathname); return; }
+          var j = await r.json(); if (j.paid) { note(j.plan === "extra" ? L[lang()].okx : L[lang()].ok); try { if (window.kkLoadMe) window.kkLoadMe(); } catch (e) {} setTimeout(loadMine, 4000); history.replaceState(null, "", location.pathname); return; }
         } catch (e) {}
       }
       await new Promise(function (r) { setTimeout(r, 1500); });
     }
   }
 
-  function start() { mount(); afterReturn(); }
+  function start() { mount(); afterReturn(); setTimeout(loadMine, 2500); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

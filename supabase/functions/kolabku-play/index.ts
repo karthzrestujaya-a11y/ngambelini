@@ -11,6 +11,8 @@ const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: 
 
 // Play product IDs (create these in Play Console) -> credits
 export const PRODUCTS: Record<string, { plan: string; sub: boolean; add: { video_credits: number; dub_credits: number; photo_credits: number } }> = {
+  kk_clips50_monthly: { plan: "clips50", sub: true, add: { video_credits: 0, dub_credits: 0, photo_credits: 0 } }, // 1 Jan 2027: 50 clips a month, counted by the kolabku function
+  // Lite, Starter and Pro are no longer shown in the app; kept so an old purchase is still credited.
   kk_lite_monthly: { plan: "lite", sub: true, add: { video_credits: 0, dub_credits: 20, photo_credits: 0 } },
   kk_starter_monthly: { plan: "starter", sub: true, add: { video_credits: 2, dub_credits: 30, photo_credits: 5 } },
   kk_pro_monthly: { plan: "pro", sub: true, add: { video_credits: 5, dub_credits: 100, photo_credits: 15 } },

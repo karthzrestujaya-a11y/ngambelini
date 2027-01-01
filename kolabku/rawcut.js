@@ -2,7 +2,7 @@
    Raw phone video -> render server finds the key moments (contact sheet) -> AI writes the plan and
    slang captions -> seller edits -> server renders 15 s and 30 s vertical videos with ffmpeg.
    Uses the existing render server (window.KK_SRV), the app's login (window.kkSb) and AI call (window.kkApi).
-   No credits are spent and no prices are shown (safe for the Play app). */
+   Each clip counts once: the first is free, then 50 a month with the plan. No prices are shown (safe for the Play app). */
 (function () {
   "use strict";
   var $ = function (i) { return document.getElementById(i); };
@@ -48,6 +48,7 @@
   var CCN = { MY: "MY", ID: "ID", PH: "PH", TH: "TH", VN: "VN", BR: "BR", TA: "IN", TR: "TR" };
   function pick(id, a) { var p = $(id).querySelector(".pill.on"); return p ? p.getAttribute(a) : ""; }
 
+  function noClip(m) { toast(m); setTimeout(function () { if (window.kkOpenPlans) window.kkOpenPlans(); }, 1800); }
   function show(which) { ["rcPick", "rcWork", "rcEdit", "rcDone"].forEach(function (k) { $(k).classList.toggle("hide", k !== which); }); }
   function status(t, pc) { $("rcStatus").textContent = T(t); if (pc != null) $("rcBar").style.width = Math.max(3, Math.min(97, pc)) + "%"; }
   function srv() { var c = window.KK_SRV; return c && c.url ? c.url : ""; }
@@ -87,6 +88,8 @@
     if (st.file.size > 590 * 1024 * 1024) { toast("Video file is too big. Record in 1080p or send a shorter clip."); return; }
     if (!$("rcProd").value.trim()) { toast("Type the product name."); $("rcProd").focus(); return; }
     if (!srv()) { toast("Video server is not ready. Please try again later."); return; }
+    var q = window.kkME && window.kkME.clips; // 1 Jan 2027: first video free, then the plan. Checked before the upload, and again by the server.
+    if (q && q.left < 1) { noClip(q.plan ? "You have used all 50 clips for this month." : "Your free video is used. Get 50 clips a month with the plan."); return; }
     st.cc = ccs(); st.ed = st.cc[0];
     show("rcWork"); status("Sending your video…", 5);
     try {
@@ -101,8 +104,9 @@
       try {
         var sheet = await toData(await (await call("/rawcut/" + st.job + "/sheet")).blob());
         var r = await window.kkApi("rawcut_plan", { sheet: sheet, duration: st.an.duration, tiles: st.an.tiles, product: $("rcProd").value.trim(), brand: $("rcBrand").value.trim(), countries: st.cc });
-        plan = r.plan;
+        plan = r.plan; if (window.kkLoadMe) window.kkLoadMe();
       } catch (e) {
+        if (e && e.code === "need_plan") { show("rcPick"); toast(e.message); return; }
         if (e && e.code === "daily_limit") toast(e.message);
         else toast("The AI is busy, so we made a simple cut. Please check the captions.");
       }

@@ -302,7 +302,7 @@ window.KK_TA = {
  "Turn a photo into a talking video": "புகைப்படத்தை பேசும் வீடியோவாக மாற்றுங்கள்",
  "Continue with LINE": "LINE மூலம் தொடருங்கள்",
  "Tip: add music when you post. In TikTok tap Add sound. Business accounts must pick from Commercial Sounds.": "குறிப்பு: பதிவிடும்போது இசையைச் சேர்க்கவும். TikTok-ல் ஒலியைச் சேர் என்பதைத் தட்டுங்கள். வணிகக் கணக்குகள் Commercial Sounds-ல் இருந்தே தேர்ந்தெடுக்க வேண்டும்.",
- "Upload 1 product photo, get a talking selling video. New accounts get 1 photo video + 3 slang voice dubs free. AI checks, subtitles and scripts are always free.": "1 product photo upload பண்ணுங்க, பேசி விக்கிற video கிடைக்கும். புது account-க்கு 1 photo video + 3 slang voice dub free. AI check, captions, script எப்பவும் free.",
+ "Upload 1 phone clip, get ready-to-post videos with slang captions. Your first video is free.": "1 phone clip upload பண்ணுங்க, slang caption-உடன் post பண்ண ready வீடியோ கிடைக்கும். முதல் வீடியோ இலவசம்.",
  /* new video layout with Susila.ai (Dec 2026) */
  "Show Susila.ai": "Susila.ai-ஐக் காட்டு",
  "Hide Susila.ai": "Susila.ai-ஐ மறை",
@@ -419,7 +419,7 @@ window.KK_TA = {
  "Upbeat music": "Upbeat music",
  "Original sound": "Original sound",
  "No sound": "Sound இல்ல",
- "Find the key moments · free": "முக்கியமான பகுதிகளை கண்டுபிடி · free",
+ "Find the key moments": "முக்கியமான பகுதிகளை கண்டுபிடி",
  "Sending your video…": "உங்க வீடியோவை அனுப்புறோம்…",
  "Takes about a minute. Keep this page open.": "ஒரு நிமிஷம் ஆகும். இந்த page-ஐ மூடாதீங்க.",
  "Finding the key moments…": "முக்கியமான பகுதிகளை தேடுறோம்…",
@@ -465,10 +465,17 @@ window.KK_TA = {
  "Each country's own": "ஒவ்வொரு நாட்டுக்கும்",
  "No music (original sound)": "Music இல்ல (original sound)",
  "Pick at least one country.": "குறைஞ்சது ஒரு நாட்டை தேர்வு செய்யுங்க.",
- "Make my videos · free": "என் வீடியோக்களை செய் · free",
+ "Make my videos": "என் வீடியோக்களை செய்",
  "Before": "முன்",
  "After": "பின்",
  "1 phone video → ready videos for 8 countries, with slang captions": "1 phone வீடியோ → 8 நாடுகளுக்கு ready வீடியோக்கள், slang caption-உடன்",
  "Your real video, not an AI fake. Ready for TikTok, Shopee and Lazada.": "உங்க நிஜ வீடியோ, AI fake இல்ல. Instagram, YouTube, Shopee-க்கு ready.",
- "From RM14.90 for 50 videos": "50 வீடியோக்களுக்கு RM14.90 முதல்"
+ "Then RM14.90 a month for 50 clips": "அப்புறம் மாதம் RM14.90-க்கு 50 clip",
+ "Your first video is free, from your own clip": "முதல் வீடியோ இலவசம், உங்க சொந்த clip-ல",
+ "Your free video is used. Get 50 clips a month with the plan.": "உங்க இலவச வீடியோ முடிஞ்சது. திட்டத்துல மாதம் 50 clip கிடைக்கும்.",
+ "You have used all 50 clips for this month.": "இந்த மாதத்துக்கான 50 clip-உம் முடிஞ்சது.",
+ "Your free cover is used. The plan has more.": "உங்க இலவச cover முடிஞ்சது. திட்டத்துல இன்னும் இருக்கு.",
+ "You have used all your covers for this month.": "இந்த மாதத்துக்கான cover எல்லாம் முடிஞ்சது.",
+ "Free video left:": "மீதி இலவச வீடியோ:",
+ "Clips left this month:": "இந்த மாதம் மீதி clip:"
 };
