@@ -1539,15 +1539,15 @@ $("sGo").onclick=async function(){var b=this;if(!$("sLink").value.trim()&&!$("sI
       var txt="HOOK: "+s.hook+"\n\n"+(s.lines||[]).map(function(l){return"["+l.t+"] "+l.say+(l.show?"\n   "+l.show:"")}).join("\n")+"\n\nCTA: "+s.cta+"\n\n"+s.caption+"\n"+(s.hashtags||[]).join(" ");
       return'<h3>Script '+(i+1)+" · "+esc(s.style)+"</h3>"+copyBox(txt)});
   }catch(e){toast(e.message)}busy(b,false)};
-$("tGo").onclick=async function(){var b=this;busy(b,true,"Searching this week's trends…");
-  try{var r=(await Promise.race([api("trends",{v:2,lang:(document.documentElement.lang||"").slice(0,3),country:S.country,niche:$("tNiche").value}),new Promise(function(_,no){setTimeout(function(){no(new Error("This is taking too long. Please try again."))},9e4)})])).result;track("kk_trends");
+$("tGo").onclick=async function(){var b=this;busy(b,true,"Searching the web, about 1 minute…");
+  try{var r=(await Promise.race([api("trends",{v:2,lang:(document.documentElement.lang||"").slice(0,3),country:S.country,niche:$("tNiche").value}),new Promise(function(_,no){setTimeout(function(){no(new Error("This is taking too long. Please try again."))},14e4)})])).result;track("kk_trends");
     var sec=function(h,a,f){return a&&a.length?"<h3>"+h+"</h3>"+list(a,f):""};
-    $("tOut").innerHTML='<p class="small mute"><span>Searched on</span> '+esc(r.as_of||"")+(r.from&&r.from.length?' · '+esc(r.from.join(", ")):"")+"</p>"+(r.idea&&r.idea.hook?"<h3>Try this</h3>"+copyBox(r.idea.hook+"\n\n"+(r.idea.plan||"")):"")+
+    $("tOut").innerHTML=(r.searched?'<p class="small mute"><span>Searched on</span> '+esc(r.as_of||"")+(r.from&&r.from.length?' · '+esc(r.from.join(", ")):"")+"</p>":"")+(r.idea&&r.idea.hook?"<h3>Try this</h3>"+copyBox(r.idea.hook+"\n\n"+(r.idea.plan||"")):"")+
     sec("Videos to copy",r.formats,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small'>"+esc(x.how)+"</span></p>"})+
     sec("Products moving",r.products,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small mute'>"+esc(x.why)+"</span></p>"})+
     sec("Sounds",r.sounds,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small mute'>"+esc(x.why)+"</span></p>"})+
     sec("Hashtags",r.hashtags,function(x){return'<span class="tag" title="'+esc(x.why)+'">'+esc(x.tag)+"</span>"})+
-    '<p class="small mute">AI searched the web for these. Check a song or trend in the app before you film.</p>';
+    '<p class="small mute">'+(r.searched?"AI searched the web for these. Check a song or trend in the app before you film.":"These are AI ideas, not checked on the web today. Check them in the app before you film.")+"</p>";
   }catch(e){toast(e.message)}busy(b,false)};
 $("rGo").onclick=async function(){var b=this;busy(b,true,"Writing replies…");
   try{var r=(await api("replies",{v:2,comments:$("rCom").value,product:$("rProd").value,country:S.country})).result;track("kk_replies");
@@ -1729,8 +1729,8 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;window.kkApi=api;window.kkSb=sb;
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta.js?v=29" defer></script>
-<script src="/kolabku/i18n.js?v=62" defer></script>
+<script src="/kolabku/i18n-ta.js?v=30" defer></script>
+<script src="/kolabku/i18n.js?v=63" defer></script>
 <script src="/kolabku/rawcut.js?v=5" defer></script>
 <script>
 /* 31 Dec 2026: home hero A/B (kitchen gadget vs fashion), logs which sample gets more taps */
@@ -2052,8 +2052,7 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   var vw=$("vWork");
   function bestTbl(){return el('<div class="kkBest"><h4>Best time to post</h4><table>'+
     '<tr><td>🇲🇾 Malaysia</td><td>8–10 pm</td></tr><tr><td>🇮🇩 Indonesia</td><td>7–9 pm</td></tr><tr><td>🇵🇭 Philippines</td><td>7–9 pm</td></tr>'+
-    '<tr class="lk"><td>🇹🇭 🇻🇳 🇧🇷 +3 more</td><td>Pro 🔒</td></tr></table>'+
-    '<p class="kkNote">Example times, local time. Normal plan: 3 countries · Pro: all 6.</p></div>')}
+    '</table><p class="kkNote">Example times, local time.</p></div>')}
   window.kkBestTbl=bestTbl;
   vw.insertBefore(su("Watching your video now. Meanwhile, here is when to post 🕒"),vw.firstChild);
   vw.appendChild(bestTbl());
@@ -2097,8 +2096,6 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   /* 3 length */
   var c=secH(3,"Length");var cl=$("cutLen");cl.classList.add("kkChips");
   ["15","30","60","0"].forEach(function(n){var p=cl.querySelector('.pill[data-n="'+n+'"]');if(p){cl.appendChild(p);if(n!=="0")p.textContent=n+" s"}});
-  var pro=el('<div class="pill kkPro" data-pro="90">90 s · Pro 🔒</div>');cl.appendChild(pro);
-  pro.addEventListener("click",function(e){e.stopPropagation();if(window.toast)toast("90 s videos come with the Pro plan.")});
   c.appendChild(cl);c.appendChild($("oEdit").closest("label"));c.appendChild($("bgWrap"));
   box.appendChild(c);
   /* 4 post to (multi tick) -> existing single #plat choice */
