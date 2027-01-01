@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>NBN test frames</title><style>body{margin:0;background:#8a8f99;display:flex;gap:10px;padding:10px}div{overflow:hidden;flex:none}iframe{border:0;transform-origin:0 0;background:#fff}</style><script>
+const q=new URLSearchParams(location.search),s=+(q.get('s')||1),x=q.get('x')||'';
+(q.get('f')||'360x740,390x844,412x915').split(',').forEach(v=>{const[w,h]=v.split('x').map(Number);document.write(`<div style="width:${w*s}px;height:${h*s}px"><iframe src="index.html?${x}" scrolling="no" width="${w}" height="${h}" style="transform:scale(${s})"></iframe></div>`)})
+</script>
