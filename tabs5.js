@@ -122,7 +122,8 @@
       if (MK.c === c) drawMakan();
     }).catch(function () { if (MK.c === c) $('t5MkCnt').textContent = 'Tak dapat muat senarai. Cuba lagi.'; });
   }
-  function mapUrl(p) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.n + ' ' + (p.a || p.t || '')); }
+  var EN = { MY: 'Malaysia', TH: 'Thailand', ID: 'Indonesia', SG: 'Singapore', BN: 'Brunei', VN: 'Vietnam', KH: 'Cambodia', JP: 'Japan', KR: 'South Korea', CN: 'China', IN: 'India' };
+  function mapUrl(p) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.n + ', ' + (p.a || p.t || '') + ', ' + (EN[MK.c] || '')); }
   function drawMakan() {
     var all = MK.cache[MK.c]; if (!all) return;
     var r = all.filter(function (p) {
@@ -163,7 +164,7 @@
   var ts = $('tabSave'); if (ts) ts.addEventListener('click', loadPass);
   /* deep links: /?tab=tempah | makan */
   try {
-    var q = new URLSearchParams(location.search).get('tab');
+    var q = window.NBN_TAB || new URLSearchParams(location.search).get('tab');
     if (q === 'tempah' || q === 'book') setTimeout(function () { tb && tb.click(); }, 300);
     if (q === 'makan') setTimeout(function () { tk && tk.click(); }, 300);
   } catch (e) {}

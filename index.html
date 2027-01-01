@@ -370,7 +370,7 @@ body.no-tabs .tabbar{display:none}
 <script src="/vendor/supabase.js"></script>
 <script src="/vendor/html5-qrcode.min.js" defer></script>
 <script src="/pricesheet.js"></script>
-<script src="/lang.js"></script>
+<script src="/lang.js?v=2701012"></script>
 <style id="richsoon">
 .soon-hero{background:linear-gradient(135deg,#C9A227,#F7E08A 50%,#C9A227);color:#0A2A66;border-radius:22px;padding:16px;box-shadow:0 10px 24px rgba(201,162,39,.35)}
 .soon-hero b{font-size:18px;display:block}.soon-hero span{font-size:13px;font-weight:500}
@@ -832,7 +832,7 @@ body.on-cats .tabbar{z-index:70!important}
     <form id="searchForm" class="search float" role="search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       
-      <input id="q" type="search" aria-label="Search any product" placeholder="Paste link or type name" data-t-ph="searchPh" autocomplete="off">
+      <input id="q" type="search" aria-label="Search any product" placeholder="Link or product name" data-t-ph="searchPh" autocomplete="off">
       <button class="scanbtn camb" type="button" id="photoBtn" aria-label="Search by photo or screenshot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
       <button type="button" class="v2paste" id="v2Paste"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg><span data-t="v2paste">Paste</span></button>
       <input type="file" id="photoInput" accept="image/*" hidden>
@@ -2362,6 +2362,7 @@ renderHome(); boot().catch(()=>{ show('home'); });
 (function(){ try{
   const p = new URLSearchParams(location.search);
   const paste = (p.get('paste')||'').slice(0,600), tab = p.get('tab');
+  window.NBN_TAB = tab || ''; /* tabs5.js opens Tempah / Makan from this */
   if(paste || tab) history.replaceState(null, '', location.pathname + '?shop=1');
   if(paste) setTimeout(()=>{ const q=$('q'); if(q){ q.value=paste; const f=$('searchForm'); if(f&&f.requestSubmit) f.requestSubmit(); else search(paste); } }, 900);
   if(tab==='wallet') setTimeout(()=>{ const b=$('tabSave'); if(b) b.click(); }, 1200);
@@ -2402,9 +2403,9 @@ loadLive().then(renderHome).catch(()=>{ SOURCE='built-in list (database not reac
 <script src="/cbjar.js?v=2612251400"></script>
 <script src="/rewards.js?v=2612251400"></script>
 <script src="/offline.js"></script>
-<link rel="stylesheet" href="/tabs5.css?v=2612301">
+<link rel="stylesheet" href="/tabs5.css?v=2701012">
 <link rel="stylesheet" href="/desk.css?v=2612302">
-<script src="/tabs5.js?v=2612301"></script>
+<script src="/tabs5.js?v=2701012"></script>
 <script>
 /* Categories tab (Figma 86:258): a grid of the same categories as the Home row. Tap = same as tapping that category on Home. */
 (function(){
