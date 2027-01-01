@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="robots" content="noindex">
+<head><meta name="robots" content="noindex"><script>/* TEST COPY of the KolabKu app with the Premium plan (1 Jan 2027). Team logins only. Uses the test server kolabku-test; nobody can pay here. */window.KK_TEST=1;window.kkAs=function(){try{return localStorage.getItem("kk-as")||"premium"}catch(e){return "premium"}}</script>
 <meta charset="utf-8">
-<script>/* Play Store app: no buy buttons (Google Play billing rule) */(function(){try{var p=/[?&]source=android/.test(location.search)||/^android-app:\/\/com\.restujaaya\.kolabku/.test(document.referrer);if(p)sessionStorage.setItem("kk-play","1");if(sessionStorage.getItem("kk-play")==="1")document.documentElement.classList.add("kk-play")}catch(e){}})();</script>
-<style>html.kk-play #kkPlans,html.kk-play .price1,html.kk-play a.kkAbout,html.kk-play #mCredits p{display:none!important}</style>
+<script src="/playapp.js"></script><!-- 30 Dec 2026: Google Play app check (no web payment inside the Play app) -->
+<script>/* Play Store app: no buy buttons (Google Play billing rule) */(function(){try{var p=/[?&]source=android/.test(location.search)||/^android-app:\/\/com\.restujaaya\.kolabku/.test(document.referrer)||"getDigitalGoodsService" in window;if(p)sessionStorage.setItem("kk-play","1");if(sessionStorage.getItem("kk-play")==="1")document.documentElement.classList.add("kk-play")}catch(e){}})();</script>
+<style>html.kk-play #kkPlans,html.kk-play .price1,html.kk-play a.kkAbout,html.kk-play #mCredits p,html.kk-play .kkAccEnd .kkNeed,html.kk-play a[href*="KolabKu%20top%20up"],html.kk-play p:has(>a[href*="try.elevenlabs.io"]),html.kk-play .hTools a[href="/kolabku/grants/"]{display:none!important}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KolabKu — AI short-video tools (TikTok, Reels, Shorts) for Malaysia, Indonesia, Philippines, Thailand, Vietnam, Brazil &amp; India</title>
 <meta name="description" content="Upload your TikTok video. Get an AI check, local slang subtitles, a tighter edit and a slang AI voice for Malaysia, Indonesia, the Philippines, Thailand, Vietnam, Brazil and India. Turn a product photo into a selling video.">
@@ -11,7 +12,7 @@
 <meta property="og:description" content="AI check, slang subtitles, edited copy, slang voice dub and photo-to-video for TikTok sellers and affiliates.">
 <meta property="og:image" content="https://ngambelini.com/kolabku/og/og-kolabku-logo.jpg">
 <meta name="theme-color" content="#FAF7F4">
-<link rel="icon" type="image/png" sizes="64x64" href="/kolabku/favicon-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/kolabku/icon-192.png"><link rel="apple-touch-icon" href="/kolabku/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/kolabku/favicon-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/kolabku/icon-192.png"><link rel="apple-touch-icon" href="/kolabku/apple-touch-icon.png"><link rel="manifest" href="/kolabku/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&family=Noto+Sans+Thai:wght@600;800&family=Noto+Sans+Arabic:wght@600;800&family=Noto+Sans+Tamil:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -41,6 +42,7 @@ label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
 .pill.on{border-color:var(--pink);background:rgba(255,61,110,.14)}
 #cPills{display:grid;grid-template-columns:repeat(3,1fr)}#cPills .pill{padding:10px 4px}
 body.kkTN #premBox{display:none!important}
+body.kkTN .noTN{display:none!important}
 .pill:not([data-c]){white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:flex;align-items:center;justify-content:center}#cPills .pill[data-c=SA]{grid-column:1/-1}
 [dir=rtl]{font-family:"Noto Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}.copy[dir=rtl]{padding:12px 12px 12px 64px;text-align:right}.copy[dir=rtl] button{right:auto;left:8px}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 14px;text-align:center;cursor:pointer;background:var(--card2)}
@@ -183,7 +185,7 @@ ul.l{font-size:13.5px;line-height:1.5}
 #landing>*{order:10}
 #landing .kkHero{order:0;position:relative;align-self:center;width:120px;height:120px;border-radius:32px;background:var(--accSoft);display:grid;place-items:center;margin:18px 0 16px;animation:kkTap 2.8s cubic-bezier(.3,.7,.4,1) infinite}
 #landing .kkHero:after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--pink);opacity:0;animation:kkRip 2.8s ease-out infinite}
-#landing .kkHero svg{width:52px;height:52px;animation:kkSym 2.8s cubic-bezier(.3,.7,.4,1) infinite}
+#landing .kkHero svg{width:120px;height:120px;border-radius:32px;animation:kkSym 2.8s cubic-bezier(.3,.7,.4,1) infinite}
 @keyframes kkTap{0%,62%,100%{transform:scale(1)}68%{transform:scale(.9)}78%{transform:scale(1.05)}88%{transform:scale(.99)}}
 @keyframes kkSym{0%,62%,100%{transform:scale(1)}68%{transform:scale(.86)}78%{transform:scale(1.12) rotate(-4deg)}88%{transform:scale(1)}}
 @keyframes kkRip{0%,66%{opacity:0;transform:scale(1)}70%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
@@ -330,6 +332,9 @@ body.kkLock:after{content:"";position:fixed;inset:0;z-index:70;background:transp
 #kkHelp{touch-action:none;-webkit-user-select:none;user-select:none;transition:left .18s,top .18s}
 #kkHelp.drag{transition:none;box-shadow:0 10px 26px rgba(31,27,36,.24);transform:scale(1.06)}
 #kkHelp.moved{right:auto!important;bottom:auto!important}
+/* 30 Dec 2026: help button sits in the top bar (next to the language chip) so it never covers content */
+header.top #kkHelp.kkHelpTop{position:static;width:40px;height:40px;flex:none;box-shadow:none;transform:none!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transition:none;touch-action:manipulation}
+header.top #kkHelp.kkHelpTop svg{width:21px;height:21px}
 /* result screen (10 Dec): video first, caption card, sticky action bar */
 #rOut .rsHd{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 8px}#rOut .rsHd b{font-size:20px;font-weight:700}
 #rOut .rsSeg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
@@ -361,7 +366,7 @@ section[data-tab="photo"][data-only="0"] .kkPvC,section[data-tab="photo"][data-o
 .hBig{display:grid;gap:12px;margin:4px 0 8px}
 .hb{display:flex;align-items:center;gap:14px;min-height:88px;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);font:700 17px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer;width:100%}
 .hb svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hb.main{background:var(--pink);border-color:var(--pink);color:#fff}.hb.main svg{stroke:#fff}.hb:active{transform:scale(.98)}
+.hb.main{background:var(--pink);border-color:var(--pink);color:#fff;min-height:104px;font-size:18px}.hb.main svg{stroke:#fff}.hb.sec2{min-height:64px;font-size:15px;font-weight:600}.hb.sec2 svg{width:26px;height:26px}.hb:active{transform:scale(.98)}
 #hpLast{width:100%;justify-content:center;height:48px;margin:0 0 6px}
 .hMore{margin:6px 0 10px}.hMore summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 4px;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
 .hMore summary::-webkit-details-marker{display:none}.hMore summary:after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s}
@@ -397,6 +402,33 @@ footer{font-size:13px!important;line-height:1.55!important}
 
 
 @media (prefers-reduced-motion:reduce){.kkRing{animation-duration:2.5s}}
+
+/* 25 Dec 2026: phone taps at least 44px */#kkLang{min-height:44px;min-width:44px}.lnk{min-height:44px;display:inline-flex;align-items:center}.kkAbout{min-height:44px;display:flex;align-items:center;justify-content:center;margin:8px 0 0}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+</style>
+<style id="kkTap44">/* 25 Dec 2026: bigger touch area (44px) for small buttons, no change to how they look */
+#kkBack,.rsCopy,#capCopy,.kkRepB,#kkRepB,#kkVnTy{position:relative}
+#kkBack::after,.kkSuX::after,.rsCopy::after,#capCopy::after,.kkRepB::after,#kkRepB::after,#kkVnTy::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+</style>
+<style id="kkHeroCss">
+.kkHero{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:2px 0 6px}
+.kkBA{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;gap:4px}
+.kkBA figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#1F1B24 center/cover no-repeat;aspect-ratio:9/16;height:min(calc((min(100vw,560px) - 66px) / 2 * 16 / 9),max(170px,calc(100dvh - 455px)));width:auto;max-width:100%;justify-self:center}
+.kkBA video{width:100%;height:100%;object-fit:cover;display:block}
+.kkBA figcaption{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#fff}
+.kkBA figcaption span{background:rgba(31,27,36,.72);padding:3px 9px;border-radius:999px}
+.kkBA figure:last-child figcaption span{background:var(--pink,#E0335F)}
+.kkBA figcaption b{background:rgba(31,27,36,.72);padding:3px 7px;border-radius:999px;font-weight:600}
+.kkArr{display:grid;place-items:center}.kkArr svg{width:22px;height:22px;fill:none;stroke:var(--pink,#E0335F);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kkHH{margin:4px 0 0;font-size:22px;line-height:1.22;font-weight:800;letter-spacing:-.3px;text-align:center}
+.kkHGo{margin-top:2px;min-height:56px;font-size:18px;box-shadow:0 8px 22px rgba(224,51,95,.3)}
+.kkHGo svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kkHT{margin:0;text-align:center;font-size:13.5px;color:var(--mute,#6E6875)}
+.kkHF{margin:0;text-align:center;font-size:17px;line-height:1.3;font-weight:800;color:var(--pink,#E0335F)}
+.kkHP{margin:-4px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--ink,#1F1B24)}
+.kkHMore{align-self:center;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 16px;border:0;background:none;color:var(--ink,#1F1B24);font:700 15px inherit;cursor:pointer}
+.kkHMore svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .2s}
+.kkHMore[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (min-width:700px){.kkBA{max-width:520px;margin:0 auto;width:100%}.kkBA figure{height:min(calc((520px - 34px) / 2 * 16 / 9),max(220px,calc(100dvh - 450px)))}.kkHH{font-size:26px;max-width:560px;margin-left:auto;margin-right:auto}.kkHGo{max-width:420px;align-self:center;width:100%}}
 </style>
 </head>
 <body>
@@ -407,20 +439,20 @@ footer{font-size:13px!important;line-height:1.55!important}
 
 <!-- ============ LANDING / LOGIN ============ -->
 <main class="wrap" id="landing">
-  <div class="kkHero" aria-hidden="true"><svg viewBox="0 0 168 164"><path fill="#E0335F" fill-rule="evenodd" d="M0 74 C0 32 29 0 67 0 H101 C140 0 168 28 168 65 C168 102 142 128 104 132 L54 137 C41 139 24 153 13 162 C7 167 0 163 0 156 Z M61 47 C61 41 67 38 72 41 L106 62 C111 65 111 70 106 73 L72 94 C67 98 61 95 61 89 Z"/></svg></div>
+  <div class="kkHero" aria-hidden="true"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="228" fill="#FF3D57"/><circle cx="512" cy="512" r="342" fill="none" stroke="#F5C43B" stroke-width="40"/><path fill="#F5C43B" d="M363 347H452V505L574 347H677L537 525L682 711H575L452 550V711H363Z"/></svg></div>
   <div class="jbanner" style="text-align:center;border-radius:22px;padding:22px 16px;margin:6px 0 14px;background:linear-gradient(135deg,#ff3d6e,#ff9f1c);color:#fff;font-weight:800;font-size:26px;line-height:1.2">Welcome</div>
-  <span class="chip">🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇮🇳 · 7 countries</span>
-  <h1>1 video → 7 countries.<br><em>Record once, sell everywhere.</em></h1>
+  <span class="chip">🇲🇾 🇮🇩 🇵🇭 🇹🇭 🇻🇳 🇧🇷 🇱🇰 🇮🇳 · 8 countries</span>
+  <h1>1 video → 8 countries.<br><em>Record once, sell everywhere.</em></h1>
   <p class="small mute" style="margin-top:-4px">For TikTok · Instagram Reels · Facebook Reels · YouTube Shorts</p>
   <p class="mute">Upload a video. In about a minute you get an honest AI check, subtitles in real street slang, a tighter edited copy and a slang AI voice. Or snap a product photo and get a talking selling video.</p>
   <div class="demo hide" id="lpDemo">
     <video id="lpVid" muted loop playsinline preload="none"></video>
     <div class="demoCap"><span>Made from 1 product photo with KolabKu</span> · <span id="lpSnd">Tap for sound</span></div>
   </div>
-  <p class="price1"><b id="lpPrice">XXXX</b><span> a month = </span><b>XX</b><span> videos · First 3 videos free</span></p>
+  <p class="price1"><b id="lpPrice">XXXX</b><span> a month = </span><b>XX</b><span> slang dubs · First photo video + 3 dubs free</span></p>
   <div class="feat">
-    <button type="button" class="ft" data-go="video"><b>Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="photo"><b>Photo → video</b>A presenter sells your product<span class="go">Try free ›</span></button>
+    <button type="button" class="ft" data-go="video"><b>Slang voice</b>Dub into another country<span class="go">Try free ›</span></button>
     <button type="button" class="ft" data-go="video"><b>AI check</b>Score, hook, what to fix<span class="go">Try free ›</span></button>
   </div>
   <details class="more"><summary>More tools</summary>
@@ -434,11 +466,11 @@ footer{font-size:13px!important;line-height:1.55!important}
   </details>
   <div class="card" id="startBox">
     <h2>Start free</h2>
-    <p class="small mute">Free: AI checks, subtitles, edited copies, scripts, trends, replies and planner. New accounts also get 3 slang voice dubs and 1 AI photo-video free.</p>
+    <p class="small mute">Upload 1 phone clip, get ready-to-post videos with slang captions. Your first video is free.</p>
     <button class="btn wa" id="waBtn">Continue with WhatsApp</button>
     <div id="waBox"></div>
     <button class="btn alt" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button>
-    <button class="btn" id="fbBtn" type="button" style="background:#1877F2;color:#fff;border:0;margin-top:10px"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg> Continue with Facebook</button>
+    <button class="btn hide" id="fbBtn" type="button" style="background:#1877F2;color:#fff;border:0;margin-top:10px"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg> Continue with Facebook</button>
     <button class="btn hide" id="lineBtn" style="background:#06C755;color:#fff;border:0;margin-top:10px">Continue with LINE</button>
     <button class="btn hide" id="openBr" type="button" style="margin-top:10px;background:#1a73e8;color:#fff;border:0">Open in Chrome / Safari</button>
     <p class="small mute" id="inapp" style="margin-top:10px"></p>
@@ -448,7 +480,7 @@ footer{font-size:13px!important;line-height:1.55!important}
     <div id="emBox" class="small" style="margin-top:8px"></div>
   </div>
   <a class="kkAbout" href="/kolabku/">What is KolabKu? See prices and how it works ›</a>
-  <footer>KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="/kolabku/privacy.html">Privacy</a> · <a href="/kolabku/terms.html">Terms</a><br>AI can make mistakes. Check every video before you post. Label AI-made videos as AI-generated on TikTok.<br><span>We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></footer>
+  <footer>KolabKu by Restu Jaaya Dot Net Sdn Bhd · <a href="/kolabku/privacy.html">Privacy</a> · <a href="/kolabku/terms.html">Terms</a><br>AI can make mistakes. Check every video before you post. Label AI-made videos as AI-generated<span class="noTN"> on TikTok</span>.<br><span>We keep only your script text to improve results. Your videos and photos are deleted after download, or within 5 hours.</span></footer>
 </main>
 
 <!-- ============ APP ============ -->
@@ -466,12 +498,28 @@ footer{font-size:13px!important;line-height:1.55!important}
   <!-- VIDEO: 3 big steps. Extra settings live in one "More options" block. -->
   <section data-tab="home">
     <div class="hBal hide" id="hBal"></div>
-    <div class="hBig"><button type="button" class="hb main" data-kk="video"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg><span>Make my video speak another language</span></button><button type="button" class="hb" data-kk="photo2"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg><span>Turn a photo into a talking video</span></button></div><button type="button" class="hp hide" id="hpLast" data-kk="last"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>Use my last video</span></button>
+    <!-- 31 Dec 2026: conversion-first home (raw clip -> ready videos). Other tools are under "More". -->
+    <div class="kkHero" id="kkHero">
+      <div class="kkBA">
+        <figure><video id="kkHvRaw" muted playsinline loop autoplay preload="metadata"></video><figcaption><span>Before</span><b class="mono" id="kkHvRawT">0:55</b></figcaption></figure>
+        <i class="kkArr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i>
+        <figure><video id="kkHvOut" muted playsinline loop autoplay preload="metadata"></video><figcaption><span>After</span><b class="mono">0:15</b></figcaption></figure>
+      </div>
+      <h1 class="kkHH">1 phone video → ready videos for 8 countries, with slang captions</h1>
+      <button type="button" class="btn kkHGo" id="kkHGo" data-kk="rawcut"><svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><span>Upload your video</span></button>
+      <p class="kkHT">Your real video, not an AI fake. Ready for TikTok, Shopee and Lazada.</p>
+      <p class="kkHF">Your first video is free, from your own clip</p>
+      <p class="kkHP price1" id="kkHPr">Then RM14.90 a month for 50 clips</p>
+      <button type="button" class="kkHMore" id="kkHMore" aria-expanded="false"><span>More</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="kkHAll hide" id="kkHAll">
+    <div class="hBig"><button type="button" class="hb main" data-kk="photo2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z"/></svg><span>Upload a product photo, get a selling video</span></button><button type="button" class="hb sec2" data-kk="video"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg><span>Make my video speak another language</span></button></div><button type="button" class="hp hide" id="hpLast" data-kk="last"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>Use my last video</span></button>
     <div class="hHead"><h3>Example videos</h3><button type="button" class="lnk" data-kk="contoh">See all</button></div>
     <div class="hEx"><button type="button" class="exv" data-kk="contoh" data-c="MY"><img src="/kolabku/s_MY.jpg" alt="" loading="lazy"><span class="tag">MY</span></button><button type="button" class="exv" data-kk="contoh" data-c="ID"><img src="/kolabku/s_ID.jpg" alt="" loading="lazy"><span class="tag">ID</span></button><button type="button" class="exv" data-kk="contoh" data-c="PH"><img src="/kolabku/s_PH.jpg" alt="" loading="lazy"><span class="tag">PH</span></button><button type="button" class="exv" data-kk="contoh" data-c="TH"><img src="/kolabku/s_TH.jpg" alt="" loading="lazy"><span class="tag">TH</span></button><button type="button" class="exv" data-kk="contoh" data-c="VN"><img src="/kolabku/s_VN.jpg" alt="" loading="lazy"><span class="tag">VN</span></button><button type="button" class="exv" data-kk="contoh" data-c="BR"><img src="/kolabku/s_BR.jpg" alt="" loading="lazy"><span class="tag">BR</span></button><button type="button" class="exv" data-kk="contoh" data-c="IN"><img src="/kolabku/s_IN.jpg" alt="" loading="lazy"><span class="tag">IN</span></button></div>
     <details class="hMore"><summary>More tools</summary>
-    <div class="hTools"><button type="button" class="t3" data-kk="photo2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg></i><span>Photo → video</span></button><button type="button" class="t3" data-kk="photo1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.5)" stroke="none"><rect x="5" y="6" width="32" height="34" rx="7" fill="#E0335F"/><circle cx="15" cy="16" r="4" fill="white"/><path d="M9 34L18 23 25 30 31 22 34 26V35H9Z" fill="white"/><path d="M26 30L38 9Q40 6 43 8L45 10Q47 12 45 15L33 35 24 39Z" fill="#E0335F" stroke="#FCE8EE" stroke-width="2.5"/></g></g></svg></i><span>Photo edit</span></button><button type="button" class="t3" data-kk="ai"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7z M8.5 12l2.5 2.5 5-5"/></g></svg></i><span>AI check</span></button><button type="button" class="t3" data-kk="script"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 13 4-4 M8 16l-1 1a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0 M16 8l1-1a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0" transform="translate(2 2) scale(.83)"/></g></svg></i><span>Link → script</span></button><button type="button" class="t3" data-kk="slides"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h14v14"/><circle cx="8" cy="10" r="1.5"/></g></svg></i><span>Photos → slideshow</span></button><button type="button" class="t3" data-kk="trends"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 7-7 4 4 7-8 M15 7h6v6"/></g></svg></i><span>Trends</span></button><button type="button" class="t3" data-kk="more0"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18 M7 4l-3 6 M13 4l-3 6 M19 4l-3 6"/></g></svg></i><span>Cover maker</span></button><button type="button" class="t3" data-kk="more1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v13H8l-5 4V5a2 2 0 0 1 1-2z M10 7l-4 4 4 4 M6 11h7a4 4 0 0 1 4 4"/></g></svg></i><span>Comment replies</span></button><button type="button" class="t3" data-kk="more2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="17" rx="2"/><path d="M7 2v6 M17 2v6 M3 11h18 M8 16l3 3 5-5"/></g></svg></i><span>Post planner</span></button><button type="button" class="t3" data-kk="subs"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12 M8.5 15.5 21 3 M15 12l6-6"/></g></svg></i><span>Shorter video</span></button></div>
+    <div class="hTools"><button type="button" class="t3" data-kk="rawcut"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="10" height="16" rx="2" fill="#FCE8EE"/><path d="M16 8l5-2v12l-5-2 M6 9l4 3-4 3"/></g></svg></i><span>Raw clip → short</span></button><button type="button" class="t3" data-kk="photo2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg></i><span>Photo → video</span></button><button type="button" class="t3" data-kk="photo1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.5)" stroke="none"><rect x="5" y="6" width="32" height="34" rx="7" fill="#E0335F"/><circle cx="15" cy="16" r="4" fill="white"/><path d="M9 34L18 23 25 30 31 22 34 26V35H9Z" fill="white"/><path d="M26 30L38 9Q40 6 43 8L45 10Q47 12 45 15L33 35 24 39Z" fill="#E0335F" stroke="#FCE8EE" stroke-width="2.5"/></g></g></svg></i><span>Photo edit</span></button><button type="button" class="t3" data-kk="ai"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7z M8.5 12l2.5 2.5 5-5"/></g></svg></i><span>AI check</span></button><button type="button" class="t3" data-kk="script"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 13 4-4 M8 16l-1 1a5 5 0 0 1-7-7l4-4a5 5 0 0 1 7 0 M16 8l1-1a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-7 0" transform="translate(2 2) scale(.83)"/></g></svg></i><span>Link → script</span></button><button type="button" class="t3" data-kk="slides"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h14v14"/><circle cx="8" cy="10" r="1.5"/></g></svg></i><span>Photos → slideshow</span></button><button type="button" class="t3" data-kk="trends"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 7-7 4 4 7-8 M15 7h6v6"/></g></svg></i><span>Trends</span></button><button type="button" class="t3" data-kk="more0"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18 M7 4l-3 6 M13 4l-3 6 M19 4l-3 6"/></g></svg></i><span>Cover maker</span></button><button type="button" class="t3" data-kk="more1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v13H8l-5 4V5a2 2 0 0 1 1-2z M10 7l-4 4 4 4 M6 11h7a4 4 0 0 1 4 4"/></g></svg></i><span>Comment replies</span></button><button type="button" class="t3" data-kk="more2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="17" rx="2"/><path d="M7 2v6 M17 2v6 M3 11h18 M8 16l3 3 5-5"/></g></svg></i><span>Post planner</span></button><button type="button" class="t3" data-kk="subs"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12 M8.5 15.5 21 3 M15 12l6-6"/></g></svg></i><span>Shorter video</span></button></div>
     </details>
+    </div>
   </section>
   <section data-tab="contoh" class="hide"><div class="card"><h2>Example videos</h2><p class="small mute">Made with KolabKu, one per country.</p><div class="cGrid"><div class="cxv" id="cxMY"><video controls playsinline preload="none" poster="/kolabku/s_MY.jpg" src="/kolabku/s_MY.mp4"></video><span class="tag">MY</span></div><div class="cxv" id="cxID"><video controls playsinline preload="none" poster="/kolabku/s_ID.jpg" src="/kolabku/s_ID.mp4"></video><span class="tag">ID</span></div><div class="cxv" id="cxPH"><video controls playsinline preload="none" poster="/kolabku/s_PH.jpg" src="/kolabku/s_PH.mp4"></video><span class="tag">PH</span></div><div class="cxv" id="cxTH"><video controls playsinline preload="none" poster="/kolabku/s_TH.jpg" src="/kolabku/s_TH.mp4"></video><span class="tag">TH</span></div><div class="cxv" id="cxVN"><video controls playsinline preload="none" poster="/kolabku/s_VN.jpg" src="/kolabku/s_VN.mp4"></video><span class="tag">VN</span></div><div class="cxv" id="cxBR"><video controls playsinline preload="none" poster="/kolabku/s_BR.jpg" src="/kolabku/s_BR.mp4"></video><span class="tag">BR</span></div><div class="cxv" id="cxIN"><video controls playsinline preload="none" poster="/kolabku/s_IN.jpg" src="/kolabku/s_IN.mp4"></video><span class="tag">IN</span></div></div></div></section>
   <section data-tab="recent" class="hide"><div class="card"><h2>Recent</h2><p class="small mute">Your last video, edited photos and photo videos stay on this phone for 5 hours.</p><div id="rcHas" class="hide"><button type="button" class="rcItem" data-kk="last"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></i><span><b>Last video</b><span class="small mute">Use my last video</span></span></button></div><div id="kkRcList"></div><div id="rcNone"><p class="mute">No videos yet.</p><button type="button" class="btn" data-kk="video">Make a slang video</button></div></div></section>
@@ -525,11 +573,13 @@ footer{font-size:13px!important;line-height:1.55!important}
           <div class="opts">
             <label class="ck"><input type="checkbox" id="oDub"> Replace voice with slang AI voice <span class="small mute" id="dubLeft"></span></label>
             <label class="ck hide" id="premBox"><input type="checkbox" id="oPrem"> Premium voice (ElevenLabs) — uses 1 premium credit <span class="small mute" id="premLeft"></span></label>
-            <label class="ck"><input type="checkbox" id="oSubs"> Slang subtitles</label>
+            <label class="ck"><input type="checkbox" id="oSubs" checked> Slang subtitles</label>
             <label class="ck hide"><input type="checkbox" id="oBub"> Show them as speech bubbles beside the speaker</label>
             <label class="ck"><input type="checkbox" id="oEdit" checked> Edited copy (cut dead air, hook title, CTA end)</label>
             <div class="small mute" style="margin-top:12px">Video length (AI keeps the best parts)</div>
             <div class="pills" id="cutLen"><div class="pill on" data-n="0">Full</div><div class="pill" data-n="60">60s</div><div class="pill" data-n="30">30s</div><div class="pill" data-n="15">15s</div></div>
+            <div class="small mute" style="margin-top:12px">Price or offer on the video (optional)</div>
+            <input type="text" id="oOffer" maxlength="28" placeholder="e.g. RM29 · 50% off today" style="width:100%;min-height:44px;margin-top:6px">
             <div class="hide" id="bgWrap"><div class="small mute" style="margin-top:12px">Background for wide video</div>
             <div class="bgRow" id="bgRow"><div class="bgSw on" data-bg="blur"><i style="background:linear-gradient(135deg,#6b5a8a,#2b3f5c,#8a6a4a);filter:blur(1.5px)"></i><span>Blurred</span></div><div class="bgSw" data-bg="black"><i style="background:#000"></i><span>Black</span></div><div class="bgSw" data-bg="white"><i style="background:#fff"></i><span>White</span></div><div class="bgSw" data-bg="pink"><i style="background:#ff3d6e"></i><span>Pink</span></div></div></div>
           </div>
@@ -599,13 +649,59 @@ footer{font-size:13px!important;line-height:1.55!important}
     </div>
   </section>
 
+  <!-- RAW CLIP -> SHORT VIDEO (31 Dec 2026) -->
+  <section data-tab="rawcut" class="hide">
+    <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
+    <div class="card" id="rcCard">
+      <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="10" height="16" rx="2" fill="#FCE8EE"/><path d="M16 8l5-2v12l-5-2 M6 9l4 3-4 3"/></g></svg></i><span>Raw clip → short video</span></h2>
+      <p class="small mute">Upload your raw phone video. We pick the key moments, speed up the slow parts and add captions, your brand and an end card.</p>
+      <div id="rcPick">
+        <label class="drop" for="rcFile"><b>Tap to choose a raw video</b><span class="small mute">Up to 6 minutes. Your video stays private.</span></label>
+        <input type="file" id="rcFile" accept="video/mp4,video/quicktime,video/webm,video/*" class="hide">
+        <p class="small mute hide" id="rcFileName"></p>
+        <label for="rcProd">Product name</label><input type="text" id="rcProd" maxlength="34" placeholder="e.g. RJD7 Connector Tool">
+        <label for="rcBrand">Brand (small logo text, top left)</label><input type="text" id="rcBrand" maxlength="24" placeholder="e.g. RJD7">
+        <label for="rcCo">Shop or company</label><input type="text" id="rcCo" maxlength="30" placeholder="e.g. Restu Jaaya">
+        <label for="rcPhone">Phone</label><input type="text" inputmode="tel" autocomplete="tel" id="rcPhone" maxlength="20" placeholder="e.g. 012-345 6789">
+        <label>Sell in these countries</label>
+        <div class="pills rcGrid4" id="rcCC"><div class="pill on" data-c="MY">MY</div><div class="pill" data-c="ID">ID</div><div class="pill" data-c="PH">PH</div><div class="pill" data-c="TH">TH</div><div class="pill" data-c="VN">VN</div><div class="pill" data-c="BR">BR</div><div class="pill" data-c="TA">IN</div><div class="pill" data-c="TR">TR</div></div>
+        <label>Length</label>
+        <div class="pills rcGrid3" id="rcLen"><div class="pill on" data-n="15">15 s</div><div class="pill" data-n="30">30 s</div><div class="pill" data-n="both">Both</div></div>
+        <label>Music</label>
+        <div class="pills rcGrid3" id="rcMusic"><div class="pill on" data-m="fast">Fast beat</div><div class="pill" data-m="chill">Chill</div><div class="pill" data-m="festive">Festive</div><div class="pill" data-m="funny">Funny</div><div class="pill" data-m="local">Each country's own</div><div class="pill" data-m="original">No music (original sound)</div></div>
+        <button class="btn" id="rcGo">Find the key moments</button>
+      </div>
+      <div class="hide" id="rcWork"><div class="vEye" aria-hidden="true"><i></i><i></i><i></i></div><div id="rcStatus">Sending your video…</div><div class="prog vProg"><i id="rcBar"></i></div><p class="small mute">Takes about a minute. Keep this page open.</p></div>
+      <div class="hide" id="rcEdit">
+        <h3 class="rcH">Check the captions</h3>
+        <p class="small mute">Change any words you like. Untick a step to leave it out.</p>
+        <div class="pills rcTabs hide" id="rcEdTabs"></div>
+        <div id="rcRows"></div>
+        <button class="btn" id="rcMake">Make my videos</button>
+        <button type="button" class="btn alt" id="rcAgain">Choose another video</button>
+      </div>
+      <div class="hide" id="rcDone">
+        <h3 class="rcH">Your videos are ready</h3>
+        <div class="pills rcTabs hide" id="rcOutTabs"></div>
+        <div class="rcVids">
+          <div class="rcV" id="rcC15"><video id="rcV15" controls playsinline preload="metadata"></video><b class="mono" id="rcL15">15 s</b><a class="btn" id="rcD15" download="kolabku-15s.mp4">Download</a></div>
+          <div class="rcV" id="rcC30"><video id="rcV30" controls playsinline preload="metadata"></video><b class="mono" id="rcL30">30 s</b><a class="btn" id="rcD30" download="kolabku-30s.mp4">Download</a></div>
+        </div>
+        <p class="small mute hide" id="rcShort">Your clip is short, so the long video is shorter than 30 s.</p>
+        <p class="small mute">Download your video within 5 hours — we delete it after that for your privacy.</p>
+        <button type="button" class="btn alt" id="rcBackEdit">Change captions</button>
+      </div>
+      <div id="rcOut"></div>
+    </div>
+  </section>
+
   <!-- TRENDS -->
   <section data-tab="slides" class="hide">
     <button type="button" class="kkTop" data-kk="home"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>Tools</span></button>
     <div class="card">
       <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h14v14"/><circle cx="8" cy="10" r="1.5"/></g></svg></i><span>Photos to slideshow video</span></h2>
       <p class="small mute">Pick 2 to 6 photos of your product. We join them into one short video you can post. Made on your phone, nothing is uploaded.</p>
-      <input type="file" id="slFile" accept="image/*" multiple>
+      <input type="file" id="slFile" accept="image/*" multiple style="max-width:100%;width:100%;box-sizing:border-box">
       <div id="slThumbs" class="small mute" style="margin:8px 0"></div>
       <label>Seconds per photo</label>
       <select id="slSec"><option value="2">2 seconds</option><option value="3" selected>3 seconds</option><option value="4">4 seconds</option></select>
@@ -643,7 +739,7 @@ footer{font-size:13px!important;line-height:1.55!important}
     <div class="card">
       <h2 class="kkH"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16a2 2 0 0 1 2 2v13H8l-5 4V5a2 2 0 0 1 1-2z M10 7l-4 4 4 4 M6 11h7a4 4 0 0 1 4 4"/></g></svg></i><span>Comment replies</span></h2>
       <p class="small mute">Paste comments from your video (one per line). Get friendly replies in slang.</p>
-      <label>Product (optional)</label><input type="text" id="rProd">
+      <label>Product (optional)</label><input type="text" id="rProd" maxlength="400" placeholder="e.g. Mini blender, RM39, 3 colours, ships in 2 days"><p class="small mute" style="margin:4px 0 0">Type the real price and details. The replies use only what you type here.</p>
       <label>Comments</label><textarea id="rCom" placeholder="berapa harga?&#10;ada warna lain tak?&#10;dah order, lambat sampai "></textarea>
       <button class="btn" id="rGo">Write replies</button>
       <div id="rOut2"></div>
@@ -673,7 +769,7 @@ footer{font-size:13px!important;line-height:1.55!important}
   <button data-t="recent"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>Recent</button>
   <button data-t="more"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span>Account</button>
 </nav>
-<div id="kkSheet" class="hide"><div class="shBox"><div class="xbar"><h2>What do you want to make?</h2><button type="button" class="x" data-kk="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" class="crow" data-kk="video"><i class="ti"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg></i><span class="ct"><b>Slang video</b><span>Upload a video, pick a country</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="photo2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg></i><span class="ct"><b>Photo → video</b><span>From one product photo</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="photo1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.5)" stroke="none"><rect x="5" y="6" width="32" height="34" rx="7" fill="#E0335F"/><circle cx="15" cy="16" r="4" fill="white"/><path d="M9 34L18 23 25 30 31 22 34 26V35H9Z" fill="white"/><path d="M26 30L38 9Q40 6 43 8L45 10Q47 12 45 15L33 35 24 39Z" fill="#E0335F" stroke="#FCE8EE" stroke-width="2.5"/></g></g></svg></i><span class="ct"><b>Photo edit</b><span>Make product photos look neat</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="video"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12 M8.5 15.5 21 3 M15 12l6-6"/></g></svg></i><span class="ct"><b>Shorter video</b><span>Keeps the best part</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="more0"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18 M7 4l-3 6 M13 4l-3 6 M19 4l-3 6"/></g></svg></i><span class="ct"><b>Cover maker</b><span>A cover that stops the scroll</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+<div id="kkSheet" class="hide"><div class="shBox"><div class="xbar"><h2>What do you want to make?</h2><button type="button" class="x" data-kk="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" class="crow" data-kk="video"><i class="ti"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4z"/><path d="m15 10 5-3v10l-5-3"/></svg></i><span class="ct"><b>Slang video</b><span>Upload a video, pick a country</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="rawcut"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="10" height="16" rx="2" fill="#FCE8EE"/><path d="M16 8l5-2v12l-5-2 M6 9l4 3-4 3"/></g></svg></i><span class="ct"><b>Raw clip → short video</b><span>Speeds up slow parts, adds captions</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="photo2"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="16" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 3 3 M14 12l8 5-8 5z" fill="#FCE8EE"/></g></svg></i><span class="ct"><b>Photo → video</b><span>From one product photo</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="photo1"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.5)" stroke="none"><rect x="5" y="6" width="32" height="34" rx="7" fill="#E0335F"/><circle cx="15" cy="16" r="4" fill="white"/><path d="M9 34L18 23 25 30 31 22 34 26V35H9Z" fill="white"/><path d="M26 30L38 9Q40 6 43 8L45 10Q47 12 45 15L33 35 24 39Z" fill="#E0335F" stroke="#FCE8EE" stroke-width="2.5"/></g></g></svg></i><span class="ct"><b>Photo edit</b><span>Make product photos look neat</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="video"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12 M8.5 15.5 21 3 M15 12l6-6"/></g></svg></i><span class="ct"><b>Shorter video</b><span>Keeps the best part</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="crow" data-kk="more0"><i class="ti"><svg viewBox="0 0 24 24"><g fill="none" stroke="#E0335F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18 M7 4l-3 6 M13 4l-3 6 M19 4l-3 6"/></g></svg></i><span class="ct"><b>Cover maker</b><span>A cover that stops the scroll</span></span><svg class="ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
 
 <script src="/vendor/supabase.js"></script>
 <script src="/kolabku/sync.js?v=9"></script>
@@ -681,14 +777,19 @@ footer{font-size:13px!important;line-height:1.55!important}
 (function(){
 "use strict";
 var SB_URL="https://okotkpoagvnrktpsftap.supabase.co", SB_KEY="sb_publishable_Ipx8aDVVWev3uP3SV1ljaw_VL5gkkxJ";
-var FN=SB_URL+"/functions/v1/kolabku";
+var FN=SB_URL+"/functions/v1/kolabku-test";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 // owner dashboard: after sign-in, go back to /kolabku/admin/ if the admin page sent us here (flag valid 30 min)
-(function(){function back(){try{var v=JSON.parse(localStorage.getItem("kk_after_login")||"null");if(!v)return;localStorage.removeItem("kk_after_login");if(v.p==="/kolabku/admin/"&&Date.now()-v.t<18e5)location.replace(v.p)}catch(e){try{localStorage.removeItem("kk_after_login")}catch(_){}}}sb.auth.onAuthStateChange(function(ev,s){if(s&&ev==="SIGNED_IN")back()});sb.auth.getSession().then(function(r){if(r.data.session)back()})})();
+(function(){function back(){try{var v=JSON.parse(localStorage.getItem("kk_after_login")||"null");if(!v)return;localStorage.removeItem("kk_after_login");if(/^\/kolabku\/admin\/(ads\/)?$/.test(v.p)&&Date.now()-v.t<18e5)location.replace(v.p)}catch(e){try{localStorage.removeItem("kk_after_login")}catch(_){}}}sb.auth.onAuthStateChange(function(ev,s){if(s&&ev==="SIGNED_IN")back()});sb.auth.getSession().then(function(r){if(r.data.session)back()})})();
 var $=function(id){return document.getElementById(id)};
 var EXTRA={TH:"Thai",VN:"Vietnamese",BR:"Brazilian",SA:"Saudi Arabic",LK:"Sri Lankan Tamil","ta-IN":"Tamil Nadu Tamil"};
 var LK_USERS=["wa601151280203@wa.ngambelini.com","kaarthigeyen.ramachandren.85@gmail.com"];
-try{var _qc=(new URLSearchParams(location.search).get("c")||"").toUpperCase();if(/^(MY|ID|PH|TH|VN|BR)$/.test(_qc)){localStorage.setItem("kk-country",_qc);localStorage.removeItem("kk-lang")}}catch(e){}
+try{var _tz=false,_q=new URLSearchParams(location.search),_qc=(_q.get("c")||"").toUpperCase();if(_qc==="IN"||_qc==="TA-IN")_qc="ta-IN";
+/* no ?c=: take the country from the ad campaign (kolabku_xx), then the phone's time zone, so ad visitors never fall back to Malaysia by mistake */
+if(!_qc&&!localStorage.getItem("kk-country")){var _cm=/kolabku_([a-z]{2})\b/.exec(_q.get("utm_campaign")||"");if(!_cm){try{_cm=/kolabku_([a-z]{2})\b/.exec((JSON.parse(localStorage.getItem("kk-touch")||"null")||{}).c||"")}catch(_e){}}
+ _qc=_cm?_cm[1].toUpperCase():"";if(_qc==="IN")_qc="ta-IN";
+ if(!_qc){var _z="";try{_z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(_e){}_qc=/Kolkata|Calcutta/.test(_z)?"ta-IN":/Colombo/.test(_z)?"LK":/Jakarta|Makassar|Jayapura|Pontianak/.test(_z)?"ID":/Manila/.test(_z)?"PH":/Bangkok/.test(_z)?"TH":/Ho_Chi_Minh|Saigon/.test(_z)?"VN":/^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Santarem)/.test(_z)?"BR":"";_tz=!!_qc}}
+/* 30 Dec 2026: a country guessed only from the time zone sets the audience, not the menu language (laptop in KL with an English landing page opened the app in BM); ?c= and ad campaigns still set both */if(/^(MY|ID|PH|TH|VN|BR|LK|ta-IN)$/.test(_qc)){localStorage.setItem("kk-country",_qc);if(_tz){localStorage.setItem("kk-cauto","1")}else{localStorage.removeItem("kk-cauto");localStorage.removeItem("kk-lang")}}}catch(e){}
 var S={loc:{},plat:"tt",eStyle:"studio",editPath:null,country:(function(c){return /^(MY|ID|PH|TH|VN|BR|LK|ta-IN)$/.test(c||"")?c:"MY"})(localStorage.getItem("kk-country")),session:null,res:null,file:null,url:null,duration:0,voice:"female",dubBufs:null,dubKey:"",style:"presenter",per:1,coverFrame:null,photoPath:null};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},Math.min(9000,Math.max(3500,String(m).length*60)))}
@@ -697,7 +798,7 @@ function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;bt
 var KKL=0,KKT=null;function kkLock(btn,on){if(on){if(btn.dataset.lk)return;btn.dataset.lk="1";KKL++;try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}else{if(!btn.dataset.lk)return;delete btn.dataset.lk;KKL=Math.max(0,KKL-1)}document.body.classList.toggle("kkLock",KKL>0);clearTimeout(KKT);if(KKL>0)KKT=setTimeout(function(){KKL=0;document.body.classList.remove("kkLock")},9e5)}
 function rtlAttr(){return S.country==="SA"?' dir="rtl"':""}
 function copyBox(text){return '<div class="copy"'+rtlAttr()+'>'+esc(text)+'<button type="button" onclick="navigator.clipboard.writeText(this.parentNode.firstChild.textContent).then(function(){})">Copy</button></div>'}
-function track(ev){try{sb.from("events").insert({ev:"visit",src:"kolabku",sid:sid(),detail:(ev+":"+S.country).slice(0,60)}).then(function(){},function(){})}catch(e){}}
+function track(ev){try{if(window.kkOnTrack)window.kkOnTrack(ev)}catch(e){}try{sb.from("events").insert({ev:"visit",src:"kolabku",sid:sid(),detail:(ev+":"+S.country).slice(0,60)}).then(function(){},function(){})}catch(e){}}
 function sid(){var k="kk-sid",v=localStorage.getItem(k);if(!v){v="kk"+Math.random().toString(36).slice(2,12);localStorage.setItem(k,v)}return v}
 
 var INAPP=/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Line\//i.test(navigator.userAgent||"");
@@ -707,29 +808,29 @@ function clog(m){try{if(S.session)api("client_log",{msg:String(m).slice(0,580)})
 window.addEventListener("error",function(e){clog("err: "+(e.message||"")+" @"+(e.lineno||""))});
 async function api(action,body,opt){
   var s=(await sb.auth.getSession()).data.session; if(!s){showLanding();throw new Error("Please log in first.")}
-  var r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:SB_KEY},body:JSON.stringify(Object.assign({action:action},body||{}))});
+  var r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:SB_KEY},body:JSON.stringify(Object.assign({action:action,as:window.kkAs()},body||{}))});
   var j=await r.json().catch(function(){return{}});
-  if(!r.ok||j.error){var e=new Error(j.message||("Error "+r.status));e.code=j.error;if(e.code==="no_credits"&&!/premium/i.test(e.message||"")){setTimeout(function(){try{if(window.kkOpenPlans)window.kkOpenPlans()}catch(x){}},1800)}throw e}
+  if(!r.ok||j.error){var e=new Error(j.message||("Error "+r.status));e.code=j.error;/* Play app: no "top up" steering */if(e.code==="no_credits"&&document.documentElement.classList.contains("kk-play"))e.message=/premium/i.test(e.message)?"No premium voice credits left.":"No credits left.";if(e.code==="need_plan"||e.code==="no_credits"&&!/premium/i.test(e.message||"")){setTimeout(function(){try{if(window.kkOpenPlans)window.kkOpenPlans()}catch(x){}},1800)}throw e}
   return j;
 }
 
 /* ---------- login ---------- */
 var ua=navigator.userAgent||"";
 if(/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Line\//i.test(ua)) $("inapp").textContent="Tip: Google login doesn't work inside the TikTok/Facebook/Instagram app. Use WhatsApp, or open this page in Chrome/Safari.";
+(function(){try{if(/[?&]fb=1/.test(location.search))localStorage.setItem("kk-fb","1");if(localStorage.getItem("kk-fb")==="1")$("fbBtn").classList.remove("hide")}catch(e){}})();
 $("fbBtn").onclick=function(){track("kk_facebook");sb.auth.signInWithOAuth({provider:"facebook",options:{redirectTo:location.origin+location.pathname,scopes:"email"}})};
 $("gBtn").onclick=function(){track("kk_google");sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/kolabku/app/"}})};
 /* LINE login for Thailand: shown to Thai visitors; set KK_LINE_URL to "" to hide it. Uses the line-auth function with ?app=kk. */
 var KK_LINE_URL=SB_URL+"/functions/v1/line-auth?start=1&app=kk";
 (function(){var b=$("lineBtn");if(!b)return;var th=false;try{th=localStorage.getItem("kk-country")==="TH"||localStorage.getItem("kk-lang")==="th"||/^th/i.test(navigator.language||"")}catch(e){}
 if(KK_LINE_URL&&th)b.classList.remove("hide");b.onclick=function(){if(KK_LINE_URL){track("kk_line");location.href=KK_LINE_URL}}})();
-/* email login (magic link) + open-in-browser button for Facebook/Instagram in-app browsers — 19 Dec 2026 */
 (function(){var ob=$("openBr");if(ob&&INAPP){ob.classList.remove("hide");ob.onclick=function(){track("kk_openbr");var u=location.host+location.pathname+location.search;
  if(/Android/i.test(navigator.userAgent||"")){location.href="intent://"+u+"#Intent;scheme=https;package=com.android.chrome;end"}
  else{try{navigator.clipboard.writeText("https://"+u)}catch(e){}$("inapp").textContent=kkT("Link copied. Tap ••• at the top, then Open in browser (Safari).")}}}
  var eb=$("emBtn");if(!eb)return;eb.onclick=function(){var em=String($("emIn").value||"").trim().toLowerCase(),bx=$("emBox");
  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){bx.textContent=kkT("Please type a valid email.");return}
  if(em==="playreview@ngambelini.com"){/* Google Play reviewer only: fixed password login */bx.innerHTML='<input type="password" id="emPw" autocomplete="current-password" placeholder="Password"><button class="btn" id="emPwGo" type="button" style="margin-top:8px">Log in</button><p class="small" id="emMsg"></p>';$("emPwGo").onclick=function(){var pw=$("emPw").value||"";if(!pw)return;$("emPwGo").disabled=true;sb.auth.signInWithPassword({email:em,password:pw}).then(function(v){$("emPwGo").disabled=false;if(v.error){$("emMsg").textContent="Wrong password."}else track("kk_login_review")},function(){$("emPwGo").disabled=false;$("emMsg").textContent="Wrong password."})};return}eb.disabled=true;bx.textContent=kkT("Sending…");track("kk_email_start");
- sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}}).then(function(r){eb.disabled=false;
+ sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,data:{app:"kolabku",kk_lang:(S.country==="ta-IN"&&!/^ta/.test(document.documentElement.lang||"")?"en-IN":(document.documentElement.lang||"en"))}}}).then(function(r){eb.disabled=false;
   if(r.error){bx.textContent=kkT("Could not send. Try again in a minute, or use WhatsApp.");clog("email otp: "+r.error.message);return}
   track("kk_email_sent");bx.innerHTML='<p class="small">'+esc(kkT("Check your email and tap the login link. Check Spam too."))+'</p><p class="small mute" style="margin-top:6px">'+esc(kkT("Or type the code from the email here:"))+'</p><input type="text" id="emCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="12345678"><button class="btn" id="emGo" type="button" style="margin-top:8px">'+esc(kkT("Log in"))+'</button><p class="small" id="emMsg"></p>';
   $("emGo").onclick=function(){var tk=String($("emCode").value||"").replace(/\D/g,"");if(tk.length<6){$("emMsg").textContent=kkT("Please type the code from the email.");return}
@@ -790,8 +891,11 @@ var ME=null;
 try{var pq=new URLSearchParams(location.search).get("pilot");if(pq){localStorage.setItem("kk-pilot",pq.toUpperCase());history.replaceState(null,"",location.pathname)}}catch(e){}
 function redeemPilot(){var code=null;try{code=localStorage.getItem("kk-pilot")}catch(e){}if(!code)return;
   api("redeem",{code:code}).then(function(j){localStorage.removeItem("kk-pilot");if(j.added){toast("Pilot credits added: +"+j.added.video+" AI video, +"+j.added.photo+" photo edits");loadMe()}},function(e){if(e.code!=="retry")localStorage.removeItem("kk-pilot");toast(e.message)})}
-function loadMe(){api("me").then(function(j){ME=j;try{kkFreeUI()}catch(e){}kkIndiaUI();var c=j.credits,a=j.admin;
-  var t=a?'<span class="chip">Unlimited (admin)</span><a class="chip" href="/kolabku/admin/" style="text-decoration:none;background:#E0335F;color:#fff">📊 Dashboard</a><a class="chip" href="/kolabku/admin/ads/" style="text-decoration:none;background:#E0335F;color:#fff">📈 Ads</a>':'<span class="chip">Voice dubs: '+c.dub_credits+'</span><span class="chip">AI videos: '+c.video_credits+'</span><span class="chip">Photo edits: '+(c.photo_credits||0)+'</span>'+(c.lipsync_credits>0?'<span class="chip">Premium voice: '+c.lipsync_credits+'</span>':'');
+/* 1 Jan 2027: the country whose price we show. Turkey and others the website knows (kkc) but the app has no pill for must not see ringgit. */
+window.kkCtry=function(){try{var c=localStorage.getItem("kk-country"),w=localStorage.getItem("kkc");if(w&&(!c||c==="MY")&&!/^(MY|ID|PH|TH|VN|BR|IN)$/.test(w))return w;return c==="ta-IN"?"IN":c||"MY"}catch(e){return "MY"}};
+function kkPrice(){try{$("kkHPr").classList.toggle("hide",window.kkCtry()!=="MY")}catch(e){}}
+function loadMe(){api("me").then(function(j){ME=j;window.kkME=j;kkPrice();try{if(window.kkPlansRender)window.kkPlansRender()}catch(e){}try{kkFreeUI()}catch(e){}try{if(window.kkWeekRender)window.kkWeekRender()}catch(e){}kkIndiaUI();var c=j.credits,a=j.admin,pm=j.premium||{},of=function(k){return pm[k]&&+c[k]<=pm[k].of?"/"+pm[k].of:""};
+  var t=a?'<span class="chip">Unlimited (admin)</span><a class="chip" href="/kolabku/admin/" style="text-decoration:none;background:#E0335F;color:#fff">📊 Dashboard</a><a class="chip" href="/kolabku/admin/ads/" style="text-decoration:none;background:#E0335F;color:#fff">📈 Ads</a>':(j.clips?'<span class="chip"><span>'+(j.clips.plan?"Clips left this month:":"Free video left:")+'</span> '+j.clips.left+(j.clips.plan?"/"+j.clips.of:"")+'</span>':"")+'<span class="chip">Voice dubs: '+c.dub_credits+of("dub_credits")+'</span><span class="chip">AI videos: '+c.video_credits+of("video_credits")+'</span><span class="chip">Photo edits: '+(c.photo_credits||0)+of("photo_credits")+'</span>'+(c.lipsync_credits>0?'<span class="chip">Premium voice: '+c.lipsync_credits+'</span>':'');
   $("pCredits").innerHTML=t;$("eCredits").innerHTML=t;$("mCredits").innerHTML=t+'<p class="small mute" style="width:100%">Need more? WhatsApp us at <a href="https://wa.me/60164413310?text=KolabKu%20top%20up" target="_blank">016-441 3310</a>.</p>';
   $("dubLeft").innerHTML=a?"":"("+(+c.dub_credits)+" <span>left</span>)";premUI();
 }).catch(function(){})}
@@ -801,9 +905,19 @@ function placeCountry(t){var c=$("cCard");if(!c)return;if(t==="video"){if(c.pare
 placeCountry("video");
 function openTab(t){placeCountry(t);document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.t===t)});document.querySelectorAll("section[data-tab]").forEach(function(s){s.classList.toggle("hide",s.dataset.tab!==t)});window.scrollTo(0,0)}
 document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){openTab(b.dataset.t)}});
-function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);kkTN(c);document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
+function setCountry(c){S.country=c;localStorage.setItem("kk-country",c);kkTN(c);kkPrice();document.querySelectorAll("#cPills .pill").forEach(function(p){p.classList.toggle("on",p.dataset.c===c)});loadFonts(c);if(S.res){fillCountry();drawStill();if(EXTRA[c])ensureLoc(c).catch(function(e){toast(e.message)})}}
 /* Tamil Nadu: TikTok is not available in India, so videos are for Instagram / YouTube / Facebook Reels; no Premium voice (English/other-language voice only). */
-function kkTN(c){try{var tn=c==="ta-IN";document.body.classList.toggle("kkTN",tn);var t=document.querySelector('#plat .pill[data-p="tt"]');if(t)t.classList.toggle("hide",tn);if(tn&&S.plat==="tt"){S.plat="ig";document.querySelectorAll("#plat .pill").forEach(function(x){x.classList.toggle("on",x.dataset.p==="ig")})}}catch(e){}}
+function kkTN(c){try{var tn=c==="ta-IN";document.body.classList.toggle("kkTN",tn);try{kkTT(tn)}catch(e){}var t=document.querySelector('#plat .pill[data-p="tt"]');if(t)t.classList.toggle("hide",tn);if(tn&&S.plat==="tt"){S.plat="ig";document.querySelectorAll("#plat .pill").forEach(function(x){x.classList.toggle("on",x.dataset.p==="ig")})}}catch(e){}}
+/* 25 Dec 2026: TikTok is not available in India. While Tamil Nadu (ta-IN) is on, remove TikTok from every text on screen
+   (after the menus are translated) and put it back if the seller picks another country. */
+var kkTT=(function(){var on=false,orig=new WeakMap(),oa=new WeakMap(),ob=null,tm=0,t0=document.title;
+ function fix(s){return s.replace(/TikTok Shop,\s*/g,"").replace(/,\s*TikTok Shop/g,"").replace(/TikTok\s*·\s*/g,"").replace(/TikTok\s*\/\s*/g,"").replace(/TikTok,\s*/g,"").replace(/,\s*TikTok\b/g,"").replace(/TikTok Shop/g,"online shop").replace(/TikTok/g,"Instagram Reels")}
+ function walk(r){if(!r)return;var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n=r;while(n){if(n.nodeType===3){var v=n.nodeValue;if(v&&v.indexOf("TikTok")>=0){if(!orig.has(n))orig.set(n,v);n.nodeValue=fix(v)}}else if(n.nodeType===1){["placeholder","title","aria-label","alt"].forEach(function(k){var v=n.getAttribute&&n.getAttribute(k);if(v&&v.indexOf("TikTok")>=0){var m=oa.get(n)||{};if(!(k in m))m[k]=v;oa.set(n,m);n.setAttribute(k,fix(v))}})}n=w.nextNode()}}
+ function all(){walk(document.body);if(document.title.indexOf("TikTok")>=0)document.title=fix(document.title)}
+ return function(tn){if(tn===on)return;on=tn;if(tn){all();ob=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(all,40)});ob.observe(document.body,{childList:true,subtree:true,characterData:true});return}
+  if(ob)ob.disconnect();ob=null;document.title=t0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n;while((n=w.nextNode())){if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}var m=oa.get(n);if(m){for(var k in m)n.setAttribute(k,m[k]);oa.delete(n)}}}})();
+try{kkTN(S.country)}catch(e){}
+try{var _ab=document.querySelector(".kkAbout");if(_ab)_ab.href=S.country==="ta-IN"?"/kolabku/in/":/^(MY|ID|PH|TH|VN|BR)$/.test(S.country)?"/kolabku/?c="+S.country:"/kolabku/"}catch(e){}
 function kkIndiaUI(){try{var ok=!!(ME&&ME.india&&ME.india.open&&ME.india.open.indexOf("ta-IN")>=0);var p=$("tnPill");if(p)p.classList.toggle("hide",!ok);if(!ok&&S.country==="ta-IN")setCountry("MY")}catch(e){}}
 function loadFonts(c){try{if(document.fonts&&c==="ta-IN")document.fonts.load("800 52px 'Noto Sans Tamil'","தமிழ்").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="TH")document.fonts.load("800 52px 'Noto Sans Thai'","ไทยค่ะ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="VN")document.fonts.load("800 52px 'Plus Jakarta Sans'","ệ").then(function(){if(S.res)drawStill()});if(document.fonts&&c==="SA")arFont().then(function(){if(S.res)drawStill()})}catch(e){}}
 function arFont(){try{return document.fonts?Promise.all([document.fonts.load("800 52px 'Noto Sans Arabic'","يا جماعة"),document.fonts.load("600 22px 'Noto Sans Arabic'","الرابط")]).catch(function(){}):Promise.resolve()}catch(e){return Promise.resolve()}}
@@ -823,7 +937,7 @@ function ensureLoc(c){
 }
 document.querySelectorAll("#cPills .pill").forEach(function(p){p.onclick=function(){setCountry(p.dataset.c)}});setCountry(S.country);
 function pillGroup(id,cb){document.querySelectorAll("#"+id+" .pill").forEach(function(p){p.onclick=function(){document.querySelectorAll("#"+id+" .pill").forEach(function(x){x.classList.toggle("on",x===p)});cb(p)}})}
-pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;S.dubBufs=null;kkStopRun()});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
+pillGroup("pStyle",function(p){S.style=p.dataset.s});pillGroup("plPer",function(p){S.per=+p.dataset.n});pillGroup("dubVoice",function(p){S.voice=p.dataset.v;var g=S.voice==="male"?"m":"f";S.perG={0:g,1:g};S.dubBufs=null;kkStopRun();try{if(window.kkPerSync)kkPerSync()}catch(e){}});pillGroup("cutLen",function(p){S.cutN=+p.dataset.n;if(S.res)drawStill()});$("oBub").addEventListener("change",function(){if(S.res)drawStill()});
 S.bg="blur";document.querySelectorAll("#bgRow .bgSw").forEach(function(b){b.addEventListener("click",function(){S.bg=b.dataset.bg;document.querySelectorAll("#bgRow .bgSw").forEach(function(x){x.classList.toggle("on",x===b)});if(S.res&&!RUN)drawStill()})});
 $("oDub").onchange=function(){$("dubVoice").classList.toggle("hide",!this.checked);premUI()};
 function premOK(){if(!S.session)return false;if(!ME||!ME.credits)return true;if(ME.admin)return true;var n=ME.credits.lipsync_credits;return n===undefined||n===null||n>0}
@@ -866,7 +980,7 @@ async function kkLoad(f){if(S.url)URL.revokeObjectURL(S.url);S.file=f;S.url=URL.
 async function startVideo(f){
   if(!/^video\//.test(f.type)&&!/\.(mp4|mov|webm)$/i.test(f.name)){toast("Please choose a video file.");return}
   if(f.size>100*1024*1024){toast("Video is over 100 MB. Please use a shorter one.");return}
-  S.dubBufs=null;S.loc={};
+  S.dubBufs=null;S.loc={};S.perG=null;
   // Fast path (8 Dec): play the phone's own file first; only send it to the converter if this phone can't show the picture.
   var ok=await kkLoad(f);
   if(!ok){clog("no video frames, converting: "+(f.type||f.name));var cf2=await kkConvert(f);if(cf2&&await kkLoad(cf2)){f=cf2;ok=true}}
@@ -896,7 +1010,7 @@ function kkSaveLast(f){try{if(!f||f.size>200*1024*1024||!S.res)return;var rec={a
 function kkGetLast(){try{return kkIdb("readonly",function(st){return st.get("v")}).then(function(r){if(r&&r.uid!==kkUid())return null;if(r&&Date.now()-r.at>LAST_MS){kkIdb("readwrite",function(st){return st.delete("v")}).catch(function(){});return null}return r||null}).catch(function(){return null})}catch(e){return Promise.resolve(null)}}
 function kkCheckLast(){kkGetLast().then(function(r){$("bLast").classList.toggle("hide",!r)})}
 async function kkRestoreLast(){var b=$("bLast");var r=await kkGetLast();if(!r){b.classList.add("hide");toast("Your last video has expired. Please upload it again.");return}
-  try{busy(b,true);var f=r.file instanceof File?r.file:new File([r.file],r.name,{type:r.type});S.dubBufs=null;S.loc={};
+  try{busy(b,true);var f=r.file instanceof File?r.file:new File([r.file],r.name,{type:r.type});S.dubBufs=null;S.loc={};S.perG=null;
     var ok=await kkLoad(f);if(!ok){toast("Could not open your last video. Please upload it again.");return}
     S.duration=vid.duration||r.duration||0;S.vad=null;S.scans=null;S.syncC={};
     S.vadP=window.KKS?KKS.voice(f).then(function(v){if(!S.spk)S.vad=v;S.syncC={}}).catch(function(e){clog("vad: "+(e&&e.message))}):null;S.spk=null;S.spkP=kkSpeech(f);
@@ -939,12 +1053,36 @@ function ctaFor(c){if(kkPlats().length>1)return KKNCTA[c]||KKNCTA.EN;if(S.plat!=
 var KKPLINK={MY:"Link sini: ",ID:"Cek di sini: ",PH:"Dito ang link: ",TH:"กดลิงก์นี้เลย: ",VN:"Link đây nha: ",BR:"Link aqui: ",SA:"الرابط هنا: ","ta-IN":"லிங்க் இதோ: "};
 var KKLCTA={MY:"Link dalam caption! ",ID:"Link ada di caption! ",PH:"Link nasa caption! ",TH:"ลิงก์อยู่ในแคปชันนะ! ",VN:"Link ở caption nha! ",BR:"Link na legenda! ",SA:"الرابط في الوصف! ","ta-IN":"லிங்க் கேப்ஷன்ல இருக்கு! "};
 function kkAffLine(c){var l=window.kkAffLink&&kkAffLink();return l?"\n"+(KKPLINK[c]||"Link: ")+l:""}
-function subsRaw(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x,i){return{oi:i,start:+x.start||0,end:+x.end||0,text:String(x.text||""),g:x.g==="m"||x.g==="f"?x.g:"",sx:x.sx==null?null:+x.sx}}).filter(function(x){return x.text&&x.end>x.start})}
+function subsRaw(c){var s=(S.res.subs&&S.res.subs[c])||[];return s.map(function(x,i){return{oi:i,start:+x.start||0,end:+x.end||0,text:String(x.text||""),g:x.g==="m"||x.g==="f"?x.g:"",sx:x.sx==null?null:+x.sx,ed:!!x.ed}}).filter(function(x){return x.text&&x.end>x.start})}
 /* timing check: snap each line to when the actor really starts talking (S.vad), give it a time window */
 function subsFor(c){var raw=subsRaw(c);if(!raw.length||!window.KKS)return raw;S.syncC=S.syncC||{};
   var k=(S.vad?1:0)+"|"+raw.map(function(x){return x.start+x.text}).join("|");if(S.syncC[c]&&S.syncC[c].k===k)return S.syncC[c].v;
   var tr=S.res.transcript||[];raw.forEach(function(x){if(x.sx==null||!x.g){var b=null,bo=0;tr.forEach(function(t){var o=Math.min(x.end,+t.end)-Math.max(x.start,+t.start);if(o>bo){bo=o;b=t}});if(b){if(x.sx==null&&b.sx!=null)x.sx=+b.sx;if(!x.g&&(b.g==="m"||b.g==="f"))x.g=b.g}}});
   var v=KKS.align(raw,S.vad,S.duration||S.res.duration_s||60,+S.res.outro_start||0);S.syncC[c]={k:k,v:v};return v}
+/* 27 Dec 2026: tap a subtitle line to fix it before making the video. The edited text is what the subtitles show AND what the AI voice says (the voice is made again on the next Make video). */
+function kkSubList(){var c=S.country,L=S.res?subsFor(c):[];$("subList").innerHTML=L.map(function(x){return'<div class="sub-li kkSubE" role="button" tabindex="0" data-oi="'+x.oi+'"><span>'+fmt(x.start)+'</span><b class="kkSubT">'+esc(x.text)+'</b><i class="kkSubPen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m14 6 4 4"/></svg></i></div>'}).join("");try{if(window.kkPerSync)kkPerSync()}catch(e){}}
+function kkSubEdit(li){if(!S.res)return;var c=S.country,oi=+li.getAttribute("data-oi"),arr=(S.res.subs||{})[c];if(!arr||!arr[oi])return;var b=li.querySelector(".kkSubT");if(!b)return;var old=String(arr[oi].text||"");
+  var inp=document.createElement("input");inp.type="text";inp.className="kkSubIn";inp.value=old;inp.maxLength=200;inp.setAttribute("enterkeyhint","done");if(c==="SA")inp.dir="rtl";b.replaceWith(inp);li.classList.add("on");try{inp.focus();inp.select()}catch(e){}
+  var done=false;function save(cancel){if(done)return;done=true;var v=cancel?old:String(inp.value||"").replace(/\s+/g," ").trim();if(!v)v=old;
+    if(v!==old){arr[oi].text=v;arr[oi].ed=1;S.syncC={};S.dubBufs=null;kkStopRun();clog("sub edit "+c+" "+oi);toast(kkT("Line saved. The subtitles and the AI voice will use your text."))}
+    kkSubList();if(!RUN)drawStill()}
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save()}else if(e.key==="Escape"){e.preventDefault();save(true)}});
+  inp.addEventListener("blur",function(){save()});inp.addEventListener("click",function(e){e.stopPropagation()})}
+$("subList").addEventListener("click",function(e){var li=e.target.closest&&e.target.closest(".kkSubE");if(li&&!li.querySelector("input"))kkSubEdit(li)});
+$("subList").addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var li=e.target.closest&&e.target.closest(".kkSubE");if(li&&e.target===li){e.preventDefault();kkSubEdit(li)}});
+/* 27 Dec 2026: who says each line. P1 = the first person who talks, P2 = the other person. Uses the AI's gender (g) and face position (sx) for each line. */
+function kkSpkOf(c){var L=S.res?subsFor(c):[],sp=[],who=[];
+  L.forEach(function(x){var sx=(x.sx==null||isNaN(x.sx)||x.sx<0)?null:+x.sx,g=x.g||"",k=-1;
+    for(var i=0;i<sp.length;i++){var q=sp[i];if(g&&q.g&&g!==q.g)continue;if(sx!=null&&q.sx!=null){if(Math.abs(q.sx-sx)<0.2){k=i;break}}else{k=i;break}}
+    if(k<0){if(sp.length<2){sp.push({sx:sx,g:g,n:0});k=sp.length-1}else k=(g&&sp[1].g===g&&sp[0].g!==g)||(sx!=null&&sp[0].sx!=null&&sp[1].sx!=null&&Math.abs(sp[1].sx-sx)<Math.abs(sp[0].sx-sx))?1:0}
+    var s=sp[k];s.n++;if(!s.g&&g)s.g=g;if(s.sx==null&&sx!=null)s.sx=sx;who.push(k)});
+  return{who:who,sp:sp}}
+function kkPerG(k,sp){var p=S.perG||{};return p[k]||(sp&&sp[k]&&sp[k].g)||(S.voice==="male"?"m":"f")}
+function kkWavB64(b){var d=b.getChannelData(0),n=d.length,sr=b.sampleRate,dv=new DataView(new ArrayBuffer(44+n*2)),w=function(o,x){for(var i=0;i<x.length;i++)dv.setUint8(o+i,x.charCodeAt(i))};w(0,"RIFF");dv.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,n*2,true);for(var i=0;i<n;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);var u=new Uint8Array(dv.buffer),s="";for(var k=0;k<u.length;k+=32768)s+=String.fromCharCode.apply(null,u.subarray(k,k+32768));return btoa(s)}
+/* a second voice for P2 when both people get the same gender: shift the pitch, keep the length (resample + the same no-pitch speed change) */
+function kkPitch(b,p){try{if(!b||!window.KKS||!KKS.stretch)return b;var d=b.getChannelData(0),n=Math.floor(d.length/p),o=ac().createBuffer(1,n,b.sampleRate),od=o.getChannelData(0);for(var i=0;i<n;i++){var x=i*p,a=Math.floor(x),f=x-a;od[i]=(d[a]||0)*(1-f)+(d[a+1]||0)*f}return KKS.stretch(ac(),o,1/p)||b}catch(e){clog("pitch: "+(e&&e.message));return b}}
+window.kkSpk={info:function(){var c=S.country,r=kkSpkOf(c);return{n:r.sp.length,sp:r.sp,g:r.sp.map(function(_,k){return kkPerG(k,r.sp)}),ready:!!S.res}},
+  set:function(k,g){var r=kkSpkOf(S.country);S.perG=S.perG||{};[0,1].forEach(function(i){if(S.perG[i]==null)S.perG[i]=kkPerG(i,r.sp)});S.perG[k]=g==="m"?"m":"f";if(k===0)S.voice=S.perG[0]==="m"?"male":"female";S.dubBufs=null;kkStopRun()}};
 /* caption + hashtags for one platform p (tt ig fb yt) in country c */
 function kkCapFor(c,p,o){var r=(o&&o.res)||S.res||{},multi=o&&o.n?o.n>1:kkPlats().length>1;
   var capTxt=((r.caption||{})[c]||"");if(p!=="tt")capTxt=capTxt.replace(/(beg|keranjang|basket)\s*(kuning|yellow|dilaw)?/gi,"link").replace(/ตะกร้า(สี)?(เหลือง|ส้ม)?/g,"ลิงก์").replace(/giỏ\s*(hàng)?\s*(màu)?\s*(vàng|cam)?/gi,"link").replace(/(carrinho|cestinha|sacolinha)(\s+(laranja|amarel[oa]))?/gi,"link").replace(/(ال)?(سلة|سله)(\s+(ال)?(صفراء|صفرا))?/g,"الرابط");
@@ -964,7 +1102,7 @@ function fillCountry(){
   ["capBox","subList"].forEach(function(id){if(c==="SA")$(id).setAttribute("dir","rtl");else $(id).removeAttribute("dir")});
   var cards=kkCapCards(c),main=cards.filter(function(x){return x.p===S.plat})[0]||cards[0],cap=main.text+"\n\n"+main.tags.join(" ");
   $("capBox").innerHTML=esc(cap)+'<button type="button" id="capCopy">Copy</button>'+(cards.length>1?cards.filter(function(x){return x!==main}).map(function(x){return'<div class="kkCapX"><b>'+esc(x.name)+'</b><br>'+esc(x.text+"\n\n"+x.tags.join(" "))+'</div>'}).join(""):"");$("capCopy").onclick=function(){navigator.clipboard.writeText(cap);toast("Copied")};
-  $("subList").innerHTML=subsFor(c).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("");
+  kkSubList();
   $("cTitle").value=(r.title||{})[c]||"";S.dubBufs=null;
 }
 window.kkAff={S:S,plats:kkPlats,caps:kkCapCards,capFor:kkCapFor,pn:KKPN,fill:function(){fillCountry()},line:kkAffLine,cta:ctaFor,toast:function(m){toast(m)}};
@@ -987,6 +1125,9 @@ function isAr(s){return AR_RE.test(String(s||""))}
 /* Arabic: Noto Sans Arabic first so letters shape and join; direction rtl for bidi */
 function fnt(w,px,s){return w+" "+px+"px "+(isAr(s)?"'Noto Sans Arabic','Plus Jakarta Sans',Arial":"'Plus Jakarta Sans','Noto Sans Thai','Noto Sans Tamil',Arial")}
 function setDir(s){try{cx.direction=isAr(s)?"rtl":"ltr"}catch(e){}}
+function kkFit(ctx,w,px,text,maxW,maxL){var f=px,l;for(;f>=26;f-=4){ctx.font=fnt(w,f,text);l=wrap(ctx,text,maxW);if(l.length<=maxL&&l.every(function(x){return ctx.measureText(x).width<=maxW}))return{px:f,lines:l}}window.__kkOverflow=(window.__kkOverflow||0)+1;return{px:f+4,lines:l}}
+function kkBal(ctx,lines,maxW){if(lines.length!==2)return lines;var w=toks(lines.join(" ")),best=lines,bd=1e9;for(var i=1;i<w.length;i++){var a=w.slice(0,i).join("").trim(),b=w.slice(i).join("").trim(),wa=ctx.measureText(a).width,wb=ctx.measureText(b).width;if(wa<=maxW&&wb<=maxW&&Math.abs(wa-wb)<bd){bd=Math.abs(wa-wb);best=[a,b]}}return best}
+function kkBuyTxt(c){return{MY:"Beli sekarang",ID:"Beli sekarang",PH:"Bilhin na",TH:"ซื้อเลย",VN:"Mua ngay",BR:"Compre já","ta-IN":"இப்போதே வாங்குங்கள்",MX:"Cómpralo ya",CO:"Cómpralo ya",SA:"اشترِ الآن",AE:"اشترِ الآن",EG:"اشترِ دلوقتي",TR:"Hemen al",TW:"立即購買",BD:"এখনই কিনুন",LK:"இப்போதே வாங்குங்கள்"}[c]||"Buy now"}
 function wrap(ctx,text,maxW){var w=toks(text),lines=[],cur="";w.forEach(function(x){var t=cur+x;if(ctx.measureText(t.trim()).width>maxW&&cur){lines.push(cur.trim());cur=x}else cur=t});if(cur.trim())lines.push(cur.trim());return lines}
 var BGC={black:"#000",white:"#fff",pink:"#ff3d6e"};
 function drawFrame(o){
@@ -1002,14 +1143,14 @@ function drawFrame(o){
   if(o.dim){cx.fillStyle="rgba(0,0,0,"+o.dim+")";cx.fillRect(0,0,W,H)}
   cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";
   if(o.title){ // hook title
-    cx.font=fnt(800,58,o.title);setDir(o.title);var tl=wrap(cx,o.title.toUpperCase(),W-120),ty=H*0.17,a=Math.min(1,o.titleT*4);
+    var tf=kkFit(cx,800,58,o.title.toUpperCase(),W-120,2);cx.font=fnt(800,tf.px,o.title);setDir(o.title);var tl=kkBal(cx,tf.lines,W-120),ty=H*0.17,a=Math.min(1,o.titleT*4);
     cx.save();cx.globalAlpha=a;cx.translate(W/2,ty);cx.scale(0.85+0.15*a,0.85+0.15*a);
-    tl.forEach(function(l,i){var y=(i-(tl.length-1)/2)*70,w=cx.measureText(l).width+36;cx.fillStyle="#ff3d6e";roundRect(-w/2,y-36,w,72,14);cx.fillStyle="#fff";cx.fillText(l,0,y+2)});cx.restore();setDir("");
+    var lh=tf.px*1.2;tl.forEach(function(l,i){var y=(i-(tl.length-1)/2)*lh,w=cx.measureText(l).width+36;cx.fillStyle="#ff3d6e";roundRect(-w/2,y-lh/2,w,lh,14);cx.fillStyle="#fff";cx.fillText(l,0,y+2)});cx.restore();setDir("");
   }
   var sp=(o.sub&&o.bub&&o.sub.line&&window.KKS&&!isAr(o.sub.text))?KKS.speaker(S.scans,o.sub.line):null;
   if(sp){KKS.bubble(cx,R,W,H,o.sub.text,sp,o.sub.t,wrap,fnt)}
   else if(o.sub){
-    var ar=isAr(o.sub.text);cx.font=fnt(800,46,o.sub.text);setDir(o.sub.text);var sl=wrap(cx,o.sub.text,W-110),sy=H*0.79,pop=Math.min(1,o.sub.t*8);
+    var ar=isAr(o.sub.text);var sf=kkFit(cx,800,46,o.sub.text,W-110,2);cx.font=fnt(800,sf.px,o.sub.text);setDir(o.sub.text);var sl=sf.lines,sy=H*0.79,pop=Math.min(1,o.sub.t*8);
     var words=toks(o.sub.text),act=Math.min(words.length-1,Math.floor(o.sub.p*words.length)),idx=0;
     cx.save();cx.translate(W/2,sy);cx.scale(0.9+0.1*pop,0.9+0.1*pop);
     sl.forEach(function(l,i){var y=(i-(sl.length-1)/2)*56,lw=toks(l),full=cx.measureText(l).width,x=ar?full/2:-full/2;
@@ -1017,12 +1158,19 @@ function drawFrame(o){
       cx.textAlign=ar?"right":"left";lw.forEach(function(wd){var ww=cx.measureText(wd).width;wd=wd.trim();cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(wd,x,y);cx.fillStyle=idx===act?"#ffd23f":"#fff";cx.fillText(wd,x,y);x+=ar?-ww:ww;idx++})});
     cx.restore();cx.textAlign="center";setDir("");
   }
+  var off=o.offer!=null?o.offer:((($("oOffer")||{}).value)||"").trim();
+  if(off&&!o.cta){var op=1+0.04*Math.sin((o.titleT||0)*6);cx.save();var of=kkFit(cx,900,44,off,W-160,1);cx.font=fnt(900,of.px,off);setDir(off);var ow=cx.measureText(of.lines[0]).width+48,oh=of.px*1.5,ox=W-ow-30,oy=H*0.60;cx.translate(ox+ow/2,oy+oh/2);cx.scale(op,op);cx.rotate(-0.05);cx.fillStyle="#ffd23f";roundRect(-ow/2,-oh/2,ow,oh,oh/2);cx.lineWidth=5;cx.strokeStyle="#1E1B2E";cx.stroke();cx.fillStyle="#1E1B2E";cx.fillText(of.lines[0],0,2);cx.restore();setDir("")}
   if(window.kkTag)window.kkTag(cx,W,H);
   if(o.ai&&!o.cta){cx.save();cx.font="700 22px 'Plus Jakarta Sans',Arial";var at="Edited by AI",aw=cx.measureText(at).width+26;cx.fillStyle="rgba(0,0,0,.45)";roundRect(18,22,aw,36,18);cx.fillStyle="#fff";cx.textAlign="left";cx.fillText(at,31,41);cx.restore();cx.textAlign="center";cx.textBaseline="middle"}
   if(o.cta){
     var a2=Math.min(1,o.ctaT*3);cx.save();cx.globalAlpha=a2;
-    cx.font=fnt(800,60,o.cta);setDir(o.cta);var cl=wrap(cx,o.cta,W-120);
-    cl.forEach(function(l,i){var y=H*0.42+(i-(cl.length-1)/2)*72;cx.lineWidth=12;cx.strokeStyle="#000";cx.strokeText(l,W/2,y);cx.fillStyle="#fff";cx.fillText(l,W/2,y)});
+    var cf=kkFit(cx,800,54,o.cta,W-180,3),cl=cf.lines,clh=cf.px*1.25,buy=(S.res&&S.res.kind==="sell")||!!o.offer,bh=buy?96:0,offTxt=o.offer||"";
+    var ch=cl.length*clh+60+bh+(offTxt?70:0),cw=W-90,cy0=H*0.40-ch/2,sl2=(1-a2)*40;cx.translate(0,sl2);
+    cx.fillStyle="rgba(255,255,255,.96)";roundRect(45,cy0,cw,ch,34);
+    cx.font=fnt(800,cf.px,o.cta);setDir(o.cta);cx.fillStyle="#1E1B2E";cl.forEach(function(l,i){cx.fillText(l,W/2,cy0+40+clh/2+i*clh)});
+    var yy=cy0+40+cl.length*clh;
+    if(offTxt){cx.font=fnt(900,40,offTxt);cx.fillStyle="#E0335F";cx.fillText(offTxt,W/2,yy+32);yy+=70}
+    if(buy){var bt=kkBuyTxt(S.country);cx.font=fnt(800,40,bt);var bw=Math.min(cw-80,cx.measureText(bt).width+120);cx.fillStyle="#E0335F";roundRect(W/2-bw/2,yy+6,bw,76,38);cx.fillStyle="#fff";cx.fillText(bt+"  \u2192",W/2,yy+46)}
     setDir("");
     cx.restore();
   }
@@ -1031,7 +1179,7 @@ function drawFrame(o){
 function roundRect(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();cx.fill()}
 function subAt(subs,t){for(var i=0;i<subs.length;i++){var s=subs[i];if(t>=s.start&&t<s.end)return{text:s.text,t:t-s.start,p:(t-s.start)/(s.end-s.start),line:s}}return null}
 function drawStill(){if(!S.res)return;var c=S.country,t=vid.currentTime||0;drawFrame({sub:$("oSubs").checked?(subAt(subsFor(c),t)||(subsFor(c)[0]?{text:subsFor(c)[0].text,t:1,p:0}:null)):null,title:($("oEdit").checked&&!S.res.has_top_text)?(S.res.title||{})[c]:"",titleT:1,bub:$("oBub").checked,ai:false})}
-["oSubs","oEdit"].forEach(function(id){$(id).addEventListener("change",drawStill)});
+["oSubs","oEdit"].forEach(function(id){$(id).addEventListener("change",drawStill)});if($("oOffer"))$("oOffer").addEventListener("input",function(){if(S.res&&!RUN)drawStill()});
 
 /* ---------- dub audio ---------- */
 var AC=null;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();return AC}
@@ -1041,19 +1189,24 @@ for(var p=44;p+8<=L;p+=2){var a=u[p],b=u[p+1],c=u[p+2],d=u[p+3];if(!(a>64&&a<91|
 if(!cut)return u;cut-=(cut-44)%2;var o=u.slice(0,cut),od=new DataView(o.buffer);od.setUint32(4,cut-8,true);od.setUint32(40,cut-44,true);return o}catch(e){return u}}
 async function getDub(){
   var prem=!!($("oPrem").checked&&!$("premBox").classList.contains("hide"))&&S.country!=="ta-IN";
-  var k=S.country+S.voice+(prem?"|P":"");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
-  var subs=subsFor(S.country);var j=await api("dub",{country:S.country,voice:S.voice,premium:prem,lines:subs.map(function(x){return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})});
+  var subs=subsFor(S.country),spk=kkSpkOf(S.country),gOf=function(i){return kkPerG(spk.who[i]||0,spk.sp)},vOf=function(i){return spk.who[i]||0};
+  var two=spk.sp.length>1,same=two&&kkPerG(0,spk.sp)===kkPerG(1,spk.sp);
+  var k=S.country+(prem?"|P":"")+"|"+subs.map(function(x,i){return gOf(i)+vOf(i)+x.text}).join("|");if(S.dubBufs&&S.dubKey===k)return S.dubBufs;
+  var mk=function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:gOf(i),v:vOf(i),max:(x.win&&!x.ed)?+(x.win*1.15).toFixed(2):0}};/* a line the seller edited is never rewritten shorter by the server (max 0): the voice says exactly their text */
+  var j=await api("dub",{country:S.country,voice:kkPerG(0,spk.sp)==="m"?"male":"female",premium:prem,lines:subs.map(function(_,i){return mk(i)})});
   for(var rt=0;rt<2&&(j.audio||[]).some(function(a){return !a});rt++){await new Promise(function(r){setTimeout(r,3000)});var miss=[];j.audio.forEach(function(a,i){if(!a)miss.push(i)});
-    var j2=await api("dub",{country:S.country,voice:S.voice,premium:prem&&!j.premium_fallback,lines:miss.map(function(i){var x=subs[i];return{start:x.start,end:x.end,text:x.text,g:x.g,max:x.win?+(x.win*1.15).toFixed(2):0}})}).catch(function(){return{}});
+    var j2=await api("dub",{country:S.country,voice:kkPerG(0,spk.sp)==="m"?"male":"female",premium:prem&&!j.premium_fallback,lines:miss.map(function(i){return mk(i)})}).catch(function(){return{}});
     miss.forEach(function(i,n){if(j2.audio&&j2.audio[n]){j.audio[i]=j2.audio[n];if(j2.texts&&j2.texts[n]){j.texts=j.texts||[];j.texts[i]=j2.texts[n]}}})}
   if(prem&&j.premium_fallback)toast("Premium voice busy — used standard voice, your premium credit was returned.");
   if((j.audio||[]).some(function(a){return !a}))throw new Error("The voice engine is busy. Please tap Make video again in a minute.");
-  var nfix=0;(j.texts||[]).forEach(function(t,i){if(t&&subs[i]&&S.res.subs[S.country][subs[i].oi]){S.res.subs[S.country][subs[i].oi].text=t;nfix++}});
-  if(nfix){S.syncC={};$("subList").innerHTML=subsFor(S.country).map(function(x){return'<div class="sub-li"><span>'+fmt(x.start)+"</span>"+esc(x.text)+"</div>"}).join("")}
+  var nfix=0;(j.texts||[]).forEach(function(t,i){if(t&&subs[i]&&!subs[i].ed&&S.res.subs[S.country][subs[i].oi]){S.res.subs[S.country][subs[i].oi].text=t;nfix++}});
+  if(nfix){S.syncC={};kkSubList()}
   var bufs=await Promise.all(j.audio.map(function(b64){if(!b64)return null;var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);u=kkStripMeta(u);return ac().decodeAudioData(u.buffer).catch(function(){return null})}));
   /* the AI voice arrives at full level and overshoots 0 dB after the browser resamples it (peak +3 dB, ~200 clipped samples per line = crackle): bring every line down to a safe peak first */
   bufs=bufs.map(function(b){try{if(!b)return b;var pk=0;for(var c=0;c<b.numberOfChannels;c++){var d=b.getChannelData(c);for(var i=0;i<d.length;i++){var v=d[i]<0?-d[i]:d[i];if(v>pk)pk=v}}if(pk>0.7){var g=0.7/pk;for(var c2=0;c2<b.numberOfChannels;c2++){var e=b.getChannelData(c2);for(var j=0;j<e.length;j++)e[j]*=g}}}catch(e){}return b});
-  
+  if(same&&!j.multi_voice&&!j.p2shift){var pp=kkPerG(1,spk.sp)==="m"?1.12:0.9;bufs=bufs.map(function(b,i){return vOf(i)===1?kkPitch(b,pp):b});clog("P2 pitch "+pp);
+    /* the server renderer mixes S.dubRaw: give it the shifted P2 lines too */
+    try{j=Object.assign({},j,{p2shift:1,audio:j.audio.map(function(a,i){return vOf(i)===1&&bufs[i]?kkWavB64(bufs[i]):a})})}catch(e){clog("p2 wav: "+(e&&e.message))}}
   var LS=subsFor(S.country);bufs=bufs.map(function(b,i){var L=LS[i],w=L&&L.win;if(!(b&&w&&window.KKS&&KKS.stretch))return b;var f=Math.max(0.6,(L.speechEnd!=null?L.speechEnd:L.start+w-0.3)-L.start),r=b.duration>w?Math.min(1.3,b.duration/w):Math.max(0.85,Math.min(1,b.duration/f));clog("line "+i+" "+b.duration.toFixed(2)+"s fill "+f.toFixed(2)+"s rate "+r.toFixed(2));return KKS.stretch(ac(),b,r)});
   /* de-click: every voice line gets a short fade-in and a longer fade-out right in its samples (the speed-up cuts the end of a line off, which clicked) */
   bufs=bufs.map(function(b){try{if(!b)return b;var sr=b.sampleRate,fi=Math.round(sr*0.012),fo=Math.round(sr*0.05);for(var c=0;c<b.numberOfChannels;c++){var d=b.getChannelData(c),n=d.length;for(var i=0;i<fi&&i<n;i++)d[i]*=i/fi;for(var k=0;k<fo&&k<n;k++)d[n-1-k]*=k/fo}}catch(e){}return b});
@@ -1162,7 +1315,7 @@ async function run(record){
       var seg=P.keep[si];
       vid.currentTime=seg.start;await new Promise(function(r){var f=function(){vid.removeEventListener("seeked",f);r()};vid.addEventListener("seeked",f);setTimeout(r,1500)});
       P.lines.forEach(function(s,i){if(s.start>=seg.start-0.05)delete started[i]});
-      if(rec){if(rec.state==="inactive"){rec.start(250);if(MIX)MIX.rt0=performance.now();var w0=performance.now();await new Promise(function(r){(function wl(){if(performance.now()-w0>600){r();return}drawFrame({zoom:1,title:"",titleT:0,sub:""});requestAnimationFrame(wl)})()})}else{rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}}
+      if(rec){if(rec.state==="inactive"){var wr=performance.now();while(vid.readyState<2&&performance.now()-wr<2500)await new Promise(function(r){setTimeout(r,40)});drawFrame({zoom:1,title:P.title||"",titleT:1,sub:subAt(P.subs,vid.currentTime||0),bub:P.bub,ai:P.ai});rec.start(250);if(MIX)MIX.rt0=performance.now();var w0=performance.now();await new Promise(function(r){(function wl(){if(performance.now()-w0>250){r();return}drawFrame({zoom:1,title:P.title||"",titleT:1,sub:subAt(P.subs,vid.currentTime||0),bub:P.bub,ai:P.ai});requestAnimationFrame(wl)})()})}else{rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}}
       await Promise.race([vid.play(),new Promise(function(_,rj){setTimeout(function(){rj(new Error("This phone did not start the video. Tap the button again."))},4000)})]);
       if(MIX)MIX.segs.push({o:recClock()-(vid.currentTime-seg.start),s:seg.start,e:seg.end});
       var zoom=(si%2)?1.06:1.0;
@@ -1170,7 +1323,7 @@ async function run(record){
         (function loop(){
           if(RUN.stop||vid.currentTime>=seg.end-0.02||vid.ended){vid.pause();res();return}
           var t=vid.currentTime,o=outT+(t-seg.start);startDubFor(t);if(P.dub&&bufs){var inL=P.lines.some(function(L){return t>=L.start-0.15&&t<Math.max(L.end,L._dend||0)+0.15});vg.gain.setTargetAtTime(inL?0:1,ctx.currentTime,0.05)}
-          drawFrame({zoom:zoom,title:P.title&&o<2.6?P.title:"",titleT:o,sub:subAt(P.subs,t),bub:P.bub,ai:P.ai&&o<2.5});
+          drawFrame({zoom:zoom,title:P.title&&o<2.6?P.title:"",titleT:Math.max(o,done?0:1),sub:subAt(P.subs,t),bub:P.bub,ai:P.ai&&o<2.5});
           var pr=(done+(t-seg.start))/total;if(record){$("rBar").style.width=Math.min(99,pr*100)+"%";if(!RUN.ask)btn.innerHTML=kkTxt("making",Math.min(99,Math.round(pr*100)))}
           requestAnimationFrame(loop);
         })();
@@ -1180,7 +1333,7 @@ async function run(record){
     }
     if(P.cta&&!RUN.stop&&!SRV){
       if(rec){rec.resume();if(MIX&&MIX.pAt){MIX.pz+=performance.now()-MIX.pAt;MIX.pAt=0}}var t0=performance.now();
-      await new Promise(function(res){(function loop(){var e=(performance.now()-t0)/1000;if(RUN.stop||e>2.2){res();return}drawFrame({dim:.45,cta:P.cta,ctaT:e});if(record)$("rBar").style.width=Math.min(99,(done+e)/total*100)+"%";requestAnimationFrame(loop)})()});
+      await new Promise(function(res){(function loop(){var e=(performance.now()-t0)/1000;if(RUN.stop||e>2.2){res();return}drawFrame({dim:.45,cta:P.cta,ctaT:e,offer:(($("oOffer")||{}).value||"").trim()});if(record)$("rBar").style.width=Math.min(99,(done+e)/total*100)+"%";requestAnimationFrame(loop)})()});
     }
   }catch(err){clog('render fail: '+(err&&(err.name+' '+err.message)));toast('Video making stopped: '+((err&&err.message)||'error')+'. Try again in Chrome or Safari.')}finally{
     srcs.forEach(function(n){try{n.stop()}catch(e){}});vid.pause();
@@ -1217,7 +1370,7 @@ async function run(record){
         (function(){var ct=$("rOut").querySelector(".rsCap:not(.kkPc) .rsCapT"),tg=$("rOut").querySelector(".rsCap:not(.kkPc) .rsTags");if(ct)ct.textContent=capT;if(tg)capH.forEach(function(h){var x=document.createElement("span");x.textContent=h;tg.appendChild(x)});
           var kc=kkPlats().length>1?kkCapCards(S.country):[];[].forEach.call($("rOut").querySelectorAll(".kkPc"),function(b){var x=kc[+b.getAttribute("data-i")];if(!x)return;b.querySelector(".rsCapT").textContent=x.text;var g=b.querySelector(".rsTags");x.tags.forEach(function(h){var s=document.createElement("span");s.textContent=h;g.appendChild(s)});b.querySelector(".rsCopy").onclick=function(){navigator.clipboard.writeText(x.text+(x.tags.length?"\n\n"+x.tags.join(" "):""));toast("Copied")}});
           var cc=$("rsCapCopy");if(cc)cc.onclick=function(){navigator.clipboard.writeText(capT+(capH.length?"\n\n"+capH.join(" "):""));toast("Copied")};
-          $("rsSrt").onclick=function(){$("bSrt").click()};$("rsOther").onclick=function(){var k=$("kkBack");if(k)k.click()};
+          $("rsSrt").onclick=function(){$("bSrt").click()};$("rsOther").onclick=function(){[].forEach.call($("rOut").querySelectorAll("video"),function(v){try{v.pause()}catch(e){}});$("rOut").innerHTML="";var k=$("kkBack");if(k)k.click()};
           [].forEach.call($("rOut").querySelectorAll(".rsSeg button"),function(b){b.onclick=function(){[].forEach.call($("rOut").querySelectorAll(".rsSeg button"),function(o){o.classList.toggle("on",o===b)});var on=b.getAttribute("data-rs");["newV","origV"].forEach(function(i){var v=$(i);if(v){var w=i==="newV"?$("rsNewW"):v;w.classList.toggle("hide",i!==on);if(i!==on)v.pause()}})}})})();
         var R={out:null,done:false,sent:false,src:S.srcPath||""};
         var savedOne=function(delay,keep){R.done=true;if(!R.out||R.sent)return;R.sent=true;kkDownloaded(R.out,R.src,delay);if(!keep&&$("srvLink"))$("srvLink").innerHTML='<p class="small mute">Saved. We deleted the server copy for your privacy.</p>'};
@@ -1294,12 +1447,12 @@ async function kkIosMux(vblob,MIX,P){
   var tok=S.session&&S.session.access_token;
   var r=await fetch(KK_CONVERT_URL.replace(/\/$/,"")+"/mux?return=file",{method:"POST",headers:{"Authorization":"Bearer "+tok,"Content-Type":"application/octet-stream","x-video-bytes":String(vb.length)},body:body});
   if(!r.ok)throw new Error("server "+r.status);
-  var out=await r.blob();clog("ios mux ok lines="+MIX.lines.length+" segs="+MIX.segs.length+" orig="+(orig?1:0)+" "+Math.round((performance.now()-t0)/100)/10+"s");
+  var out=await r.blob();if(out.size<Math.min(20000,vb.length/4)||/json|text|html/.test(out.type||""))throw new Error("bad mux reply "+out.size+" "+out.type);clog("ios mux ok lines="+MIX.lines.length+" segs="+MIX.segs.length+" orig="+(orig?1:0)+" "+Math.round((performance.now()-t0)/100)/10+"s");
   return new Blob([out],{type:"video/mp4"});
 }
 function kkFree(){return !!(ME&&ME.paid===false&&!ME.admin)}
 function kkFreeUI(){var n=$("freeNote");if(!n)return;var f=kkFree();n.classList.toggle("hide",!f);if(!f)return;var L=(document.documentElement.lang||"en").slice(0,2);
- n.textContent={ms:"Percuma: 3 video 15 saat dengan logo KolabKu. Langgan untuk video penuh.",id:"Gratis: 3 video 15 detik dengan logo KolabKu. Berlangganan untuk video penuh.",fi:"Libre: 3 video na 15 segundo na may logo ng KolabKu. Mag-subscribe para sa buong video.",th:"ฟรี: วิดีโอ 15 วินาที 3 คลิป มีโลโก้ KolabKu สมัครแพ็กเกจเพื่อทำวิดีโอเต็ม",vi:"Miễn phí: 3 video 15 giây có logo KolabKu. Đăng ký để làm video đầy đủ.",pt:"Grátis: 3 vídeos de 15 s com o logo KolabKu. Assine para vídeos completos."}[L]||"Free: 3 videos of 15 seconds with the KolabKu logo. Subscribe for full-length videos."}
+ n.textContent={ms:"Percuma: 3 video alih suara (15 saat, logo KolabKu).",id:"Gratis: 3 video dubbing (15 detik, logo KolabKu).",fi:"Libre: 3 dub na video (15 segundo, may logo ng KolabKu).",th:"ฟรี: วิดีโอพากย์เสียง 3 คลิป (15 วินาที มีโลโก้ KolabKu)",vi:"Miễn phí: 3 video lồng tiếng (15 giây, có logo KolabKu).",pt:"Grátis: 3 vídeos dublados (15 s, com o logo KolabKu).",ta:"இலவசம்: 3 dub வீடியோ (15 வினாடி, KolabKu logo)."}[L]||"Free: 3 dubbed videos (15 seconds, KolabKu logo)."}
 function kkStopRun(){if(RUN&&!RUN.rec){RUN.stop=true;clog("run stopped by option change")}}
 $("bOrig").onclick=kkOrig;function kkOrigLbl(){var _L=(document.documentElement.lang||"en").slice(0,2);$("bOrigT").textContent={ms:"Tonton video asal saya",id:"Tonton video asli saya",fi:"Panoorin ang orihinal kong video",th:"ดูวิดีโอต้นฉบับของฉัน",vi:"Xem video gốc của tôi",pt:"Ver meu vídeo original"}[_L]||"Watch my original video"}kkOrigLbl();try{new MutationObserver(kkOrigLbl).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
 document.addEventListener("change",function(e){if(e.target&&(e.target.id==="oDub"||e.target.id==="oPrem"))kkStopRun()});
@@ -1319,7 +1472,7 @@ function shrink(f){return new Promise(function(res){var im=new Image();im.onload
 $("pGo").onclick=async function(){
   /* photo already deleted after download: upload the same photo again (kept on this phone), no need to pick it again */
   if(!S.photoPath&&S.photoFile){var b0=this;busy(b0,true,"Starting…");try{S.photoPath=await upload(S.photoFile)}catch(e){busy(b0,false);toast(e.message);return}busy(b0,false)}
-  if(!S.photoPath){toast("Add a product photo first.");return}
+  if(!S.photoPath){toast("Add a product photo first.");$("pOut").innerHTML='<p style="color:var(--bad,#C62828);text-align:center;margin:10px 0 0;font-weight:600">Add a product photo first.</p>';return}
   var b=this;busy(b,true,"Starting…");$("pOut").innerHTML="";var kw=kkWait($("pOut"),["Sending your photo…","AI is writing what the presenter will say…","Getting the video ready…"],25,$("pPrev"));
   if(window.kkPhotoWait)kkPhotoWait(true);
   try{var j=await api("photo_video",{path:S.photoPath,product:$("pName").value,notes:$("pNotes").value,style:S.style,country:S.country});loadMe();track("kk_photo_video");S.pJ=j;S.pProd=$("pName").value.trim();S.pCountry=S.country;
@@ -1386,16 +1539,18 @@ $("sGo").onclick=async function(){var b=this;if(!$("sLink").value.trim()&&!$("sI
       var txt="HOOK: "+s.hook+"\n\n"+(s.lines||[]).map(function(l){return"["+l.t+"] "+l.say+(l.show?"\n   "+l.show:"")}).join("\n")+"\n\nCTA: "+s.cta+"\n\n"+s.caption+"\n"+(s.hashtags||[]).join(" ");
       return'<h3>Script '+(i+1)+" · "+esc(s.style)+"</h3>"+copyBox(txt)});
   }catch(e){toast(e.message)}busy(b,false)};
-$("tGo").onclick=async function(){var b=this;busy(b,true,"Searching this week's trends…");
-  try{var r=(await Promise.race([api("trends",{country:S.country,niche:$("tNiche").value}),new Promise(function(_,no){setTimeout(function(){no(new Error("This is taking too long. Please try again."))},9e4)})])).result;track("kk_trends");
-    $("tOut").innerHTML='<p class="small mute">As of '+esc(r.as_of||"today")+"</p><h3>Sounds</h3>"+list(r.sounds,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small mute'>"+esc(x.why)+"</span></p>"})+
-    "<h3>Hashtags</h3>"+list(r.hashtags,function(x){return'<span class="tag" title="'+esc(x.why)+'">'+esc(x.tag)+"</span>"})+
-    "<h3>Formats</h3>"+list(r.formats,function(x){return"<p><b>"+esc(x.name)+"</b> — <span class='small'>"+esc(x.how)+"</span></p>"})+
-    "<h3>Products moving</h3>"+list(r.products,function(x){return"<p><b>"+esc(x.name)+"</b> — <span class='small mute'>"+esc(x.why)+"</span></p>"})+
-    (r.idea?"<h3>Try this</h3>"+copyBox(r.idea.hook+"\n\n"+r.idea.plan):"");
+$("tGo").onclick=async function(){var b=this;busy(b,true,"Searching the web, about 1 minute…");
+  try{var r=(await Promise.race([api("trends",{v:2,lang:(document.documentElement.lang||"").slice(0,3),country:S.country,niche:$("tNiche").value}),new Promise(function(_,no){setTimeout(function(){no(new Error("This is taking too long. Please try again."))},14e4)})])).result;track("kk_trends");
+    var sec=function(h,a,f){return a&&a.length?"<h3>"+h+"</h3>"+list(a,f):""};
+    $("tOut").innerHTML=(r.searched?'<p class="small mute"><span>Searched on</span> '+esc(r.as_of||"")+(r.from&&r.from.length?' · '+esc(r.from.join(", ")):"")+"</p>":"")+(r.idea&&r.idea.hook?"<h3>Try this</h3>"+copyBox(r.idea.hook+"\n\n"+(r.idea.plan||"")):"")+
+    sec("Videos to copy",r.formats,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small'>"+esc(x.how)+"</span></p>"})+
+    sec("Products moving",r.products,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small mute'>"+esc(x.why)+"</span></p>"})+
+    sec("Sounds",r.sounds,function(x){return"<p><b>"+esc(x.name)+"</b><br><span class='small mute'>"+esc(x.why)+"</span></p>"})+
+    sec("Hashtags",r.hashtags,function(x){return'<span class="tag" title="'+esc(x.why)+'">'+esc(x.tag)+"</span>"})+
+    '<p class="small mute">'+(r.searched?"AI searched the web for these. Check a song or trend in the app before you film.":"These are AI ideas, not checked on the web today. Check them in the app before you film.")+"</p>";
   }catch(e){toast(e.message)}busy(b,false)};
 $("rGo").onclick=async function(){var b=this;busy(b,true,"Writing replies…");
-  try{var r=(await api("replies",{comments:$("rCom").value,product:$("rProd").value,country:S.country})).result;track("kk_replies");
+  try{var r=(await api("replies",{v:2,comments:$("rCom").value,product:$("rProd").value,country:S.country})).result;track("kk_replies");
     $("rOut2").innerHTML=list(r.replies,function(x){return'<p class="small mute" style="margin-top:12px">'+esc(x.comment)+"</p>"+copyBox(x.reply)})+(r.pin?"<h3>Pin this</h3>"+copyBox(r.pin):"");
   }catch(e){toast(e.message)}busy(b,false)};
 $("plGo").onclick=async function(){var b=this;busy(b,true,"Planning your week…");
@@ -1409,9 +1564,9 @@ $("cFromVid").onclick=function(){if(!S.url||!vid.videoWidth){toast("Upload a vid
 $("cFile").onchange=async function(){var f=this.files[0];this.value="";if(!f)return;f=await shrink(f);var r=new FileReader();r.onload=function(){S.coverFrame=r.result;$("cOut").innerHTML='<img class="cover" src="'+S.coverFrame+'">'};r.readAsDataURL(f)};
 $("cGo").onclick=async function(){var b=this;if(!S.coverFrame){if(S.url&&vid.videoWidth)S.coverFrame=frameFromVideo();else{toast("Choose your video or a photo first.");return}}busy(b,true,"Designing cover…");
   try{var r=await api("cover",{frame:S.coverFrame,title:$("cTitle").value,country:S.country});track("kk_cover");
-    $("cOut").innerHTML='<img class="cover" src="'+r.image+'"><a class="btn cy" href="'+r.image+'" download="KolabKu_cover.png">Download cover</a>';
+    $("cOut").innerHTML='<img class="cover" src="'+r.image+'"><a class="btn cy" href="'+r.image+'" download="KolabKu_cover.png">'+kkT("Download cover")+'</a>';
   }catch(e){toast(e.message)}busy(b,false)};
-try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
+try{window.kkLoadMe=loadMe;window.kkToast=toast;window.kkApi=api;window.kkSb=sb;}catch(e){}
 })();
 </script>
 <script>
@@ -1522,9 +1677,9 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
     if(items.length>20){items.slice(20).forEach(function(y){del(y.id)});items=items.slice(0,20)}
     put(x);render();
   }
-  function watch(id,find){var o=$(id);if(!o)return;new MutationObserver(function(){var f=find(o);if(f)save(f.k,f.s)}).observe(o,{childList:true,subtree:true})}
+  function watch(id,find){var o=$(id);if(!o)return;new MutationObserver(function(){var f=find(o);if(f)save(f.k,f.s)}).observe(o,{childList:true,subtree:true,attributes:true,attributeFilter:["src","data-kkdone"]})}
   watch("eOut",function(o){var i=o.querySelector("img.cover");return i&&i.getAttribute("src")?{k:"photo",s:i.getAttribute("src")}:null});
-  watch("pOut",function(o){var v=o.querySelector("video[src]");return v?{k:"video",s:v.getAttribute("src")}:null});
+  watch("pOut",function(o){var v=o.querySelector("video[src]");if(!v)return null;/* wm.js swaps in a tagged copy: wait for it, so Recent keeps one entry */if(window.kkTag&&!v.hasAttribute("data-kkdone"))return null;return{k:"video",s:v.getAttribute("src")}});
   var n=$("rcNone");if(n)new MutationObserver(none).observe(n,{attributes:true,attributeFilter:["class"]});
   all().then(function(a){items=a;render()});
   setInterval(render,60000);
@@ -1574,19 +1729,41 @@ try{window.kkLoadMe=loadMe;window.kkToast=toast;}catch(e){}
   };
 })();
 </script>
-<script src="/kolabku/i18n-ta-test.js?v=16" defer></script>
-<script src="/kolabku/i18n-test.js?v=49" defer></script>
+<script src="/kolabku/i18n-ta.js?v=30" defer></script>
+<script src="/kolabku/i18n.js?v=63" defer></script>
+<script src="/kolabku/rawcut.js?v=5" defer></script>
+<script>
+/* 31 Dec 2026: home hero A/B (kitchen gadget vs fashion), logs which sample gets more taps */
+(function(){
+  var $=function(i){return document.getElementById(i)};if(!$("kkHero"))return;
+  var S={kitchen:{raw:"/kolabku/rawshort/kitchen_raw",out:"/kolabku/rawshort/kitchen_15s",t:"0:55"},fashion:{raw:"/kolabku/rawshort/fashion_raw",out:"/kolabku/rawshort/fashion_15s",t:"0:39"}};
+  var v;try{v=localStorage.getItem("kk-hero-ab")}catch(e){}
+  if(!S[v]){v=Math.random()<.5?"kitchen":"fashion";try{localStorage.setItem("kk-hero-ab",v)}catch(e){}}
+  var r=$("kkHvRaw"),o=$("kkHvOut");r.poster=S[v].raw+".jpg";o.poster=S[v].out+".jpg";r.src=S[v].raw+".mp4";o.src=S[v].out+".mp4";r.parentNode.style.backgroundImage="url("+S[v].raw+".jpg)";o.parentNode.style.backgroundImage="url("+S[v].out+".jpg)";$("kkHvRawT").textContent=S[v].t;
+  [r,o].forEach(function(x){x.muted=true;var p=x.play&&x.play();if(p&&p.catch)p.catch(function(){})});
+  function tr(k){try{if(window.kkTrackClick)window.kkTrackClick(k+"_"+v)}catch(e){}}
+  var seen=false;function view(){if(seen)return;var s=document.querySelector('section[data-tab="home"]');if(s&&!s.classList.contains("hide")&&!$("app").classList.contains("hide")){seen=true;tr("hero_view")}}
+  setInterval(view,1500);
+  $("kkHGo").addEventListener("click",function(){tr("hero_tap")},true);
+  $("kkHMore").onclick=function(){var open=$("kkHAll").classList.toggle("hide")===false;this.setAttribute("aria-expanded",open?"true":"false");if(open)tr("hero_more")};
+})();
+</script>
+
 <script>/* Account: "Need more? WhatsApp" line + Log out always at the very bottom (below Plans). Moves elements only. */
 (function(){var end=document.getElementById("kkAccEnd"),mc=document.getElementById("mCredits");if(!end||!mc)return;var sec=end.parentNode;
 function wa(){var p=null;mc.querySelectorAll("p").forEach(function(x){if(x.querySelector('a[href*="wa.me"]'))p=x});if(!p)return;var old=end.querySelector(".kkNeed");if(old)old.remove();p.classList.add("kkNeed");end.insertBefore(p,end.firstChild)}
 function last(){if(sec.lastElementChild!==end)sec.appendChild(end)}
 new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last).observe(sec,{childList:true});wa();last()})();</script>
-<script>window.KK_EARLY_BIRD=true</script><script>if(document.documentElement.classList.contains("kk-play")){window.kkOpenPlans=function(){if(window.toast)toast("No credits left.")}}else{var k=document.createElement("script");k.src="/kolabku/pay.js?v=3";document.body.appendChild(k)}</script>
-<script src="/kolabku/wm-test.js?v=3" defer></script>
-<script src="/kolabku/policy-test.js?v=1" defer></script>
+<script>if(document.documentElement.classList.contains("kk-play")){var g=document.createElement("script");g.src="/kolabku/play-billing.js?v=2";document.body.appendChild(g)}else{var k=document.createElement("script");k.src="/kolabku/pay-test.js?v=1";document.body.appendChild(k)}</script>
+<script src="/kolabku/premium.js?v=1"></script>
+<script src="/kolabku/wm.js?v=5" defer></script>
+<script src="/kolabku/policy.js?v=1" defer></script>
 <script>window.KK_SRV={url:"https://66-42-61-124.sslip.io",mode:"test"}</script>
 <script src="/kolabku/mp4fix.js?v=1" defer></script>
+<script src="/kolabku/allsizes.js?v=3" defer></script>
+<script src="/kolabku/kkqc.js?v=1" defer></script>
 <script src="/attrib.js?v=2612302330"></script>
+<script src="/kolabku/kk-track.js?v=2612271930" defer></script>
 <script>
 /* stage 5: mockup navigation. UI only: reuses openTab and existing buttons. */
 (function(){
@@ -1601,7 +1778,7 @@ new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last)
   function card(tab,n){var s=document.querySelector('section[data-tab="'+tab+'"]');return s?s.querySelectorAll(":scope > .card")[n]:null}
   (function(){var a=$("eFile"),b=$("pFile");if(a)a.closest(".card").classList.add("kkEdC");if(b)b.closest(".card").classList.add("kkPvC")})();
   function go(tab,n){var ps=document.querySelector('section[data-tab="photo"]');if(ps){if(tab==="photo"&&n!=null)ps.setAttribute("data-only",String(n));else if(tab==="photo")ps.removeAttribute("data-only")}openTab(tab);if(n==null)return;var c=card(tab,n);if(c)setTimeout(function(){window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-70)},60)}
-  var MAP={home:["home"],video:["video"],ai:["video"],subs:["video"],photo1:["photo",0],photo2:["photo",1],script:["script"],trends:["trends"],slides:["slides"],more0:["more",0],more1:["more",1],more2:["more",2],contoh:["contoh"]};
+  var MAP={home:["home"],video:["video"],ai:["video"],subs:["video"],photo1:["photo",0],photo2:["photo",1],script:["script"],trends:["trends"],slides:["slides"],more0:["more",0],more1:["more",1],more2:["more",2],contoh:["contoh"],rawcut:["rawcut"]};
   function sheet(on){$("kkSheet").classList.toggle("hide",!on)}
   document.addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("[data-kk]");if(!b)return;var k=b.getAttribute("data-kk");
@@ -1610,6 +1787,10 @@ new MutationObserver(wa).observe(mc,{childList:true});new MutationObserver(last)
     if(k==="last"){openTab("video");var l=$("bLast");if(l)l.click();return}
     if(k==="contoh"){openTab("contoh");var c=b.getAttribute("data-c"),v=c&&$("cx"+c);if(v)setTimeout(function(){v.scrollIntoView({block:"center"});var x=v.querySelector("video");try{x.play()}catch(_){}},60);return}
     var m=MAP[k];if(m)go(m[0],m[1]);
+    /* 27 Dec 2026: "Shorter video" really picks a short length (15 s) and shows it, instead of the normal full-length flow */
+    if(k==="subs"){var sp=document.querySelector('#cutLen .pill[data-n="15"]');if(sp&&!sp.classList.contains("on"))sp.click();
+      var vr=$("vResult");if(vr&&!vr.classList.contains("hide"))setTimeout(function(){var sc=document.querySelector('section[data-tab="video"]');if(sc&&sc.getAttribute("data-step")!=="3"){var nx=$("kkNext");for(var i=0;i<3&&sc.getAttribute("data-step")!=="3"&&nx&&!nx.disabled;i++)nx.click()}try{$("cutLen").scrollIntoView({behavior:"smooth",block:"center"})}catch(_){}},150);
+      else if(window.kkToast)kkToast(window.kkTr?kkTr("Upload your video. It will be cut to 15 seconds (you can change the length in step 3)."):"Upload your video. It will be cut to 15 seconds (you can change the length in step 3).")}
   });
   $("kkPlus").onclick=function(){sheet(true)};
   function syncLast(){var has=$("bLast")&&!$("bLast").classList.contains("hide");$("hpLast").classList.toggle("hide",!has);$("rcHas").classList.toggle("hide",!has);$("rcNone").classList.toggle("hide",has)}
@@ -1708,6 +1889,11 @@ function up(){if(!down)return;down=false;b.classList.remove("drag");if(mv)snap()
 b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);
 b.addEventListener("click",function(e){if(mv){e.stopImmediatePropagation();e.preventDefault();mv=false}},true);
 addEventListener("resize",function(){if(b.classList.contains("moved")){var r=b.getBoundingClientRect();put(r.left<innerWidth/2?8:innerWidth-r.width-8,r.top)}})})();</script>
+<script>/* 30 Dec 2026: put the help button in the top bar, left of the language chip (no floating bubble over content) */
+(function(){var b=document.getElementById("kkHelp");if(!b)return;var n=0;
+function place(){var h=document.querySelector("header.top");if(!h)return false;var l=document.getElementById("kkLang");var g=l&&h.contains(l)?l.parentNode:null;
+if(b.parentNode===(g||h))return true;b.classList.add("kkHelpTop");if(g)g.insertBefore(b,l);else h.appendChild(b);return !!g}
+if(!place()){var t=setInterval(function(){if(place()||++n>40)clearInterval(t)},250)}})();</script>
 <script>
 /* stage 8: phone back (swipe / back button) goes to the previous app screen. UI only: records screen changes in history, restores them with existing buttons. */
 (function(){
@@ -1867,8 +2053,7 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   var vw=$("vWork");
   function bestTbl(){return el('<div class="kkBest"><h4>Best time to post</h4><table>'+
     '<tr><td>🇲🇾 Malaysia</td><td>8–10 pm</td></tr><tr><td>🇮🇩 Indonesia</td><td>7–9 pm</td></tr><tr><td>🇵🇭 Philippines</td><td>7–9 pm</td></tr>'+
-    '<tr class="lk"><td>🇹🇭 🇻🇳 🇧🇷 +3 more</td><td>Pro 🔒</td></tr></table>'+
-    '<p class="kkNote">Example times, local time. Normal plan: 3 countries · Pro: all 6.</p></div>')}
+    '</table><p class="kkNote">Example times, local time.</p></div>')}
   window.kkBestTbl=bestTbl;
   vw.insertBefore(su("Watching your video now. Meanwhile, here is when to post 🕒"),vw.firstChild);
   vw.appendChild(bestTbl());
@@ -1888,28 +2073,30 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   /* 1 subtitles */
   var a=secH(1,"Subtitles (check first)");
   var subList=$("subList");a.appendChild(subList);
-  a.appendChild(el('<p class="kkNote">Check the lines before you make the video. (Editing a line: coming soon.)</p>'));
+  a.appendChild(el('<p class="kkNote">Tap a line to fix a word. The subtitles and the AI voice will use your text.</p>'));
   a.appendChild($("oSubs").closest("label"));a.appendChild($("oBub").closest("label"));
   box.appendChild(a);
   /* 2 voice */
   var b=secH(2,"Voice for each person");
   b.appendChild($("oDub").closest("label"));b.appendChild($("premBox"));
   var per=el('<div id="kkPer"></div>');
-  ["P1","P2"].forEach(function(p){per.appendChild(el('<div class="kkPer"><span class="who">'+p+'</span><button type="button" data-v="female">Female</button><button type="button" data-v="male">Male</button></div>'))});
-  b.appendChild(per);b.appendChild(el('<p class="kkNote" id="kkPerN">One voice for everyone in the video for now.</p>'));
+  ["P1","P2"].forEach(function(p,i){per.appendChild(el('<div class="kkPer" data-k="'+i+'"><span class="who">'+p+'</span><span class="kkPerH"></span><button type="button" data-v="female">Female</button><button type="button" data-v="male">Male</button></div>'))});
+  b.appendChild(per);b.appendChild(el('<p class="kkNote" id="kkPerN">P1 talks first. P2 is the other person. Pick a voice for each.</p>'));
   var dv=$("dubVoice");b.appendChild(dv);dv.style.display="none";
-  function perSync(){var on=dv.querySelector(".pill.on"),v=on?on.dataset.v:"female",d=$("oDub").checked;
-    [].forEach.call(per.querySelectorAll("button"),function(x){x.classList.toggle("on",x.dataset.v===v)});
-    [].forEach.call(per.querySelectorAll(".kkPer"),function(x){x.classList.toggle("off",!d)})}
-  per.addEventListener("click",function(e){var t=e.target.closest("button[data-v]");if(!t)return;var p=dv.querySelector('.pill[data-v="'+t.dataset.v+'"]');if(p)p.click();perSync()});
-  new MutationObserver(perSync).observe(dv,{attributes:true,subtree:true,attributeFilter:["class"]});
+  /* 27 Dec 2026: each person gets their own voice (was: one voice for everyone). P1/P2 come from the AI's speaker check (gender + face position per line). */
+  function perSync(){var d=$("oDub").checked,inf=window.kkSpk?kkSpk.info():{n:1,g:["f"],sp:[]},n=Math.max(1,inf.n);
+    [].forEach.call(per.querySelectorAll(".kkPer"),function(row){var k=+row.getAttribute("data-k"),g=inf.g[k]||"f";row.classList.toggle("hide",k>=n);row.classList.toggle("off",!d);
+      [].forEach.call(row.querySelectorAll("button"),function(x){x.classList.toggle("on",(x.dataset.v==="male"?"m":"f")===g)});
+      var s=inf.sp[k],h=row.querySelector(".kkPerH");if(h)h.textContent=s&&s.sx!=null?(s.sx<0.4?"left":s.sx>0.6?"right":"middle"):""});
+    var nt=$("kkPerN");if(nt)nt.textContent=n>1?"P1 talks first. P2 is the other person. Pick a voice for each.":"One person talks in this video."}
+  window.kkPerSync=perSync;
+  per.addEventListener("click",function(e){var t=e.target.closest("button[data-v]");if(!t||!window.kkSpk)return;var row=t.closest(".kkPer");kkSpk.set(+row.getAttribute("data-k"),t.dataset.v==="male"?"m":"f");perSync()});
   var oDub=$("oDub");oDub.addEventListener("change",perSync);new MutationObserver(perSync).observe(oDub,{attributes:true});
+  new MutationObserver(perSync).observe(subList,{childList:true});
   box.appendChild(b);
   /* 3 length */
   var c=secH(3,"Length");var cl=$("cutLen");cl.classList.add("kkChips");
   ["15","30","60","0"].forEach(function(n){var p=cl.querySelector('.pill[data-n="'+n+'"]');if(p){cl.appendChild(p);if(n!=="0")p.textContent=n+" s"}});
-  var pro=el('<div class="pill kkPro" data-pro="90">90 s · Pro 🔒</div>');cl.appendChild(pro);
-  pro.addEventListener("click",function(e){e.stopPropagation();if(window.toast)toast("90 s videos come with the Pro plan.")});
   c.appendChild(cl);c.appendChild($("oEdit").closest("label"));c.appendChild($("bgWrap"));
   box.appendChild(c);
   /* 4 post to (multi tick) -> existing single #plat choice */
@@ -1949,6 +2136,16 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   perSync();
 })();
 </script>
+<style id="kkE2eCss">
+#subList .kkSubE{cursor:pointer;display:flex;align-items:center;gap:8px;border-radius:10px}
+#subList .kkSubE:hover,#subList .kkSubE:focus-visible{background:#FDEBEF;outline:none}
+#subList .kkSubE b{font-weight:500;flex:1;min-width:0;overflow-wrap:anywhere}
+#subList .kkSubPen{flex:none;width:28px;height:28px;display:grid;place-items:center;color:#E0335F}
+#subList .kkSubPen svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#subList .kkSubIn{flex:1;min-width:0;min-height:40px;font:inherit;font-size:16px;padding:6px 10px;border:2px solid #E0335F;border-radius:10px}
+#kkPer .kkPerH{font-size:12px;color:#6b6478;min-width:40px}
+#kkPer .kkPer.hide{display:none}
+</style>
 <style id="kkAffCss">
 /* product / affiliate link box + photo page Susila.ai (test app, Dec 2026). UI only. */
 .kkAff{margin:12px 0 4px}
@@ -1976,7 +2173,7 @@ section[data-tab=video][data-step="1"][data-up="1"] #kkFoot{position:static;marg
   var cur="";try{cur=clean(localStorage.getItem(K))||""}catch(e){}
   window.kkAffLink=function(){return cur};
   var boxes=[];
-  function mk(id){var b=el('<div class="kkAff"><label for="'+id+'">Your product / affiliate link (optional)</label><div class="kkAffR"><input type="url" id="'+id+'" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"><button type="button" class="kkAffX hide" aria-label="Clear link">✕</button></div><p class="kkAffH">Shopee, Lazada, TikTok Shop, Mercado Livre, or any link</p><p class="kkAffE hide">Please enter a valid link (starting with https://).</p><p class="kkAffT hide">TikTok hides links in captions — add your product in TikTok Shop when posting.</p></div>');
+  function mk(id){var b=el('<div class="kkAff"><label for="'+id+'">Your product / affiliate link (optional)</label><div class="kkAffR"><input type="url" id="'+id+'" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"><button type="button" class="kkAffX hide" aria-label="Clear link">✕</button></div><p class="kkAffH noTN">Shopee, Lazada, TikTok Shop, Mercado Livre, or any link</p><p class="kkAffE hide">Please enter a valid link (starting with https://).</p><p class="kkAffT hide">TikTok hides links in captions — add your product in TikTok Shop when posting.</p></div>');
     var inp=b.querySelector("input");inp.value=cur;
     inp.addEventListener("change",function(){save(inp.value,b)});inp.addEventListener("blur",function(){save(inp.value,b)});
     inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();inp.blur()}});
@@ -2060,7 +2257,7 @@ body.kkTN .kkPPost button[data-p="tt"]{display:none!important}
   function pick(v,c){if(!v)return null;if(typeof v==="string"||Array.isArray(v))return v;return v[c]||v.MY||null}
   function resFor(j,c){var said=String(j.said||"").trim(),prod=String(S.pProd||j.product||"").trim();
     var cap=pick(j.caption,c);if(typeof cap!=="string"||!cap.trim()){cap=said;if(prod&&said.toLowerCase().indexOf(prod.toLowerCase())<0)cap+=(cap?"\n":"")+"🛍️ "+prod}
-    var tags=pick(j.hashtags,c);if(!Array.isArray(tags)||!tags.length){tags=[];var pt=prod.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"").slice(0,24);if(pt.length>1)tags.push("#"+pt);tags=tags.concat(GTAG[c]||GTAG.MY)}
+    var tags=pick(j.hashtags,c);if(!Array.isArray(tags)||!tags.length){tags=[];var pt="";prod.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).some(function(w){if(pt&&(pt+w).length>24)return true;pt+=w;return false});pt=pt.slice(0,30);if(pt.length>1)tags.push("#"+pt);tags=tags.concat(GTAG[c]||GTAG.MY)}
     var title=pick(j.title,c);if(typeof title!=="string"||!title.trim())title=(prod?prod+" · ":"")+first(said);
     var r={caption:{},hashtags:{},title:{}};r.caption[c]=cap;r.hashtags[c]=tags;r.title[c]=title;return r}
   function caps(){var out=$("pOut"),j=S.pLast;if(!out||!j||!out.querySelector("video[src]"))return;
@@ -2107,5 +2304,14 @@ if(!bar||bar.getAttribute("data-n")!==names.join("|")){if(bar)bar.remove();bar=d
 names.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){par._kkTab=i;run()};bar.appendChild(b)});par.insertBefore(bar,cards[0])}
 var a=par._kkTab||0;if(a>=cards.length)a=0;cards.forEach(function(c,i){c.classList.toggle("kkOff",i!==a)});[].forEach.call(bar.children,function(b,i){b.classList.toggle("on",i===a)})})}finally{busy=false}}
 new MutationObserver(function(){clearTimeout(run.t);run.t=setTimeout(run,30)}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<style id="kkFit30">/* 30 Dec 2026 (Kaarti): every size + full touch. Taps at least 44px; laptop uses a wider column with the same parts (was one 560px strip). */
+.kkHelpTop{width:44px!important;height:44px!important}.kkMi{width:44px;height:44px}#kkPlans [data-plan],button.btn[data-plan]{min-height:44px!important}
+a,button,select,summary,label{touch-action:manipulation}
+@media(min-width:1024px){.wrap,header.top,#kkSheet .shBox{max-width:820px}}
+@media(min-width:1280px){.wrap,header.top,#kkSheet .shBox{max-width:900px}}
+</style>
+<div id="kkAsBar" role="group" aria-label="Test view"><span>TEST</span><button type="button" data-as="free">Free</button><button type="button" data-as="basic">RM14.90</button><button type="button" data-as="premium">Premium</button></div>
+<style>#kkAsBar{display:flex;gap:6px;align-items:center;justify-content:center;padding:6px 10px;background:#1F1B24;color:#F5C43B;font:700 13px system-ui}#kkAsBar button{border:1px solid #6b6573;background:none;color:#fff;border-radius:99px;min-height:34px;padding:0 14px;font:600 13px system-ui;cursor:pointer}#kkAsBar button.on{background:#F5C43B;color:#1F1B24;border-color:#F5C43B}</style>
+<script>(function(){var b=document.getElementById("kkAsBar");document.body.insertBefore(b,document.body.firstChild);b.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.dataset.as===window.kkAs());x.onclick=function(){try{localStorage.setItem("kk-as",x.dataset.as)}catch(e){}location.reload()}})})();</script>
 </body>
 </html>
