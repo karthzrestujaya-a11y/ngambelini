@@ -120,6 +120,9 @@
       st.plan.tr = st.plan.tr || {};
       st.cc.forEach(function (c) { if (!st.plan.tr[c]) st.plan.tr[c] = { hook: st.plan.hook.text, steps: (st.plan.steps || []).map(function (x) { return x.text; }), finish: st.plan.finish.text }; });
       tabs("rcEdTabs", st.ed, function (c) { save(); st.ed = c; rows(); });
+      /* 2 Jan 2027: a caption the AI wrote too long arrives cut at 60 (opening) or 40 (step, ending) letters, in the middle of a word: drop the broken word */
+      var whole = function (s, n) { s = String(s || ""); return s.length === n && !/[!?.…)]$/.test(s) && /\s/.test(s) ? s.replace(/\s+\S*$/, "").replace(/\s+(e|y|and|dan|at|và|ve|&)$/i, "") : s; };
+      st.cc.forEach(function (c) { var t = st.plan.tr[c]; t.hook = whole(t.hook, 60); t.finish = whole(t.finish, 40); t.steps = (t.steps || []).map(function (x) { return whole(x, 40); }); });
       rows(); show("rcEdit");
     } catch (e) { show("rcPick"); toast((e && e.message) || "Something went wrong. Please try again."); }
   };
